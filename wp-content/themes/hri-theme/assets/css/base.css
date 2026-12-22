@@ -608,11 +608,12 @@ h1.is-style-display {
 }
 
 .is-style-hero-lead {
+	box-sizing: border-box;
 	color: #fff;
 	font-size: clamp(19px, 1.7vw, 24px);
 	font-weight: 500;
 	line-height: 1.55;
-	padding-inline-end: max(0px, 100% - 600px);
+	padding-inline-end: max(0px, min(100%, var(--wp--style--global--content-size)) - 600px);
 }
 
 .is-style-stat {
