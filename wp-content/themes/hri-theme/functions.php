@@ -132,6 +132,26 @@ add_filter(
 );
 
 /**
+ * The opening photo of a course page fills a tall screen on phones, so it is drawn far wider than the
+ * screen: ask for a file of that size, or it looks blurred.
+ */
+add_filter(
+	'render_block_core/cover',
+	static function ( string $content, array $block ): string {
+		if ( ! str_contains( (string) ( $block['attrs']['className'] ?? '' ), 'is-style-course-hero' ) ) {
+			return $content;
+		}
+		$tags = new WP_HTML_Tag_Processor( $content );
+		if ( $tags->next_tag( array( 'class_name' => 'wp-block-cover__image-background' ) ) ) {
+			$tags->set_attribute( 'sizes', '(max-width: 767px) 400vw, 100vw' );
+		}
+		return $tags->get_updated_html();
+	},
+	10,
+	2
+);
+
+/**
  * Browser icon from the logo mark until a Site Icon is set (Settings → General).
  */
 add_action(

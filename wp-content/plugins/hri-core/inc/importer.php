@@ -156,6 +156,10 @@ function hri_import_page( string $slug, bool $force = false ) {
 	if ( is_wp_error( $post_id ) ) {
 		return $post_id;
 	}
+	// The SEO Framework's description field; without it the description is made from the first words of the page.
+	if ( ! empty( $page['excerpt'] ) && ! get_post_meta( $post_id, '_genesis_description', true ) ) {
+		update_post_meta( $post_id, '_genesis_description', wp_slash( trim( $page['excerpt'] ) ) );
+	}
 	if ( ! empty( $page['featured'] ) ) {
 		$image = hri_import_image( $page['featured'] );
 		if ( ! is_wp_error( $image ) ) {

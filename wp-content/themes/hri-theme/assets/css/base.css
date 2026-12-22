@@ -608,11 +608,12 @@ h1.is-style-display {
 }
 
 .is-style-hero-lead {
+	box-sizing: border-box;
 	color: #fff;
 	font-size: clamp(19px, 1.7vw, 24px);
 	font-weight: 500;
 	line-height: 1.55;
-	padding-inline-end: max(0px, 100% - 600px);
+	padding-inline-end: max(0px, min(100%, var(--wp--style--global--content-size)) - 600px);
 }
 
 .is-style-stat {
@@ -860,7 +861,7 @@ h1.is-style-display {
 /* ---------- 11. FAQ (Details blocks) ---------- */
 .wp-block-details {
 	border-block-end: 1px solid var(--hri-line, var(--wp--preset--color--border));
-	padding-block: 24px;
+	padding-block: 18px;
 }
 
 .wp-block-details + .wp-block-details {
@@ -877,6 +878,7 @@ h1.is-style-display {
 	justify-content: space-between;
 	line-height: 1.5;
 	list-style: none;
+	padding-block: 6px;
 }
 
 .wp-block-details summary::-webkit-details-marker {
@@ -906,7 +908,7 @@ h1.is-style-display {
 
 .wp-block-details > :not(summary) {
 	font-size: 18px;
-	margin-block: 12px 0;
+	margin-block: 6px 6px;
 }
 
 .wp-block-details ul {

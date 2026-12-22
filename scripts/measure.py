@@ -31,15 +31,9 @@ DEFAULT_WIDTHS = [1280, 768, 375]
 # courses, the "-en" / "-ja" slug suffix that the sample data uses (Polylang free needs unique slugs).
 DEFAULT_PAGES = [
     "/",
-    "/courses/",
-    "/in-house/",
-    "/public-training/",
-    "/courses/coaching-mastery/",
-    "/courses/negotiation-mastery/",
-    "/contact-us/",
-    # Site search: results (cards + list) and no results (suggestions). th|en|ja = the query in each language.
-    "/?s=เจรจา|/?s=negotiation|/?s=交渉",
-    "/?s=zzxqvw",
+    "/public-training/professional-brand-new-manager/",
+    "/accessibility/",
+    "/?s=leader",
 ]
 LANG_PREFIX = {"th": "", "en": "/en", "ja": "/ja"}
 NO_SUFFIX = {"/", "/courses/", "/?s=zzxqvw"}  # home and the course archive keep the same slug in every language
