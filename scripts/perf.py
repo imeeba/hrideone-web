@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Lighthouse over 6 page types x mobile/desktop -> JSON + summary table.
+"""Lighthouse over the main page types x mobile/desktop -> JSON + summary table.
 
 Usage: python3 -I scripts/perf.py [--base http://127.0.0.1:8899/wp] [--out DIR]
-         [--runs 1] [--only home,courses] [--form-factors mobile,desktop]
+         [--runs 1] [--only home,course] [--form-factors mobile,desktop]
 Needs: npm i lighthouse (LIGHTHOUSE_BIN or ./node_modules/.bin/lighthouse or `lighthouse` on PATH)
        Chromium (CHROME_PATH or /opt/pw-browsers/chromium-*/chrome-linux*/chrome)
 Goes through scripts/perf-proxy.mjs (Brotli + long cache, like the host). Still NOT host speed
@@ -12,11 +12,7 @@ import argparse, glob, json, os, shutil, statistics, subprocess, sys, time, urll
 
 PAGES = {
     "home": "/",
-    "courses": "/courses/",
-    "course": "/courses/the-new-manager/",
-    "blog": "/blog/",
-    "post": "/why-leadership-remains-human-in-the-age-of-ai/",
-    "contact": "/contact-us/",
+    "course": "/public-training/professional-brand-new-manager/",
 }
 
 

@@ -860,7 +860,7 @@ h1.is-style-display {
 /* ---------- 11. FAQ (Details blocks) ---------- */
 .wp-block-details {
 	border-block-end: 1px solid var(--hri-line, var(--wp--preset--color--border));
-	padding-block: 24px;
+	padding-block: 18px;
 }
 
 .wp-block-details + .wp-block-details {
@@ -877,6 +877,7 @@ h1.is-style-display {
 	justify-content: space-between;
 	line-height: 1.5;
 	list-style: none;
+	padding-block: 6px;
 }
 
 .wp-block-details summary::-webkit-details-marker {
@@ -906,7 +907,7 @@ h1.is-style-display {
 
 .wp-block-details > :not(summary) {
 	font-size: 18px;
-	margin-block: 12px 0;
+	margin-block: 6px 6px;
 }
 
 .wp-block-details ul {

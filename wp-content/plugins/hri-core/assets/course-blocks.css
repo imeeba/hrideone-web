@@ -75,7 +75,8 @@
 .hri-coursenav__link {
 	color: rgba(255, 255, 255, 0.68);
 	font-size: 14px;
-	padding-block: 12px;
+	margin-inline: -9px;
+	padding: 12px 9px;
 	text-decoration: none;
 }
 
@@ -85,6 +86,7 @@
 
 .hri-coursenav__button.wp-element-button {
 	font-size: 14px;
+	min-block-size: 44px;
 	padding: 10px 20px;
 	white-space: nowrap;
 }
@@ -597,7 +599,7 @@
 }
 
 .hri-tabs__mark {
-	color: rgba(255, 255, 255, 0.25);
+	color: rgba(255, 255, 255, 0.36);
 	font-family: var(--wp--preset--font-family--display);
 	font-size: 76px;
 	line-height: 1;
@@ -1136,7 +1138,7 @@
 	color: var(--hri-tone-light);
 	cursor: pointer;
 	font-weight: 500;
-	padding-block: 8px;
+	padding-block: 10px;
 }
 
 .hri-runs__more ul {
