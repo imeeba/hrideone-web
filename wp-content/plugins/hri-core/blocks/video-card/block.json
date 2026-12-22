@@ -1,0 +1,34 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "hri/video-card",
+	"title": "วิดีโอผู้เรียน",
+	"category": "design",
+	"icon": "video-alt3",
+	"description": "ภาพปกวิดีโอ YouTube กดแล้วเปิดดูในแท็บใหม่",
+	"textdomain": "hri-core",
+	"attributes": {
+		"url": {
+			"type": "string",
+			"default": ""
+		},
+		"label": {
+			"type": "string",
+			"default": ""
+		},
+		"mediaId": {
+			"type": "number",
+			"default": 0
+		},
+		"mediaUrl": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false
+	},
+	"editorScript": "hri-editor",
+	"style": "hri-course-blocks",
+	"render": "file:./render.php"
+}

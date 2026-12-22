@@ -1,0 +1,36 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "hri/course-nav",
+	"title": "เมนูหลักสูตร",
+	"category": "design",
+	"icon": "menu",
+	"description": "แถบเมนูติดจอของหน้าหลักสูตร รายการมาจากชื่อส่วนที่มี HTML anchor",
+	"textdomain": "hri-core",
+	"attributes": {
+		"align": {
+			"type": "string",
+			"default": "full"
+		},
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"buttonLabel": {
+			"type": "string",
+			"default": "สมัครเลย"
+		}
+	},
+	"supports": {
+		"html": false,
+		"multiple": false,
+		"align": [
+			"full"
+		]
+	},
+	"editorScript": "hri-editor",
+	"style": "hri-course-blocks",
+	"editorStyle": "hri-course-editor",
+	"viewScript": "file:./view.js",
+	"render": "file:./render.php"
+}

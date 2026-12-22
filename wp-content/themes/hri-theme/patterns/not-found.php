@@ -13,7 +13,7 @@
 <!-- wp:paragraph {"className":"is-style-eyebrow"} -->
 <p class="is-style-eyebrow">404</p>
 <!-- /wp:paragraph -->
-<!-- wp:heading {"level":1,"fontSize":"xxx-large"} -->
-<h1 class="wp-block-heading has-xxx-large-font-size"><?php esc_html_e( 'ไม่พบหน้าที่คุณต้องการ', 'hri-theme' ); ?></h1>
+<!-- wp:heading {"level":1} -->
+<h1 class="wp-block-heading"><?php esc_html_e( 'ไม่พบหน้าที่คุณต้องการ', 'hri-theme' ); ?></h1>
 <!-- /wp:heading -->
 <!-- wp:hri/search-form {"variant":"page"} /-->

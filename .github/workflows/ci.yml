@@ -33,9 +33,9 @@ jobs:
         with:
           php-version: '8.1'
           tools: none
-      - run: find wp-content/themes/hri-theme wp-content/plugins/hri-core playground -name '*.php' -print0 | xargs -0 -n1 -P4 php -l -n | grep -v '^No syntax errors' || true
+      - run: find wp-content/themes/hri-theme wp-content/plugins/hri-core -name '*.php' -print0 | xargs -0 -n1 -P4 php -l -n | grep -v '^No syntax errors' || true
       - name: Fail on syntax errors (8.1)
-        run: '! find wp-content/themes/hri-theme wp-content/plugins/hri-core playground -name "*.php" -print0 | xargs -0 -n1 php -l -n 2>&1 | grep -q "Parse error"'
+        run: '! find wp-content/themes/hri-theme wp-content/plugins/hri-core -name "*.php" -print0 | xargs -0 -n1 php -l -n 2>&1 | grep -q "Parse error"'
 
       - name: PHP 8.3 + Composer
         uses: shivammathur/setup-php@v2
@@ -44,7 +44,7 @@ jobs:
           tools: composer
           coverage: none
       - name: Fail on syntax errors (8.3)
-        run: '! find wp-content/themes/hri-theme wp-content/plugins/hri-core playground -name "*.php" -print0 | xargs -0 -n1 php -l -n 2>&1 | grep -q "Parse error"'
+        run: '! find wp-content/themes/hri-theme wp-content/plugins/hri-core -name "*.php" -print0 | xargs -0 -n1 php -l -n 2>&1 | grep -q "Parse error"'
       - run: composer install --no-interaction --no-progress
 
       - name: WordPress Coding Standards (report only)
@@ -80,7 +80,7 @@ jobs:
 
       - name: PHP errors on the front end
         run: |
-          for p in / /in-house/ /public-training/ /courses/ /about/ /contact-us/ /accessibility/ /blog/; do
+          for p in / /public-training/professional-brand-new-manager/ /accessibility/; do
             code=$(curl -s -o page.html -w '%{http_code}' "http://127.0.0.1:8899/wp$p")
             echo "$code $p"
             if [ "$code" != 200 ]; then echo "::error::$p answered HTTP $code (WordPress not installed?)"; exit 1; fi

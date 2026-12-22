@@ -1,9 +1,17 @@
 <!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+
 <!-- wp:group {"tagName":"main","layout":{"type":"default"}} -->
-<main class="wp-block-group"><!-- wp:pattern {"slug":"hri/search-hero"} /-->
-<!-- wp:group {"className":"hri-section","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|80"}}},"layout":{"type":"constrained","contentSize":"1200px"}} -->
-<div class="wp-block-group hri-section" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--80)"><!-- wp:hri/search-results /--></div>
+<main class="wp-block-group"><!-- wp:group {"className":"hri-pagehead","layout":{"type":"constrained"}} -->
+<div class="wp-block-group hri-pagehead"><!-- wp:heading {"level":1} -->
+<h1 class="wp-block-heading">ค้นหา</h1>
+<!-- /wp:heading -->
+
+<!-- wp:hri/search-form {"variant":"page"} /--></div>
 <!-- /wp:group -->
-<!-- wp:pattern {"slug":"hri/blog-cta"} /--></main>
+
+<!-- wp:group {"className":"hri-pagebody","layout":{"type":"constrained"}} -->
+<div class="wp-block-group hri-pagebody"><!-- wp:hri/search-results /--></div>
+<!-- /wp:group --></main>
 <!-- /wp:group -->
-<!-- wp:template-part {"slug":"footer"} /-->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->

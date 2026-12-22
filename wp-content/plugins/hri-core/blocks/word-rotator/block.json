@@ -1,0 +1,23 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "hri/word-rotator",
+	"title": "คำหมุนเปลี่ยน",
+	"category": "design",
+	"icon": "update",
+	"description": "คำสั้น ๆ ที่เลื่อนเปลี่ยนไปเรื่อย ๆ",
+	"textdomain": "hri-core",
+	"attributes": {
+		"words": {
+			"type": "string",
+			"default": "Better, Bigger, Faster",
+			"label": "คำ (คั่นด้วยจุลภาค ใส่ 3 คำ)"
+		}
+	},
+	"supports": {
+		"html": false,
+		"autoRegister": true
+	},
+	"style": "hri-course-blocks",
+	"render": "file:./render.php"
+}

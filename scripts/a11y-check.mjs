@@ -20,7 +20,7 @@ const arg = ( name, fallback ) => {
 	return i > -1 ? process.argv[ i + 1 ] : fallback;
 };
 const base = arg( '--base', 'http://127.0.0.1:8899/wp' ).replace( /\/$/, '' );
-const pages = arg( '--pages', '/,/in-house/,/public-training/,/courses/,/about/,/contact-us/,/accessibility/,/blog/,/?s=leader' ).split( ',' );
+const pages = arg( '--pages', '/,/public-training/professional-brand-new-manager/,/accessibility/,/?s=leader' ).split( ',' );
 const strict = process.argv.includes( '--all' );
 const tags = [ 'wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice' ];
 

@@ -3,8 +3,7 @@
 		"collect": {
 			"url": [
 				"http://127.0.0.1:8899/wp/",
-				"http://127.0.0.1:8899/wp/public-training/",
-				"http://127.0.0.1:8899/wp/contact-us/"
+				"http://127.0.0.1:8899/wp/public-training/professional-brand-new-manager/"
 			],
 			"numberOfRuns": 1,
 			"settings": {

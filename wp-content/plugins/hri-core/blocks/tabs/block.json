@@ -1,0 +1,40 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "hri/tabs",
+	"title": "แท็บกดดูทีละเรื่อง",
+	"category": "design",
+	"icon": "index-card",
+	"description": "ปุ่มหลายปุ่ม กดแล้วเปลี่ยนเนื้อหา: ตาราง 4 ช่อง, เส้นทางการเรียน หรือวิทยากร",
+	"textdomain": "hri-core",
+	"attributes": {
+		"layout": {
+			"type": "string",
+			"enum": [
+				"journey",
+				"quadrant",
+				"people"
+			],
+			"default": "journey"
+		},
+		"hub": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [
+			"wide"
+		]
+	},
+	"editorScript": "hri-editor",
+	"style": "hri-course-blocks",
+	"editorStyle": "hri-course-editor",
+	"viewScript": "file:./view.js",
+	"render": "file:./render.php",
+	"providesContext": {
+		"hri/tabsLayout": "layout"
+	}
+}

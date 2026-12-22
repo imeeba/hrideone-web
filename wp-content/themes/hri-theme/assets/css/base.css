@@ -1,41 +1,46 @@
 /**
- * HRI DeOne base layer.
- * Only what theme.json cannot express. Every value comes from a token variable.
+ * HRI DeOne base layer (v2 design).
+ * Only what theme.json cannot express. Colours, fonts and spacing come from tokens/tokens.json.
+ *
+ * Contents: 1 Fallback fonts · 2 Global · 3 Header · 4 Footer · 5 Sections · 6 Text styles ·
+ *           7 Buttons · 8 Layout helpers · 9 Course hero · 10 Cards · 11 FAQ · 12 Contact box ·
+ *           13 Plain pages and blog · 14 Motion preferences
  */
 
-/* ---------- Font fallback metrics ---------- */
-/* While Kanit loads (font-display: swap) Latin text shows in Arial resized to Kanit's width and line box,
-   so the swap does not move the layout. Numbers measured from the font files (average Latin advance
-   0.4524 em vs 0.4468 em; ascent 1.1, descent 0.395). Thai glyphs come from the system font either way. */
+/* ---------- 1. Fallback fonts ---------- */
+/* Local fonts resized to the web fonts' width, so text hardly moves when the web fonts arrive. */
 @font-face {
-	font-family: "Kanit Fallback";
-	src: local("Arial"), local("Helvetica"), local("Liberation Sans");
-	size-adjust: 101.2%;
-	ascent-override: 108.7%;
-	descent-override: 39%;
+	font-family: "Plex Fallback";
+	src: local("Arial");
+	size-adjust: 101%;
+	ascent-override: 116%;
+	descent-override: 36%;
 	line-gap-override: 0%;
 }
 
-/* ---------- Language-aware font stacks ---------- */
-/* Redefining the preset variables lets every element that uses them switch font inside a ja block. */
-[lang|="ja"] {
-	--wp--preset--font-family--body: var(--wp--preset--font-family--japanese);
-	--wp--preset--font-family--display: var(--wp--preset--font-family--japanese);
-	/* Re-declare so inherited text (which resolved the variable on body) switches too. */
-	font-family: var(--wp--preset--font-family--japanese);
-	line-break: strict;
-	word-break: normal;
-	overflow-wrap: anywhere;
+@font-face {
+	font-family: "Fraunces Fallback";
+	src: local("Georgia");
+	size-adjust: 98%;
+	ascent-override: 100%;
+	descent-override: 26%;
+	line-gap-override: 0%;
 }
 
-[lang|="th"] {
-	overflow-wrap: break-word;
-}
-
-/* ---------- Global ---------- */
+/* ---------- 2. Global ---------- */
 :root {
-	--hri-ring: 0 0 0 3px color-mix(in srgb, var(--wp--preset--color--primary) 45%, transparent);
 	--hri-ease: var(--wp--custom--motion--easing);
+	--hri-ring: 0 0 0 3px color-mix(in srgb, var(--wp--preset--color--primary) 45%, transparent);
+	--hri-top: var(--wp-admin--admin-bar--height, 0px);
+
+	/* Course accent. A page tone only has to change these. */
+	--hri-tone: var(--wp--preset--color--coral);
+	--hri-tone-light: var(--wp--preset--color--coral-light);
+	--hri-tone-strong: var(--wp--preset--color--coral-strong);
+	--hri-tone-ink: var(--wp--custom--color--coral--950);
+	--hri-tone-gradient: linear-gradient(100deg, #ffb08f, #ff8a65 50%, #e2553a);
+	--hri-tone-text: linear-gradient(100deg, #ffd9c2, #ff8a65 45%, #e2553a);
+	--hri-teal: var(--wp--custom--color--teal--400);
 }
 
 html {
@@ -44,155 +49,201 @@ html {
 }
 
 body {
-	text-rendering: optimizeLegibility;
 	-webkit-font-smoothing: antialiased;
+	overflow-wrap: break-word;
+	text-rendering: optimizeLegibility;
+}
+
+.wp-site-blocks {
+	overflow: clip;
 }
 
 img,
 svg,
 video {
-	max-width: 100%;
 	height: auto;
+	max-width: 100%;
 }
 
 :where(h1, h2, h3, h4) {
 	text-wrap: balance;
 }
 
-:where(p) {
-	text-wrap: pretty;
-}
-
 ::selection {
 	background: var(--wp--custom--color--teal--100);
-	color: var(--wp--custom--color--teal--950);
+	color: var(--wp--custom--color--ink--950);
 }
 
-.skip-link:focus {
-	background: var(--wp--preset--color--base);
-	color: var(--wp--preset--color--primary-strong);
-	padding: var(--wp--preset--spacing--30) var(--wp--preset--spacing--40);
-	z-index: 100000;
+:focus-visible {
+	outline: 2px solid var(--wp--preset--color--primary);
+	outline-offset: 3px;
 }
 
-/* ---------- Component: Eyebrow (small label above a section title) ---------- */
-.is-style-eyebrow {
-	color: var(--wp--preset--color--primary-strong);
-	font-size: var(--wp--preset--font-size--large);
-	font-weight: var(--wp--custom--font-weight--light);
-	letter-spacing: 0.02em;
-	margin-bottom: 0 !important;
+/* Header, page and footer touch: every section brings its own padding. */
+.wp-site-blocks > * + *,
+.wp-block-post-content > .alignfull {
+	margin-block-start: 0;
 }
 
-/* ---------- Component: Section title ---------- */
-.is-style-section-title {
-	font-family: var(--wp--preset--font-family--body);
-	font-size: var(--wp--preset--font-size--xx-large);
-	font-weight: var(--wp--custom--font-weight--semibold);
-	text-transform: uppercase;
-	margin-top: var(--wp--preset--spacing--10) !important;
+/* ---------- 3. Header ---------- */
+header.wp-block-template-part {
+	border-block-end: 1px solid transparent;
+	inset-block-start: var(--hri-top);
+	position: sticky;
+	transition: box-shadow var(--wp--custom--motion--base), border-color var(--wp--custom--motion--base);
+	z-index: 50;
 }
 
-/* ---------- Component: Card ---------- */
-.is-style-card {
-	background: var(--wp--preset--color--base);
-	border: 1px solid var(--wp--preset--color--border);
-	border-radius: var(--wp--custom--radius--md);
-	box-shadow: var(--wp--preset--shadow--sm);
-	overflow: hidden;
-	transition: box-shadow var(--wp--custom--motion--base) var(--hri-ease), transform var(--wp--custom--motion--base) var(--hri-ease);
+/* On its own layer: a filter on the header itself would trap the full-screen mobile menu inside it. */
+header.wp-block-template-part::before {
+	-webkit-backdrop-filter: saturate(1.6) blur(14px);
+	backdrop-filter: saturate(1.6) blur(14px);
+	background: rgba(255, 255, 255, 0.9);
+	content: "";
+	inset: 0;
+	position: absolute;
+	z-index: -1;
 }
 
-.is-style-card:hover {
-	box-shadow: var(--wp--preset--shadow--md);
-	transform: translateY(-2px);
+header.wp-block-template-part.is-scrolled {
+	border-color: rgba(11, 29, 38, 0.1);
+	box-shadow: 0 6px 24px -18px rgba(11, 29, 38, 0.35);
 }
 
-/* ---------- Component: Button "Light" (white on dark/hero, like the current EXPLORE button) ---------- */
-.wp-block-button.is-style-light .wp-block-button__link {
-	background: var(--wp--preset--color--base);
-	border-color: var(--wp--preset--color--base);
-	color: var(--wp--preset--color--contrast);
-}
-
-.wp-block-button.is-style-light .wp-block-button__link:hover {
-	background: transparent;
-	color: var(--wp--preset--color--base);
-}
-
-.wp-element-button,
-.wp-block-button__link {
-	transition: background-color var(--wp--custom--motion--fast) var(--hri-ease), color var(--wp--custom--motion--fast) var(--hri-ease), border-color var(--wp--custom--motion--fast) var(--hri-ease);
-}
-
-/* ---------- Header ---------- */
 .hri-header {
-	border-bottom: 1px solid var(--wp--preset--color--border);
+	box-sizing: border-box;
+	margin-inline: auto;
+	max-width: 1160px;
+	min-block-size: 80px;
+	padding-inline: 20px;
+	transition: min-block-size var(--wp--custom--motion--base) var(--hri-ease);
 }
 
-/* ---------- Motion preferences ---------- */
-@media (prefers-reduced-motion: reduce) {
-	*,
-	*::before,
-	*::after {
-		animation-duration: 0.01ms !important;
-		transition-duration: 0.01ms !important;
-		scroll-behavior: auto !important;
-	}
+.hri-header .hri-logo img {
+	block-size: 36.5px;
+	inline-size: auto;
+	max-width: none;
 }
 
-/* Cards in a row share the tallest height. */
-.wp-block-column > .is-style-card:only-child {
-	height: 100%;
-}
-
-/* Header: keep the brand on one line when the menu wraps. */
-.hri-header .wp-block-site-title {
-	flex: none;
-	white-space: nowrap;
-}
-
-/* Header: brand left; menu + language switcher grouped right, never wrapping. */
-.hri-header__bar {
-	gap: var(--wp--preset--spacing--40);
-}
-
-.hri-header__end {
-	flex: 0 1 auto;
-	min-width: 0;
+.hri-header .wp-block-navigation {
+	color: var(--wp--custom--color--ink--950);
+	font-size: 15px;
+	font-weight: 400;
+	line-height: 1.3;
 }
 
 .hri-header .wp-block-navigation .wp-block-navigation-item__content {
-	align-items: center;
-	box-sizing: border-box;
-	display: inline-flex;
-	justify-content: center;
-	min-block-size: var(--wp--custom--tap);
-	min-inline-size: var(--wp--custom--tap);
-	white-space: nowrap;
-}
-
-/* Menu button (and its close button): the 24px icon stays, the touch area grows to 44px. */
-.hri-header .wp-block-navigation__responsive-container-open,
-.hri-header .wp-block-navigation__responsive-container-close {
-	align-items: center;
-	box-sizing: border-box;
-	justify-content: center;
-	min-block-size: var(--wp--custom--tap);
-	min-inline-size: var(--wp--custom--tap);
-}
-
-.hri-header .wp-block-navigation a {
+	border-radius: 8px;
 	text-decoration: none;
 }
 
 .hri-header .wp-block-navigation a:hover {
-	text-decoration: underline;
-	text-underline-offset: 0.3em;
+	color: var(--wp--preset--color--primary-strong);
+	text-decoration: none;
 }
 
-/* Seven menu items need room: switch to the menu button below 1220px (core switches at 600px; the Japanese menu is the longest and needs 1210px with the search icon). */
-@media (max-width: 1219px) {
+/* Desktop bar and drop-down cards (core shows the menu button below 600px; this menu needs 1025px). */
+@media (min-width: 1025px) and (max-width: 1180px) {
+	.hri-header .wp-block-navigation {
+		font-size: 14px;
+	}
+
+	.hri-header .wp-block-navigation__container > .wp-block-navigation-item:not(.hri-nav-cta) > .wp-block-navigation-item__content {
+		padding-inline-start: 5px !important;
+	}
+}
+
+@media (min-width: 1025px) {
+	.is-scrolled .hri-header {
+		min-block-size: 64px;
+	}
+
+	.hri-header .wp-block-navigation__container {
+		gap: 4px;
+	}
+
+	.hri-header .wp-block-navigation__container > .wp-block-navigation-item > .wp-block-navigation-item__content {
+		padding: 12px 10px;
+	}
+
+	.hri-header .wp-block-navigation__container > .has-child > .wp-block-navigation-item__content {
+		padding-inline-end: 4px;
+	}
+
+	.hri-header .wp-block-navigation__container > .wp-block-navigation-item > .wp-block-navigation__submenu-icon {
+		block-size: 24px;
+		inline-size: 20px;
+		margin: 0;
+		opacity: 0.55;
+		transition: transform var(--wp--custom--motion--base);
+	}
+
+	.hri-header .wp-block-navigation__container > .has-child:is(:hover, :focus-within) > .wp-block-navigation__submenu-icon {
+		transform: rotate(180deg);
+	}
+
+	.hri-header .wp-block-navigation__container > .hri-nav-cta {
+		margin-inline-start: 12px;
+	}
+
+	.hri-header .wp-block-navigation__container > .hri-nav-cta > .wp-block-navigation-item__content {
+		background: var(--wp--custom--color--ink--950);
+		border-radius: 999px;
+		color: #fff;
+		padding-inline: 18px;
+	}
+
+	.hri-header .wp-block-navigation__container > .hri-nav-cta > .wp-block-navigation-item__content:hover {
+		background: var(--wp--preset--color--primary-strong);
+		color: #fff;
+	}
+
+	.hri-header .wp-block-navigation .has-child > .wp-block-navigation__submenu-container {
+		background: #fff;
+		border: 1px solid rgba(11, 36, 39, 0.08);
+		border-radius: 14px;
+		box-shadow: var(--wp--preset--shadow--md);
+		box-sizing: border-box;
+		color: var(--wp--preset--color--contrast);
+		inline-size: max-content;
+		inset-inline: 0 auto;
+		max-inline-size: 24rem;
+		min-inline-size: 250px;
+		padding: 8px;
+	}
+
+	.hri-header .wp-block-navigation .has-child .has-child > .wp-block-navigation__submenu-container {
+		inset-block-start: -9px;
+		inset-inline-start: 100%;
+		min-inline-size: 180px;
+	}
+
+	.hri-header .wp-block-navigation__submenu-container .wp-block-navigation-item {
+		align-items: center;
+		border-radius: 9px;
+	}
+
+	.hri-header .wp-block-navigation__submenu-container .wp-block-navigation-item:hover {
+		background: #e4f5f6;
+	}
+
+	.hri-header .wp-block-navigation__submenu-container .wp-block-navigation-item__content {
+		box-sizing: border-box;
+		inline-size: 100%;
+		padding: 9px 14px;
+		white-space: nowrap;
+	}
+}
+
+@media (max-width: 1024px) {
+	.hri-header {
+		min-block-size: 68px;
+	}
+
+	.hri-header .hri-logo img {
+		block-size: 31.7px;
+	}
+
 	.hri-header .wp-block-navigation__responsive-container:not(.is-menu-open) {
 		display: none;
 	}
@@ -202,712 +253,737 @@ video {
 	}
 }
 
-/* Menu overlay: left aligned, larger tap targets, language list at the bottom. */
-.hri-header .wp-block-navigation .is-menu-open .wp-block-navigation__container,
-.hri-header .wp-block-navigation .is-menu-open .wp-block-navigation__responsive-container-content {
-	align-items: flex-start;
-	font-size: var(--wp--preset--font-size--large);
-	gap: var(--wp--preset--spacing--40);
-	justify-content: flex-start;
-	text-align: left;
-}
-
-.hri-header .wp-block-navigation .is-menu-open .wp-block-navigation-item__content {
-	justify-content: flex-start;
-	padding-block: 0.25rem;
-}
-
-.hri-header .wp-block-navigation .is-menu-open .hri-sf--inline {
-	margin-bottom: var(--wp--preset--spacing--30);
-}
-
-.hri-header .wp-block-navigation .is-menu-open .hri-lang--list {
-	border-top: 1px solid var(--wp--preset--color--border);
-	margin-top: var(--wp--preset--spacing--30);
-	padding-top: var(--wp--preset--spacing--40);
-	width: 100%;
-}
-
-/* Drop-down menus (desktop, >= 1220px): submenus open on hover and keyboard focus (core), styled here as a card.
-   Nested submenu (In-house → Leadership Development → Lead Self) opens to the right. */
-.hri-header .wp-block-navigation .wp-block-navigation__responsive-container:not(.is-menu-open) .has-child > .wp-block-navigation__submenu-container {
-	background: var(--wp--preset--color--base);
-	border: 1px solid var(--wp--preset--color--border);
-	border-radius: var(--wp--custom--radius--md);
-	box-shadow: var(--wp--preset--shadow--md);
-	box-sizing: border-box;
-	color: var(--wp--preset--color--contrast);
-	inline-size: max-content;
-	max-inline-size: min(24rem, 90vw);
-	min-inline-size: 15rem;
-	padding: 6px;
-}
-
-.hri-header .wp-block-navigation .wp-block-navigation__responsive-container:not(.is-menu-open) .has-child .has-child > .wp-block-navigation__submenu-container {
-	inset-block-start: -7px;
-	/* Core opens nested cards to the left in a right-justified menu, but the first card is pinned to the right edge
-	   of its heading (In-house sits on the left half of the bar), so at 1220-1280px the nested card fell off-screen.
-	   There is always room on the right of the first card. */
-	left: 100%;
-	right: auto;
-}
-
-.hri-header .wp-block-navigation__submenu-container .wp-block-navigation-item__content {
-	border-radius: var(--wp--custom--radius--sm);
-	box-sizing: border-box;
-	inline-size: 100%;
-	justify-content: flex-start;
-	padding: 0.55rem 0.75rem;
-	text-align: start;
-	white-space: normal;
-}
-
-.hri-header .wp-block-navigation__submenu-container .wp-block-navigation-item__content:hover {
-	background: var(--wp--preset--color--surface-brand);
-	text-decoration: none;
-}
-
-.hri-header .wp-block-navigation__submenu-container .wp-block-navigation-item__content:focus-visible,
-.hri-header .wp-block-navigation-submenu__toggle:focus-visible {
-	box-shadow: var(--hri-ring);
-	outline: none;
-}
-
-.hri-header .wp-block-navigation__submenu-container li.wp-block-navigation-submenu {
+.hri-header :is(.wp-block-navigation__responsive-container-open, .wp-block-navigation__responsive-container-close) {
 	align-items: center;
-}
-
-/* Drop-down arrow button (desktop): the arrow stays 0.6em, the touch area is a 44px square.
-   The Japanese menu at 1220px has ~5px to spare, so the button must not take more room in the row than the
-   bare arrow did (0.25em margin + 0.6em arrow). Negative margins keep that footprint: the extra area lies on the
-   16px gap between items (3/4 on the right, 1/4 over the end of the heading link), and the arrow sits in the
-   middle of the gap. z-index lets the button win where it overlaps the heading link. Core sizes the SVG with
-   inherit, so it is pinned here. */
-.hri-header .wp-block-navigation__responsive-container:not(.is-menu-open) .wp-block-navigation__submenu-icon {
-	align-items: center;
-	block-size: var(--wp--custom--tap);
-	box-sizing: border-box;
-	display: inline-flex;
-	inline-size: var(--wp--custom--tap);
+	block-size: 44px;
+	inline-size: 44px;
 	justify-content: center;
 }
 
-.hri-header .wp-block-navigation__responsive-container:not(.is-menu-open) .wp-block-navigation__submenu-icon svg {
-	block-size: 0.6em;
-	inline-size: 0.6em;
+/* Mobile menu: full-screen white sheet; sub-menus fold out with the arrow button (assets/js/header.js;
+   without JavaScript they stay open). The repeated class outweighs core's overlay styles. */
+.hri-header .is-menu-open.is-menu-open.is-menu-open.wp-block-navigation__responsive-container {
+	background: #fff;
+	color: var(--wp--preset--color--contrast);
+	padding: 12px 20px 32px;
+}
+
+.hri-header .is-menu-open.is-menu-open.is-menu-open :is(.wp-block-navigation__container, .wp-block-navigation__responsive-container-content) {
+	align-items: stretch;
+	gap: 0;
+	inline-size: 100%;
+}
+
+.hri-header .is-menu-open.is-menu-open.is-menu-open .wp-block-navigation__responsive-container-content {
+	padding-block-start: 52px;
+}
+
+.hri-header .is-menu-open.is-menu-open.is-menu-open .wp-block-navigation-item {
+	align-items: center;
+	display: flex;
+	flex-direction: row;
+	flex-wrap: wrap;
+	inline-size: 100%;
+	justify-content: space-between;
+}
+
+.hri-header .is-menu-open.is-menu-open.is-menu-open .wp-block-navigation__container > .wp-block-navigation-item {
+	border-block-end: 1px solid rgba(11, 36, 39, 0.07);
+}
+
+.hri-header .is-menu-open.is-menu-open.is-menu-open .wp-block-navigation-item__content {
+	flex: 1;
+	font-size: 17px;
+	font-weight: 500;
+	padding: 14px 2px;
+}
+
+.hri-header .is-menu-open.is-menu-open.is-menu-open .wp-block-navigation__submenu-icon {
+	align-items: center;
+	block-size: 44px;
+	display: flex;
+	inline-size: 44px;
+	justify-content: center;
 	margin: 0;
 }
 
-.hri-header .wp-block-navigation__responsive-container:not(.is-menu-open) .wp-block-navigation__container > .has-child > .wp-block-navigation__submenu-icon {
-	margin-inline-end: calc(3 * (0.85em - var(--wp--custom--tap)) / 4);
-	margin-inline-start: calc((0.85em - var(--wp--custom--tap)) / 4);
-	position: relative;
-	z-index: 1;
+.hri-header .is-menu-open.is-menu-open.is-menu-open .wp-block-navigation__submenu-icon svg {
+	block-size: 12px;
+	inline-size: 12px;
+	margin: 0;
+	transition: transform var(--wp--custom--motion--base);
 }
 
-/* Arrow of a submenu inside a drop-down card (opens to the right): the card has room, so the button simply is 44px. */
-.hri-header .wp-block-navigation__responsive-container:not(.is-menu-open) .wp-block-navigation__submenu-container .has-child > .wp-block-navigation__submenu-icon {
-	flex: none;
-	margin-inline: 0 0.25em;
+.hri-header .is-menu-open.is-menu-open.is-menu-open .wp-block-navigation__submenu-iconsvg {
+	transform: rotate(180deg);
 }
 
-/* Menu overlay (< 1220px): everything left aligned; submenus are always open, indented under their heading
-   (heading > item > sub-item in size). Core aligns overlay items to the end because the bar is right-aligned. */
-.hri-header .wp-block-navigation .is-menu-open .wp-block-navigation-item {
-	align-items: flex-start;
+.hri-header .is-menu-open.is-menu-open.is-menu-open .has-child .wp-block-navigation__submenu-container {
+	background: #f2f8f8 !important;
+	border-radius: 12px;
+	box-sizing: border-box;
+	flex-basis: 100%;
+	inline-size: 100%;
+	margin-block-end: 10px;
+	padding: 4px 14px;
 }
 
-.hri-header .wp-block-navigation .is-menu-open .wp-block-navigation-submenu {
-	gap: 0;
-}
-
-.hri-header .wp-block-navigation .is-menu-open .wp-block-navigation__container > .wp-block-navigation-item > .wp-block-navigation-item__content {
-	font-size: var(--wp--preset--font-size--large);
-	font-weight: 500;
-}
-
-.hri-header .wp-block-navigation .is-menu-open .wp-block-navigation__submenu-container {
-	align-items: flex-start;
-	border-inline-start: 2px solid var(--wp--preset--color--border);
-	gap: var(--wp--preset--spacing--10);
-	margin-inline-start: 0.25rem;
-	padding-inline-start: var(--wp--preset--spacing--30);
-	text-align: start;
-}
-
-.hri-header .wp-block-navigation .is-menu-open .wp-block-navigation__submenu-container .wp-block-navigation-item__content {
-	font-size: var(--wp--preset--font-size--medium);
-	padding-inline: 0;
-}
-
-.hri-header .wp-block-navigation .is-menu-open .wp-block-navigation__submenu-container .wp-block-navigation__submenu-container .wp-block-navigation-item__content {
-	font-size: var(--wp--preset--font-size--small);
-}
-
-.hri-header .wp-block-navigation .is-menu-open .wp-block-navigation__submenu-icon {
+.hri-header .is-menu-open.is-menu-open.is-menu-open .is-folded > .wp-block-navigation__submenu-container {
 	display: none;
 }
 
-/* "← All courses" link above a course title. */
-.hri-backlink a {
-	align-items: center;
-	box-sizing: border-box;
-	display: inline-flex;
-	gap: var(--wp--preset--spacing--10);
-	min-block-size: var(--wp--custom--tap);
+.hri-header .is-menu-open.is-menu-open.is-menu-open .wp-block-navigation__submenu-container .wp-block-navigation-item__content {
+	font-size: 15.5px;
+	font-weight: 400;
+	padding-block: 11px;
 }
 
-/* ---------- Footer ---------- */
-/* Columns: 4 on desktop (≥ 1100px, same breakpoint as the header), 2 on tablet, 1 on mobile. */
+.hri-header .is-menu-open.is-menu-open.is-menu-open .wp-block-navigation__submenu-container .wp-block-navigation__submenu-container {
+	background: #fff !important;
+}
+
+.hri-header .is-menu-open.is-menu-open.is-menu-open .wp-block-navigation__container > .hri-nav-cta {
+	border: 0;
+	margin-block-start: 18px;
+}
+
+.hri-header .is-menu-open.is-menu-open.is-menu-open .hri-nav-cta .wp-block-navigation-item__content {
+	background: var(--wp--preset--color--contrast);
+	border-radius: 999px;
+	color: #fff;
+	text-align: center;
+}
+
+/* Course pages: the main menu scrolls away and only the course menu stays. */
+.page-template-page-course header.wp-block-template-part {
+	position: relative;
+	inset-block-start: 0;
+}
+
+/* ---------- 4. Footer ---------- */
 .hri-footer {
-	--hri-ring: 0 0 0 3px var(--wp--preset--color--accent);
+	background: var(--wp--preset--color--primary-deep);
+	color: #c5d6db;
+	font-size: 15px;
+	line-height: 1.7;
+	padding: 66px 20px 24px;
+}
+
+.hri-footer > * {
+	margin-inline: auto;
+	max-width: 1120px;
 }
 
 .hri-footer__cols {
 	display: grid;
-	gap: var(--wp--preset--spacing--60) var(--wp--preset--spacing--50);
-	grid-template-columns: 1fr;
-}
-
-@media (min-width: 600px) {
-	.hri-footer__cols {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-	}
-}
-
-@media (min-width: 1100px) {
-	.hri-footer__cols {
-		grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
-	}
+	gap: 28px 40px;
+	grid-template-columns: minmax(0, 1fr) auto minmax(0, 384px);
+	padding-inline: 20px;
 }
 
 .hri-footer__cols > * {
 	margin-block: 0;
 }
 
-.hri-footer__brand > * + * {
-	margin-top: var(--wp--preset--spacing--40);
+.hri-footer .hri-social {
+	margin-block-start: 30px;
 }
 
-.hri-footer__brand .hri-company-text {
-	font-size: var(--wp--preset--font-size--medium);
-	line-height: 1.6;
-	max-width: 22rem;
+.hri-footer .hri-social a {
+	background: rgba(255, 255, 255, 0.08);
+	border: 1px solid rgba(255, 255, 255, 0.18);
+	color: #fff;
 }
 
-.hri-footer__title {
-	color: var(--wp--preset--color--accent);
-	font-size: var(--wp--preset--font-size--small);
+.hri-footer .hri-social a:hover {
+	background: var(--hri-teal);
+	border-color: var(--hri-teal);
+}
+
+.hri-footer__title.wp-block-heading {
+	color: #fff;
+	font-size: 16px;
 	font-weight: 500;
-	letter-spacing: 0.06em;
-	margin: 0 0 var(--wp--preset--spacing--30);
-	text-transform: uppercase;
+	line-height: 1.4;
+	margin: 0;
 }
 
-.hri-footer__nav .wp-block-navigation__container {
-	align-items: flex-start;
-	gap: 0;
+.hri-footer .hri-contact {
+	margin-block-start: 8px;
 }
 
-.hri-footer__nav .wp-block-navigation-item__content {
-	align-items: center;
-	box-sizing: border-box;
-	display: inline-flex;
-	min-block-size: var(--wp--custom--tap);
-	min-inline-size: var(--wp--custom--tap);
-	padding-block: 0.6rem;
-	text-decoration: none;
+.hri-footer .hri-contact__label {
+	display: none;
 }
 
-.hri-footer__nav .wp-block-navigation-item__content:hover {
-	text-decoration: underline;
-	text-underline-offset: 0.2em;
+.hri-footer .hri-contact a {
+	color: #fff;
+	font-size: 18px;
+	font-weight: 400;
 }
 
-.hri-footer a:focus-visible {
-	border-radius: var(--wp--custom--radius--sm);
-	box-shadow: var(--hri-ring);
-	outline: none;
+.hri-footer address::first-line {
+	font-weight: 600;
 }
 
 .hri-footer__bottom {
-	border-top: 1px solid color-mix(in srgb, var(--wp--preset--color--base) 20%, transparent);
-	font-size: var(--wp--preset--font-size--x-small);
-	margin-top: var(--wp--preset--spacing--60);
-	padding-top: var(--wp--preset--spacing--40);
+	border-block-start: 1px solid rgba(255, 255, 255, 0.12);
+	font-size: 14px;
+	margin-block-start: 88px;
+	padding-block-start: 20px;
 }
 
-.hri-footer__bottom p {
-	margin: 0;
-}
-
-/* ---------- Header logo ---------- */
-.hri-header .hri-logo {
-	flex: none;
-}
-
-/* Very narrow phones (320px): logo + search icon + menu button must fit in one row. */
-@media (max-width: 359px) {
-	.hri-header .hri-logo img {
-		inline-size: 150px;
+@media (max-width: 767px) {
+	.hri-footer {
+		padding-block-start: 56px;
 	}
-}
 
-/* ---------- Button "Outline" ----------
-   Same as the outline variation in theme.json. Repeated here because core prints that
-   variation only on pages where a parsed Button block renders; buttons printed by PHP
-   (course hero, hri_course_buttons()) would otherwise look like the main button. */
-.wp-block-button.is-style-outline > .wp-block-button__link:not(.has-background) {
-	background: transparent;
-	border-color: var(--wp--preset--color--primary-strong);
-	color: var(--wp--preset--color--primary-strong);
-}
+	.hri-footer__cols {
+		gap: 40px;
+		grid-template-columns: 1fr;
+		padding-inline: 0;
+	}
 
-/* ---------- Button "Outline light" (second button on dark / hero) ---------- */
-.wp-block-button.is-style-outline-light .wp-block-button__link {
-	background: transparent;
-	border-color: var(--wp--preset--color--base);
-	color: var(--wp--preset--color--base);
-}
-
-.wp-block-button.is-style-outline-light .wp-block-button__link:hover {
-	background: var(--wp--preset--color--base);
-	border-color: var(--wp--preset--color--base);
-	color: var(--wp--preset--color--contrast);
-}
-
-:where(.wp-block-cover, .has-primary-deep-background-color) .wp-block-button__link:focus-visible {
-	outline-color: var(--wp--preset--color--accent);
-}
-
-/* ---------- Home: sections ---------- */
-/* Full-width sections touch each other (their own padding makes the space). */
-.wp-block-post-content > .hri-section,
-.wp-block-post-content > .is-style-hero + * {
-	margin-block-start: 0;
-}
-
-.hri-section > .is-style-section-title + * {
-	margin-block-start: var(--wp--preset--spacing--60);
-}
-
-.hri-section > .wp-block-buttons {
-	margin-block-start: var(--wp--preset--spacing--60);
-}
-
-/* ---------- Home: hero (Cover block, style "Hero") ---------- */
-.wp-block-cover.is-style-hero {
-	box-sizing: border-box;
-	min-height: clamp(30rem, 72vh, 44rem);
-	padding-block: var(--wp--preset--spacing--80);
-}
-
-.wp-block-cover.is-style-hero .wp-block-cover__inner-container {
-	margin-inline: auto;
-	max-width: var(--wp--style--global--content-size, 1200px);
-}
-
-.wp-block-cover.is-style-hero .wp-block-cover__inner-container > * {
-	margin-inline: 0 auto !important;
-	max-width: 44rem;
-}
-
-/* The footer (CTA band + footer) sits right under the page content: the root block gap left a
-   white strip between a coloured last section and the CTA band. Sections carry their own padding. */
-.wp-site-blocks > footer {
-	margin-block-start: 0;
-}
-
-/* The hero sits right under the header (no block gap above the page content). */
-.wp-site-blocks > main:has(> .wp-block-post-content > .is-style-hero:first-child) {
-	margin-block-start: 0;
-}
-
-.wp-block-cover.is-style-hero h1 {
-	margin-block: var(--wp--preset--spacing--30) 0;
-}
-
-.hri-hero__toggle {
-	align-items: center;
-	background: color-mix(in srgb, var(--wp--preset--color--primary-deep) 70%, transparent);
-	border: 2px solid var(--wp--preset--color--base);
-	border-radius: var(--wp--custom--radius--pill);
-	bottom: var(--wp--preset--spacing--50);
-	box-sizing: border-box;
-	color: var(--wp--preset--color--base);
-	cursor: pointer;
-	display: inline-flex;
-	height: 44px;
-	justify-content: center;
-	position: absolute;
-	right: var(--wp--preset--spacing--50);
-	width: 44px;
-	z-index: 2;
-}
-
-.hri-hero__toggle:hover {
-	background: var(--wp--preset--color--primary-deep);
-}
-
-.hri-hero__toggle:focus-visible {
-	outline: 2px solid var(--wp--preset--color--accent);
-	outline-offset: 3px;
-}
-
-/* ---------- Home: services — light-bulb infographic (01–03) ---------- */
-.hri-svcmap {
-	display: grid;
-	gap: var(--wp--preset--spacing--50);
-	grid-template-columns: minmax(0, 1fr);
-	justify-items: center;
-}
-
-.hri-svcmap > * {
-	margin: 0 !important;
-}
-
-.hri-svcmap__bulb {
-	max-width: 17rem;
-	width: 100%;
-}
-
-.hri-svcmap__bulb img {
-	display: block;
-	width: 100%;
-}
-
-.hri-svcmap__item {
-	max-width: 32rem;
-	width: 100%;
-}
-
-.hri-svcmap__item > * {
-	margin-block: 0 !important;
-}
-
-.hri-svcmap__num {
-	color: var(--wp--preset--color--primary-strong);
-	font-family: var(--wp--preset--font-family--display);
-	font-size: var(--wp--preset--font-size--small);
-	font-weight: var(--wp--custom--font-weight--bold);
-	letter-spacing: 0.08em;
-}
-
-.hri-svcmap__title {
-	color: var(--wp--preset--color--primary-strong);
-	font-family: var(--wp--preset--font-family--display);
-	font-size: var(--wp--preset--font-size--xx-large);
-	font-weight: var(--wp--custom--font-weight--bold);
-	line-height: var(--wp--custom--line-height--tight);
-	margin-top: var(--wp--preset--spacing--10) !important;
-}
-
-.hri-svcmap__cta {
-	margin-top: var(--wp--preset--spacing--40) !important;
-}
-
-.hri-svcmap__text {
-	border-top: 1px solid var(--wp--preset--color--primary);
-	margin-top: var(--wp--preset--spacing--40) !important;
-	padding-top: var(--wp--preset--spacing--40);
-}
-
-/* Desktop: bulb in the middle, 01 and 03 on the left (towards their bands), 02 on the right. */
-@media (min-width: 1000px) {
-	.hri-svcmap {
+	.hri-footer__brand {
 		align-items: center;
-		column-gap: var(--wp--preset--spacing--60);
-		grid-template-areas: "one bulb two" "three bulb two";
-		grid-template-columns: minmax(0, 1fr) minmax(0, 24rem) minmax(0, 1fr);
-		justify-items: stretch;
-		row-gap: var(--wp--preset--spacing--70);
+		display: flex;
+		flex-wrap: wrap;
+		gap: 16px;
+		justify-content: space-between;
 	}
 
-	.hri-svcmap__bulb {
-		grid-area: bulb;
-		max-width: none;
+	.hri-footer .hri-social {
+		margin: 0;
 	}
 
-	.hri-svcmap__item--01 {
-		align-self: end;
-		grid-area: one;
-	}
-
-	.hri-svcmap__item--02 {
-		grid-area: two;
-	}
-
-	.hri-svcmap__item--03 {
-		align-self: start;
-		grid-area: three;
-	}
-
-	.hri-svcmap__item--01,
-	.hri-svcmap__item--03 {
-		justify-self: end;
-		text-align: right;
-	}
-
-	.hri-svcmap__item--01 .hri-svcmap__cta,
-	.hri-svcmap__item--03 .hri-svcmap__cta {
-		justify-content: flex-end;
+	.hri-footer__bottom {
+		margin-block-start: 56px;
 	}
 }
 
-/* ---------- Home: statistics ---------- */
-.hri-stats__grid {
-	gap: var(--wp--preset--spacing--60) var(--wp--preset--spacing--50);
+/* ---------- 5. Sections (Group block styles) ---------- */
+:is(.is-style-paper, .is-style-white, .is-style-ink, .is-style-deep, .is-style-glow, .is-style-closing) {
+	--hri-title: var(--wp--preset--color--contrast);
+	--hri-soft: #3f5856;
+	--hri-line: rgba(11, 35, 40, 0.14);
+	--hri-label: var(--hri-tone-strong);
+	color: var(--hri-soft);
+	font-size: 20px;
+	padding-block: var(--wp--preset--spacing--90);
+	position: relative;
+	scroll-margin-block-start: calc(var(--hri-top) + 20px);
 }
 
-.hri-stat {
-	border-left: 3px solid var(--wp--preset--color--primary);
-	padding-left: var(--wp--preset--spacing--40);
+.is-style-paper {
+	background: var(--wp--preset--color--paper);
 }
 
-.hri-stat > * {
+.is-style-white {
+	background: #fff;
+}
+
+:is(.is-style-ink, .is-style-deep, .is-style-glow, .is-style-closing) {
+	--hri-title: #fff;
+	--hri-soft: rgba(232, 240, 240, 0.78);
+	--hri-line: rgba(255, 255, 255, 0.12);
+	--hri-label: var(--hri-tone);
+	background: var(--wp--preset--color--ink);
+}
+
+.is-style-deep {
+	background: linear-gradient(120deg, #0a2f37, #06232a);
+}
+
+.is-style-glow {
+	background: radial-gradient(at 75% 0%, color-mix(in srgb, var(--hri-tone) 16%, transparent), transparent 60%), var(--wp--preset--color--ink);
+}
+
+.is-style-closing {
+	background: linear-gradient(135deg, #0e3a43, #06232a);
+	border-block-start: 1px solid color-mix(in srgb, var(--hri-tone) 35%, transparent);
+	text-align: center;
+}
+
+:is(.is-style-paper, .is-style-white, .is-style-ink, .is-style-deep, .is-style-glow, .is-style-closing) :is(h2, h3, h4) {
+	color: var(--hri-title);
+}
+
+:is(.is-style-paper, .is-style-white, .is-style-ink, .is-style-deep, .is-style-glow, .is-style-closing) > * + *,
+.wp-block-column > * + * {
+	margin-block-start: 20px;
+}
+
+/* ---------- 6. Text styles ---------- */
+.is-style-eyebrow {
+	align-items: center;
+	color: var(--hri-label, var(--hri-tone-strong));
+	display: flex;
+	font-size: 12px;
+	font-weight: 600;
+	gap: 14px;
+	letter-spacing: 0.22em;
+	line-height: 1.5;
+	min-block-size: 35px;
+	text-transform: uppercase;
+}
+
+.is-style-eyebrow::before {
+	background: currentcolor;
+	block-size: 1px;
+	content: "";
+	flex: none;
+	inline-size: 34px;
+}
+
+.is-style-eyebrow.has-text-align-center,
+.is-style-closing .is-style-eyebrow {
+	justify-content: center;
+}
+
+.is-style-pill {
+	border: 1px solid color-mix(in srgb, var(--hri-tone) 60%, transparent);
+	border-radius: 999px;
+	color: var(--hri-tone-light);
+	font-size: 14px;
+	font-weight: 600;
+	inline-size: fit-content;
+	line-height: 1.5;
+	padding: 6px 16px;
+}
+
+/* Italic words in a big title carry the course gradient. */
+:is(.is-style-display, .is-style-quote) em {
+	background: var(--hri-tone-text);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+	font-style: italic;
+	padding-inline-end: 0.08em;
+}
+
+h1.is-style-display {
+	color: #fff;
+	font-family: var(--wp--preset--font-family--display);
+	font-size: clamp(52px, 8.6vw, 132px);
+	font-weight: 400;
+	line-height: 0.95;
+}
+
+.wp-block-heading.is-style-serif {
+	font-family: var(--wp--preset--font-family--display);
+	font-weight: 400;
+	line-height: 1.12;
+}
+
+.wp-block-heading.is-style-quote {
+	font-family: var(--wp--preset--font-family--display);
+	font-size: clamp(34px, 4.2vw, 62px);
+	font-weight: 400;
+	line-height: 1.15;
+	margin-inline: auto;
+	max-width: 1100px;
+	text-align: center;
+}
+
+.is-style-quote + p {
+	color: color-mix(in srgb, var(--hri-title, currentcolor) 80%, transparent);
+	font-size: 19px;
+	margin-block-start: 30px;
+	margin-inline: auto;
+	max-width: 760px;
+	text-align: center;
+}
+
+.is-style-closing > p {
+	max-width: 720px;
+}
+
+.is-style-closing > .wp-block-buttons {
+	margin-block-start: 34px;
+}
+
+.is-style-quote s {
+	color: color-mix(in srgb, var(--hri-title, currentcolor) 55%, transparent);
+	text-decoration: none;
+}
+
+.is-style-hero-lead {
+	color: #fff;
+	font-size: clamp(19px, 1.7vw, 24px);
+	font-weight: 500;
+	line-height: 1.55;
+	padding-inline-end: max(0px, 100% - 600px);
+}
+
+.is-style-stat {
+	color: var(--hri-tone-light);
+	font-family: var(--wp--preset--font-family--display);
+	font-size: clamp(30px, 2.8vw, 40px);
+	font-weight: 400;
+	line-height: 1.05;
+}
+
+.is-style-highlight {
+	color: var(--hri-tone-light);
+	font-size: 19px;
+	font-weight: 500;
+	line-height: 1.6;
+}
+
+:is(.is-style-paper, .is-style-white) .is-style-highlight {
+	color: var(--hri-title);
+}
+
+.is-style-panel-title {
+	color: var(--hri-title, inherit);
+	font-size: 20px;
+	font-weight: 600;
+	line-height: 1.5;
+}
+
+.is-style-hint {
+	font-size: 14px;
+	text-align: center;
+}
+
+/* ---------- 7. Buttons ---------- */
+.wp-element-button,
+.wp-block-button__link {
+	align-items: center;
+	box-sizing: border-box;
+	display: inline-flex;
+	gap: 10px;
+	justify-content: center;
+	transition: transform var(--wp--custom--motion--base) var(--hri-ease), filter var(--wp--custom--motion--base), background-color var(--wp--custom--motion--base);
+}
+
+@media (hover: hover) {
+	.wp-element-button:hover {
+		filter: brightness(1.06);
+		transform: translateY(-2px);
+	}
+}
+
+.wp-block-button.is-style-coral > .wp-block-button__link,
+.hri-button-tone {
+	background: var(--hri-tone-gradient);
+	box-shadow: 0 10px 30px color-mix(in srgb, var(--hri-tone) 28%, transparent);
+	color: var(--hri-tone-ink);
+}
+
+.wp-block-button.is-style-line > .wp-block-button__link,
+.hri-button-line {
+	background: var(--wp--custom--color--line--500);
+	color: #04270f;
+}
+
+.wp-block-button.is-style-outline > .wp-block-button__link,
+.hri-button-outline {
+	background: transparent;
+	border: 1px solid color-mix(in srgb, var(--hri-title, #0b2328) 40%, transparent);
+	color: var(--hri-title, var(--wp--preset--color--contrast));
+	padding: 15px 29px;
+}
+
+.wp-block-buttons {
+	gap: 14px;
+}
+
+/* ---------- 8. Layout helpers ---------- */
+.wp-block-columns:is(.is-style-split, .is-style-split-end) {
+	gap: 80px;
+}
+
+.wp-block-columns.is-style-split:not(.is-top) > .wp-block-column {
+	align-self: center;
+}
+
+.wp-block-columns.is-style-split-end {
+	margin-block-end: 56px;
+}
+
+.wp-block-columns.is-style-split-end > .wp-block-column {
+	align-self: end;
+}
+
+.hri-section-head {
+	margin-block-end: 56px;
+	text-align: center;
+}
+
+.hri-section-head .is-style-eyebrow {
+	justify-content: center;
+}
+
+@media (max-width: 1024px) {
+	.wp-block-columns:is(.is-style-split, .is-style-split-end) {
+		flex-wrap: wrap !important;
+		gap: 40px;
+	}
+
+	.wp-block-columns:is(.is-style-split, .is-style-split-end) > .wp-block-column {
+		flex-basis: 100% !important;
+	}
+}
+
+.hri-grid-4 {
+	display: grid;
+	gap: 18px;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.hri-grid-4 > * {
 	margin-block: 0 !important;
 }
 
-.hri-stat__number {
-	color: var(--wp--preset--color--accent);
-	font-family: var(--wp--preset--font-family--display);
-	font-size: var(--wp--preset--font-size--display);
-	font-weight: var(--wp--custom--font-weight--semibold);
-	line-height: var(--wp--custom--line-height--tight);
-}
-
-.hri-stat__label {
-	font-size: var(--wp--preset--font-size--medium);
-	margin-top: var(--wp--preset--spacing--20) !important;
-}
-
-/* ---------- Gallery style "Logos" (client logo wall) ---------- */
-.wp-block-gallery.is-style-logos {
-	--wp--style--unstable-gallery-gap: var(--wp--preset--spacing--20);
-	display: grid !important;
-	gap: var(--wp--preset--spacing--20);
-	grid-template-columns: repeat(5, minmax(0, 1fr));
-}
-
-/* All logos at once: 10 per row on desktop (40 logos = 4 rows), 8 on tablet, 5 on mobile (8 rows). */
-@media (min-width: 600px) {
-	.wp-block-gallery.is-style-logos {
-		grid-template-columns: repeat(8, minmax(0, 1fr));
+@media (max-width: 1024px) {
+	.hri-grid-4 {
+		grid-template-columns: 1fr 1fr;
 	}
 }
 
-@media (min-width: 1100px) {
-	.wp-block-gallery.is-style-logos {
-		grid-template-columns: repeat(10, minmax(0, 1fr));
-	}
-}
-
-.wp-block-gallery.has-nested-images.is-style-logos figure.wp-block-image:not(#individual-image) {
-	align-items: center;
-	aspect-ratio: 2 / 1;
-	background: var(--wp--preset--color--base);
-	border: 1px solid var(--wp--preset--color--border);
-	border-radius: var(--wp--custom--radius--md);
-	box-sizing: border-box;
-	justify-content: center;
-	margin: 0;
-	padding: var(--wp--preset--spacing--20);
-	width: auto;
-}
-
-.wp-block-gallery.has-nested-images.is-style-logos figure.wp-block-image img {
-	height: 100%;
-	object-fit: contain;
-	width: 100%;
-}
-
-/* ---------- Home: messages from the executives ---------- */
-.hri-messages {
-	gap: var(--wp--preset--spacing--50);
-}
-
-.hri-message {
-	align-items: start;
-	display: grid;
-	gap: var(--wp--preset--spacing--50);
-	grid-template-columns: 6rem minmax(0, 1fr);
-	padding: var(--wp--preset--spacing--50);
-}
-
-.hri-message > * {
-	margin: 0 !important;
-}
-
-.hri-message__photo img {
-	border-radius: var(--wp--custom--radius--pill);
-	display: block;
-	width: 6rem;
-}
-
-.hri-message__quote {
-	border-left: 0;
-	padding-left: 0;
-}
-
-.hri-message__quote p {
-	font-size: var(--wp--preset--font-size--large);
-	line-height: 1.6;
-	margin-top: 0;
-}
-
-.hri-message__quote cite {
-	color: var(--wp--preset--color--contrast-muted);
-	display: block;
-	font-size: var(--wp--preset--font-size--small);
-	font-style: normal;
-	margin-top: var(--wp--preset--spacing--40);
-}
-
-.hri-message__quote cite strong {
-	color: var(--wp--preset--color--contrast);
-	font-weight: var(--wp--custom--font-weight--semibold);
-}
-
-@media (max-width: 599px) {
-	.hri-message {
+@media (max-width: 767px) {
+	.hri-grid-4.is-stacked-mobile {
 		grid-template-columns: 1fr;
 	}
 }
 
-/* ---------- Gallery style "Slider" (scroll-snap; slider.js adds buttons and dots) ---------- */
-.wp-block-gallery.is-style-slider {
-	/* Slide width in viewport units: a % would be resolved against the padded content box. */
-	--hri-slide: min(72vw, 22rem);
-	display: flex !important;
-	flex-wrap: nowrap !important;
-	gap: var(--wp--preset--spacing--50) !important;
-	overflow-x: auto;
-	overscroll-behavior-x: contain;
-	padding: var(--wp--preset--spacing--40) calc((100% - var(--hri-slide)) / 2);
-	position: relative;
-	scroll-snap-type: x mandatory;
-	scrollbar-width: none;
+/* ---------- 9. Course hero (Cover block style) ---------- */
+.wp-block-cover.is-style-course-hero {
+	--hri-title: #fff;
+	--hri-soft: rgba(232, 240, 240, 0.78);
+	--hri-label: var(--hri-tone);
+	align-items: flex-end;
+	box-sizing: border-box;
+	isolation: isolate;
+	min-block-size: calc(100vh - 40px);
+	overflow: hidden;
+	padding-block: clamp(64px, 11vh, 128px) 70px;
 }
 
-.wp-block-gallery.is-style-slider::-webkit-scrollbar {
+.is-style-course-hero > .wp-block-cover__image-background {
+	animation: hri-zoom 24s ease-in-out infinite alternate;
+	object-position: 75% 40%;
+}
+
+@keyframes hri-zoom {
+	to {
+		transform: scale(1.08);
+	}
+}
+
+.is-style-course-hero > .wp-block-cover__background {
+	background-color: transparent !important;
+	background-image: linear-gradient(90deg, rgba(4, 26, 31, 0.96) 0%, rgba(4, 26, 31, 0.82) 40%, rgba(4, 26, 31, 0.25) 78%), linear-gradient(0deg, #06232a 0%, rgba(6, 35, 42, 0) 42%);
+	opacity: 1 !important;
+}
+
+.is-style-course-hero > .wp-block-cover__inner-container {
+	font-size: 20px;
+}
+
+.is-style-course-hero > .wp-block-cover__inner-container > * + * {
+	margin-block-start: 24px;
+}
+
+.is-style-course-hero .is-style-stats {
+	margin-block-start: 60px;
+}
+
+.is-style-stats {
+	-webkit-backdrop-filter: blur(14px);
+	backdrop-filter: blur(14px);
+	background: rgba(255, 255, 255, 0.05);
+	border: 1px solid rgba(255, 255, 255, 0.14);
+	border-radius: 20px;
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+}
+
+.is-style-stats > * {
+	border-inline-start: 1px solid rgba(255, 255, 255, 0.1);
+	margin: 0;
+	padding: 24px 28px;
+}
+
+.is-style-stats > :first-child {
+	border-inline-start: 0;
+}
+
+.is-style-stats p {
+	margin: 0;
+}
+
+.is-style-stats p:not(.is-style-stat) {
+	color: rgba(255, 255, 255, 0.82);
+	font-size: 15px;
+	font-weight: 500;
+	line-height: 1.7;
+}
+
+@media (max-width: 1024px) {
+	.is-style-stats {
+		grid-template-columns: 1fr 1fr;
+	}
+
+	.is-style-stats > :nth-child(odd) {
+		border-inline-start: 0;
+	}
+
+	.is-style-stats > :nth-child(n + 3) {
+		border-block-start: 1px solid rgba(255, 255, 255, 0.1);
+	}
+}
+
+@media (max-width: 767px) {
+	.is-style-stats > * {
+		padding: 18px;
+	}
+}
+
+/* ---------- 10. Cards ---------- */
+.is-style-card {
+	background: #fff;
+	border: 1px solid var(--wp--preset--color--border);
+	border-radius: var(--wp--custom--radius--md);
+	overflow: hidden;
+	transition: box-shadow var(--wp--custom--motion--base) var(--hri-ease), transform var(--wp--custom--motion--base) var(--hri-ease);
+}
+
+@media (hover: hover) {
+	.is-style-card:hover {
+		box-shadow: var(--wp--preset--shadow--md);
+		transform: translateY(-4px);
+	}
+}
+
+/* ---------- 11. FAQ (Details blocks) ---------- */
+.wp-block-details {
+	border-block-end: 1px solid var(--hri-line, var(--wp--preset--color--border));
+	padding-block: 24px;
+}
+
+.wp-block-details + .wp-block-details {
+	margin-block-start: 0;
+}
+
+.wp-block-details summary {
+	color: var(--hri-title, var(--wp--preset--color--contrast));
+	cursor: pointer;
+	display: flex;
+	font-size: 19px;
+	font-weight: 600;
+	gap: 20px;
+	justify-content: space-between;
+	line-height: 1.5;
+	list-style: none;
+}
+
+.wp-block-details summary::-webkit-details-marker {
 	display: none;
 }
 
-.wp-block-gallery.is-style-slider:focus-visible {
-	border-radius: var(--wp--custom--radius--md);
-	box-shadow: var(--hri-ring);
-	outline: none;
-}
-
-.wp-block-gallery.has-nested-images.is-style-slider figure.wp-block-image:not(#individual-image) {
-	aspect-ratio: 4 / 5; /* the event photos are portrait 4:5 */
-	border-radius: var(--wp--custom--radius--md);
-	flex: 0 0 var(--hri-slide);
-	margin: 0;
-	overflow: hidden;
-	scroll-snap-align: center;
-	transition: transform var(--wp--custom--motion--base) var(--hri-ease), opacity var(--wp--custom--motion--base) var(--hri-ease);
-	width: auto;
-}
-
-.wp-block-gallery.has-nested-images.is-style-slider figure.wp-block-image img {
-	height: 100%;
-	object-fit: cover;
-	width: 100%;
-}
-
-@media (min-width: 782px) {
-	.wp-block-gallery.is-style-slider {
-		--hri-slide: min(34vw, 25rem);
-	}
-
-	/* Side slides turn towards the middle one (pivot on the edge next to it). */
-	.wp-block-gallery.has-nested-images.is-style-slider figure.wp-block-image.is-prev:not(#individual-image) {
-		transform: perspective(1400px) rotateY(16deg) scale(0.92);
-		transform-origin: right center;
-	}
-
-	.wp-block-gallery.has-nested-images.is-style-slider figure.wp-block-image.is-next:not(#individual-image) {
-		transform: perspective(1400px) rotateY(-16deg) scale(0.92);
-		transform-origin: left center;
-	}
-}
-
-.hri-slider__controls {
-	align-items: center;
-	display: flex;
-	gap: var(--wp--preset--spacing--20);
-	justify-content: center;
-	margin-block-start: var(--wp--preset--spacing--40) !important;
-}
-
-.hri-slider__arrow,
-.hri-slider__dot {
-	align-items: center;
-	background: transparent;
-	border: 0;
-	border-radius: var(--wp--custom--radius--pill);
+.wp-block-details summary::after {
+	block-size: 32px;
+	border: 1px solid color-mix(in srgb, currentcolor 30%, transparent);
+	border-radius: 50%;
 	box-sizing: border-box;
-	color: var(--wp--preset--color--primary-strong);
-	cursor: pointer;
-	display: inline-flex;
-	height: 44px;
-	justify-content: center;
-	padding: 0;
-	width: 44px;
-}
-
-.hri-slider__arrow {
-	border: 2px solid var(--wp--preset--color--primary-strong);
-}
-
-.hri-slider__arrow:hover {
-	background: var(--wp--preset--color--primary-strong);
-	color: var(--wp--preset--color--base);
-}
-
-.hri-slider__dots {
-	display: flex;
-}
-
-/* Many slides on a narrow screen: arrows stay 44px wide, the dots take their own row below. */
-.hri-slider__arrow {
+	content: "+";
+	display: grid;
 	flex: none;
+	font-weight: 300;
+	inline-size: 32px;
+	place-items: center;
+	transition: var(--wp--custom--motion--base);
 }
 
-.hri-slider__controls {
-	flex-wrap: wrap;
+.wp-block-details[open] > summary::after {
+	background: var(--hri-tone);
+	border-color: var(--hri-tone);
+	color: var(--hri-tone-ink);
+	content: "–";
 }
 
-@media (max-width: 520px) {
-	.hri-slider__dots {
-		flex-basis: 100%;
-		justify-content: center;
-		order: 3;
+.wp-block-details > :not(summary) {
+	font-size: 18px;
+	margin-block: 12px 0;
+}
+
+.wp-block-details ul {
+	padding-inline-start: 1.4em;
+}
+
+/* ---------- 12. Contact box: photo + form ---------- */
+.is-style-contact {
+	--hri-title: #fff;
+	background: var(--wp--preset--color--contrast);
+	border-radius: 28px;
+	color: rgba(232, 240, 240, 0.78);
+	display: grid;
+	grid-template-columns: 1fr 1.2fr;
+	overflow: hidden;
+}
+
+:is(.is-style-paper, .is-style-white) .is-style-contact {
+	margin-block-start: 90px;
+}
+
+.is-style-contact > * {
+	margin: 0;
+}
+
+.is-style-contact > .wp-block-image,
+.is-style-contact > .wp-block-image img {
+	block-size: 100%;
+	inline-size: 100%;
+	object-fit: cover;
+}
+
+.is-style-contact > .wp-block-group {
+	padding: 48px;
+}
+
+.is-style-contact h3 {
+	color: #fff;
+	font-size: 28px;
+}
+
+@media (max-width: 1024px) {
+	.is-style-contact {
+		grid-template-columns: 1fr;
+	}
+
+	.is-style-contact > .wp-block-image {
+		block-size: 440px;
 	}
 }
 
-.hri-slider__dot::before {
-	background: var(--wp--preset--color--contrast-muted);
-	border-radius: var(--wp--custom--radius--pill);
-	content: "";
-	height: 10px;
-	transition: width var(--wp--custom--motion--base) var(--hri-ease);
-	width: 10px;
+@media (max-width: 767px) {
+	.is-style-contact > .wp-block-group {
+		padding: 28px;
+	}
 }
 
-.hri-slider__dot[aria-current="true"]::before {
-	background: var(--wp--preset--color--primary-strong);
-	width: 24px;
+/* ---------- 13. Plain pages and blog ---------- */
+.hri-pagehead {
+	padding-block: clamp(48px, 7vw, 88px) 32px;
 }
 
-.hri-slider__arrow:focus-visible,
-.hri-slider__dot:focus-visible {
-	box-shadow: var(--hri-ring);
-	outline: none;
+.hri-pagebody,
+.hri-bloglist {
+	padding-block: 32px 96px;
 }
 
-/* ---------- Home: latest posts ---------- */
+.hri-media-fallback {
+	aspect-ratio: 3 / 2;
+	background:
+		linear-gradient(color-mix(in srgb, var(--wp--preset--color--surface-brand) 70%, transparent), color-mix(in srgb, var(--wp--preset--color--surface-brand) 70%, transparent)),
+		url("../images/logo/mark.svg") center / 22% auto no-repeat,
+		var(--wp--preset--color--surface-brand);
+	display: block;
+	inline-size: 100%;
+}
+
 .hri-post > *,
 .hri-post__body > * {
 	margin-block: 0;
@@ -972,1014 +1048,6 @@ video {
 .hri-post .wp-block-post-title a:hover {
 	text-decoration: underline;
 }
-
-/* =====================================================================
- * Service pages (In-house, Public Training, Transformation, Japanese Concept)
- * Section patterns: patterns/{inhouse,public,transformation,japanese}-*.php
- * ===================================================================== */
-
-/* Section head: lead paragraph under the title, then the content. */
-.hri-section > .is-style-section-title + .hri-lead {
-	margin-block-start: var(--wp--preset--spacing--40);
-}
-
-.hri-lead {
-	color: var(--wp--preset--color--contrast-muted);
-	max-width: 48rem;
-}
-
-.hri-section > .hri-lead + * {
-	margin-block-start: var(--wp--preset--spacing--60);
-}
-
-.hri-faq-section,
-.hri-partners-section {
-	border-top: 1px solid var(--wp--preset--color--border);
-}
-
-/* Anchored sections (#courses, #scope …): leave a little room above when jumped to. */
-.hri-section[id] {
-	scroll-margin-top: var(--wp--preset--spacing--40);
-}
-
-/* ---------- Page hero: text next to a photo ---------- */
-.wp-site-blocks > main:has(> .wp-block-post-content > .hri-pagehero:first-child) {
-	margin-block-start: 0;
-}
-
-.hri-pagehero__grid {
-	align-items: center;
-	display: grid;
-	gap: var(--wp--preset--spacing--60);
-}
-
-@media (min-width: 900px) {
-	.hri-pagehero__grid {
-		grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-	}
-}
-
-.hri-pagehero__text > * {
-	margin-block: 0;
-}
-
-.hri-pagehero__title {
-	font-size: var(--wp--preset--font-size--xx-large);
-	margin-block-start: var(--wp--preset--spacing--30) !important;
-}
-
-@media (min-width: 900px) {
-	.hri-pagehero__title {
-		font-size: var(--wp--preset--font-size--xxx-large);
-	}
-}
-
-.hri-pagehero__lead {
-	color: var(--wp--preset--color--contrast-muted);
-	margin-block-start: var(--wp--preset--spacing--40) !important;
-}
-
-.hri-pagehero__text > .wp-block-buttons {
-	margin-block-start: var(--wp--preset--spacing--50);
-}
-
-.hri-pagehero__grid > .wp-block-image,
-.hri-split > .wp-block-image {
-	border-radius: var(--wp--custom--radius--lg);
-	box-shadow: var(--wp--preset--shadow--md);
-	margin: 0;
-	overflow: hidden;
-}
-
-.hri-pagehero__grid > .wp-block-image img,
-.hri-split > .wp-block-image img {
-	aspect-ratio: 4 / 3;
-	display: block;
-	object-fit: cover;
-	width: 100%;
-}
-
-/* Key facts under the hero buttons. */
-.hri-chips {
-	display: flex;
-	flex-wrap: wrap;
-	gap: var(--wp--preset--spacing--20);
-	list-style: none;
-	margin-block-start: var(--wp--preset--spacing--50) !important;
-	padding: 0;
-}
-
-.hri-chips li {
-	align-items: center;
-	background: var(--wp--preset--color--base);
-	border: 1px solid var(--wp--preset--color--border);
-	border-radius: var(--wp--custom--radius--pill);
-	display: inline-flex;
-	font-size: var(--wp--preset--font-size--small);
-	gap: var(--wp--preset--spacing--20);
-	padding: var(--wp--preset--spacing--10) var(--wp--preset--spacing--40);
-}
-
-/* ---------- Icons in CSS ----------
-   Phosphor Light from hri-core (variables --hri-icon-*, see hri-core/inc/icons.php).
-   Shape = mask, colour = background (currentColor unless set). */
-.hri-chips li::before,
-.hri-checklist li::before,
-.hri-card__link a::after,
-.hri-faq__item summary::after,
-.hri-pagination .wp-block-query-pagination-previous-arrow,
-.hri-pagination .wp-block-query-pagination-next-arrow {
-	background-color: currentColor;
-	block-size: 1.25em;
-	content: "";
-	flex: none;
-	inline-size: 1.25em;
-	-webkit-mask: var(--hri-icon-check) center / contain no-repeat;
-	mask: var(--hri-icon-check) center / contain no-repeat;
-}
-
-/* Check mark, used by chips and checklists. */
-.hri-chips li::before,
-.hri-checklist li::before {
-	background-color: var(--wp--preset--color--secondary);
-}
-
-.hri-chips li::before {
-	block-size: 1em;
-	inline-size: 1em;
-}
-
-/* The icon box has its own white space on the left, so less padding there. */
-.hri-chips li {
-	padding-inline-start: var(--wp--preset--spacing--30);
-}
-
-.hri-checklist {
-	list-style: none;
-	padding: 0;
-}
-
-.hri-checklist li {
-	display: flex;
-	gap: var(--wp--preset--spacing--30);
-}
-
-.hri-checklist li::before {
-	margin-block-start: 0.1em;
-}
-
-.hri-checklist li + li {
-	margin-block-start: var(--wp--preset--spacing--20);
-}
-
-/* ---------- Cards grid ---------- */
-.hri-cards {
-	gap: var(--wp--preset--spacing--50);
-}
-
-.hri-card {
-	box-sizing: border-box;
-	display: flex;
-	flex-direction: column;
-	gap: var(--wp--preset--spacing--30);
-	padding: var(--wp--preset--spacing--50);
-}
-
-.hri-card > * {
-	margin-block: 0 !important;
-}
-
-.hri-card:not(:has(a)):hover {
-	box-shadow: var(--wp--preset--shadow--sm);
-	transform: none;
-}
-
-.hri-card__num {
-	color: var(--wp--preset--color--primary-strong);
-	font-family: var(--wp--preset--font-family--display);
-	font-size: var(--wp--preset--font-size--x-large);
-	font-weight: var(--wp--custom--font-weight--semibold);
-	line-height: var(--wp--custom--line-height--tight);
-}
-
-.hri-card__kicker {
-	color: var(--wp--preset--color--primary-strong);
-	font-size: var(--wp--preset--font-size--small);
-	font-weight: var(--wp--custom--font-weight--medium);
-	letter-spacing: 0.02em;
-}
-
-.hri-card__title {
-	font-size: var(--wp--preset--font-size--x-large);
-}
-
-.hri-cards--4 .hri-card__title,
-.hri-challenges .hri-card__title {
-	font-size: var(--wp--preset--font-size--large);
-}
-
-.hri-card__text {
-	color: var(--wp--preset--color--contrast-muted);
-}
-
-.hri-card .hri-checklist {
-	font-size: var(--wp--preset--font-size--small);
-}
-
-.hri-card__link {
-	margin-block-start: auto !important;
-	padding-block-start: var(--wp--preset--spacing--20);
-}
-
-.hri-card__link a {
-	align-items: center;
-	display: inline-flex;
-	font-weight: var(--wp--custom--font-weight--medium);
-	gap: var(--wp--preset--spacing--20);
-	min-height: 44px;
-	text-decoration: none;
-}
-
-.hri-card__link a::after {
-	-webkit-mask-image: var(--hri-icon-arrow-right);
-	mask-image: var(--hri-icon-arrow-right);
-	transition: transform var(--wp--custom--motion--fast) var(--hri-ease);
-}
-
-.hri-card__link a:hover {
-	text-decoration: underline;
-}
-
-.hri-card__link a:hover::after {
-	transform: translateX(3px);
-}
-
-/* Leadership / Business pillar cards: a coloured top edge. */
-.hri-pillars .hri-card {
-	border-top: 4px solid var(--wp--preset--color--primary);
-}
-
-.hri-pillars .hri-card + .hri-card {
-	border-top-color: var(--wp--preset--color--secondary-light);
-}
-
-.hri-pillars .hri-checklist {
-	columns: 2 10rem;
-	column-gap: var(--wp--preset--spacing--50);
-}
-
-.hri-pillars .hri-checklist li {
-	break-inside: avoid;
-	margin-block: 0 var(--wp--preset--spacing--20);
-}
-
-/* ---------- Numbered steps ---------- */
-.hri-steps {
-	display: grid;
-	gap: var(--wp--preset--spacing--50);
-}
-
-@media (min-width: 600px) {
-	.hri-steps {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-	}
-}
-
-@media (min-width: 782px) {
-	.hri-steps--3,
-	.hri-steps--5 {
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-	}
-}
-
-@media (min-width: 1100px) {
-	.hri-steps--4 {
-		grid-template-columns: repeat(4, minmax(0, 1fr));
-	}
-
-	.hri-steps--5 {
-		grid-template-columns: repeat(5, minmax(0, 1fr));
-	}
-}
-
-.hri-step {
-	border-top: 3px solid var(--wp--preset--color--primary);
-	padding-top: var(--wp--preset--spacing--40);
-}
-
-.hri-step > * {
-	margin-block: 0 !important;
-}
-
-.hri-step__num {
-	color: var(--wp--preset--color--primary-strong);
-	font-family: var(--wp--preset--font-family--display);
-	font-size: var(--wp--preset--font-size--xx-large);
-	font-weight: var(--wp--custom--font-weight--semibold);
-	line-height: var(--wp--custom--line-height--tight);
-}
-
-.hri-step__title {
-	font-size: var(--wp--preset--font-size--large);
-	margin-block-start: var(--wp--preset--spacing--30) !important;
-}
-
-.hri-step__text {
-	color: var(--wp--preset--color--contrast-muted);
-	font-size: var(--wp--preset--font-size--small);
-	margin-block-start: var(--wp--preset--spacing--20) !important;
-}
-
-.hri-subtitle {
-	font-size: var(--wp--preset--font-size--x-large);
-	margin-block-end: var(--wp--preset--spacing--50) !important;
-}
-
-/* ---------- Photo + text ---------- */
-.hri-split {
-	align-items: center;
-	display: grid;
-	gap: var(--wp--preset--spacing--60);
-}
-
-@media (min-width: 900px) {
-	.hri-split {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-	}
-}
-
-.hri-split__text > * {
-	margin-block: 0;
-}
-
-.hri-split__text > * + * {
-	margin-block-start: var(--wp--preset--spacing--40);
-}
-
-.hri-split__text > .is-style-section-title {
-	font-size: var(--wp--preset--font-size--x-large);
-	text-transform: none;
-}
-
-/* ---------- Pain points box ---------- */
-.hri-problems {
-	background: var(--wp--preset--color--base);
-	border: 1px solid var(--wp--preset--color--border);
-	border-left: 4px solid var(--wp--preset--color--primary);
-	border-radius: var(--wp--custom--radius--md);
-	box-sizing: border-box;
-	padding: var(--wp--preset--spacing--50);
-}
-
-.hri-problems > * {
-	margin-block: 0;
-}
-
-.hri-problems__title {
-	font-size: var(--wp--preset--font-size--large);
-}
-
-.hri-problems__list {
-	display: grid;
-	gap: var(--wp--preset--spacing--20) var(--wp--preset--spacing--50);
-	list-style: none;
-	margin-block-start: var(--wp--preset--spacing--40) !important;
-	padding: 0;
-}
-
-@media (min-width: 782px) {
-	.hri-section > .hri-problems .hri-problems__list {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-	}
-}
-
-.hri-problems__list li {
-	display: flex;
-	gap: var(--wp--preset--spacing--30);
-}
-
-.hri-problems__list li::before {
-	background: var(--wp--preset--color--primary);
-	border-radius: 50%;
-	content: "";
-	flex: none;
-	height: 0.5em;
-	margin-block-start: 0.6em;
-	width: 0.5em;
-}
-
-.hri-section > .hri-problems + .hri-cards {
-	margin-block-start: var(--wp--preset--spacing--50);
-}
-
-/* People Strategy: problems next to the approach. */
-.hri-duo {
-	display: grid;
-	gap: var(--wp--preset--spacing--50);
-}
-
-@media (min-width: 900px) {
-	.hri-duo {
-		align-items: start;
-		grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-	}
-}
-
-.hri-duo .hri-cards {
-	grid-template-columns: minmax(0, 1fr);
-}
-
-/* ---------- FAQ (Details blocks) ---------- */
-.hri-faq {
-	margin-inline: auto;
-	max-width: 860px;
-}
-
-.hri-faq__item {
-	border-bottom: 1px solid var(--wp--preset--color--border);
-	margin: 0;
-}
-
-.hri-faq__item:first-child {
-	border-top: 1px solid var(--wp--preset--color--border);
-}
-
-.hri-faq__item summary {
-	align-items: center;
-	box-sizing: border-box;
-	cursor: pointer;
-	display: flex;
-	font-size: var(--wp--preset--font-size--large);
-	font-weight: var(--wp--custom--font-weight--medium);
-	gap: var(--wp--preset--spacing--40);
-	justify-content: space-between;
-	list-style: none;
-	min-height: 44px;
-	padding-block: var(--wp--preset--spacing--40);
-}
-
-.hri-faq__item summary::-webkit-details-marker {
-	display: none;
-}
-
-.hri-faq__item summary::after {
-	background-color: var(--wp--preset--color--primary-strong);
-	block-size: 28px;
-	inline-size: 28px;
-	-webkit-mask-image: var(--hri-icon-plus);
-	mask-image: var(--hri-icon-plus);
-	transition: transform var(--wp--custom--motion--base) var(--hri-ease);
-}
-
-.hri-faq__item[open] summary::after {
-	transform: rotate(45deg);
-}
-
-.hri-faq__item summary:focus-visible {
-	box-shadow: var(--hri-ring);
-	outline: none;
-}
-
-.hri-faq__item > p {
-	color: var(--wp--preset--color--contrast-muted);
-	margin-block-start: 0;
-}
-
-/* Space under the answer: padding, because core zeroes the last child's margin. */
-.hri-faq__item[open] {
-	padding-block-end: var(--wp--preset--spacing--40);
-}
-
-/* ---------- Call-to-action band inside a page ---------- */
-.hri-pagecta > * {
-	margin-inline: auto;
-	max-width: 48rem;
-}
-
-.hri-pagecta__title {
-	font-size: var(--wp--preset--font-size--xx-large);
-}
-
-.hri-pagecta__text {
-	margin-block-start: var(--wp--preset--spacing--30);
-}
-
-.hri-pagecta .wp-block-buttons {
-	margin-block-start: var(--wp--preset--spacing--50);
-}
-
-/* ---------- Partner logos: 2 per row on mobile, 4 from tablet up ---------- */
-.wp-block-gallery.is-style-logos.hri-logos--4 {
-	grid-template-columns: repeat(2, minmax(0, 1fr));
-	margin-inline: auto;
-	max-width: 960px;
-}
-
-@media (min-width: 600px) {
-	.wp-block-gallery.is-style-logos.hri-logos--4 {
-		grid-template-columns: repeat(4, minmax(0, 1fr));
-	}
-}
-
-.wp-block-gallery.has-nested-images.is-style-logos.hri-logos--4 figure.wp-block-image:not(#individual-image) {
-	padding: var(--wp--preset--spacing--40);
-}
-
-/* ---------- Japanese Concept: DO·WA·KEI ---------- */
-.hri-dowakei__title {
-	font-size: var(--wp--preset--font-size--xx-large);
-	margin-inline: auto;
-	max-width: 48rem;
-}
-
-.hri-kanji {
-	display: grid;
-	gap: var(--wp--preset--spacing--40);
-	grid-template-columns: repeat(3, minmax(0, 1fr));
-	margin-block-start: var(--wp--preset--spacing--60) !important;
-	text-align: center;
-}
-
-.hri-kanji__item > * {
-	margin-block: 0;
-}
-
-.hri-kanji__char {
-	color: var(--wp--preset--color--accent);
-	font-size: calc(var(--wp--preset--font-size--display) * 1.4);
-	line-height: 1;
-}
-
-.hri-kanji__label {
-	font-size: var(--wp--preset--font-size--small);
-	margin-block-start: var(--wp--preset--spacing--30) !important;
-}
-
-.hri-kanji__label strong {
-	color: var(--wp--preset--color--accent);
-	display: block;
-	letter-spacing: 0.08em;
-}
-
-.hri-dowakei__quote {
-	margin-block-start: var(--wp--preset--spacing--60) !important;
-}
-
-.hri-dowakei__quote,
-.hri-dowakei__text {
-	margin-inline: auto;
-	max-width: 48rem;
-}
-
-.hri-journey .hri-card__num {
-	font-size: var(--wp--preset--font-size--display);
-	line-height: 1;
-}
-
-.hri-journey .hri-card__title {
-	font-family: var(--wp--preset--font-family--display);
-}
-
-.hri-challenges .hri-card {
-	border-left: 4px solid var(--wp--preset--color--primary);
-}
-
-/* Grid children never get the flow layout's top margin (keeps items aligned). */
-.hri-steps > *,
-.hri-pagehero__grid > *,
-.hri-split > *,
-.hri-duo > *,
-.hri-kanji > * {
-	margin-block: 0;
-}
-
-/* Section titles that are sentences (translated) keep their letter case. */
-.is-style-section-title.hri-title-sentence {
-	text-transform: none;
-}
-
-/* =====================================================================
- * Contact, enquiry forms, banner (patterns/contact-*.php, inhouse-enquiry.php)
- * ===================================================================== */
-
-/* Plain banner (no photo) */
-.wp-site-blocks > main:has(> .wp-block-post-content > .hri-banner:first-child) {
-	margin-block-start: 0;
-}
-
-.hri-banner > .hri-banner__text {
-	margin-inline: 0 !important;
-	max-width: 48rem;
-}
-
-.wp-site-blocks > main:has(> .hri-banner:first-child) {
-	margin-block-start: 0;
-}
-
-.hri-banner__text > * {
-	margin-block: 0;
-}
-
-/* Form next to text / contact details */
-.hri-enquiry__grid {
-	align-items: start;
-	display: grid;
-	gap: var(--wp--preset--spacing--60);
-}
-
-@media (min-width: 900px) {
-	.hri-enquiry__grid {
-		grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-	}
-
-	/* Enquiry section: text first (narrower), form second. */
-	.hri-enquiry > .hri-enquiry__grid {
-		grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
-	}
-}
-
-.hri-enquiry__grid > * {
-	margin-block: 0;
-}
-
-.hri-enquiry__text > * {
-	margin-block: 0;
-}
-
-.hri-enquiry__text > .hri-lead {
-	margin-block-start: var(--wp--preset--spacing--40);
-}
-
-.hri-enquiry__text > .hri-contact {
-	margin-block-start: var(--wp--preset--spacing--50);
-}
-
-.hri-enquiry__form,
-.hri-contactcard {
-	padding: var(--wp--preset--spacing--50);
-}
-
-@media (min-width: 640px) {
-	.hri-enquiry__form,
-	.hri-contactcard {
-		padding: var(--wp--preset--spacing--60);
-	}
-}
-
-.hri-contact-section__title {
-	font-size: var(--wp--preset--font-size--x-large);
-	margin-block: 0 var(--wp--preset--spacing--40);
-}
-
-.hri-contactcard__lead {
-	color: var(--wp--preset--color--contrast-muted);
-	margin-block: 0 var(--wp--preset--spacing--40);
-}
-
-.hri-contactcard .hri-contact {
-	gap: var(--wp--preset--spacing--40);
-}
-
-.hri-contactcard .hri-contact__item {
-	border-top: 1px solid var(--wp--preset--color--border);
-	padding-top: var(--wp--preset--spacing--30);
-}
-
-.hri-contactcard .hri-contact__label {
-	opacity: 1;
-}
-
-/* Map */
-.hri-map {
-	aspect-ratio: 16 / 9;
-	background: var(--wp--preset--color--base);
-	border-radius: var(--wp--custom--radius--lg);
-	box-shadow: var(--wp--preset--shadow--md);
-	margin-block-end: var(--wp--preset--spacing--50);
-	overflow: hidden;
-}
-
-@media (max-width: 599px) {
-	.hri-map {
-		aspect-ratio: 4 / 5;
-	}
-}
-
-.hri-map iframe {
-	border: 0;
-	display: block;
-	height: 100%;
-	width: 100%;
-}
-
-/* Keyboard users reach the embedded map: show where focus is (WCAG 2.4.7). Focus moves into the
-   iframe's own page, so no selector matches: hri-core adds the class (inc/accessibility.php). */
-iframe.hri-iframe-focus {
-	outline: 2px solid var(--wp--preset--color--primary);
-	outline-offset: 2px;
-}
-
-/* =====================================================================
- * Course pages (templates/single-course.html, inc/course-page.php)
- * ===================================================================== */
-
-/* Hero: the course photo fills the whole band behind the text (dark overlay keeps the text readable).
-   Without a photo the band is the deep brand gradient, so the text is always white. */
-.wp-site-blocks > main:has(> .hri-coursehero:first-child) {
-	margin-block-start: 0;
-}
-
-.hri-coursehero {
-	background: var(--wp--preset--gradient--deep);
-	box-sizing: border-box;
-	color: var(--wp--preset--color--base);
-	display: grid;
-	align-content: center;
-	isolation: isolate;
-	min-block-size: clamp(26rem, 70vh, 40rem);
-	overflow: hidden;
-	position: relative;
-}
-
-.hri-coursehero__grid {
-	align-items: center;
-	display: grid;
-	gap: var(--wp--preset--spacing--60);
-	inline-size: 100%;
-}
-
-.hri-coursehero__grid > * {
-	margin-block: 0;
-}
-
-.hri-coursehero__text {
-	max-inline-size: 40rem;
-}
-
-.hri-coursehero__text > * {
-	margin-block: 0;
-}
-
-.hri-coursehero__text > .wp-block-post-title {
-	margin-block-start: var(--wp--preset--spacing--30);
-}
-
-.hri-coursehero__text > .wp-block-post-excerpt {
-	margin-block-start: var(--wp--preset--spacing--40);
-}
-
-.hri-coursehero__text > .hri-csum {
-	margin-block-start: var(--wp--preset--spacing--50);
-}
-
-.hri-coursehero .wp-block-post-title,
-.hri-coursehero .wp-block-post-excerpt,
-.hri-coursehero .wp-block-post-excerpt__excerpt,
-.hri-coursehero .hri-backlink,
-.hri-coursehero .hri-backlink a {
-	color: var(--wp--preset--color--base) !important;
-}
-
-.hri-coursehero .wp-block-post-excerpt {
-	opacity: 0.92;
-}
-
-/* The photo: absolute, covers the band; overlay darker on the text side. */
-.hri-coursehero__image {
-	inset: 0;
-	margin: 0 !important;
-	position: absolute;
-	z-index: -1;
-}
-
-.hri-coursehero__image img {
-	aspect-ratio: auto !important;
-	block-size: 100% !important;
-	border-radius: 0 !important;
-	inline-size: 100%;
-	object-fit: cover;
-	object-position: center center;
-}
-
-.hri-coursehero__image::after {
-	background: linear-gradient(90deg, rgb(6 28 33 / 88%) 0%, rgb(6 28 33 / 62%) 55%, rgb(6 28 33 / 30%) 100%);
-	content: '';
-	inset: 0;
-	position: absolute;
-}
-
-@media (max-width: 781px) {
-	.hri-coursehero__image::after {
-		background: rgb(6 28 33 / 72%);
-	}
-}
-
-/* Fact chips stay white pills with dark text */
-.hri-coursehero .hri-chips li {
-	color: var(--wp--preset--color--contrast);
-}
-
-/* Buttons on the dark band */
-.hri-coursehero .wp-block-button:not([class*='is-style-outline']) .wp-block-button__link {
-	background: var(--wp--preset--color--base);
-	border-color: var(--wp--preset--color--base);
-	color: var(--wp--preset--color--primary-deep);
-}
-
-.hri-coursehero .wp-block-button.is-style-outline .wp-block-button__link {
-	background: transparent;
-	border-color: var(--wp--preset--color--base);
-	color: var(--wp--preset--color--base);
-}
-
-.hri-coursehero .wp-block-button.is-style-outline .wp-block-button__link:hover {
-	background: var(--wp--preset--color--base);
-	color: var(--wp--preset--color--primary-deep);
-}
-
-.hri-register {
-	display: flex;
-	flex-wrap: wrap;
-	gap: var(--wp--preset--spacing--30);
-	margin: 0;
-}
-
-.hri-register.is-content-justification-center {
-	justify-content: center;
-}
-
-.hri-csum .hri-chips {
-	margin-block-start: var(--wp--preset--spacing--40) !important;
-}
-
-/* Course facts table at the bottom of the page */
-.hri-enrol .hri-facts {
-	margin-block: var(--wp--preset--spacing--50);
-}
-
-.hri-enrol .hri-register {
-	margin-block-end: var(--wp--preset--spacing--40);
-}
-
-/* Quote */
-.hri-quote {
-	margin-inline: auto;
-	max-width: 52rem;
-}
-
-.hri-quote > * {
-	margin-block: 0;
-}
-
-.hri-quote__line {
-	color: var(--wp--preset--color--primary-deep);
-	font-family: var(--wp--preset--font-family--display);
-	font-style: italic;
-	font-weight: var(--wp--custom--font-weight--medium);
-	line-height: var(--wp--custom--line-height--heading);
-}
-
-[lang|="ja"] .hri-quote__line {
-	font-style: normal;
-}
-
-.hri-quote__local {
-	color: var(--wp--preset--color--contrast-muted);
-	margin-block-start: var(--wp--preset--spacing--30) !important;
-}
-
-/* Cards with a "how the course helps" line, program cards */
-.hri-card__help {
-	border-top: 1px dashed var(--wp--preset--color--border);
-	font-size: var(--wp--preset--font-size--small);
-	margin-block-start: var(--wp--preset--spacing--20) !important;
-	padding-block-start: var(--wp--preset--spacing--30);
-}
-
-.hri-card__help strong {
-	color: var(--wp--preset--color--primary-strong);
-	display: block;
-	font-weight: var(--wp--custom--font-weight--medium);
-}
-
-.hri-program .hri-card__title {
-	font-size: var(--wp--preset--font-size--large);
-}
-
-.hri-audience {
-	margin-inline: auto;
-	max-width: 44rem;
-}
-
-/* Testimonials */
-.hri-review {
-	justify-content: space-between;
-}
-
-.hri-review__text {
-	font-size: var(--wp--preset--font-size--medium);
-	font-style: italic;
-}
-
-[lang|="ja"] .hri-review__text {
-	font-style: normal;
-}
-
-.hri-review__role {
-	color: var(--wp--preset--color--contrast-muted);
-	font-size: var(--wp--preset--font-size--small);
-}
-
-/* Trainers */
-.hri-trainers__list {
-	display: grid;
-	gap: var(--wp--preset--spacing--50);
-	margin-block-start: var(--wp--preset--spacing--60);
-}
-
-@media (min-width: 700px) {
-	.hri-trainers__list--2,
-	.hri-trainers__list--4 {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-	}
-
-	.hri-trainers__list--3 {
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-	}
-}
-
-.hri-trainer {
-	background: var(--wp--preset--color--base);
-	border: 1px solid var(--wp--preset--color--border);
-	border-radius: var(--wp--custom--radius--md);
-	box-shadow: var(--wp--preset--shadow--sm);
-	display: grid;
-	gap: var(--wp--preset--spacing--40);
-	grid-template-columns: 6.5rem minmax(0, 1fr);
-	padding: var(--wp--preset--spacing--50);
-}
-
-.hri-trainers__list--1 .hri-trainer {
-	grid-template-columns: 10rem minmax(0, 1fr);
-	margin-inline: auto;
-	max-width: 48rem;
-}
-
-@media (max-width: 479px) {
-	.hri-trainer,
-	.hri-trainers__list--1 .hri-trainer {
-		grid-template-columns: 1fr;
-	}
-}
-
-.hri-trainer__photo {
-	aspect-ratio: 1;
-	border-radius: var(--wp--custom--radius--pill);
-	overflow: hidden;
-	width: 6.5rem;
-}
-
-.hri-trainers__list--1 .hri-trainer__photo {
-	width: 10rem;
-}
-
-.hri-trainer__photo img {
-	display: block;
-	height: 100%;
-	object-fit: cover;
-	width: 100%;
-}
-
-.hri-trainer__body > * {
-	margin-block: 0;
-}
-
-.hri-trainer__name {
-	font-size: var(--wp--preset--font-size--large);
-}
-
-.hri-trainer__position {
-	color: var(--wp--preset--color--primary-strong);
-	font-size: var(--wp--preset--font-size--small);
-	font-weight: var(--wp--custom--font-weight--medium);
-	margin-block-start: var(--wp--preset--spacing--10);
-}
-
-.hri-trainer__bio {
-	color: var(--wp--preset--color--contrast-muted);
-	font-size: var(--wp--preset--font-size--small);
-	margin-block-start: var(--wp--preset--spacing--30);
-}
-
-.hri-trainer__bio > * {
-	margin-block: 0 var(--wp--preset--spacing--20);
-}
-
-.hri-trainer__bio ul {
-	padding-inline-start: 1.1em;
-}
-
-/* ---------- Blog ---------- */
 .hri-blogfilter {
 	margin-block-end: var(--wp--preset--spacing--50);
 }
@@ -2109,201 +1177,13 @@ iframe.hri-iframe-focus {
 	padding: 0;
 }
 
-.hri-banner--archive .wp-block-term-description {
-	margin-block-start: var(--wp--preset--spacing--30);
-}
-
-.hri-article > * + * {
-	margin-block-start: var(--wp--preset--spacing--40);
-}
-
-.hri-related__grid {
-	display: grid;
-	gap: var(--wp--preset--spacing--50);
-	grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-	margin-block-start: var(--wp--preset--spacing--50);
-}
-
-/* ---------- Icon sizes inside buttons (hri_icon() SVGs) ---------- */
-.hri-slider__arrow .hri-icon,
-.wp-block-navigation__responsive-container-open .hri-icon,
-.wp-block-navigation__responsive-container-close .hri-icon {
-	block-size: 24px;
-	inline-size: 24px;
-	vertical-align: middle;
-}
-
-.hri-hero__toggle .hri-icon {
-	block-size: 20px;
-	inline-size: 20px;
-}
-
-/* ---------- Photos inside landing-page sections ---------- */
-/* Service banner (Transformation Solutions): wide photo between the heading and the cards. */
-.hri-service > .wp-block-image {
-	margin-block: 0 var(--wp--preset--spacing--50);
-}
-
-.hri-service > .wp-block-image img {
-	aspect-ratio: 3 / 1;
-	border-radius: var(--wp--custom--radius--md);
-	display: block;
-	object-fit: cover;
-	width: 100%;
-}
-
-@media (max-width: 781px) {
-	.hri-service > .wp-block-image img {
-		aspect-ratio: 16 / 9;
+/* ---------- 14. Motion preferences ---------- */
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation: none !important;
+		scroll-behavior: auto !important;
+		transition-duration: 0.01ms !important;
 	}
-}
-
-/* Card photo: bleeds to the card edges (the card clips its corners and has its own padding). */
-.hri-card > .wp-block-image {
-	margin: calc(-1 * var(--wp--preset--spacing--50)) calc(-1 * var(--wp--preset--spacing--50)) var(--wp--preset--spacing--20) !important;
-}
-
-.hri-card > .wp-block-image img {
-	aspect-ratio: 3 / 2;
-	display: block;
-	object-fit: cover;
-	width: 100%;
-}
-
-/* ---------- Executives' message (Home, About): large portrait + text ---------- */
-.hri-leader {
-	gap: var(--wp--preset--spacing--60);
-}
-
-.hri-leader__more a {
-	align-items: center;
-	display: inline-flex;
-	min-block-size: var(--wp--custom--tap);
-}
-
-.hri-leader + .hri-leader {
-	margin-block-start: var(--wp--preset--spacing--80);
-}
-
-.hri-leader > .wp-block-image {
-	border-radius: var(--wp--custom--radius--lg);
-	box-shadow: var(--wp--preset--shadow--md);
-	margin: 0;
-	overflow: hidden;
-}
-
-.hri-leader > .wp-block-image img {
-	aspect-ratio: 4 / 5;
-	display: block;
-	object-fit: cover;
-	object-position: 50% 20%;
-	width: 100%;
-}
-
-@media (min-width: 900px) {
-	.hri-leader {
-		grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-	}
-
-	.hri-leader--reverse {
-		grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
-	}
-
-	.hri-leader--reverse > .wp-block-image {
-		order: 2;
-	}
-}
-
-.hri-leader__headline {
-	font-size: var(--wp--preset--font-size--x-large);
-	line-height: 1.35;
-	text-transform: none;
-}
-
-.hri-leader__text > p {
-	font-size: var(--wp--preset--font-size--medium);
-	line-height: 1.8;
-}
-
-.hri-leader__sign {
-	color: var(--wp--preset--color--contrast-muted);
-	font-size: var(--wp--preset--font-size--small) !important;
-	line-height: 1.6 !important;
-	text-align: right;
-}
-
-.hri-leader__sign strong {
-	color: var(--wp--preset--color--contrast);
-	font-size: var(--wp--preset--font-size--medium);
-}
-
-/* ---------- About: mission / vision rows ---------- */
-.hri-about-row {
-	gap: var(--wp--preset--spacing--60);
-}
-
-.hri-about-row + .hri-about-row {
-	margin-block-start: var(--wp--preset--spacing--70);
-}
-
-.hri-about-row > .wp-block-image {
-	background: var(--wp--preset--color--surface-brand);
-	box-shadow: none;
-}
-
-.hri-about-row > .wp-block-image img {
-	aspect-ratio: 4 / 3;
-	object-fit: contain;
-}
-
-.hri-about-row .is-style-eyebrow {
-	border-bottom: 2px solid var(--wp--preset--color--primary);
-	font-style: italic;
-	padding-bottom: var(--wp--preset--spacing--20);
-}
-
-.hri-about-row__title {
-	color: var(--wp--preset--color--primary-strong);
-	font-size: var(--wp--preset--font-size--xx-large);
-	line-height: 1.25;
-	text-transform: none;
-}
-
-@media (min-width: 900px) {
-	.hri-about-row--reverse > .wp-block-image {
-		order: 2;
-	}
-}
-
-/* ---------- Space under a section heading (one rule for the whole site) ----------
-   Heading / lead, then a photo, slider or block: 48px on desktop, 32px on mobile. Some photo
-   rules set margin-block: 0 later in this file and used to win over the generic gap. */
-:root {
-	--hri-gap-head: 32px;
-}
-
-@media (min-width: 782px) {
-	:root {
-		--hri-gap-head: 48px;
-	}
-}
-
-.hri-section > :is(.is-style-section-title, .hri-lead) + :is(.wp-block-image, .wp-block-gallery, .wp-block-group, .wp-block-columns, .wp-block-cover, .wp-block-query, .wp-block-media-text, .hri-cards) {
-	margin-block-start: var(--hri-gap-head);
-}
-
-/* ---------- Photo fallback: a card without a photo keeps the same box ---------- */
-.hri-media-fallback,
-.hri-card__media.hri-media-fallback {
-	/* The logo mark, washed out with a 70% layer of the same colour on top. */
-	background:
-		linear-gradient(color-mix(in srgb, var(--wp--preset--color--surface-brand) 70%, transparent), color-mix(in srgb, var(--wp--preset--color--surface-brand) 70%, transparent)),
-		url('../images/logo/mark.svg') center / 22% auto no-repeat,
-		var(--wp--preset--color--surface-brand);
-	display: block;
-}
-
-.hri-media-fallback--ratio {
-	aspect-ratio: 3 / 2;
-	inline-size: 100%;
 }

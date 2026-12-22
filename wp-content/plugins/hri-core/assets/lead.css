@@ -178,3 +178,28 @@
 .hri-lead__done-title {
 	margin-top: 0;
 }
+
+/* On a dark contact box (theme style "contact"). */
+.is-style-contact .hri-lead :is(.hri-lead__field label, .hri-lead__consent, .hri-lead__note, .hri-lead__status) {
+	color: rgba(255, 255, 255, 0.86);
+}
+
+.is-style-contact .hri-lead :is(.hri-lead__opt, .hri-lead__req) {
+	color: rgba(255, 255, 255, 0.72);
+}
+
+.is-style-contact .hri-lead :is(input:not([type="checkbox"]), textarea) {
+	background: rgba(255, 255, 255, 0.05);
+	border-color: rgba(255, 255, 255, 0.42);
+	border-radius: 12px;
+	color: #fff;
+}
+
+.is-style-contact .hri-lead :is(.hri-lead__error, .hri-lead__alert, .hri-lead__status.is-error, .has-error span) {
+	color: #ffb4a3;
+}
+
+.is-style-contact .hri-lead__submit {
+	background: var(--hri-tone-gradient, var(--wp--preset--color--primary));
+	color: var(--hri-tone-ink, #fff);
+}

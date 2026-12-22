@@ -28,7 +28,7 @@ add_action(
 					'not_found'     => __( 'ยังไม่มีวิทยากร', 'hri-core' ),
 				),
 				'public'              => false,
-				'show_ui'             => true,
+				'show_ui'             => false,
 				'exclude_from_search' => true,
 				'menu_icon'           => 'dashicons-businessperson',
 				'menu_position'       => 6,

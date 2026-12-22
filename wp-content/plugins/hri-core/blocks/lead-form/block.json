@@ -15,6 +15,11 @@
 			"default": "",
 			"label": "เลือกหัวข้อไว้ล่วงหน้า (inhouse, public, transformation, japanese, other)"
 		},
+		"compact": {
+			"type": "boolean",
+			"default": false,
+			"label": "แบบสั้น (ไม่ถามตำแหน่งและหัวข้อที่สนใจ)"
+		},
 		"submitLabel": {
 			"type": "string",
 			"default": ""

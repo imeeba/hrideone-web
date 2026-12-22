@@ -316,7 +316,7 @@ function hri_lead_process( array $input ) {
 	$interest_label = '';
 	if ( str_starts_with( $data['interest'], 'course:' ) ) {
 		$course = get_post( (int) substr( $data['interest'], 7 ) );
-		if ( $course && 'course' === $course->post_type ) {
+		if ( $course && 'publish' === $course->post_status && ( 'course' === $course->post_type || get_post_meta( $course->ID, HRI_COURSE_META, true ) ) ) {
 			$interest_label = get_the_title( $course ) . ' (' . strtoupper( $data['lang'] ) . ')';
 		}
 	} elseif ( str_starts_with( $data['interest'], 'service:' ) ) {
@@ -354,6 +354,10 @@ function hri_lead_process( array $input ) {
  */
 function hri_lead_notify( int $post_id, array $data, string $message ): void {
 	$to = defined( 'HRI_LEAD_NOTIFY' ) ? (string) HRI_LEAD_NOTIFY : hri_company( 'email' );
+	// A test site (search engines blocked) only saves the lead, unless HRI_LEAD_NOTIFY names a test address.
+	if ( ! defined( 'HRI_LEAD_NOTIFY' ) && ! get_option( 'blog_public' ) ) {
+		return;
+	}
 	if ( ! is_email( $to ) ) {
 		return;
 	}
