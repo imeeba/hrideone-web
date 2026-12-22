@@ -1,0 +1,24 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "hri/flip-card",
+	"title": "การ์ดพลิก",
+	"category": "design",
+	"icon": "image-flip-horizontal",
+	"description": "ด้านหน้าเป็นภาพกับปัญหา กดแล้วพลิกดูทางออก",
+	"textdomain": "hri-core",
+	"attributes": {
+		"buttonLabel": {
+			"type": "string",
+			"default": "ดูทางออก"
+		}
+	},
+	"supports": {
+		"html": false
+	},
+	"editorScript": "hri-editor",
+	"style": "hri-course-blocks",
+	"editorStyle": "hri-course-editor",
+	"viewScript": "file:./view.js",
+	"render": "file:./render.php"
+}

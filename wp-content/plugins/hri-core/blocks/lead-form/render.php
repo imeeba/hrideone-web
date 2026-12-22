@@ -30,6 +30,12 @@ if ( ! $selected && ! empty( $attributes['interest'] ) && isset( hri_lead_servic
 	$selected = 'service:' . $attributes['interest'];
 }
 
+// The short form asks nothing about the topic: on a course page it is that course.
+$compact = ! empty( $attributes['compact'] );
+if ( ! $selected && is_page() && hri_course_data( get_queried_object_id() ) ) {
+	$selected = 'course:' . get_queried_object_id();
+}
+
 // Result of a no-JavaScript submit.
 $state  = isset( $_GET['hri_lead'] ) ? sanitize_key( wp_unslash( $_GET['hri_lead'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
 $errors = isset( $_GET['hri_lead_fields'] ) ? array_filter( explode( ',', sanitize_text_field( wp_unslash( $_GET['hri_lead_fields'] ) ) ) ) : array(); // phpcs:ignore WordPress.Security.NonceVerification
@@ -117,6 +123,9 @@ if ( hri_turnstile_enabled() ) {
 		data-done-text="<?php esc_attr_e( 'ทีมงานจะติดต่อกลับภายใน 24 ชั่วโมง (ในวันทำการ) หากต้องการด่วน โทรหาเราได้ทันที', 'hri-core' ); ?>">
 		<input type="hidden" name="action" value="hri_lead">
 		<input type="hidden" name="lang" value="<?php echo esc_attr( hri_current_language() ); ?>">
+		<?php if ( $compact ) : ?>
+			<input type="hidden" name="interest" value="<?php echo esc_attr( $selected ); ?>">
+		<?php endif; ?>
 		<input type="hidden" name="source" value="<?php echo esc_url( $source ); ?>">
 		<div class="hri-lead__hp" aria-hidden="true"><label>Website<input type="text" name="hri_website" value="" tabindex="-1" autocomplete="off"></label></div>
 		<div class="hri-lead__grid">
@@ -124,9 +133,13 @@ if ( hri_turnstile_enabled() ) {
 			echo $field( 'name', __( 'ชื่อ-นามสกุล', 'hri-core' ), $input( 'name', 'text', 'name', true ), true ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in closures.
 			echo $field( 'phone', __( 'เบอร์โทร', 'hri-core' ), $input( 'phone', 'tel', 'tel', true, ' inputmode="tel"' ), true ); // phpcs:ignore WordPress.Security.EscapeOutput
 			echo $field( 'company', __( 'บริษัท / องค์กร', 'hri-core' ), $input( 'company', 'text', 'organization', true ), true ); // phpcs:ignore WordPress.Security.EscapeOutput
-			echo $field( 'position', __( 'ตำแหน่ง', 'hri-core' ), $input( 'position', 'text', 'organization-title', false ), false ); // phpcs:ignore WordPress.Security.EscapeOutput
-			echo $field( 'email', __( 'อีเมล', 'hri-core' ), $input( 'email', 'email', 'email', true, ' inputmode="email"' ), true, 'hri-lead__field--wide' ); // phpcs:ignore WordPress.Security.EscapeOutput
-			echo $field( 'interest', __( 'สนใจเรื่อง', 'hri-core' ), $select, false, 'hri-lead__field--wide' ); // phpcs:ignore WordPress.Security.EscapeOutput
+			if ( ! $compact ) {
+				echo $field( 'position', __( 'ตำแหน่ง', 'hri-core' ), $input( 'position', 'text', 'organization-title', false ), false ); // phpcs:ignore WordPress.Security.EscapeOutput
+			}
+			echo $field( 'email', __( 'อีเมล', 'hri-core' ), $input( 'email', 'email', 'email', true, ' inputmode="email"' ), true, $compact ? '' : 'hri-lead__field--wide' ); // phpcs:ignore WordPress.Security.EscapeOutput
+			if ( ! $compact ) {
+				echo $field( 'interest', __( 'สนใจเรื่อง', 'hri-core' ), $select, false, 'hri-lead__field--wide' ); // phpcs:ignore WordPress.Security.EscapeOutput
+			}
 			echo $field( 'message', __( 'ข้อความ', 'hri-core' ), $message, false, 'hri-lead__field--wide' ); // phpcs:ignore WordPress.Security.EscapeOutput
 			?>
 		</div>

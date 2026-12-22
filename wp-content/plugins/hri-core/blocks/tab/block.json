@@ -1,0 +1,62 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "hri/tab",
+	"title": "แท็บ",
+	"category": "design",
+	"icon": "index-card",
+	"description": "เนื้อหาของปุ่มหนึ่งปุ่ม",
+	"textdomain": "hri-core",
+	"attributes": {
+		"label": {
+			"type": "string",
+			"default": ""
+		},
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"kicker": {
+			"type": "string",
+			"default": ""
+		},
+		"mark": {
+			"type": "string",
+			"default": ""
+		},
+		"role": {
+			"type": "string",
+			"default": ""
+		},
+		"art": {
+			"type": "string",
+			"default": ""
+		},
+		"mediaId": {
+			"type": "number",
+			"default": 0
+		},
+		"mediaUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"slug": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"reusable": false
+	},
+	"editorScript": "hri-editor",
+	"style": "hri-course-blocks",
+	"editorStyle": "hri-course-editor",
+	"render": "file:./render.php",
+	"parent": [
+		"hri/tabs"
+	],
+	"usesContext": [
+		"hri/tabsLayout"
+	]
+}

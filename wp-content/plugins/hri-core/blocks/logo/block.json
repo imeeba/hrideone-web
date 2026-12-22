@@ -23,7 +23,6 @@
 			"enum": [
 				"color",
 				"white",
-				"black",
 				"mark",
 				"mark-white"
 			],

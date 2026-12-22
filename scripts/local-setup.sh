@@ -28,7 +28,9 @@ PLUG=wp/wp-content/plugins/sqlite-database-integration
 [ -f wp/wp-content/db.php ] || cp "$PLUG/db.copy" wp/wp-content/db.php
 ln -sfn "$REPO/wp-content/themes/hri-theme" wp/wp-content/themes/hri-theme
 ln -sfn "$REPO/wp-content/plugins/hri-core" wp/wp-content/plugins/hri-core
-mkdir -p wp/wp-content/database
+mkdir -p wp/wp-content/database wp/wp-content/mu-plugins
+# In a folder called "wp" WordPress strips "wp" from /wp-json/ too, and the REST API answers 404.
+echo "<?php add_filter( 'rest_url_prefix', static fn() => 'rest' );" > wp/wp-content/mu-plugins/rest-prefix.php
 
 WP="php $DIR/wp-cli.phar --allow-root --path=$DIR/wp"
 if [ ! -f wp/wp-config.php ]; then
@@ -39,6 +41,7 @@ define( 'WP_DEBUG_LOG', true );
 define( 'WP_DEBUG_DISPLAY', false );
 // PHP's built-in server answers one request at a time: WP-Cron's loopback request would block page loads.
 define( 'DISABLE_WP_CRON', true );
+define( 'WPLANG', 'th' );
 PHP
 fi
 
@@ -48,7 +51,11 @@ if ! $WP core is-installed 2>/dev/null; then
 	$WP rewrite structure '/%postname%/' --quiet
 	$WP theme activate hri-theme --quiet
 	$WP plugin activate hri-core --quiet
-	$WP eval-file "$REPO/playground/seed.php"
+	$WP option update timezone_string Asia/Bangkok --quiet
+	for page in "$REPO"/content/pages/*.html; do
+		[ -f "$page" ] && $WP eval "print_r( hri_import_page( '$(basename "$page" .html)' ) );" --user=admin
+	done
+	$WP rewrite flush --quiet
 	$WP eval 'function_exists( "hri_a11y_statement_create" ) && hri_a11y_statement_create();'
 fi
 

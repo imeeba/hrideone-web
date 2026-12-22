@@ -98,7 +98,7 @@ add_action(
 					'search_items'  => __( 'ค้นหาหลักสูตร', 'hri-core' ),
 					'not_found'     => __( 'ไม่พบหลักสูตร', 'hri-core' ),
 				),
-				'public'          => true,
+				'public'          => false, // Courses are pages now (inc/runs.php).
 				'has_archive'     => 'courses',
 				'rewrite'         => array( 'slug' => 'courses', 'with_front' => false ),
 				'menu_icon'       => 'dashicons-welcome-learn-more',
@@ -121,7 +121,7 @@ add_action(
 					'hierarchical'      => $config['hierarchical'],
 					// Terms are only used for filtering, so there are no archive pages for them.
 					'public'            => false,
-					'show_ui'           => true,
+					'show_ui'           => false,
 					'show_admin_column' => true,
 					'show_in_rest'      => true,
 					'rewrite'           => false,

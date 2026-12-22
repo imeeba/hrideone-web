@@ -15,80 +15,90 @@
 			"palette": [
 				{
 					"slug": "base",
-					"name": "Base (พื้นขาว)",
+					"name": "ขาว",
 					"color": "#FFFFFF"
 				},
 				{
 					"slug": "base-alt",
-					"name": "Base Alt (พื้นรอง)",
-					"color": "#F4F6F6"
+					"name": "พื้นเทาฟ้าอ่อน",
+					"color": "#F4F9FA"
+				},
+				{
+					"slug": "paper",
+					"name": "พื้นครีม",
+					"color": "#F4F1EA"
 				},
 				{
 					"slug": "surface-brand",
-					"name": "Surface Brand (พื้นโทนแบรนด์)",
-					"color": "#E8F8F9"
+					"name": "พื้นเขียวอ่อน",
+					"color": "#E3F6F8"
+				},
+				{
+					"slug": "ink",
+					"name": "พื้นเข้ม",
+					"color": "#06232A"
+				},
+				{
+					"slug": "primary-deep",
+					"name": "พื้นเข้ม (footer)",
+					"color": "#0B1D26"
 				},
 				{
 					"slug": "contrast",
-					"name": "Contrast (ข้อความและหัวข้อ)",
-					"color": "#111111"
+					"name": "ข้อความ",
+					"color": "#0B2328"
 				},
 				{
 					"slug": "contrast-muted",
-					"name": "Contrast Muted (ข้อความรอง)",
-					"color": "#54595F"
+					"name": "ข้อความรอง",
+					"color": "#4A5A5E"
 				},
 				{
 					"slug": "primary",
-					"name": "Primary (แบรนด์)",
+					"name": "เขียวแบรนด์",
 					"color": "#00B0BD"
 				},
 				{
 					"slug": "primary-strong",
-					"name": "Primary Strong (ลิงก์/ปุ่ม)",
-					"color": "#0F7070"
-				},
-				{
-					"slug": "primary-deep",
-					"name": "Primary Deep (พื้นเข้ม)",
-					"color": "#073D3D"
+					"name": "เขียวเข้ม (ลิงก์/ปุ่ม)",
+					"color": "#006A72"
 				},
 				{
 					"slug": "accent",
-					"name": "Accent (ฟ้าอมเขียว)",
+					"name": "ฟ้าอมเขียวสด",
 					"color": "#3AD2DD"
 				},
 				{
-					"slug": "secondary",
-					"name": "Secondary (เขียว)",
-					"color": "#007040"
+					"slug": "coral",
+					"name": "ส้มคอรัล",
+					"color": "#FF8A65"
 				},
 				{
-					"slug": "secondary-light",
-					"name": "Secondary Light (เขียวสด)",
-					"color": "#00A070"
+					"slug": "coral-light",
+					"name": "ส้มอ่อน (บนพื้นเข้ม)",
+					"color": "#FFC3A6"
+				},
+				{
+					"slug": "coral-strong",
+					"name": "ส้มเข้ม (บนพื้นอ่อน)",
+					"color": "#B8432A"
 				},
 				{
 					"slug": "border",
-					"name": "Border (เส้นขอบ)",
-					"color": "#D9DFDF"
+					"name": "เส้นขอบ",
+					"color": "#D5DEE0"
 				}
 			],
 			"gradients": [
 				{
-					"slug": "brand",
-					"name": "Brand Teal",
-					"gradient": "linear-gradient(135deg, #0F7070 0%, #00B0BD 100%)"
-				},
-				{
-					"slug": "growth",
-					"name": "Growth Green",
-					"gradient": "linear-gradient(135deg, #005030 0%, #00A070 100%)"
+					"slug": "coral",
+					"name": "ส้มคอรัล",
+					"gradient": "linear-gradient(100deg, #FFB08F 0%, #E2553A 100%)"
 				},
 				{
 					"slug": "deep",
-					"name": "Deep Teal",
-					"gradient": "linear-gradient(180deg, #042626 0%, #0B5858 100%)"
+					"name": "เขียวเข้ม",
+					"gradient": "linear-gradient(135deg, #0E3A43 0%, #06232A 100%)"
 				}
 			]
 		},
@@ -98,7 +108,7 @@
 			"dropCap": false,
 			"fluid": {
 				"minViewportWidth": "390px",
-				"maxViewportWidth": "1366px"
+				"maxViewportWidth": "1440px"
 			},
 			"fontStyle": true,
 			"fontWeight": true,
@@ -109,162 +119,107 @@
 			"fontFamilies": [
 				{
 					"slug": "body",
-					"name": "Kanit (Body)",
-					"fontFamily": "\"Kanit\", \"Kanit Fallback\", \"M PLUS 1 Variable\", system-ui, sans-serif",
+					"name": "IBM Plex Sans Thai (ข้อความ)",
+					"fontFamily": "\"IBM Plex Sans Thai\", \"Plex Fallback\", system-ui, sans-serif",
 					"fontFace": [
 						{
-							"fontFamily": "Kanit",
+							"fontFamily": "IBM Plex Sans Thai",
 							"fontStyle": "normal",
 							"fontWeight": "300",
 							"fontDisplay": "swap",
 							"src": [
-								"file:./assets/fonts/kanit/kanit-thai-300-normal.woff2"
+								"file:./assets/fonts/ibm-plex-sans-thai/plex-thai-300.woff2"
 							],
-							"unicodeRange": "U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC"
+							"unicodeRange": "U+0E01-0E5B, U+200C-200D, U+25CC"
 						},
 						{
-							"fontFamily": "Kanit",
+							"fontFamily": "IBM Plex Sans Thai",
 							"fontStyle": "normal",
 							"fontWeight": "300",
 							"fontDisplay": "swap",
 							"src": [
-								"file:./assets/fonts/kanit/kanit-latin-300-normal.woff2"
+								"file:./assets/fonts/ibm-plex-sans-thai/plex-latin-300.woff2"
 							],
-							"unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+							"unicodeRange": "U+0020-007E, U+00A0-00FF, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+20AC, U+2122, U+2190-2193, U+2212"
 						},
 						{
-							"fontFamily": "Kanit",
-							"fontStyle": "normal",
-							"fontWeight": "300",
-							"fontDisplay": "swap",
-							"src": [
-								"file:./assets/fonts/kanit/kanit-latin-ext-300-normal.woff2"
-							],
-							"unicodeRange": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF"
-						},
-						{
-							"fontFamily": "Kanit",
+							"fontFamily": "IBM Plex Sans Thai",
 							"fontStyle": "normal",
 							"fontWeight": "400",
 							"fontDisplay": "swap",
 							"src": [
-								"file:./assets/fonts/kanit/kanit-thai-400-normal.woff2"
+								"file:./assets/fonts/ibm-plex-sans-thai/plex-thai-400.woff2"
 							],
-							"unicodeRange": "U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC"
+							"unicodeRange": "U+0E01-0E5B, U+200C-200D, U+25CC"
 						},
 						{
-							"fontFamily": "Kanit",
+							"fontFamily": "IBM Plex Sans Thai",
 							"fontStyle": "normal",
 							"fontWeight": "400",
 							"fontDisplay": "swap",
 							"src": [
-								"file:./assets/fonts/kanit/kanit-latin-400-normal.woff2"
+								"file:./assets/fonts/ibm-plex-sans-thai/plex-latin-400.woff2"
 							],
-							"unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+							"unicodeRange": "U+0020-007E, U+00A0-00FF, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+20AC, U+2122, U+2190-2193, U+2212"
 						},
 						{
-							"fontFamily": "Kanit",
-							"fontStyle": "normal",
-							"fontWeight": "400",
-							"fontDisplay": "swap",
-							"src": [
-								"file:./assets/fonts/kanit/kanit-latin-ext-400-normal.woff2"
-							],
-							"unicodeRange": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF"
-						},
-						{
-							"fontFamily": "Kanit",
+							"fontFamily": "IBM Plex Sans Thai",
 							"fontStyle": "normal",
 							"fontWeight": "500",
 							"fontDisplay": "swap",
 							"src": [
-								"file:./assets/fonts/kanit/kanit-thai-500-normal.woff2"
+								"file:./assets/fonts/ibm-plex-sans-thai/plex-thai-500.woff2"
 							],
-							"unicodeRange": "U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC"
+							"unicodeRange": "U+0E01-0E5B, U+200C-200D, U+25CC"
 						},
 						{
-							"fontFamily": "Kanit",
+							"fontFamily": "IBM Plex Sans Thai",
 							"fontStyle": "normal",
 							"fontWeight": "500",
 							"fontDisplay": "swap",
 							"src": [
-								"file:./assets/fonts/kanit/kanit-latin-500-normal.woff2"
+								"file:./assets/fonts/ibm-plex-sans-thai/plex-latin-500.woff2"
 							],
-							"unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+							"unicodeRange": "U+0020-007E, U+00A0-00FF, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+20AC, U+2122, U+2190-2193, U+2212"
 						},
 						{
-							"fontFamily": "Kanit",
-							"fontStyle": "normal",
-							"fontWeight": "500",
-							"fontDisplay": "swap",
-							"src": [
-								"file:./assets/fonts/kanit/kanit-latin-ext-500-normal.woff2"
-							],
-							"unicodeRange": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF"
-						},
-						{
-							"fontFamily": "Kanit",
+							"fontFamily": "IBM Plex Sans Thai",
 							"fontStyle": "normal",
 							"fontWeight": "600",
 							"fontDisplay": "swap",
 							"src": [
-								"file:./assets/fonts/kanit/kanit-thai-600-normal.woff2"
+								"file:./assets/fonts/ibm-plex-sans-thai/plex-thai-600.woff2"
 							],
-							"unicodeRange": "U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC"
+							"unicodeRange": "U+0E01-0E5B, U+200C-200D, U+25CC"
 						},
 						{
-							"fontFamily": "Kanit",
+							"fontFamily": "IBM Plex Sans Thai",
 							"fontStyle": "normal",
 							"fontWeight": "600",
 							"fontDisplay": "swap",
 							"src": [
-								"file:./assets/fonts/kanit/kanit-latin-600-normal.woff2"
+								"file:./assets/fonts/ibm-plex-sans-thai/plex-latin-600.woff2"
 							],
-							"unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
-						},
-						{
-							"fontFamily": "Kanit",
-							"fontStyle": "normal",
-							"fontWeight": "600",
-							"fontDisplay": "swap",
-							"src": [
-								"file:./assets/fonts/kanit/kanit-latin-ext-600-normal.woff2"
-							],
-							"unicodeRange": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF"
+							"unicodeRange": "U+0020-007E, U+00A0-00FF, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+20AC, U+2122, U+2190-2193, U+2212"
 						}
 					]
 				},
 				{
 					"slug": "display",
-					"name": "Montserrat (Display)",
-					"fontFamily": "\"Montserrat Variable\", \"Kanit\", \"Kanit Fallback\", system-ui, sans-serif",
+					"name": "Fraunces (หัวข้ออังกฤษใหญ่ ตัวเลข)",
+					"fontFamily": "\"Fraunces\", \"IBM Plex Sans Thai\", \"Fraunces Fallback\", Georgia, serif",
 					"fontFace": [
 						{
-							"fontFamily": "Montserrat Variable",
+							"fontFamily": "Fraunces",
 							"fontStyle": "normal",
-							"fontWeight": "100 900",
+							"fontWeight": "400",
 							"fontDisplay": "swap",
 							"src": [
-								"file:./assets/fonts/montserrat/montserrat-latin-wght-normal.woff2"
+								"file:./assets/fonts/fraunces/fraunces-latin.woff2"
 							],
-							"unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
-						},
-						{
-							"fontFamily": "Montserrat Variable",
-							"fontStyle": "normal",
-							"fontWeight": "100 900",
-							"fontDisplay": "swap",
-							"src": [
-								"file:./assets/fonts/montserrat/montserrat-latin-ext-wght-normal.woff2"
-							],
-							"unicodeRange": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF"
+							"unicodeRange": "U+0020-007E, U+00A0-00FF, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+20AC, U+2122, U+2190-2193, U+2212"
 						}
 					]
-				},
-				{
-					"slug": "japanese",
-					"name": "M PLUS 1 (日本語)",
-					"fontFamily": "\"M PLUS 1 Variable\", \"Kanit\", system-ui, sans-serif"
 				}
 			],
 			"fontSizes": [
@@ -281,60 +236,57 @@
 					"slug": "small",
 					"name": "S",
 					"size": "15px",
-					"fluid": {
-						"min": "14px",
-						"max": "15px"
-					}
+					"fluid": false
 				},
 				{
 					"slug": "medium",
-					"name": "M (Body)",
+					"name": "M (ข้อความ)",
 					"size": "16px",
 					"fluid": false
 				},
 				{
 					"slug": "large",
-					"name": "L",
+					"name": "L (ข้อความนำ)",
 					"size": "20px",
 					"fluid": {
-						"min": "17px",
+						"min": "18px",
 						"max": "20px"
 					}
 				},
 				{
 					"slug": "x-large",
 					"name": "XL",
-					"size": "26px",
+					"size": "24px",
 					"fluid": {
 						"min": "20px",
-						"max": "26px"
+						"max": "24px"
 					}
 				},
 				{
 					"slug": "xx-large",
-					"name": "2XL",
-					"size": "38px",
+					"name": "2XL (หัวข้อส่วน)",
+					"size": "44px",
 					"fluid": {
-						"min": "26px",
-						"max": "38px"
+						"min": "30px",
+						"max": "44px"
 					}
 				},
 				{
 					"slug": "xxx-large",
 					"name": "3XL",
-					"size": "45px",
+					"size": "62px",
 					"fluid": {
-						"min": "32px",
-						"max": "45px"
+						"min": "36px",
+						"max": "62px"
 					}
 				},
 				{
 					"slug": "display",
 					"name": "Display",
-					"size": "56px",
+					"size": "124px",
 					"fluid": {
-						"min": "38px",
-						"max": "56px"
+						"min": "58px",
+						"max": "124px"
 					}
 				}
 			]
@@ -390,8 +342,8 @@
 				},
 				{
 					"slug": "90",
-					"name": "4XL · 80–128",
-					"size": "clamp(5rem, 10vw, 8rem)"
+					"name": "4XL · 84–130 (ระยะส่วน)",
+					"size": "clamp(5.25rem, 9vw, 8.125rem)"
 				}
 			]
 		},
@@ -401,17 +353,17 @@
 				{
 					"slug": "sm",
 					"name": "Small",
-					"value": "0 1px 2px rgba(7, 61, 61, 0.08), 0 1px 3px rgba(7, 61, 61, 0.06)"
+					"value": "0 1px 2px rgba(11, 29, 38, 0.06), 0 4px 14px -6px rgba(11, 29, 38, 0.12)"
 				},
 				{
 					"slug": "md",
 					"name": "Medium",
-					"value": "0 4px 12px rgba(7, 61, 61, 0.10)"
+					"value": "0 18px 40px -14px rgba(11, 36, 39, 0.25), 0 2px 6px rgba(11, 36, 39, 0.05)"
 				},
 				{
 					"slug": "lg",
 					"name": "Large",
-					"value": "0 16px 40px rgba(7, 61, 61, 0.14)"
+					"value": "0 40px 90px rgba(6, 35, 42, 0.35)"
 				}
 			]
 		},
@@ -422,68 +374,80 @@
 			"width": true
 		},
 		"layout": {
-			"contentSize": "1200px",
-			"wideSize": "1366px"
+			"contentSize": "1160px",
+			"wideSize": "1240px"
 		},
 		"custom": {
 			"color": {
 				"teal": {
-					"50": "#E8F8F9",
-					"100": "#C9F0F3",
+					"50": "#E3F6F8",
+					"100": "#C9EFF2",
 					"300": "#3AD2DD",
+					"400": "#13B4BC",
 					"500": "#00B0BD",
-					"700": "#0F7070",
-					"800": "#0B5858",
-					"900": "#073D3D",
-					"950": "#042626"
+					"700": "#00737B",
+					"800": "#006A72",
+					"900": "#0E3A43",
+					"950": "#0A2F37"
 				},
-				"green": {
-					"100": "#C8EAD6",
-					"400": "#00A070",
-					"700": "#007040",
-					"800": "#005030",
-					"900": "#003B24"
+				"ink": {
+					"900": "#06232A",
+					"950": "#0B1D26"
+				},
+				"paper": {
+					"100": "#F4F9FA",
+					"200": "#F4F1EA"
+				},
+				"coral": {
+					"100": "#FFC3A6",
+					"300": "#FFB08F",
+					"500": "#FF8A65",
+					"700": "#E2553A",
+					"800": "#B8432A",
+					"950": "#2A0E05"
 				},
 				"neutral": {
 					"0": "#FFFFFF",
-					"100": "#F4F6F6",
-					"300": "#D9DFDF",
-					"500": "#767C82",
-					"600": "#54595F",
-					"900": "#111111"
+					"300": "#D5DEE0",
+					"500": "#6B7A7E",
+					"600": "#4A5A5E",
+					"900": "#0B2328"
+				},
+				"line": {
+					"500": "#06C755"
 				},
 				"red": {
 					"700": "#B3261E"
 				}
 			},
 			"radius": {
-				"sm": "4px",
-				"md": "8px",
-				"lg": "16px",
+				"sm": "10px",
+				"md": "16px",
+				"lg": "24px",
 				"pill": "999px"
 			},
 			"lineHeight": {
-				"body": "1.7",
+				"body": "1.85",
 				"heading": "1.3",
-				"tight": "1.15"
+				"tight": "1.1"
 			},
 			"fontWeight": {
 				"light": "300",
 				"regular": "400",
 				"medium": "500",
-				"semibold": "600",
-				"bold": "700"
+				"semibold": "600"
 			},
 			"ratio": {
 				"thumb": "3 / 2"
 			},
 			"tap": "44px",
 			"motion": {
-				"fast": "150ms",
-				"base": "250ms",
-				"easing": "cubic-bezier(0.2, 0, 0, 1)"
+				"fast": "160ms",
+				"base": "280ms",
+				"slow": "700ms",
+				"easing": "cubic-bezier(0.2, 0.8, 0.2, 1)"
 			},
-			"gutter": "var(--wp--preset--spacing--50)"
+			"gutter": "clamp(20px, 5.13vw - 0.01px, 40px)"
 		}
 	},
 	"styles": {
@@ -510,11 +474,11 @@
 					"text": "var(--wp--preset--color--primary-strong)"
 				},
 				"typography": {
-					"textDecoration": "underline"
+					"textDecoration": "none"
 				},
 				":hover": {
 					"color": {
-						"text": "var(--wp--custom--color--teal--800)"
+						"text": "var(--wp--preset--color--primary)"
 					}
 				},
 				":focus": {
@@ -538,8 +502,8 @@
 			},
 			"h1": {
 				"typography": {
-					"fontSize": "var(--wp--preset--font-size--display)",
-					"lineHeight": "var(--wp--custom--line-height--tight)"
+					"fontSize": "var(--wp--preset--font-size--xxx-large)",
+					"lineHeight": "var(--wp--custom--line-height--heading)"
 				}
 			},
 			"h2": {
@@ -570,35 +534,32 @@
 			},
 			"button": {
 				"border": {
-					"radius": "var(--wp--custom--radius--sm)",
-					"width": "2px",
-					"style": "solid",
-					"color": "var(--wp--preset--color--primary-strong)"
+					"radius": "var(--wp--custom--radius--pill)",
+					"width": "0",
+					"style": "solid"
 				},
 				"color": {
-					"background": "var(--wp--preset--color--primary-strong)",
+					"background": "var(--wp--preset--color--contrast)",
 					"text": "var(--wp--preset--color--base)"
 				},
 				"spacing": {
 					"padding": {
-						"top": "0.85rem",
-						"bottom": "0.85rem",
-						"left": "1.75rem",
-						"right": "1.75rem"
+						"top": "16px",
+						"bottom": "16px",
+						"left": "30px",
+						"right": "30px"
 					}
 				},
 				"typography": {
 					"fontFamily": "var(--wp--preset--font-family--body)",
-					"fontSize": "var(--wp--preset--font-size--medium)",
-					"fontWeight": "500",
-					"lineHeight": "1.2"
+					"fontSize": "16px",
+					"fontWeight": "600",
+					"lineHeight": "1.5"
 				},
 				":hover": {
 					"color": {
-						"background": "var(--wp--custom--color--teal--800)"
-					},
-					"border": {
-						"color": "var(--wp--custom--color--teal--800)"
+						"background": "var(--wp--preset--color--primary-strong)",
+						"text": "var(--wp--preset--color--base)"
 					}
 				},
 				":focus": {
@@ -620,19 +581,6 @@
 			}
 		},
 		"blocks": {
-			"core/button": {
-				"variations": {
-					"outline": {
-						"color": {
-							"background": "transparent",
-							"text": "var(--wp--preset--color--primary-strong)"
-						},
-						"border": {
-							"color": "var(--wp--preset--color--primary-strong)"
-						}
-					}
-				}
-			},
 			"core/site-title": {
 				"color": {
 					"text": "var(--wp--preset--color--primary-deep)"
@@ -677,7 +625,7 @@
 				"border": {
 					"left": {
 						"color": "var(--wp--preset--color--primary)",
-						"width": "4px",
+						"width": "3px",
 						"style": "solid"
 					}
 				},
@@ -716,6 +664,15 @@
 			"name": "footer",
 			"title": "Footer",
 			"area": "footer"
+		}
+	],
+	"customTemplates": [
+		{
+			"name": "page-course",
+			"title": "หน้าหลักสูตร (ซ่อนเมนูหลักตอนเลื่อน)",
+			"postTypes": [
+				"page"
+			]
 		}
 	]
 }

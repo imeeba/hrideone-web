@@ -76,17 +76,6 @@ function hri_core_upgrade( string $from ): array {
 		}
 	}
 
-	// Image sizes come from the build (setup/data/image-dims.json), not from editors.
-	$dir  = function_exists( 'hri_setup_dir' ) ? hri_setup_dir() : '';
-	$file = $dir ? $dir . 'data/image-dims.json' : '';
-	if ( $file && is_readable( $file ) ) {
-		$dims = json_decode( (string) file_get_contents( $file ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
-		if ( is_array( $dims ) ) {
-			update_option( 'hri_image_dims', $dims, false );
-			$done[] = 'image sizes';
-		}
-	}
-
 	// Only the keys hri-core owns; does nothing without The SEO Framework.
 	if ( function_exists( 'hri_seo_setup' ) && function_exists( 'hri_has_tsf' ) && hri_has_tsf() ) {
 		hri_seo_setup();
@@ -145,7 +134,7 @@ add_action(
 			esc_html(
 				sprintf(
 					/* translators: 1: old version, 2: new version, 3: list of steps */
-					__( 'HRI Core อัปเดตจาก %1$s เป็น %2$s แล้ว (%3$s) · เนื้อหาหน้าและคอร์สไม่ถูกแตะ ถ้าต้องการข้อความตั้งต้นชุดใหม่ ให้รัน Tools → ตั้งค่าเว็บเริ่มต้น เอง', 'hri-core' ),
+					__( 'HRI Core อัปเดตจาก %1$s เป็น %2$s แล้ว (%3$s) · เนื้อหาหน้าไม่ถูกแตะ', 'hri-core' ),
 					$log['from'] ? $log['from'] : '—',
 					$log['to'],
 					implode( ', ', (array) $log['done'] )

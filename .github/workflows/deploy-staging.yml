@@ -18,11 +18,7 @@ on:
     branches: [main]
     paths:
       - wp-content/**
-      - playground/seed*.php
-      - playground/sample/**
-      - playground/data/site-media.json
-      - playground/data/image-dims.json
-      - playground/data/blog-posts.json.gz
+      - content/pages/**
       - scripts/package-staging.sh
       - .github/workflows/deploy-staging.yml
   workflow_dispatch:

@@ -1,6 +1,7 @@
 <?php
 /**
- * Block registration. Blocks are server-rendered, so there is no build step.
+ * Block registration. Every block is rendered in PHP; the editing views are one plain script
+ * (assets/js/editor.js), so there is no build step.
  *
  * @package hri-core
  */
@@ -11,20 +12,25 @@ add_action(
 	'init',
 	static function () {
 		hri_register_plugin_style( 'hri-courses', 'courses.css' );
-
-		hri_register_plugin_style( 'hri-language', 'language.css' );
-
 		hri_register_plugin_style( 'hri-search', 'search.css' );
-
 		hri_register_plugin_style( 'hri-search-results', 'search-results.css', array( 'hri-courses' ) );
-
 		hri_register_plugin_style( 'hri-company', 'company.css' );
-
 		hri_register_plugin_style( 'hri-lead', 'lead.css' );
+		hri_register_plugin_style( 'hri-course-blocks', 'course-blocks.css' );
+		hri_register_plugin_style( 'hri-course-editor', 'course-editor.css', array( 'hri-course-blocks' ) );
 
-		foreach ( array( 'course-filter', 'course-facts', 'language-switcher', 'logo', 'company-text', 'contact-info', 'social-links', 'copyright', 'cta-band', 'course-highlight', 'lead-form', 'course-register', 'course-summary', 'course-trainers', 'blog-filter', 'related-posts', 'search-form', 'search-results' ) as $block ) {
+		$blocks = array(
+			// Site parts.
+			'logo', 'company-text', 'contact-info', 'social-links', 'copyright',
+			'lead-form', 'blog-filter', 'related-posts', 'search-form', 'search-results',
+			// Course pages.
+			'tab', 'flip-card', 'compare', 'word-rotator', 'course-nav', 'course-runs', 'video-card',
+		);
+		foreach ( $blocks as $block ) {
 			register_block_type( HRI_CORE_DIR . 'blocks/' . $block );
 		}
+		// The parent prints each tab itself.
+		register_block_type( HRI_CORE_DIR . 'blocks/tabs', array( 'skip_inner_blocks' => true ) );
 	},
 	20
 );

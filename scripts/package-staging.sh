@@ -1,8 +1,7 @@
 #!/usr/bin/env bash
 # Builds the zips for a host without WP-CLI/SSH (wp-admin upload or FTP):
 #   hri-theme.zip  theme
-#   hri-core.zip   plugin + setup/ (a copy of playground/ seed files, sample images, data), used by
-#                  Tools → ตั้งค่าเว็บเริ่มต้น
+#   hri-core.zip   plugin + setup/pages/ (a copy of content/pages/), read by the page importer (inc/importer.php)
 # Usage: scripts/package-staging.sh [output-dir]   (default: dist/, ignored by git)
 set -euo pipefail
 
@@ -16,11 +15,9 @@ cp -r "$REPO/wp-content/themes/hri-theme" "$TMP/hri-theme"
 cp -r "$REPO/wp-content/plugins/hri-core" "$TMP/hri-core"
 
 S="$TMP/hri-core/setup"
-mkdir -p "$S/data"
-cp "$REPO"/playground/seed*.php "$S/"
-cp -r "$REPO/playground/sample" "$S/sample"
-cp "$REPO/playground/data/site-media.json" "$REPO/playground/data/image-dims.json" "$REPO/playground/data/blog-posts.json.gz" "$S/data/"
-# Nothing in setup/ may be served as a page: block direct requests on Apache; NGINX hosts only run the PHP via wp-admin.
+mkdir -p "$S"
+cp -r "$REPO/content/pages" "$S/pages"
+# Nothing in setup/ may be served as a page: block direct requests on Apache.
 printf 'Require all denied\n' > "$S/.htaccess"
 printf '<?php // Silence is golden.\n' > "$S/index.php"
 

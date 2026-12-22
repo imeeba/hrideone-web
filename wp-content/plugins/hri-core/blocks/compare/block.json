@@ -1,0 +1,35 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "hri/compare",
+	"title": "ภาพเปรียบเทียบ 2 แบบ",
+	"category": "design",
+	"icon": "controls-repeat",
+	"description": "ข้อความด้านซ้าย ภาพทีมด้านขวา กดสลับ 2 แบบ",
+	"textdomain": "hri-core",
+	"attributes": {
+		"labelA": {
+			"type": "string",
+			"default": "Star Player"
+		},
+		"labelB": {
+			"type": "string",
+			"default": "Multiplier"
+		},
+		"captionA": {
+			"type": "string",
+			"default": "“คอขวด” ทุกงานรอคุณ"
+		},
+		"captionB": {
+			"type": "string",
+			"default": "“ทวีคูณศักยภาพทีม”"
+		}
+	},
+	"supports": {
+		"html": false
+	},
+	"editorScript": "hri-editor",
+	"style": "hri-course-blocks",
+	"viewScript": "file:./view.js",
+	"render": "file:./render.php"
+}

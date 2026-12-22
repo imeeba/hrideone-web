@@ -9,9 +9,8 @@
 defined( 'ABSPATH' ) || exit;
 
 $variants = array(
-	'color'      => array( 'logo.svg', 1871.3, 425.7 ),
-	'white'      => array( 'logo-white.svg', 1871.3, 425.7 ),
-	'black'      => array( 'logo-black.svg', 1871.3, 425.7 ),
+	'color'      => array( 'logo.svg', 1836, 450 ),
+	'white'      => array( 'logo-white.svg', 1836, 426 ),
 	'mark'       => array( 'mark.svg', 459, 425.7 ),
 	'mark-white' => array( 'mark-white.svg', 459, 425.7 ),
 );

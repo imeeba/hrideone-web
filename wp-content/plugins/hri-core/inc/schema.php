@@ -622,7 +622,7 @@ function hri_schema_faq_items( int $post_id ): array {
 	$items = array();
 	$walk  = static function ( array $blocks ) use ( &$walk, &$items ): void {
 		foreach ( $blocks as $block ) {
-			if ( 'core/details' === ( $block['blockName'] ?? '' ) && str_contains( (string) ( $block['attrs']['className'] ?? '' ), 'hri-faq__item' ) ) {
+			if ( 'core/details' === ( $block['blockName'] ?? '' ) ) {
 				$question = hri_schema_text( (string) ( $block['attrs']['summary'] ?? '' ) );
 				if ( '' === $question && preg_match( '#<summary[^>]*>(.*?)</summary>#s', (string) $block['innerHTML'], $m ) ) {
 					$question = hri_schema_text( $m[1] );
@@ -702,6 +702,8 @@ function hri_schema_graph(): array {
 		$graph[] = hri_schema_blogposting( get_queried_object_id(), $url );
 	} elseif ( is_singular( 'course' ) ) {
 		$graph[] = hri_schema_course( get_queried_object_id(), $url );
+	} elseif ( is_page() ) {
+		$graph[] = hri_schema_course_page( get_queried_object_id(), $url );
 	}
 	if ( is_singular() ) {
 		$graph[] = hri_schema_faq( get_queried_object_id(), $url );

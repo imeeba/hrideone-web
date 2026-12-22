@@ -16,7 +16,7 @@ const arg = ( name, fallback ) => {
 	return i > -1 ? process.argv[ i + 1 ] : fallback;
 };
 const base = arg( '--base', 'http://127.0.0.1:8899/wp' ).replace( /\/$/, '' );
-const pages = arg( '--pages', '/,/in-house/,/public-training/,/courses/,/contact-us/,/blog/' ).split( ',' );
+const pages = arg( '--pages', '/,/public-training/professional-brand-new-manager/' ).split( ',' );
 let failed = 0;
 const fail = ( msg ) => { failed++; console.log( '   ✗ ' + msg ); };
 

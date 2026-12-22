@@ -1,0 +1,47 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "hri/course-runs",
+	"title": "รอบเรียนและราคา",
+	"category": "design",
+	"icon": "calendar-alt",
+	"description": "ราคา วันเรียน และลิงก์สมัคร แก้ที่นี่ที่เดียว ส่วนอื่นของหน้าเปลี่ยนตาม",
+	"textdomain": "hri-core",
+	"attributes": {
+		"price": {
+			"type": "number",
+			"default": 0
+		},
+		"priceNormal": {
+			"type": "number",
+			"default": 0
+		},
+		"earlyUntil": {
+			"type": "string",
+			"default": ""
+		},
+		"applyUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"lineUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"runs": {
+			"type": "array",
+			"default": []
+		}
+	},
+	"supports": {
+		"html": false,
+		"multiple": false
+	},
+	"editorScript": "hri-editor",
+	"style": "hri-course-blocks",
+	"editorStyle": "hri-course-editor",
+	"render": "file:./render.php",
+	"usesContext": [
+		"postId"
+	]
+}
