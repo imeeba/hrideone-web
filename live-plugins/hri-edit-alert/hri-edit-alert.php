@@ -2,7 +2,7 @@
 /**
  * Plugin Name: HRI Edit Alert
  * Description: ส่งอีเมลและเก็บบันทึกเมื่อมีคนแก้หน้าเว็บ บอกว่าใครแก้หน้าไหน ส่วนไหน ก่อนและหลังเป็นอย่างไร (รองรับ Elementor, block editor และ ACF)
- * Version: 1.0.1
+ * Version: 1.1.0
  * Requires at least: 6.4
  * Requires PHP: 8.1
  */
@@ -91,6 +91,7 @@ final class HRI_Edit_Alert {
 			get_option( self::OPTION, array() ),
 			array(
 				'emails' => array(),
+				'from'   => '',
 				'skip'   => array(),
 			)
 		);
@@ -309,6 +310,15 @@ final class HRI_Edit_Alert {
 		return $object ? $object->label : $status;
 	}
 
+	/** ผู้ส่งต้องเป็นอีเมลที่เซิร์ฟเวอร์นี้ส่งถึงปลายทางได้จริง ถ้าไม่ตั้งใช้ค่าปกติของ WordPress */
+	private static function headers( $settings, $type ) {
+		$headers = array( "Content-Type: $type; charset=UTF-8" );
+		if ( is_email( $settings['from'] ) ) {
+			$headers[] = 'From: HRI Edit Alert <' . $settings['from'] . '>';
+		}
+		return $headers;
+	}
+
 	private static function record( $entries ) {
 		global $wpdb;
 		$user     = wp_get_current_user();
@@ -322,7 +332,7 @@ final class HRI_Edit_Alert {
 			if ( count( $entries ) > 1 ) {
 				$subject .= ' และอีก ' . ( count( $entries ) - 1 ) . ' รายการ';
 			}
-			$ok     = wp_mail( $settings['emails'], $subject, self::email_html( $user, $entries ), array( 'Content-Type: text/html; charset=UTF-8' ) );
+			$ok     = wp_mail( $settings['emails'], $subject, self::email_html( $user, $entries ), self::headers( $settings, 'text/html' ) );
 			$result = $ok ? 'sent' : 'failed';
 		}
 		foreach ( $entries as $entry ) {
@@ -515,6 +525,11 @@ final class HRI_Edit_Alert {
 						<p class="description">บรรทัดละ 1 อีเมล ถ้าเว้นว่างจะเก็บบันทึกอย่างเดียว ไม่ส่งอีเมล</p></td>
 					</tr>
 					<tr>
+						<th><label for="hri-ea-from">ส่งจากอีเมล</label></th>
+						<td><input type="email" id="hri-ea-from" name="from" class="regular-text" value="<?php echo esc_attr( $settings['from'] ); ?>">
+						<p class="description">เว้นว่างเพื่อใช้ค่าปกติของ WordPress</p></td>
+					</tr>
+					<tr>
 						<th>ไม่ต้องส่งเมื่อคนแก้คือ</th>
 						<td><fieldset>
 							<?php foreach ( get_users( array( 'capability' => 'edit_posts', 'orderby' => 'display_name' ) ) as $u ) : ?>
@@ -540,16 +555,15 @@ final class HRI_Edit_Alert {
 		check_admin_referer( 'hri_ea_save' );
 		$emails = preg_split( '/[\s,;]+/', sanitize_textarea_field( wp_unslash( $_POST['emails'] ?? '' ) ) );
 		$emails = array_values( array_unique( array_filter( $emails, 'is_email' ) ) );
-		update_option(
-			self::OPTION,
-			array(
-				'emails' => $emails,
-				'skip'   => array_map( 'absint', (array) ( $_POST['skip'] ?? array() ) ),
-			)
+		$settings = array(
+			'emails' => $emails,
+			'from'   => sanitize_email( wp_unslash( $_POST['from'] ?? '' ) ),
+			'skip'   => array_map( 'absint', (array) ( $_POST['skip'] ?? array() ) ),
 		);
+		update_option( self::OPTION, $settings );
 		$done = 'saved';
 		if ( isset( $_POST['test'] ) ) {
-			$ok   = $emails && wp_mail( $emails, '[' . wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ) . '] ทดสอบแจ้งเตือนการแก้หน้าเว็บ', 'อีเมลนี้ส่งจากปลั๊กอิน HRI Edit Alert เพื่อทดสอบว่าส่งถึงคุณได้' );
+			$ok   = $emails && wp_mail( $emails, '[' . wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ) . '] ทดสอบแจ้งเตือนการแก้หน้าเว็บ', 'อีเมลนี้ส่งจากปลั๊กอิน HRI Edit Alert เพื่อทดสอบว่าส่งถึงคุณได้', self::headers( $settings, 'text/plain' ) );
 			$done = $ok ? 'sent' : 'failed';
 		}
 		wp_safe_redirect( admin_url( 'admin.php?page=' . self::PAGE . '&done=' . $done ) );
