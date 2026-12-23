@@ -2,7 +2,7 @@
 /**
  * Plugin Name: HRI Edit Alert
  * Description: ส่งอีเมลและเก็บบันทึกเมื่อมีคนแก้หน้าเว็บ บอกว่าใครแก้หน้าไหน ส่วนไหน ก่อนและหลังเป็นอย่างไร (รองรับ Elementor, block editor และ ACF)
- * Version: 1.2.0
+ * Version: 1.2.1
  * Requires at least: 6.4
  * Requires PHP: 8.1
  */
@@ -312,16 +312,31 @@ final class HRI_Edit_Alert {
 	}
 
 	/**
-	 * โฮสต์ตั้งผู้ส่งบนซองจดหมาย (Return-Path) เป็น tamadai1@tamada.io ซึ่งโดเมนนั้นไม่มี SPF
-	 * Gmail จึงทิ้งอีเมลจากเว็บนี้ ใช้โดเมนของเว็บเองแทนเพื่อให้ผ่าน SPF ของ hrideone.com
-	 * มีผลกับอีเมลทุกฉบับของเว็บ รวมถึงฟอร์ม ยกเว้นที่ส่งผ่าน SMTP หรือใช้โดเมนอื่น
+	 * PHP mail() ของโฮสต์บังคับผู้ส่งบนซองจดหมาย (Return-Path) เป็น tamadai1@tamada.io
+	 * ซึ่งโดเมนนั้นไม่มี SPF Gmail จึงตีกลับทุกฉบับ (550-5.7.26 sender is unauthenticated)
+	 * ส่งผ่าน SMTP ของเซิร์ฟเวอร์เดียวกันแทน จะใช้ซองเป็น hrideone.com ซึ่งผ่าน SPF
+	 * มีผลกับอีเมลทุกฉบับของเว็บ รวมถึงฟอร์ม ยกเว้นที่ปลั๊กอิน SMTP อื่นจัดการหรือใช้โดเมนอื่น
 	 */
 	public static function fix_envelope_sender( $mailer ) {
 		$site = preg_replace( '/^www\./', '', (string) wp_parse_url( home_url(), PHP_URL_HOST ) );
 		$from = strtolower( substr( (string) strrchr( $mailer->From, '@' ), 1 ) );
-		if ( 'smtp' !== $mailer->Mailer && '' === (string) $mailer->Sender && $from === $site ) {
-			$mailer->Sender = $mailer->From;
+		if ( 'mail' !== $mailer->Mailer || $from !== $site ) {
+			return;
 		}
+		$socket = @fsockopen( 'localhost', 25, $code, $error, 3 ); // phpcs:ignore -- ต่อไม่ได้ก็ใช้ mail() ตามเดิม
+		if ( ! $socket ) {
+			error_log( "HRI Edit Alert: localhost:25 $code $error" );
+			return;
+		}
+		fclose( $socket );
+		$mailer->isSMTP();
+		$mailer->Host        = 'localhost';
+		$mailer->Port        = 25;
+		$mailer->SMTPAuth    = false;
+		$mailer->SMTPSecure  = '';
+		$mailer->SMTPAutoTLS = false;
+		$mailer->Timeout     = 15;
+		$mailer->Sender      = $mailer->From;
 	}
 
 	/** ผู้ส่งต้องเป็นอีเมลที่เซิร์ฟเวอร์นี้ส่งถึงปลายทางได้จริง ถ้าไม่ตั้งใช้ค่าปกติของ WordPress */
