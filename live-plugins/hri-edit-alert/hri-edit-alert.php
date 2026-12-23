@@ -2,7 +2,7 @@
 /**
  * Plugin Name: HRI Edit Alert
  * Description: ส่งอีเมลและเก็บบันทึกเมื่อมีคนแก้หน้าเว็บ บอกว่าใครแก้หน้าไหน ส่วนไหน ก่อนและหลังเป็นอย่างไร (รองรับ Elementor, block editor และ ACF)
- * Version: 1.0.0
+ * Version: 1.0.1
  * Requires at least: 6.4
  * Requires PHP: 8.1
  */
@@ -262,6 +262,11 @@ final class HRI_Edit_Alert {
 	}
 
 	private static function compare_meta( $id, $key, $old, $new ) {
+		// Elementor เขียน "default" ลงหน้าที่ยังไม่เคยตั้ง Template ตอนบันทึกครั้งแรก
+		if ( '_wp_page_template' === $key ) {
+			$old = 'default' === $old ? '' : $old;
+			$new = 'default' === $new ? '' : $new;
+		}
 		if ( hri_ea_normalize( $old ) === hri_ea_normalize( $new ) ) {
 			return array();
 		}
