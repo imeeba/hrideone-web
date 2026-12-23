@@ -2,7 +2,7 @@
 /**
  * Plugin Name: HRI Edit Alert
  * Description: ส่งอีเมลและเก็บบันทึกเมื่อมีคนแก้หน้าเว็บ บอกว่าใครแก้หน้าไหน ส่วนไหน ก่อนและหลังเป็นอย่างไร (รองรับ Elementor, block editor และ ACF)
- * Version: 1.2.1
+ * Version: 1.2.2
  * Requires at least: 6.4
  * Requires PHP: 8.1
  */
@@ -46,7 +46,6 @@ final class HRI_Edit_Alert {
 		add_action( 'delete_post_meta', fn( $mids, $id, $key ) => self::on_meta( $id, $key ), 1, 3 );
 		add_action( 'shutdown', array( __CLASS__, 'finish' ), 100 );
 
-		add_action( 'phpmailer_init', array( __CLASS__, 'fix_envelope_sender' ), 99 );
 		add_action( 'admin_menu', array( __CLASS__, 'menu' ) );
 		add_action( 'admin_post_hri_ea_save', array( __CLASS__, 'save_settings' ) );
 	}
@@ -309,34 +308,6 @@ final class HRI_Edit_Alert {
 	private static function status( $status ) {
 		$object = get_post_status_object( $status );
 		return $object ? $object->label : $status;
-	}
-
-	/**
-	 * PHP mail() ของโฮสต์บังคับผู้ส่งบนซองจดหมาย (Return-Path) เป็น tamadai1@tamada.io
-	 * ซึ่งโดเมนนั้นไม่มี SPF Gmail จึงตีกลับทุกฉบับ (550-5.7.26 sender is unauthenticated)
-	 * ส่งผ่าน SMTP ของเซิร์ฟเวอร์เดียวกันแทน จะใช้ซองเป็น hrideone.com ซึ่งผ่าน SPF
-	 * มีผลกับอีเมลทุกฉบับของเว็บ รวมถึงฟอร์ม ยกเว้นที่ปลั๊กอิน SMTP อื่นจัดการหรือใช้โดเมนอื่น
-	 */
-	public static function fix_envelope_sender( $mailer ) {
-		$site = preg_replace( '/^www\./', '', (string) wp_parse_url( home_url(), PHP_URL_HOST ) );
-		$from = strtolower( substr( (string) strrchr( $mailer->From, '@' ), 1 ) );
-		if ( 'mail' !== $mailer->Mailer || $from !== $site ) {
-			return;
-		}
-		$socket = @fsockopen( 'localhost', 25, $code, $error, 3 ); // phpcs:ignore -- ต่อไม่ได้ก็ใช้ mail() ตามเดิม
-		if ( ! $socket ) {
-			error_log( "HRI Edit Alert: localhost:25 $code $error" );
-			return;
-		}
-		fclose( $socket );
-		$mailer->isSMTP();
-		$mailer->Host        = 'localhost';
-		$mailer->Port        = 25;
-		$mailer->SMTPAuth    = false;
-		$mailer->SMTPSecure  = '';
-		$mailer->SMTPAutoTLS = false;
-		$mailer->Timeout     = 15;
-		$mailer->Sender      = $mailer->From;
 	}
 
 	/** ผู้ส่งต้องเป็นอีเมลที่เซิร์ฟเวอร์นี้ส่งถึงปลายทางได้จริง ถ้าไม่ตั้งใช้ค่าปกติของ WordPress */
