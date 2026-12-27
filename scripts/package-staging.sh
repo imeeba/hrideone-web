@@ -17,6 +17,7 @@ cp -r "$REPO/wp-content/plugins/hri-core" "$TMP/hri-core"
 S="$TMP/hri-core/setup"
 mkdir -p "$S"
 cp -r "$REPO/content/pages" "$S/pages"
+cp -r "$REPO/content/posts" "$S/posts"
 # Nothing in setup/ may be served as a page: block direct requests on Apache.
 printf 'Require all denied\n' > "$S/.htaccess"
 printf '<?php // Silence is golden.\n' > "$S/index.php"

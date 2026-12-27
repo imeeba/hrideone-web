@@ -227,6 +227,21 @@ add_action(
 );
 
 /**
+ * Article, search, archive and 404 pages share one small stylesheet (assets/css/article.css).
+ */
+add_action(
+	'wp_enqueue_scripts',
+	static function () {
+		if ( ! is_singular( 'post' ) && ! is_search() && ! is_archive() && ! is_404() ) {
+			return;
+		}
+		$file = ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) || ! file_exists( get_theme_file_path( 'assets/css/article.min.css' ) ) ? 'assets/css/article.css' : 'assets/css/article.min.css';
+		wp_enqueue_style( 'hri-article', get_theme_file_uri( $file ), array( 'hri-base' ), HRI_THEME_VERSION . '-' . filemtime( get_theme_file_path( $file ) ) );
+	},
+	20
+);
+
+/**
  * Marks the document as scripted before the first paint, so content that fades in on scroll is only
  * hidden when the script that reveals it can run.
  */
