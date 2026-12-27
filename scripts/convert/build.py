@@ -1,0 +1,236 @@
+"""Builds content/pages/<name>.html and the theme's assets/css/pages/<name>.css from rendered live pages.
+
+Usage: python3 scripts/convert/build.py <render-dir> <name> [<name> ...]     name = home, about, in-house__business-development …
+Needs the local site (scripts/local-setup.sh) for the real block serializer.
+"""
+import hashlib
+import importlib
+import json
+import os
+import re
+import sys
+import urllib.request
+from bs4 import BeautifulSoup
+from playwright.sync_api import sync_playwright
+
+sys.path.insert(0, os.path.dirname(__file__))
+import css as C   # noqa: E402
+import dom as D   # noqa: E402
+
+REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')) + '/'
+THEME = REPO + 'wp-content/themes/hri-theme/'
+LOCAL = os.environ.get('HRI_LOCAL', 'http://127.0.0.1:8899/wp/')
+UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36'
+SKIP_STYLE = re.compile(r'^(global-styles|wp-|classic-theme|hri-404|hri-g-ck|hri-g-i18n|widget-nav-menu|widget-social|e-apple|hri-g-shrink|hri-g-hdruni|eael)')
+SERIALIZE = """(tree)=>{const mk=([n,a,i])=>wp.blocks.createBlock(n,a,i.map(mk));const s=wp.blocks.serialize(tree.map(mk));
+ const bad=[];const walk=l=>l.forEach(x=>{if(!x.isValid||x.name==='core/missing')bad.push(x.name+' '+(x.originalContent||'').slice(0,160));walk(x.innerBlocks)});walk(wp.blocks.parse(s));return [s,bad]}"""
+
+
+def page_css(data):
+    """The page's style sources, in document order, as transformed rules."""
+    chrome = set(data.get('chrome') or [])
+    rules = []
+    for st in data['styles']:
+        sid = st.get('id') or ''
+        if SKIP_STYLE.match(sid):
+            continue
+        m = re.match(r'elementor-post-(\d+)', sid)
+        if m and m.group(1) in chrome:
+            continue
+        rules += C.transform(st['css'])
+    return rules
+
+
+def class_refs(rules, acc=None):
+    acc = set() if acc is None else acc
+    for r in rules:
+        if r[0] == 'rule':
+            for s in r[1]:
+                acc |= {n for _, n in C.TOKEN.findall(s)}
+        elif r[0] == 'at':
+            class_refs(r[2], acc)
+    return acc
+
+
+def used(tree, have=None, tags=None):
+    have = set() if have is None else have
+    tags = set() if tags is None else tags
+    return have, tags
+
+
+PSEUDO = re.compile(r'::?(?:before|after|hover|focus(?:-visible|-within)?|active|visited|link|placeholder|marker|selection|first-line|first-letter|target|checked|disabled|enabled)(?![\w-])')
+
+
+def wrapped_widgets(soup, raw_css):
+    """Ids of the widgets whose inner wrapper has to stay a separate element.
+
+    That is the case when the page's own CSS styles the wrapper by hand, or lays the widget out as a
+    flex or grid box (its one child is then the wrapper, not the widget's content).
+    """
+    ids = set()
+
+    def walk(css):
+        for prelude, body in C.blocks(css):
+            if body is None:
+                continue
+            if prelude.startswith('@'):
+                if prelude.split()[0].split('(')[0] in C.KEEP_AT:
+                    walk(body)
+                continue
+            flex = re.search(r'(?:^|;)\s*display\s*:\s*(?:inline-)?(?:flex|grid)', body) is not None
+            for sel in C.split_top(prelude):
+                clean = PSEUDO.sub('', sel).strip()
+                inner = re.search(r'\.elementor-widget-container\s*$', clean) is not None
+                if inner and re.search(r'\.elementor-element-\w+\s*>?\s*\.elementor-widget-container\s*$', clean):
+                    continue
+                if not inner and not flex:
+                    continue
+                if inner and not re.search(r'[.#](?!elementor-|e-con|e-flex|e-grid)[\w-]+', re.sub(r':not\([^)]*\)', '', clean)):
+                    continue                # Elementor's own rule for every wrapper
+                if inner and re.fullmatch(r'\s*display\s*:\s*contents\s*(!important)?\s*;?\s*', body):
+                    continue
+                try:
+                    found = soup.select(clean)
+                except Exception:   # noqa: BLE001 - a selector this parser does not know
+                    continue
+                for el in found:
+                    widget = el.parent if inner else el
+                    if widget is not None and widget.get('data-widget_type') and widget.get('data-id'):
+                        ids.add(widget['data-id'])
+    walk(raw_css)
+    return ids
+
+
+def collect(html):
+    """Classes, ids and tags in rendered block HTML."""
+    # Drawings are stored inside a block attribute: read them as markup too.
+    for code in re.findall(r'<!-- wp:hri/svg (\{.*?\}) /-->', html):
+        try:
+            html += json.loads(code).get('code', '')
+        except ValueError:
+            pass
+    soup = BeautifulSoup(html, 'lxml')
+    have, tags = set(), set()
+    for el in soup.find_all(True):
+        tags.add(el.name.lower())
+        for c in el.get('class', []):
+            have.add(('.', c))
+        if el.get('id'):
+            have.add(('#', el['id']))
+    return have, tags
+
+
+def assets(text, name):
+    """Copies pictures that the CSS points to on the live site into the theme, and points the CSS at the copies."""
+    os.makedirs(THEME + 'assets/images/v2', exist_ok=True)
+
+    def swap(m):
+        url = m.group(2)
+        if url.startswith('data:') or url.startswith('#'):
+            return m.group(0)
+        full = url if url.startswith('http') else ('https://hrideone.com' + url if url.startswith('/') else None)
+        if not full or 'hrideone.com' not in full:
+            return m.group(0)
+        base = re.sub(r'[^\w.-]+', '-', full.split('/')[-1].split('?')[0])[-60:]
+        fname = hashlib.md5(full.encode()).hexdigest()[:6] + '-' + base
+        path = THEME + 'assets/images/v2/' + fname
+        if not os.path.exists(path):
+            try:
+                req = urllib.request.Request(full, headers={'User-Agent': UA})
+                open(path, 'wb').write(urllib.request.urlopen(req, timeout=40).read())
+            except Exception as e:   # noqa: BLE001
+                print('  asset failed', full, str(e)[:80])
+                return m.group(0)
+        return f'url({m.group(1)}../../images/v2/{fname}{m.group(1)})'
+    return re.sub(r'url\(\s*(["\']?)([^)"\']+)\1\s*\)', swap, text)
+
+
+def build(render_dir, name, hooks_mod=None, pw_page=None):
+    data = json.load(open(f'{render_dir}/{name}.json'))
+    soup = BeautifulSoup(data['html'], 'lxml')
+    root = soup.select_one('[data-elementor-type="wp-page"]') or soup.select_one('main') or soup.body
+    rules = page_css(data)
+    refs = class_refs(rules)
+    hooks = {}
+    if hooks_mod:
+        hooks = getattr(hooks_mod, 'HOOKS', {})
+        hooks = {**hooks, **getattr(hooks_mod, 'PAGE_HOOKS', {}).get(name, {})}
+    conv = D.Converter(refs, hooks)
+    conv.tags = C.tag_names(rules)
+    conv.wrap_ids = wrapped_widgets(soup, '\n'.join(st['css'] for st in data['styles'] if not SKIP_STYLE.match(st.get('id') or '')))
+    conv.page_name = name
+    conv.raw_css = '\n'.join(st['css'] for st in data['styles'])
+    tree = conv.page(root)
+    if hooks_mod and hasattr(hooks_mod, 'finish'):
+        tree = hooks_mod.finish(conv, name, tree, soup)
+    # Sections are locked to their content: text, pictures and links can be edited, the layout cannot.
+    for block in tree:
+        if block[0] == 'core/group':
+            block[1]['templateLock'] = 'contentOnly'
+    markup, bad = pw_page.evaluate(SERIALIZE, tree)
+    if bad:
+        print('  INVALID', bad[:5])
+    for t in conv.todo:
+        print('  TODO', t[:150])
+    # Render once through WordPress to learn which classes exist, then keep only the CSS that can apply.
+    have, tags = collect(markup)
+    have |= {('.', c) for c in ('hri-v2', 'js', 'in', 'on', 'open', 'active', 'is-open', 'is-on', 'is-layout-flow', 'wp-block-group', 'wp-block-image', 'wp-block-button', 'wp-block-button__link', 'wp-block-buttons', 'wp-block-heading', 'wp-block-list', 'wp-block-details', 'wp-element-button')}
+    have |= {('.', c) for c in getattr(hooks_mod, 'RUNTIME_CLASSES', ())} if hooks_mod else set()
+    tags |= {'html', 'body', 'img', 'a', 'figure', 'svg', 'path', 'summary', 'details', 'iframe', 'form', 'input', 'button', 'select', 'textarea', 'label', 'nav', 'article', 'span', 'time'}
+    kept = C.purge(rules, have, tags)
+    kept = C.rewrap(kept, {'hri-l': conv.link_classes - {'is-linked'}, 'hri-bw': conv.button_classes | {'el-widget-button'}})
+    kept = C.retag(kept, have)
+    icons = '\n'.join(
+        '.hri-v2 .hri-i--%s{--hri-icon:url("data:image/svg+xml,%s");%s}' % (k, v[0].replace('%', '%25').replace('#', '%23').replace('<', '%3C').replace('>', '%3E').replace('"', "'"), v[1])
+        for k, v in sorted(conv.icons.items()))
+    inline = icons + '\n' + '\n'.join(f'.hri-v2 .{c}.{c}{{{s}}}' for c, s in sorted(conv.inline_css.items()) if ('.', c) in have)
+    text = assets(C.dump(kept) + '\n' + inline + '\n', name)
+    os.makedirs(THEME + 'assets/css/pages', exist_ok=True)
+    open(THEME + f'assets/css/pages/{name}.css', 'w').write(text)
+    parts = name.split('__')
+    full = (data.get('title') or '').strip()
+    title = re.sub(r'\s*[|\-–]\s*HRI DeOne.*$', '', full).strip()
+    title = re.sub(r'^HRI DeOne\s*[|\-–]\s*', '', title).strip() or parts[-1]
+    meta = {'title': 'หน้าหลัก' if name == 'home' else title, 'slug': parts[-1]}
+    if name == 'home':
+        meta['front'] = True
+    if full and full != meta['title']:
+        meta['seoTitle'] = full
+    if len(parts) > 1:
+        meta['parent'] = parts[0]
+    if data.get('desc'):
+        meta['excerpt'] = data['desc']
+    if data.get('og'):
+        meta['featured'] = data['og']
+    meta['template'] = 'page-v2'
+    meta['images'] = conv.images
+    if hooks_mod and hasattr(hooks_mod, 'meta'):
+        hooks_mod.meta(name, meta)
+    os.makedirs(REPO + 'content/pages', exist_ok=True)
+    open(REPO + f'content/pages/{name}.html', 'w').write('<!-- hri-page ' + json.dumps(meta, ensure_ascii=False).replace('-->', '--&gt;') + ' -->\n' + markup + '\n')
+    print(f'{name}: {len(markup)} bytes markup, {len(text)} bytes css, {len(conv.images)} images, {len(conv.todo)} todo')
+
+
+def main(render_dir, names):
+    try:
+        hooks_mod = importlib.import_module('hooks')
+    except ModuleNotFoundError:
+        hooks_mod = None
+    with sync_playwright() as pw:
+        b = pw.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
+        pg = b.new_page()
+        pg.on('pageerror', lambda e: print('ERR', str(e)[:300]))
+        pg.goto(LOCAL + 'wp-login.php')
+        pg.fill('#user_login', 'admin')
+        pg.fill('#user_pass', 'admin')
+        pg.click('#wp-submit')
+        pg.wait_for_load_state()
+        pg.goto(LOCAL + 'wp-admin/post-new.php?post_type=page', wait_until='domcontentloaded')
+        pg.wait_for_function("window.wp&&wp.blocks&&wp.blocks.getBlockType('hri/svg')&&wp.blocks.getBlockType('core/group')", timeout=90000)
+        for name in names:
+            build(render_dir, name, hooks_mod, pg)
+        b.close()
+
+
+if __name__ == '__main__':
+    main(sys.argv[1], sys.argv[2:])

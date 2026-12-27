@@ -1,0 +1,42 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "hri/embed",
+	"title": "แผนที่หรือวิดีโอ (ฝังจากลิงก์)",
+	"category": "embed",
+	"icon": "location-alt",
+	"description": "ฝังแผนที่ Google Maps หรือวิดีโอ YouTube / Vimeo จากลิงก์สำหรับฝัง (ลิงก์ในโค้ด iframe ที่ขึ้นต้นด้วย https://www.google.com/maps/embed หรือ https://www.youtube.com/embed)",
+	"keywords": [
+		"map",
+		"แผนที่",
+		"youtube",
+		"video",
+		"iframe"
+	],
+	"textdomain": "hri-core",
+	"attributes": {
+		"src": {
+			"type": "string",
+			"default": "",
+			"label": "ลิงก์สำหรับฝัง (src ของ iframe)",
+			"role": "content"
+		},
+		"title": {
+			"type": "string",
+			"default": "",
+			"label": "คำอธิบายสั้นสำหรับผู้ใช้โปรแกรมอ่านจอ",
+			"role": "content"
+		},
+		"height": {
+			"type": "integer",
+			"default": 450,
+			"label": "ความสูง (px)",
+			"role": "content"
+		}
+	},
+	"supports": {
+		"html": false,
+		"autoRegister": true
+	},
+	"render": "file:./render.php"
+}

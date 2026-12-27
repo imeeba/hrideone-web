@@ -21,7 +21,7 @@
 				{
 					"slug": "base-alt",
 					"name": "พื้นเทาฟ้าอ่อน",
-					"color": "#F4F9FA"
+					"color": "#F2F8F8"
 				},
 				{
 					"slug": "paper",
@@ -31,12 +31,12 @@
 				{
 					"slug": "surface-brand",
 					"name": "พื้นเขียวอ่อน",
-					"color": "#E3F6F8"
+					"color": "#E4F5F6"
 				},
 				{
 					"slug": "ink",
 					"name": "พื้นเข้ม",
-					"color": "#06232A"
+					"color": "#0B2427"
 				},
 				{
 					"slug": "primary-deep",
@@ -46,22 +46,22 @@
 				{
 					"slug": "contrast",
 					"name": "ข้อความ",
-					"color": "#0B2328"
+					"color": "#0B2427"
 				},
 				{
 					"slug": "contrast-muted",
 					"name": "ข้อความรอง",
-					"color": "#4A5A5E"
+					"color": "#5B6F73"
 				},
 				{
 					"slug": "primary",
 					"name": "เขียวแบรนด์",
-					"color": "#00B0BD"
+					"color": "#13B4BC"
 				},
 				{
 					"slug": "primary-strong",
 					"name": "เขียวเข้ม (ลิงก์/ปุ่ม)",
-					"color": "#006A72"
+					"color": "#0B6E73"
 				},
 				{
 					"slug": "accent",
@@ -98,7 +98,7 @@
 				{
 					"slug": "deep",
 					"name": "เขียวเข้ม",
-					"gradient": "linear-gradient(135deg, #0E3A43 0%, #06232A 100%)"
+					"gradient": "linear-gradient(135deg, #0E3A43 0%, #0B2427 100%)"
 				}
 			]
 		},
@@ -212,7 +212,7 @@
 						{
 							"fontFamily": "Fraunces",
 							"fontStyle": "normal",
-							"fontWeight": "400",
+							"fontWeight": "400 600",
 							"fontDisplay": "swap",
 							"src": [
 								"file:./assets/fonts/fraunces/fraunces-latin.woff2"
@@ -380,22 +380,22 @@
 		"custom": {
 			"color": {
 				"teal": {
-					"50": "#E3F6F8",
+					"50": "#E4F5F6",
 					"100": "#C9EFF2",
 					"300": "#3AD2DD",
 					"400": "#13B4BC",
 					"500": "#00B0BD",
-					"700": "#00737B",
-					"800": "#006A72",
+					"700": "#0A5C60",
+					"800": "#0B6E73",
 					"900": "#0E3A43",
 					"950": "#0A2F37"
 				},
 				"ink": {
-					"900": "#06232A",
+					"900": "#0B2427",
 					"950": "#0B1D26"
 				},
 				"paper": {
-					"100": "#F4F9FA",
+					"100": "#F2F8F8",
 					"200": "#F4F1EA"
 				},
 				"coral": {
@@ -410,8 +410,8 @@
 					"0": "#FFFFFF",
 					"300": "#D5DEE0",
 					"500": "#6B7A7E",
-					"600": "#4A5A5E",
-					"900": "#0B2328"
+					"600": "#5B6F73",
+					"900": "#0B2427"
 				},
 				"line": {
 					"500": "#06C755"
@@ -670,6 +670,13 @@
 		{
 			"name": "page-course",
 			"title": "หน้าหลักสูตร (ซ่อนเมนูหลักตอนเลื่อน)",
+			"postTypes": [
+				"page"
+			]
+		},
+		{
+			"name": "page-v2",
+			"title": "หน้าดีไซน์จากเว็บจริง (เต็มความกว้าง)",
 			"postTypes": [
 				"page"
 			]

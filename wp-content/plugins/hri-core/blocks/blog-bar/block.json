@@ -1,0 +1,42 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "hri/blog-bar",
+	"title": "แถบหมวดบทความและค้นหา",
+	"category": "widgets",
+	"icon": "filter",
+	"description": "ปุ่มหมวดบทความ (ทั้งหมด และทุกหมวดที่มีบทความ) กับช่องค้นหาบทความ หมวดใหม่ขึ้นเองเมื่อมีบทความในหมวดนั้น",
+	"keywords": [
+		"blog",
+		"category",
+		"search",
+		"หมวด",
+		"ค้นหา"
+	],
+	"textdomain": "hri-core",
+	"attributes": {
+		"all": {
+			"type": "string",
+			"default": "ทั้งหมด",
+			"label": "ข้อความปุ่มทั้งหมด",
+			"role": "content"
+		},
+		"placeholder": {
+			"type": "string",
+			"default": "ค้นหาบทความ",
+			"label": "ข้อความในช่องค้นหา",
+			"role": "content"
+		},
+		"button": {
+			"type": "string",
+			"default": "ค้นหา",
+			"label": "ข้อความปุ่มค้นหา",
+			"role": "content"
+		}
+	},
+	"supports": {
+		"html": false,
+		"autoRegister": true
+	},
+	"render": "file:./render.php"
+}
