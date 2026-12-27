@@ -254,9 +254,12 @@
 }
 .hri-v2 .hri-th:not(#_a#_b#_c#_d#_e#_f#_g){font-family:'IBM Plex Sans Thai',sans-serif!important;font-style:normal!important;letter-spacing:0!important;font-weight:inherit!important}
 @media (hover:hover){
-.hri-v2 .hri-btn:not(#_a#_b#_c){transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s ease,filter .25s ease,background-color .25s ease,border-color .25s ease,color .25s ease!important}
-.hri-v2 .hri-btn:not(#_a#_b#_c):hover{transform:translateY(-2px)!important;box-shadow:0 12px 26px -10px rgba(19,180,188,.65)!important;filter:brightness(1.07) saturate(1.05)}
-.hri-v2 .hri-btn:not(#_a#_b#_c):active{transform:translateY(0)!important;box-shadow:0 4px 10px -6px rgba(19,180,188,.6)!important}
+.hri-v2 .hri-btn:not(#_a#_b#_c):not(.wp-block-button),
+.hri-v2 .hri-btn:not(#_a#_b#_c) > .wp-block-button__link{transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s ease,filter .25s ease,background-color .25s ease,border-color .25s ease,color .25s ease!important}
+.hri-v2 .hri-btn:not(#_a#_b#_c):not(.wp-block-button):hover,
+.hri-v2 .hri-btn:not(#_a#_b#_c) > .wp-block-button__link:hover{transform:translateY(-2px)!important;box-shadow:0 12px 26px -10px rgba(19,180,188,.65)!important;filter:brightness(1.07) saturate(1.05)}
+.hri-v2 .hri-btn:not(#_a#_b#_c):not(.wp-block-button):active,
+.hri-v2 .hri-btn:not(#_a#_b#_c) > .wp-block-button__link:active{transform:translateY(0)!important;box-shadow:0 4px 10px -6px rgba(19,180,188,.6)!important}
 .hri-v2 .hri-btn-o:not(#_a#_b#_c):hover{background-color:rgba(19,180,188,.12)!important;border-color:#13b4bc!important}
 .hri-v2 .hri-card:not(#_a#_b#_c){transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease,border-color .35s ease!important}
 .hri-v2 .hri-card:not(#_a#_b#_c):hover{transform:translateY(-6px)!important;box-shadow:0 26px 50px -24px rgba(11,29,38,.45)!important;border-color:rgba(19,180,188,.6)!important}
@@ -265,10 +268,12 @@
 .hri-v2 #mk:not(#_a#_b#_c#_d) .sib .c:not(.on):hover:after{opacity:1;transform:none}
 .hri-v2 #mk:not(#_a#_b#_c#_d) .sib .c:not(.on):hover b{color:#00838d}
 }
-.hri-v2 .hri-btn:focus-visible,
+.hri-v2 .hri-btn:not(.wp-block-button):focus-visible,
+.hri-v2 .hri-btn > .wp-block-button__link:focus-visible,
 .hri-v2 .hri-card:focus-visible{outline:2px solid #13b4bc!important;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){
-.hri-v2 .hri-btn:hover,
+.hri-v2 .hri-btn:not(.wp-block-button):hover,
+.hri-v2 .hri-btn > .wp-block-button__link:hover,
 .hri-v2 .hri-card:hover{transform:none!important}
 }
 .hri-v2{--hi-r:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M12 5l7 7-7 7'/%3E%3C/svg%3E");--hi-r2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M12 5l7 7-7 7'/%3E%3C/svg%3E");--hi-c:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")}
@@ -511,6 +516,15 @@ html.js .hri-v2 .ga-root .ga-rv{opacity:1;transform:none}
 .hri-v2 #tsring .ps{flex-wrap:nowrap}
 .hri-v2 #tsring .ps :is(a,:where(.t-a)){padding:7px 12px;font-size:13px;white-space:nowrap}
 }
+.hri-v2 #tsfab{position:fixed;right:28px;bottom:28px;z-index:60;display:flex;align-items:center;gap:10px;padding:12px 24px 12px 12px;border-radius:50px;background:linear-gradient(135deg,#0f8f96,#13B4BC);color:#fff!important;font:600 16px 'IBM Plex Sans Thai';text-decoration:none;box-shadow:0 12px 34px rgba(19,180,188,.45)}
+.hri-v2 #tsfab :is(span,:where(.t-span)){width:34px;height:34px;border-radius:50%;background:#E8C268;color:#0b1a20;display:grid;place-items:center;font:600 15px 'IBM Plex Sans Thai'}
+.hri-v2 #tsbar{display:none}
+@media(max-width:767px){
+.hri-v2 #tsfab{display:none}
+.hri-v2 #tsbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;padding:10px 12px;background:rgba(8,22,28,.96);font-family:'IBM Plex Sans Thai'}
+.hri-v2 #tsbar :is(a,:where(.t-a)){text-align:center;padding:12px 6px;border-radius:30px;color:#fff;text-decoration:none;font-weight:600;font-size:14px;border:1px solid rgba(255,255,255,.2)}
+.hri-v2 #tsbar :is(a,:where(.t-a)):first-child{background:#13B4BC;border:0}
+}
 .hri-v2 .tsx{position:relative;font-family:'IBM Plex Sans Thai',sans-serif;color:#fff;background:#0b1a20;padding:110px 24px;overflow:hidden}
 .hri-v2 .tsx *{box-sizing:border-box}
 .hri-v2 .tsx .w{max-width:1180px;margin:0 auto;position:relative;z-index:2}
@@ -560,6 +574,10 @@ html.js .hri-v2 .ga-root .ga-rv{opacity:1;transform:none}
 .hri-v2 .tsxw-ring{padding:0!important;margin:0!important;width:100%!important;max-width:none!important;min-height:0!important}
 .hri-v2 .tsxw>.el-widget,
 .hri-v2 .tsxw-ring>.el-widget{width:100%!important;margin:0!important}
+.hri-v2 #tsfab,
+.hri-v2 #tsbar{opacity:0;transform:translateY(24px);pointer-events:none;transition:opacity .4s,transform .4s}
+.hri-v2 #tsfab.in,
+.hri-v2 #tsbar.in{opacity:1;transform:none;pointer-events:auto}
 .hri-v2 .ppi{scroll-margin-top:calc(var(--hh,0px) + 90px)}
 @media(max-width:767px){
 :where(.hri-v2){padding-bottom:72px}
@@ -652,9 +670,9 @@ html.js .hri-v2 .ga-root .ga-rv{opacity:1;transform:none}
 .hri-v2 #mk:not(#_a#_b#_c#_d) #cvx .bt :is(a,:where(.t-a)){text-align:center}
 }
 .hri-v2 #mk{overflow:clip!important}
-.hri-v2 .hri-i--892fc5{--hri-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z'/%3E%3C/svg%3E");}
-.hri-v2 .hri-i--ce65ab{--hri-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14'/%3E%3Cpath d='m19 12-7 7-7-7'/%3E%3C/svg%3E");}
-.hri-v2 .hri-i--fd8ede{--hri-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14'/%3E%3Cpath d='m12 5 7 7-7 7'/%3E%3C/svg%3E");}
+.hri-v2 .hri-i--2f1fc0{--hri-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cstyle%3E*{vector-effect:non-scaling-stroke}%3C/style%3E%3Cpath d='M5 12h14'/%3E%3Cpath d='m12 5 7 7-7 7'/%3E%3C/svg%3E");}
+.hri-v2 .hri-i--5fef97{--hri-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cstyle%3E*{vector-effect:non-scaling-stroke}%3C/style%3E%3Cpath d='M12 5v14'/%3E%3Cpath d='m19 12-7 7-7-7'/%3E%3C/svg%3E");}
+.hri-v2 .hri-i--f0292b{--hri-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cstyle%3E*{vector-effect:non-scaling-stroke}%3C/style%3E%3Cpath d='M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z'/%3E%3C/svg%3E");}
 .hri-v2 .s-023bb4.s-023bb4:not(#_#_#_#_#_#_#_#_){color: rgb(233, 138, 160); background: rgb(233, 138, 160); left: 40%}
 .hri-v2 .s-14190c.s-14190c:not(#_#_#_#_#_#_#_#_){background-image:url(../../images/v2/57612a-196.webp)}
 .hri-v2 .s-1c0489.s-1c0489:not(#_#_#_#_#_#_#_#_){color: rgb(19, 180, 188); background: rgb(19, 180, 188); left: 70%}

@@ -533,7 +533,7 @@
 .hri-v2 #mk .grp.tabs .ps .mtile{display:none!important}
 .hri-v2 #mk .grp .pil .pc{padding:28px 28px 30px!important}
 .hri-v2 #mk .hero{overflow:hidden!important;clip-path:inset(0)}
-.hri-v2 .hri-i--ce65ab{--hri-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14'/%3E%3Cpath d='m19 12-7 7-7-7'/%3E%3C/svg%3E");}
+.hri-v2 .hri-i--5fef97{--hri-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cstyle%3E*{vector-effect:non-scaling-stroke}%3C/style%3E%3Cpath d='M12 5v14'/%3E%3Cpath d='m19 12-7 7-7-7'/%3E%3C/svg%3E");}
 .hri-v2 .s-2e2ce7.s-2e2ce7:not(#_#_#_#_#_#_#_#_){display: none !important}
 .hri-v2 .s-570d42.s-570d42:not(#_#_#_#_#_#_#_#_){grid-template-columns: repeat(4, 1fr)}
 .hri-v2 .s-fbf8f4.s-fbf8f4:not(#_#_#_#_#_#_#_#_){background-image:url(../../images/v2/269f85-866A3029.webp)}

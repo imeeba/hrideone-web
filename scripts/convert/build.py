@@ -173,6 +173,8 @@ def page_script(root, name, hooks_mod=None):
         if 'elementor-location-header' in code[:200]:
             continue                     # a script about the site header itself (header.js does that here)
         code = re.sub(r'(?:header)?\.elementor-location-header', 'header.wp-block-template-part', code)
+        # Moving a box to the end of body would take it out of the page area that the page's CSS is written for.
+        code = code.replace('document.body.appendChild(', "(document.querySelector('main.hri-v2')||document.body).appendChild(")
         cut = getattr(hooks_mod, 'JS_CUT', {}).get(name) if hooks_mod else None
         if cut and cut in code:
             code = code[:code.index(cut)] + '\n})();'
@@ -240,6 +242,15 @@ def build(render_dir, name, hooks_mod=None, pw_page=None):
             part = soup.select_one(sel)
             if part:
                 root.append(part.extract())
+    # What a page script moved out to the end of body (a floating button, a bottom bar): it is part of the page.
+    if soup.body is not None and root is not soup.body:
+        for el in list(soup.body.find_all(['a', 'div', 'button', 'nav', 'aside'], recursive=False)):
+            mark = (el.get('id') or '') + ' ' + ' '.join(el.get('class', []))
+            if not el.get('id') or el is root or root in el.descendants or el in root.parents:
+                continue
+            if re.search(r'cookie|wpadminbar|elementor|lightbox|wpml|grecaptcha|crs[xmf]', mark):
+                continue
+            root.append(el.extract())
     if hooks_mod and hasattr(hooks_mod, 'prepare'):
         hooks_mod.prepare(name, soup, root)
     C.HRI_STYLE = bool(soup.select_one('.hri-style'))
@@ -348,6 +359,7 @@ def build(render_dir, name, hooks_mod=None, pw_page=None):
     kept = C.rewrap(kept, {'hri-l': conv.link_classes - {'is-linked'}, 'hri-bw': conv.button_classes | {'el-widget-button'}, 'hri-f': {'img'}, 'hri-w': {'i', 'b', 'small', 'span', 'em', 'strong', 'a', 'u', 'sup', 'sub'}})
     kept = C.retag(kept, have)
     kept = C.figure_classes(kept)
+    kept = C.button_link_classes(kept, conv.button_link_classes)
     icons = '\n'.join(
         '.hri-v2 .hri-i--%s{--hri-icon:url("data:image/svg+xml,%s");%s}' % (k, v[0].replace('%', '%25').replace('#', '%23').replace('<', '%3C').replace('>', '%3E').replace('"', "'"), v[1])
         for k, v in sorted(conv.icons.items()))

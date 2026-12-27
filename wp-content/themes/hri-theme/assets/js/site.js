@@ -244,7 +244,7 @@
 	}
 
 	// Opening slider.
-	const icon = ( d ) => '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>';
+	const icon = ( d ) => '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ( d.charAt( 0 ) === '<' ? d : '<path d="' + d + '"/>' ) + '</svg>';
 	all( '.hri-slider' ).forEach( ( slider ) => {
 		const slides = all( '.swiper-slide', slider );
 		if ( slides.length < 2 ) {
@@ -313,7 +313,7 @@
 			paused = p;
 			pause.setAttribute( 'aria-label', p ? 'เล่นสไลด์ต่อ' : 'หยุดเลื่อนสไลด์' );
 			pause.setAttribute( 'aria-pressed', p ? 'true' : 'false' );
-			pause.innerHTML = p ? icon( 'M6 4v16l13-8z' ) : icon( 'M8 5v14M16 5v14' );
+			pause.innerHTML = p ? icon( '<path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/>' ) : icon( '<rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/>' );
 			clearTimeout( timer );
 			if ( ! p ) {
 				timer = setTimeout( tick, speed );

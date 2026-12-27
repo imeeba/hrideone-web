@@ -290,6 +290,7 @@
 .hri-v2 #pvx:not(#_a) .sec.last .tx{background:#0B1620;color:rgba(255,255,255,.85);border-radius:20px;padding:28px 30px!important}
 .hri-v2 #pvx .sec.last .tx a{color:#8fe3e6}
 .hri-v2 #pvx .sec.last .tx *{color:inherit}
+.hri-v2 #pvbar{position:fixed;left:0;top:0;height:3px;background:linear-gradient(90deg,#13B4BC,#E8C268);z-index:99999;width:0}
 @media(max-width:900px){
 .hri-v2 #pvx:not(#_a) .bd{grid-template-columns:minmax(0,1fr);gap:0!important;padding:0 18px 80px!important}
 .hri-v2 #pvx:not(#_a) .tocw{position:sticky;margin:0 -18px!important;background:#F6F4EF}
@@ -309,6 +310,7 @@
 .hri-v2 #pvx:not(#_a) .st.el-heading-title{font-size:21px}
 }
 
+.hri-v2 .s-759002.s-759002:not(#_#_#_#_#_#_#_#_){width: 0%}
 .hri-v2 .s-ef9be2.s-ef9be2:not(#_#_#_#_#_#_#_#_){--pvh: 91.734375px}
 .hri-v2 .s-f596f8.s-f596f8:not(#_#_#_#_#_#_#_#_), .hri-v2 .s-f596f8.s-f596f8:not(#_#_#_#_#_#_#_#_) > img{min-height: 917px}
 
