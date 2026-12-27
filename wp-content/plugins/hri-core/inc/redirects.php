@@ -84,7 +84,8 @@ add_action(
 	'template_redirect',
 	static function () {
 		global $wp;
-		if ( ! is_404() || is_admin() || empty( $wp->request ) ) {
+		// A media file whose name equals the last part of an old URL would answer instead of the 404 (attachment page).
+		if ( ( ! is_404() && ! is_attachment() ) || is_admin() || empty( $wp->request ) ) {
 			return;
 		}
 
