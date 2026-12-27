@@ -30,13 +30,35 @@
 - รอบที่วันเรียนสุดท้ายผ่านไปแล้วหายจากหน้าเอง ราคาเปลี่ยนเป็นราคาปกติเองเมื่อถึงวันที่กำหนด
 - ส่วนแก้ไขของบล็อก: `assets/js/editor.js` (JavaScript ธรรมดา ไม่มี build) หน้าเว็บ render ด้วย PHP ใน `blocks/<ชื่อ>/render.php`
 
+## หน้าที่แปลงจากเว็บจริง (27 ธ.ค. 2569)
+
+ทุกหน้าภาษาไทยของเว็บจริง (ดีไซน์ ณ วันที่ 27 ธ.ค. 2569) ถูกแปลงเป็น block ด้วยชุดสคริปต์ใน `scripts/convert/`
+
+| ขั้น | ไฟล์ | ทำอะไร |
+| --- | --- | --- |
+| 1 | `render.py` | เปิดหน้าเว็บจริงใน Chromium แล้วเก็บ HTML, CSS และขนาดของแต่ละส่วน |
+| 2 | `build.py <โฟลเดอร์> <ชื่อหน้า>` | แปลงเป็น block จริงด้วยตัว serialize ของ WordPress (ต้องมีเว็บในเครื่องจาก `scripts/local-setup.sh`) ได้ `content/pages/<ชื่อ>.html`, `assets/css/pages/<ชื่อ>.css` และ `assets/js/pages/<ชื่อ>.js` |
+| 3 | `posts.py fetch|build` | บทความ 115 เรื่อง → `content/posts/<slug>.html` (block พื้นฐานล้วน) |
+
+- ชื่อหน้าใช้ `__` แทน `/` เช่น `public-training__ahead` = `/public-training/ahead/` ใช้ template `page-v2`
+- `hooks.py`: กติกาเฉพาะหน้า (`PAGE_HOOKS`, `prepare`, `finish`) `js/<ชื่อ>.js` และ `css/<ชื่อ>.css` คือสคริปต์และสไตล์ที่เขียนมือสำหรับหน้าที่เว็บจริงวาดด้วยสคริปต์ (Lean, The Round Table, Public Training)
+- ทุก section ล็อกแบบ contentOnly: แก้ข้อความ รูป ลิงก์ได้ แต่ขยับ layout ไม่ได้ ภาพ infographic เป็นบล็อก `hri/svg` (วางโค้ด SVG ทั้งก้อนแทนของเดิม)
+- รอบเรียน Public: แก้ในบล็อก "รอบเรียนและราคา" ท้ายหน้าหลักสูตร (แบบเก็บวันที่อย่างเดียว) หน้า Public Training อ่านจากทุกหน้าเองด้วยบล็อก `hri/public-schedule` หลักสูตรที่ไม่มีหน้าในเว็บนี้ (KEI Japan, Driving Growth, Winning Negotiation, TEN X) ใส่วันที่ในบล็อกตารางของหน้า Public Training
+- วันที่ที่เขียนเป็นข้อความในหน้าหลักสูตร (ภาพเปิด กล่องราคา) เป็นข้อความธรรมดา ต้องแก้ตรงนั้นด้วยเมื่อเปลี่ยนรอบ
+- ฟอร์มของทุกหน้าคือ `hri/lead-form` ปุ่มที่มี class `hri-ask` เปิดกล่องฟอร์ม (`hri-dlg`)
+- ลิงก์เก่าในบทความ (`/consulting/`, `/coaching/…`, `/special-project/…`, `/topic_…`) ถูกส่งต่อด้วย `hri-core/data/redirects.json`
+
 ## เพิ่มหน้า
 
 1. วางไฟล์ `content/pages/<slug>.html` (บรรทัดแรกเป็น JSON ใน `<!-- hri-page … -->` ตามด้วย block markup)
 2. Merge แล้วรอ deploy
-3. ผู้ดูแลที่ล็อกอินอยู่เรียก `POST /wp-json/hri/v1/import {"slug":"<slug>"}` ตัวนำเข้าดึงรูปเข้าคลังสื่อให้ ไม่ทับหน้าที่มีอยู่แล้ว
+3. ผู้ดูแลที่ล็อกอินอยู่เรียก `POST /wp-json/hri/v1/import {"slug":"<slug>"}` ตัวนำเข้าดึงรูปเข้าคลังสื่อให้ ไม่ทับหน้าที่มีอยู่แล้ว (ใส่ `"force":true` เพื่อทับ, `"type":"post"` สำหรับบทความใน `content/posts/`)
 
 ## ค้างไว้
 
-- โค้ดหลักสูตรแบบเก่า (`content-model`, `trainers`, `course-card`, `course-filter`, `languages`, `polylang`) ยังโหลดอยู่เพราะค้นหา/schema/เมนูอ้างถึง ซ่อนเมนูหลังบ้านไว้แล้ว ลบตอนทำหน้า In-House
-- ย้าย redirect 43 รายการจากเว็บจริงมาใส่ `hri-core/data/redirects.json`
+- ภาษาอังกฤษและญี่ปุ่นยังไม่ทำ (รอคำสั่ง) ยังไม่มีปลั๊กอินหลายภาษา
+- โค้ดหลักสูตรแบบเก่า (`content-model`, `trainers`, `course-card`, `course-filter`, `languages`, `polylang`) ยังโหลดอยู่เพราะค้นหา/schema อ้างถึง ซ่อนเมนูหลังบ้านไว้แล้ว
+- ภาพเคลื่อนไหว "ตัดขั้นตอน" ของหน้า Lean ไม่ได้ย้ายมา (แสดงผลลัพธ์สุดท้าย กดแท็บเปลี่ยนธุรกิจได้)
+- `/the-round-table/` เป็นหน้าปุ่มลิงก์ไปแพลตฟอร์ม ไม่ฝังหน้า login
+- รูปในบทความ 9 รูปหายจากเว็บจริงอยู่ก่อนแล้ว (ปี 2564–2567) และวิดีโอ 1 คลิปในบทความเปิดตัวไม่ได้ย้าย
+- ก่อนขึ้นจริง: เปิด search engine, ตั้งอีเมลรับ lead, ตรวจ redirect จากเว็บจริงให้ครบ
