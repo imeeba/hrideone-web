@@ -10,6 +10,11 @@ el-accordion-title el-tab-content hri-w hri-bx t-button t-label hri-e hri-i hri-
 el-post__meta-data bq-date el-post-date bq-bar bq-ch bq-f hri-btn on'''.split()
 
 
+# Page scripts that end with the live page's own form box (ours is the dialog with hri/lead-form): the script is
+# kept up to this marker, so the rest of the page behaves as on the live site.
+JS_CUT = {'public-training__negotiation-mastery': "var fab=$('#nmFab')"}
+
+
 def slides(conv, el):
     """The opening slider: each slide is a group with its picture, title, text and button label."""
     body = conv.body(el)

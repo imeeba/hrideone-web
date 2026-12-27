@@ -126,6 +126,10 @@ OWN_AFTER = False
 def selector(sel, page_id=''):
     """One selector rewritten for block markup: a list of selectors (possibly empty)."""
     sel = re.sub(r':not\(\.elementor-editor-(?:active|preview)\)', '', sel)
+    if re.fullmatch(r'\s*(?:html|body|html\s+body)\s*', sel):
+        # The element rule loses to any class rule on the live site (the kit's body class sets size and weight):
+        # keep it weaker than every class here too.
+        return [':where(.hri-v2)']
     if DROP.search(sel) or (not HRI_STYLE and 'body:has(.hri-style)' in sel):
         return []
     if WRAPPER.search(sel) and '\0' not in sel:

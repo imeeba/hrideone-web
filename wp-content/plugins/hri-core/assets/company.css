@@ -111,6 +111,10 @@
 	width: 20px;
 }
 
+.hri-social svg[fill="none"] {
+	fill: none;
+}
+
 /* ---------- CTA band ---------- */
 .hri-cta {
 	background: var(--wp--preset--color--surface-brand);

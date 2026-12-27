@@ -15,7 +15,7 @@
 	// (d-name, d-name--value, hri-b). Put them back before anything else looks for them.
 	all( '[class*="d-"]' ).forEach( ( el ) => {
 		el.classList.forEach( ( name ) => {
-			const m = /^d-([a-z0-9]+(?:-[a-z0-9]+)*?)(?:--([\w-]+))?$/.exec( name );
+			const m = /^d-([a-z0-9]+(?:-[a-z0-9]+)*?)(?:--([\w.:-]+))?$/.exec( name );
 			if ( m && ( m[ 2 ] !== undefined || ! el.hasAttribute( 'data-' + m[ 1 ] ) ) ) {
 				el.setAttribute( 'data-' + m[ 1 ], m[ 2 ] || '' );
 			}

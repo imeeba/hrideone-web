@@ -153,15 +153,23 @@ def assets(text, name):
 PORTED_JS = ('fx-list', 'crsx')
 
 
-def page_script(root, name):
+def page_script(root, name, hooks_mod=None):
     """The page's own inline scripts → assets/js/pages/<name>.js, with class names changed the way the markup's are."""
     parts = []
     for sc in root.find_all('script'):
         code = sc.string or ''
         if sc.get('src') or (sc.get('type') or 'text/javascript') not in ('text/javascript', 'module') or len(code.strip()) < 40:
             continue
-        if any(word in code for word in PORTED_JS) or re.search(r'gtag\(|dataLayer|fbq\(|grecaptcha|elementor-location-header|data-elementor-type=|swiper-pagination', code):
+        # Left out: what site.js already does, tag loaders, the live forms' own senders (the page has our form),
+        # and anything that needs jQuery. A page script that only reports an event to the tag manager stays.
+        if any(word in code for word in PORTED_JS) or re.search(r'gtag\(|googletagmanager|fbq\(|grecaptcha|jQuery|data-elementor-type=|swiper-pagination', code):
             continue
+        if 'elementor-location-header' in code[:200]:
+            continue                     # a script about the site header itself (header.js does that here)
+        code = re.sub(r'(?:header)?\.elementor-location-header', 'header.wp-block-template-part', code)
+        cut = getattr(hooks_mod, 'JS_CUT', {}).get(name) if hooks_mod else None
+        if cut and cut in code:
+            code = code[:code.index(cut)] + '\n})();'
         code = re.sub(r'elementor-element-(\w+)', r'e-\1', code)
         code = re.sub(r'elementor-repeater-item-(\w+)', r'ri-\1', code)
         code = re.sub(r'\.elementor-widget-container\s*>?\s*', '', code)
@@ -220,7 +228,17 @@ def build(render_dir, name, hooks_mod=None, pw_page=None):
         hooks_mod.prepare(name, soup, root)
     C.HRI_STYLE = bool(soup.select_one('.hri-style'))
     C.OWN_AFTER = any(re.search(r'\.elementor-tab-title\s*::?after', st['css']) for st in data['styles'])
-    scripted = page_script(root, name)
+    scripted = page_script(root, name, hooks_mod)
+    # States the page's own scripts set (revealed, active…): a class they add that the server's HTML never has
+    # is taken out of the markup, so the script starts from the same page it starts from on the live site.
+    raw_path = f'{render_dir}/{name}.raw.html'
+    states = set()
+    js_path = f'{THEME}/assets/js/pages/{name}.js'
+    if scripted and os.path.exists(raw_path) and os.path.exists(js_path):
+        added = set(re.findall(r"classList\.add\(\s*['\"]([\w-]+)['\"]", open(js_path).read()))
+        served = set(' '.join(re.findall(r'class="([^"]*)"', open(raw_path).read())).split())
+        # Only what reveals on scroll ("in", "nm-in", "anim"): other classes a script adds can be part of the layout.
+        states = {c for c in added - served if re.search(r'(?:^|-)(?:in|anim)$', c)}
     rules = page_css(data)
     refs = class_refs(rules)
     hooks = {}
@@ -234,6 +252,7 @@ def build(render_dir, name, hooks_mod=None, pw_page=None):
     conv.wrap_ids = wrapped_widgets(soup, '\n'.join(st['css'] for st in data['styles'] if not SKIP_STYLE.match(st.get('id') or '')))
     conv.page_name = name
     conv.scripted = scripted
+    conv.states = states
     conv.raw_css = '\n'.join(st['css'] for st in data['styles'])
     tree = conv.page(root)
     if hooks_mod and hasattr(hooks_mod, 'finish'):

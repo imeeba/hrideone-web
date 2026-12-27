@@ -18,7 +18,9 @@ GROUP_TAGS = {'div', 'section', 'article', 'header', 'footer', 'aside', 'main', 
 JS_CLASSES = {'crs-o', 'rn', 'sg', 'dr', 'fx-list', 'fx-n', 'fx-empty', 'fx-clr', 'fx-d', 'cgridw', 'lean-pn', 'lean-seats', 'lean-total', 'lean-avg', 'lean-cname', 'hri-ask', 'hri-off'}
 SKIP_DATA = {'data-done', 'data-hlg', 'data-custom-edit-handle', 'data-dc-click', 'data-id', 'data-element_type', 'data-e-type', 'data-widget_type', 'data-settings', 'data-hf', 'data-elementor-type',
              'data-elementor-id', 'data-elementor-post-type', 'data-elementor-lightbox', 'data-e-action-hash'}
-STATE = {'in', 'e-lazyloaded', 'elementor-invisible', 'animated'}
+STATE = {'in', 'bm-on', 'e-lazyloaded', 'elementor-invisible', 'animated'}
+# What the site script reveals on scroll by adding "in" (site.js): the class is a state there, never a name.
+REVEALED = ({'data-r', 'data-clip', 'data-line'}, {'tagband', 'wave', 'phase', 'bulbmap'})
 THAI = re.compile(r'[\u0E00-\u0E7F]')
 # Line icons that the live scripts draw in place of typed glyphs: first path → the glyph to keep as text.
 ICONS = {'M5 12h14': '→', 'M19 12H5': '←', 'M12 5v14': '↓', 'M20 6 9 17l-5-5': '✓', 'm9 18 6-6-6-6': '›', 'M7 7h10v10': '↗', 'M12 19V5': '↑'}
@@ -68,6 +70,8 @@ class Converter:
 
     def state_in(self, el):
         """Is the class "in" on this element a reveal state (some rule reads ".other.in"), not a name?"""
+        if REVEALED[0] & set(el.attrs) or REVEALED[1] & set(el.get('class', [])):
+            return True
         others = [c for c in el.get('class', []) if c != 'in' and not re.match(r'(elementor-|e-con|e-flex|e-grid|e-child|e-parent)', c)]
         if not others:
             return False
@@ -81,7 +85,7 @@ class Converter:
                 continue
             for c in el.get('class', []):
                 c = self.cname(c)
-                if c in STATE and not (c == 'in' and not self.state_in(el)):
+                if c in getattr(self, 'states', ()) or (c in STATE and not (c == 'in' and not self.state_in(el))):
                     continue                      # a state the script sets; "in" can also be a name (inner wrapper)
                 if (c in self.refs or c in JS_CLASSES or c.startswith('is-') or (KEEP_IDS and re.match(r'e-[0-9a-f]{6,8}$', c))) and c not in out:
                     out.append(c)
@@ -96,7 +100,7 @@ class Converter:
                 if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', name):
                     continue
                 cands = ['d-' + name]
-                if isinstance(v, str) and re.fullmatch(r'[\w-]{1,40}', v):
+                if isinstance(v, str) and re.fullmatch(r'[\w.:-]{1,40}', v):   # "lead:1", "cd.d": state names of page scripts
                     cands.append('d-' + name + '--' + v)
                 for c in cands:
                     if c not in out:
