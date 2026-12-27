@@ -1,8 +1,8 @@
-.hri-v2{line-height:1.15;-webkit-text-size-adjust:100%}
+:where(.hri-v2){line-height:1.15;-webkit-text-size-adjust:100%}
 .hri-v2 *,
 .hri-v2 :after,
 .hri-v2 :before{box-sizing:border-box}
-.hri-v2{background-color:#fff;color:#333;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,Noto Sans,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-size:1rem;font-weight:400;line-height:1.5;margin:0;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip}
+:where(.hri-v2){background-color:#fff;color:#333;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,Noto Sans,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-size:1rem;font-weight:400;line-height:1.5;margin:0;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip}
 .hri-v2 h1,
 .hri-v2 h2,
 .hri-v2 h3{color:inherit;font-family:inherit;font-weight:500;line-height:1.2;margin-block-end:1rem;margin-block-start:.5rem}
@@ -121,7 +121,7 @@
 .hri-v2 .el-grid{display:grid;grid-column-gap:var(--grid-column-gap);grid-row-gap:var(--grid-row-gap)}
 .hri-v2 .el-grid .el-grid-item{min-width:0}
 @media (prefers-reduced-motion:no-preference){
-.hri-v2{scroll-behavior:smooth}
+:where(.hri-v2){scroll-behavior:smooth}
 }
 .hri-v2 .wp-block-button__link{background-color:#69727d;border-radius:3px;color:#fff;display:inline-block;fill:#fff;font-size:15px;line-height:1;padding:12px 24px;text-align:center;transition:all .3s}
 .hri-v2 .wp-block-button__link:focus,
@@ -463,6 +463,7 @@
 .hri-v2 .s-b2a822.s-b2a822:not(#_#_){background: #D7142B; color: #FFFFFF; border-radius: 0 0 12px 12px; padding: 11px 8px; text-align: center; font-weight: 700; font-size: 16px; line-height: 1.4}
 .hri-v2 .s-b43a9e.s-b43a9e:not(#_#_){background: #FFFFFF; color: #A50D20; text-decoration: none; border-radius: 999px; font-weight: 700; border: 1.5px solid #D7142B; font-family: inherit; cursor: pointer; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 46px; height: 46px; font-size: 24px}
 .hri-v2 .s-b4d48a.s-b4d48a:not(#_#_){font-size: 16px; font-weight: 700; color: #1B0D0F}
+.hri-v2 .s-b584fd.s-b584fd:not(#_#_){position: absolute; left: 50%; bottom: 24px; width: 64px; height: 64px; margin-left: -32px; border-radius: 50%; background: #D7142B; display: flex; align-items: center; justify-content: center}
 .hri-v2 .s-b6ede0.s-b6ede0:not(#_#_){font-size: 17px; line-height: 1.5}
 .hri-v2 .s-b80043.s-b80043:not(#_#_){background: rgb(255, 255, 255); border: 1px solid rgba(90, 20, 28, 0.16); border-radius: 16px}
 .hri-v2 .s-b93206.s-b93206:not(#_#_){margin: 14px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px}

@@ -1,8 +1,8 @@
-.hri-v2{line-height:1.15;-webkit-text-size-adjust:100%}
+:where(.hri-v2){line-height:1.15;-webkit-text-size-adjust:100%}
 .hri-v2 *,
 .hri-v2 :after,
 .hri-v2 :before{box-sizing:border-box}
-.hri-v2{background-color:#fff;color:#333;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,Noto Sans,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-size:1rem;font-weight:400;line-height:1.5;margin:0;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip}
+:where(.hri-v2){background-color:#fff;color:#333;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,Noto Sans,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-size:1rem;font-weight:400;line-height:1.5;margin:0;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip}
 .hri-v2 h1,
 .hri-v2 h2,
 .hri-v2 h3{color:inherit;font-family:inherit;font-weight:500;line-height:1.2;margin-block-end:1rem;margin-block-start:.5rem}
@@ -119,7 +119,7 @@
 .hri-v2 .el-grid{display:grid;grid-column-gap:var(--grid-column-gap);grid-row-gap:var(--grid-row-gap)}
 .hri-v2 .el-grid .el-grid-item{min-width:0}
 @media (prefers-reduced-motion:no-preference){
-.hri-v2{scroll-behavior:smooth}
+:where(.hri-v2){scroll-behavior:smooth}
 }
 .hri-v2 .wp-block-button__link{background-color:#69727d;border-radius:3px;color:#fff;display:inline-block;fill:#fff;font-size:15px;line-height:1;padding:12px 24px;text-align:center;transition:all .3s}
 .hri-v2 .wp-block-button__link:focus,
@@ -290,12 +290,14 @@
 .hri-v2 #rt .jn{grid-template-columns:1fr}
 .hri-v2 #rt .jl{left:35px;right:auto;top:10px;bottom:60px;width:3px;height:auto}
 .hri-v2 #rt .js{display:grid !important;grid-template-columns:72px minmax(0,1fr);text-align:left !important;gap:16px}
+.hri-v2 #rt .js .nd{margin:0 !important}
 .hri-v2 #rt .eqr{flex-direction:column;align-items:center;gap:6px !important}
 .hri-v2 #rt .eqr>:is(div:where(:not(.hri-x)),:where(.t-div)){flex:none !important;width:100%;box-sizing:border-box}
 .hri-v2 #rt .pcd{display:grid;grid-template-columns:104px minmax(0,1fr);column-gap:18px}
 .hri-v2 #rt .pcd>:is(span,:where(.t-span)),
 .hri-v2 #rt .pcd > .hri-w > :is(span,:where(.t-span)){grid-column:1/-1;justify-self:start}
 .hri-v2 #rt .pcd>.ptx{margin-top:16px}
+.hri-v2 #rt .jar{display:none !important}
 }
 @media (prefers-reduced-motion:reduce){
 .hri-v2 #rt *,
@@ -372,6 +374,7 @@
 .hri-v2 .s-0a1b6c.s-0a1b6c:not(#_#_){font-size: 19px; line-height: 1.3; font-weight: 700}
 .hri-v2 .s-0aaedb.s-0aaedb:not(#_#_){font-size: 15px; color: #4A5D6B; margin-top: 2px}
 .hri-v2 .s-0bc915.s-0bc915:not(#_#_){font-size: 15px; line-height: 1.6; color: #4A5D6B; margin: 8px 0 0}
+.hri-v2 .s-0dcb1d.s-0dcb1d:not(#_#_){position: relative; display: flex; width: 72px; height: 72px; margin: 0 auto; border-radius: 50%; background: #FFFFFF; border: 3px solid #3F57A8; box-sizing: border-box; align-items: center; justify-content: center; box-shadow: 0 0 0 8px #FFFFFF}
 .hri-v2 .s-0de1f9.s-0de1f9:not(#_#_){margin-top: 20px}
 .hri-v2 .s-0efdea.s-0efdea:not(#_#_){width: 35%; background: #4B78B0; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-family: Outfit,'IBM Plex Sans Thai', sans-serif; font-weight: 600; font-size: 15px}
 .hri-v2 .s-102682.s-102682:not(#_#_){font-family: Outfit,'IBM Plex Sans Thai', sans-serif; font-size: clamp(46px, 5vw, 68px); line-height: 1; font-weight: 700; color: #66D3F0}
@@ -398,17 +401,20 @@
 .hri-v2 .s-1e4b30.s-1e4b30:not(#_#_){flex: 1 1 210px; max-width: 280px; border-radius: 16px; background: linear-gradient(130deg, rgb(0, 110, 144), rgb(90, 63, 214)); color: rgb(255, 255, 255); padding: 22px}
 .hri-v2 .s-1eb76d.s-1eb76d:not(#_#_){display: flex; justify-content: space-between; font-size: 15px}
 .hri-v2 .s-20487c.s-20487c:not(#_#_){display: flex; flex-direction: column; gap: 10px}
+.hri-v2 .s-21b08a.s-21b08a:not(#_#_){width: 52px; height: 52px; border-radius: 14px; background: linear-gradient(140deg,#00AECB,#006E90); display: flex; align-items: center; justify-content: center}
 .hri-v2 .s-23f571.s-23f571:not(#_#_){display: flex; flex-direction: column; gap: 11px; margin-top: 14px}
 .hri-v2 .s-23f6b7.s-23f6b7:not(#_#_){width: 50%; background: #4B78B0; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-family: Outfit,'IBM Plex Sans Thai', sans-serif; font-weight: 600; font-size: 15px}
 .hri-v2 .s-246c26.s-246c26:not(#_#_){background: rgb(255, 255, 255); border: 1px solid rgba(0, 110, 144, 0.14); border-radius: 16px; padding: 20px 22px; display: flex; gap: 16px}
 .hri-v2 .s-2600b3.s-2600b3:not(#_#_){width: 10%; background: #10A37A; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-family: Outfit,'IBM Plex Sans Thai', sans-serif; font-weight: 600; font-size: 15px}
 .hri-v2 .s-270f7d.s-270f7d:not(#_#_){display: inline-block; background: #DDF0F8; color: #006E90; border-radius: 999px; padding: 4px 12px; font-size: 12px; letter-spacing: 1px; font-weight: 700}
 .hri-v2 .s-2712b9.s-2712b9:not(#_#_){width: 20%; background: #12B5C1; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-family: Outfit,'IBM Plex Sans Thai', sans-serif; font-weight: 600; font-size: 15px}
+.hri-v2 .s-29bb34.s-29bb34:not(#_#_){position: relative; display: flex; width: 72px; height: 72px; margin: 0 auto; border-radius: 50%; background: #FFFFFF; border: 3px solid #006E90; box-sizing: border-box; align-items: center; justify-content: center; box-shadow: 0 0 0 8px #FFFFFF}
 .hri-v2 .s-2ab877.s-2ab877:not(#_#_){font-size: 17px; color: #4A5D6B; margin-top: 4px}
 .hri-v2 .s-2afe9f.s-2afe9f:not(#_#_){margin: 0px; font-family: Outfit, "IBM Plex Sans Thai", sans-serif; font-weight: 500; letter-spacing: -0.015em; line-height: 1.12}
 .hri-v2 .s-2de763.s-2de763:not(#_#_), .hri-v2 .s-2de763.s-2de763:not(#_#_) > img{position: absolute; left: 0; top: 30px; width: 100%; height: calc(100% - 30px); object-fit: cover; object-position: top}
 .hri-v2 .s-2f06b7.s-2f06b7:not(#_#_){font-family: Outfit, 'IBM Plex Sans Thai', sans-serif; font-weight: 500; font-size: clamp(23px, 2.4vw, 32px); line-height: 1.15; margin: 6px 0 0; color: #006E90; white-space: nowrap}
 .hri-v2 .s-2fa4e6.s-2fa4e6:not(#_#_){color: #0F2236}
+.hri-v2 .s-2ff8fe.s-2ff8fe:not(#_#_){position: relative; display: flex; width: 72px; height: 72px; margin: 0 auto; border-radius: 50%; background: #FFFFFF; border: 3px solid #5A3FD6; box-sizing: border-box; align-items: center; justify-content: center; box-shadow: 0 0 0 8px #FFFFFF}
 .hri-v2 .s-3181cf.s-3181cf:not(#_#_){width: 40%; background: #4B78B0; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-family: Outfit,'IBM Plex Sans Thai', sans-serif; font-weight: 600; font-size: 15px}
 .hri-v2 .s-3352d2.s-3352d2:not(#_#_){font-family: Outfit,'IBM Plex Sans Thai', sans-serif; font-size: 21px; font-weight: 600; color: #5A3FD6; padding-bottom: 10px; border-bottom: 2px solid #5A3FD6}
 .hri-v2 .s-335c7a.s-335c7a:not(#_#_){background: #FFFFFF; padding: var(--sp) 24px; margin-bottom: var(--sp)}
@@ -423,6 +429,7 @@
 .hri-v2 .s-3ce66c.s-3ce66c:not(#_#_){display: flex; gap: 3px; height: 17px; border-radius: 5px; overflow: hidden}
 .hri-v2 .s-3eded5.s-3eded5:not(#_#_){width: 6px; height: 6px; border-radius: 6px; background: rgb(201, 217, 218)}
 .hri-v2 .s-40e7a9.s-40e7a9:not(#_#_){flex: 1 1 400px; max-width: 560px}
+.hri-v2 .s-411008.s-411008:not(#_#_){position: absolute; left: 25%; top: 20px; width: 33px; height: 33px; margin-left: -16px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; z-index: 1}
 .hri-v2 .s-419436.s-419436:not(#_#_){width: 92%; height: 100%; border-radius: 5px; background: #9DB6C1}
 .hri-v2 .s-427b6a.s-427b6a:not(#_#_){margin: 34px 0 0; padding-top: 28px; border-top: 1px solid rgba(255,255,255,.18); text-align: center; font-size: clamp(21px, 2.3vw, 31px); line-height: 1.45; font-weight: 700}
 .hri-v2 .s-431d48.s-431d48:not(#_#_){padding: 14px 0; border-bottom: 1px solid rgba(0,110,144,.14)}
@@ -480,6 +487,7 @@
 .hri-v2 .s-7bb4dc.s-7bb4dc:not(#_#_){position: relative; overflow: hidden; margin-top: var(--hg); border-radius: 16px; background: linear-gradient(120deg, rgb(15, 34, 54), rgb(11, 63, 92) 60%, rgb(46, 42, 122)); color: rgb(255, 255, 255); padding: clamp(26px, 4vw, 52px)}
 .hri-v2 .s-7bc521.s-7bc521:not(#_#_){margin-top: 10px; height: 52px; border-radius: 999px; border: 1.5px solid #00B0D0; background: #E4F3FA; color: #006E90; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer}
 .hri-v2 .s-7c0641.s-7c0641:not(#_#_){padding: 0 24px var(--sj)}
+.hri-v2 .s-7e5de2.s-7e5de2:not(#_#_){width: 52px; height: 52px; border-radius: 14px; background: linear-gradient(140deg,#8D78F2,#5A3FD6); display: flex; align-items: center; justify-content: center}
 .hri-v2 .s-8134bf.s-8134bf:not(#_#_){font-size: 13px; line-height: 1.35; font-weight: 500}
 .hri-v2 .s-824895.s-824895:not(#_#_){border-radius: 16px; padding: 32px; background: rgb(255, 255, 255); color: rgb(15, 34, 54); box-shadow: rgba(0, 0, 0, 0.55) 0px 40px 80px -30px; display: flex; flex-direction: column}
 .hri-v2 .s-826368.s-826368:not(#_#_){display: block; font-size: clamp(25px, 4vw, 54px); margin-top: 8px}
@@ -490,6 +498,7 @@
 .hri-v2 .s-84f2db.s-84f2db:not(#_#_){font-size: 38px; line-height: 1.2}
 .hri-v2 .s-86284f.s-86284f:not(#_#_){position: relative; overflow: hidden; height: 360px; border-radius: 16px}
 .hri-v2 .s-8655aa.s-8655aa:not(#_#_){width: 8px; height: 8px; border-radius: 50%; background: #00A67F}
+.hri-v2 .s-8775fe.s-8775fe:not(#_#_){position: relative; display: flex; width: 72px; height: 72px; margin: 0 auto; border-radius: 50%; background: #FFFFFF; border: 3px solid #00AECB; box-sizing: border-box; align-items: center; justify-content: center; box-shadow: 0 0 0 8px #FFFFFF}
 .hri-v2 .s-8b8232.s-8b8232:not(#_#_){position: relative; overflow: hidden; padding: var(--sp) 24px; margin-bottom: var(--sp); color: #FFFFFF; background: linear-gradient(115deg,#004F70,#0F2236 42%,#4A34C6)}
 .hri-v2 .s-8cfc79.s-8cfc79:not(#_#_){position: relative; max-width: 1180px; margin: var(--hg) auto 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 24px; align-items: stretch}
 .hri-v2 .s-8d8333.s-8d8333:not(#_#_){width: 15%; background: #F2C230; color: #0F2236; display: flex; align-items: center; justify-content: center; font-family: Outfit,'IBM Plex Sans Thai', sans-serif; font-weight: 600; font-size: 15px}
@@ -514,6 +523,7 @@
 .hri-v2 .s-9eda62.s-9eda62:not(#_#_){padding: 0 24px var(--sp)}
 .hri-v2 .s-9f4288.s-9f4288:not(#_#_){width: 32px; height: 32px; border-radius: 50%; background: #FFFFFF; color: #006E90; display: flex; align-items: center; justify-content: center}
 .hri-v2 .s-9fdd15.s-9fdd15:not(#_#_){flex: 1 1 280px; display: flex; flex-direction: column; gap: 14px}
+.hri-v2 .s-a0158c.s-a0158c:not(#_#_){display: inline-flex; width: 40px; height: 40px; border-radius: 50%; background: #5A3FD6; align-items: center; justify-content: center}
 .hri-v2 .s-a778ba.s-a778ba:not(#_#_){background: #FFFFFF; padding: var(--sp) 0; overflow: hidden}
 .hri-v2 .s-a783cd.s-a783cd:not(#_#_){margin-top: var(--hg); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr)); gap: 8px 14px; align-items: start}
 .hri-v2 .s-a85192.s-a85192:not(#_#_){margin-top: 40px; padding-top: 26px; border-top: 1px solid rgba(255,255,255,.18)}
@@ -544,6 +554,7 @@
 .hri-v2 .s-bf3bc1.s-bf3bc1:not(#_#_){background: rgba(255,255,255,.8); border: 1.5px solid #B9ABFF; color: #0F2236; text-decoration: none; padding: 16px 26px; border-radius: 999px; font-weight: 500; font-size: 17px}
 .hri-v2 .s-bf88bd.s-bf88bd:not(#_#_){font-size: 14px; font-weight: 600; margin-bottom: 5px; color: #33475A}
 .hri-v2 .s-bfd79d.s-bfd79d:not(#_#_){display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 28px 24px; margin-top: 28px}
+.hri-v2 .s-c0cc94.s-c0cc94:not(#_#_){width: 40px; height: 40px; border-radius: 12px; background: #DDF0F8; display: flex; align-items: center; justify-content: center; flex-shrink: 0}
 .hri-v2 .s-c2de3a.s-c2de3a:not(#_#_){background: rgb(255, 255, 255); border: 1px solid rgba(0, 110, 144, 0.14); border-radius: 16px; padding: 22px 20px}
 .hri-v2 .s-c3fbeb.s-c3fbeb:not(#_#_){max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 56px; align-items: center}
 .hri-v2 .s-c4e984.s-c4e984:not(#_#_){font-size: clamp(30px, 3.8vw, 50px); line-height: 1.25; margin: 10px 0 0}
@@ -561,14 +572,17 @@
 .hri-v2 .s-cf1604.s-cf1604:not(#_#_){display: flex; gap: 12px}
 .hri-v2 .s-cf3a5f.s-cf3a5f:not(#_#_){width: 10%; background: #12B5C1; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-family: Outfit,'IBM Plex Sans Thai', sans-serif; font-weight: 600; font-size: 15px}
 .hri-v2 .s-cf5638.s-cf5638:not(#_#_){display: flex; flex-wrap: wrap; gap: 10px}
+.hri-v2 .s-cf56d0.s-cf56d0:not(#_#_){flex-shrink: 0}
 .hri-v2 .s-d542bd.s-d542bd:not(#_#_){font-size: 16px; line-height: 1.4; font-weight: 600; margin-top: 4px}
 .hri-v2 .s-d5903c.s-d5903c:not(#_#_){font-size: 20px; font-weight: 500; color: #33475A; white-space: nowrap}
 .hri-v2 .s-d783c2.s-d783c2:not(#_#_){display: flex; justify-content: center; align-items: center; gap: 14px; margin-top: 22px}
 .hri-v2 .s-d7bf64.s-d7bf64:not(#_#_){position: relative; text-align: center; max-width: 900px; margin: 0px auto}
 .hri-v2 .s-db4c7d.s-db4c7d:not(#_#_){position: relative; max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 500px), 1fr)); gap: 40px; align-items: center}
 .hri-v2 .s-dc0a08.s-dc0a08:not(#_#_){margin-top: var(--hg)}
+.hri-v2 .s-dcbd53.s-dcbd53:not(#_#_){position: absolute; left: 75%; top: 20px; width: 33px; height: 33px; margin-left: -16px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; z-index: 1}
 .hri-v2 .s-dd068c.s-dd068c:not(#_#_){display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 208px), 1fr)); gap: 16px; margin-top: 40px}
 .hri-v2 .s-dd57d0.s-dd57d0:not(#_#_){font-size: 19px; font-weight: 700; line-height: 1.35; margin: 0}
+.hri-v2 .s-ddb764.s-ddb764:not(#_#_){position: absolute; left: 50%; top: 20px; width: 33px; height: 33px; margin-left: -16px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; z-index: 1}
 .hri-v2 .s-df08bd.s-df08bd:not(#_#_){max-width: 1180px; margin: 0 auto; padding: 8px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px}
 .hri-v2 .s-e07d45.s-e07d45:not(#_#_){margin: -32px -32px 0; background: #FFDD4A; color: #0F2236; border-radius: 15px 15px 0 0; padding: 16px 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px}
 .hri-v2 .s-e1e5a5.s-e1e5a5:not(#_#_){margin: 16px 0 12px}
@@ -586,6 +600,7 @@
 .hri-v2 .s-f014b6.s-f014b6:not(#_#_), .hri-v2 .s-f014b6.s-f014b6:not(#_#_) > img{flex: 0 0 var(--sw); margin: 0px; aspect-ratio: 3 / 2; border-radius: 12px; overflow: hidden; background: rgb(227, 238, 238); box-shadow: none}
 .hri-v2 .s-f19514.s-f19514:not(#_#_){font-weight: 700; font-size: clamp(30px, 3.4vw, 44px); margin: 10px 0 0}
 .hri-v2 .s-f1a5f7.s-f1a5f7:not(#_#_){width: 15%; background: #12B5C1; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-family: Outfit,'IBM Plex Sans Thai', sans-serif; font-weight: 600; font-size: 15px}
+.hri-v2 .s-f3f48d.s-f3f48d:not(#_#_){width: 40px; height: 40px; border-radius: 12px; background: #ECE8FD; display: flex; align-items: center; justify-content: center; flex-shrink: 0}
 .hri-v2 .s-f4f7a2.s-f4f7a2:not(#_#_){position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; display: none; gap: 8px; padding: 10px 12px; background: #FFFFFF; box-shadow: 0 -10px 30px -12px rgba(10,31,34,.35)}
 .hri-v2 .s-f6cd65.s-f6cd65:not(#_#_){flex: 0 1 320px; position: relative; height: 400px; margin: 0px auto}
 .hri-v2 .s-f74950.s-f74950:not(#_#_){white-space: nowrap}
