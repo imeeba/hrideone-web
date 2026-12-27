@@ -99,8 +99,9 @@ add_action(
 					'not_found'     => __( 'ไม่พบหลักสูตร', 'hri-core' ),
 				),
 				'public'          => false, // Courses are pages now (inc/runs.php).
-				'has_archive'     => 'courses',
-				'rewrite'         => array( 'slug' => 'courses', 'with_front' => false ),
+				// No URLs of its own: /courses/<name>/ belongs to the course pages.
+				'has_archive'     => false,
+				'rewrite'         => false,
 				'menu_icon'       => 'dashicons-welcome-learn-more',
 				'menu_position'   => 5,
 				'show_in_rest'    => true,

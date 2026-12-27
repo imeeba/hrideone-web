@@ -23,7 +23,7 @@ function hri_svg_clean( string $svg ): string {
 			array(
 				'id', 'class', 'style', 'transform', 'opacity', 'fill', 'fill-opacity', 'fill-rule', 'clip-rule', 'clip-path', 'mask', 'filter',
 				'stroke', 'stroke-width', 'stroke-linecap', 'stroke-linejoin', 'stroke-dasharray', 'stroke-dashoffset', 'stroke-opacity', 'stroke-miterlimit',
-				'vector-effect', 'pathlength', 'data-i', 'data-k', 'data-a', 'data-w', 'aria-hidden', 'aria-label', 'role', 'focusable',
+				'vector-effect', 'pathlength', 'marker-end', 'marker-start', 'marker-mid', 'paint-order', 'color', 'visibility', 'display', 'tabindex', 'data-i', 'data-k', 'data-a', 'data-w', 'aria-hidden', 'aria-label', 'role', 'focusable',
 				'font-size', 'font-weight', 'font-family', 'font-style', 'text-anchor', 'dominant-baseline', 'letter-spacing',
 			),
 			true

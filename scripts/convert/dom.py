@@ -14,6 +14,8 @@ C_RETAG = set('svg span a li ul ol button label strong em small b i time dl dt d
 INLINE = {'a', 'strong', 'b', 'em', 'i', 'br', 'span', 'small', 'sup', 'sub', 'mark', 'u', 's', 'code', 'abbr', 'time', 'wbr', 'del', 'ins', 'cite', 'q', 'bdi'}
 SKIP = {'script', 'style', 'link', 'noscript', 'template', 'meta', 'title', 'head'}
 GROUP_TAGS = {'div', 'section', 'article', 'header', 'footer', 'aside', 'main', 'nav'}
+# Classes no stylesheet mentions but the page script looks for.
+JS_CLASSES = {'crs-o', 'rn', 'sg', 'dr', 'fx-list', 'fx-n', 'fx-empty', 'fx-clr', 'fx-d', 'cgridw'}
 SKIP_DATA = {'data-done', 'data-hlg', 'data-custom-edit-handle', 'data-dc-click', 'data-id', 'data-element_type', 'data-e-type', 'data-widget_type', 'data-settings', 'data-hf', 'data-elementor-type',
              'data-elementor-id', 'data-elementor-post-type', 'data-elementor-lightbox', 'data-e-action-hash'}
 STATE = {'in', 'e-lazyloaded', 'elementor-invisible', 'animated'}
@@ -73,7 +75,7 @@ class Converter:
                 c = self.cname(c)
                 if c in STATE:
                     continue
-                if (c in self.refs or c.startswith('is-') or (KEEP_IDS and re.match(r'e-[0-9a-f]{6,8}$', c))) and c not in out:
+                if (c in self.refs or c in JS_CLASSES or c.startswith('is-') or (KEEP_IDS and re.match(r'e-[0-9a-f]{6,8}$', c))) and c not in out:
                     out.append(c)
             for k, v in el.attrs.items():
                 # Custom data attributes are what the page's scripts and styles hook on: kept as classes
@@ -109,7 +111,7 @@ class Converter:
         if old in self.tags and old in C_RETAG:
             out.append('t-' + old)
         if new in ('p', 'div', 'figure') and new in self.tags:
-            out.append('tx')
+            out.append('hri-x')
         return tuple(out)
 
     def attrs(self, cls='', el=None, **more):
@@ -147,7 +149,7 @@ class Converter:
             return ''
         style = svg.get('style') or ''
         width = re.search(r'--hs:\s*([\d.]+)', style)
-        line = 'hri-ln' in svg.get('class', []) or svg.get('fill') == 'none' or svg.get('stroke') or 'stroke-linecap' in inner
+        line = 'hri-ln' in svg.get('class', []) or 'hri-i' in svg.get('class', []) or svg.get('fill') == 'none' or svg.get('stroke') or 'stroke-linecap' in inner
         paint = (f"fill='none' stroke='black' stroke-width='{svg.get('stroke-width') or (width.group(1) if width else '1.8')}' stroke-linecap='round' stroke-linejoin='round'"
                  if line else "fill='black'")
         box = svg.get('viewbox') or svg.get('viewBox') or '0 0 24 24'
@@ -160,7 +162,7 @@ class Converter:
         path = svg.find('path')
         d = (path.get('d') or '').strip() if path else ''
         glyph = next((g for start, g in ICONS.items() if d.startswith(start)), '•')
-        cls = ' '.join(dict.fromkeys(['hri-i', 'hri-i--' + key] + self.classes(svg).split() + (['t-svg'] if 'svg' in self.tags else [])))
+        cls = ' '.join(dict.fromkeys(['hri-i', 'hri-i--' + key] + (['hri-li'] if 'hri-i' in svg.get('class', []) and 'hri-li' in self.refs else []) + [c for c in self.classes(svg).split() if c != 'hri-i'] + (['t-svg'] if 'svg' in self.tags else [])))
         return f'<span class="{cls}" aria-hidden="true">{glyph}</span>'
 
     def inline(self, el):
@@ -185,6 +187,11 @@ class Converter:
                 continue
             if c.name == 'i' and not inner.strip():
                 continue
+            if c.name == 'span' and not inner.strip() and not c.find(True) and ('span' in self.tags or self.classes(c)):
+                # A drawn line or dot: the editor drops empty elements, so it holds a no-break space.
+                marks = ' '.join(['hri-e'] + self.classes(c).split())
+                out += f'<span class="{marks}" aria-hidden="true">\u00a0</span>'
+                continue
             a = ''
             if c.name == 'a':
                 href = c.get('href', '')
@@ -194,7 +201,7 @@ class Converter:
             cls = self.classes(c)
             if cls:
                 a += f' class="{cls}"'
-            if c.name == 'span' and not a and not c.get('id'):
+            if c.name == 'span' and not a and not c.get('id') and 'span' not in self.tags:
                 out += inner
                 continue
             if c.get('id'):
@@ -228,6 +235,8 @@ class Converter:
         if not url or url.startswith('data:'):
             return []
         url = self.absolute(url)
+        if not cls.strip() and (el is None or el.name == 'img'):
+            cls = 'hri-f'                 # a bare picture: its figure is no box of its own (v2.css)
         cls = ' '.join(dict.fromkeys(cls.split() + list(self.renamed(el.name if el is not None and el.name != 'img' else 'img', 'figure'))))
         a = self.attrs(cls, el, url=url, alt=img.get('alt', ''), id=self.image_id(url), sizeSlug='full', linkDestination='custom' if href else 'none')
         if 'alt' not in a:
@@ -349,18 +358,38 @@ class Converter:
             if re.match(r'https://(www\.google\.com/maps/embed|www\.youtube(-nocookie)?\.com/embed/|player\.vimeo\.com/video/)', src):
                 height = el.get('height', '')
                 return [['hri/embed', self.attrs(cls, None, src=src, title=el.get('title', ''), height=int(height) if height.isdigit() else None), []]]
-        if name in ('iframe', 'form', 'table', 'video', 'audio', 'canvas', 'input', 'select', 'textarea', 'label', 'object', 'embed'):
+        if name == 'table':
+            def rows(part):
+                def cell(c):
+                    parts = [x for x in c.find_all(['p', 'div', 'li', 'h2', 'h3', 'h4', 'h5'], recursive=True) if not x.find(['p', 'div', 'li'])]
+                    if len(parts) > 1:
+                        return '<br>'.join(t for t in (self.inline(x).strip() for x in parts) if t)
+                    return self.inline(c).strip()
+                return [{'cells': [{'content': cell(c), 'tag': c.name} for c in tr.find_all(['td', 'th'], recursive=False)]}
+                        for tr in part.find_all('tr') if tr.find_parent('table') is el]
+            head = el.find('thead')
+            body_rows = [r for r in rows(el) if r['cells']]
+            head_rows = rows(head) if head else []
+            body_rows = body_rows[len(head_rows):] if head else body_rows
+            return [['core/table', self.attrs(cls, None, head=head_rows or None, body=body_rows), []]]
+        if name in ('iframe', 'form', 'video', 'audio', 'canvas', 'input', 'select', 'textarea', 'label', 'object', 'embed'):
             self.todo.append(f'{name}: {str(el)[:160]}')
             return []
         if name in INLINE or self.is_inline(el):
-            if el.get_text(strip=True) or el.find('svg') is None:
-                if el.get_text(strip=True):
+            words = ''.join(t for t in el.find_all(string=True) if not isinstance(t, Comment) and not t.find_parent('svg')).strip()
+            if words or el.find('svg') is None:
+                if words:
                     return self.text_block(el, cls, tag='p')
                 return self.group(el, cls, []) if (cls or el.get('id')) else []
             # Only drawings inside.
             svgs = el.find_all('svg')
             if len(svgs) == 1 and name in INLINE:
-                return self.svg(svgs[0], cls)
+                # Keep the holder when the page styles "holder svg" (size of the drawing inside a badge).
+                own = [c for c in el.get('class', []) if re.search(r'\.' + re.escape(c) + r'(?![\w-])[^,{}]*[\s>]svg(?![\w-])', getattr(self, 'raw_css', ''))]
+                if not own:
+                    return self.svg(svgs[0], cls)
+            if name not in INLINE and any(isinstance(c, Tag) and c.name != 'svg' and c.get('class') for c in el.children):
+                return self.group(el, cls, self.children(el))       # holders inside may carry the look
             return self.group(el, cls, [b for s in svgs for b in self.svg(s)])
         inner = self.children(el)
         if not inner and not cls and not el.get('id'):
@@ -428,6 +457,9 @@ class Converter:
             title = body.find(class_='elementor-heading-title')
             if title is None:
                 return []
+            if not self.is_inline(title):
+                # The title holds its own headings and paragraphs (pages built from hand-written HTML).
+                return self.group(el, self.classes(el, title), self.children(title))
             tag = title.name if re.match(r'h[1-6]$', title.name) else 'p'
             own = [c for c in self.classes(el).split() if not re.match(r'(el-element|el-widget|el-widget-heading|e-\w+|d-[\w-]+|s-\w+)$', c)]
             if own:
@@ -482,9 +514,16 @@ class Converter:
         if kind in ('accordion', 'toggle'):
             inner = []
             for item in body.select('.elementor-accordion-item, .elementor-toggle-item'):
-                title = item.select_one('.elementor-accordion-title, .elementor-toggle-title, .elementor-tab-title')
+                title = item.select_one('.elementor-accordion-title, .elementor-toggle-title') or item.select_one('.elementor-tab-title')
+                bar = item.select_one('.elementor-tab-title')
                 content = item.select_one('.elementor-tab-content')
-                inner.append(['core/details', {'summary': self.inline(title).strip() if title else ''}, self.children(content) if content else []])
+                words = self.inline(title).strip() if title else ''
+                if title is not None and 'el-accordion-title' in self.refs | {'el-accordion-title'}:
+                    marks = ' '.join(['el-accordion-title'] + list(self.renamed('a', 'span')))
+                    words = f'<span class="{marks}">{words}</span>'
+                body_blocks = self.children(content) if content else []
+                opened = {'showContent': True} if bar is not None and 'elementor-active' in bar.get('class', []) else {}
+                inner.append(['core/details', {'summary': words, **opened}, [['core/group', {'className': 'el-tab-content', 'layout': {'type': 'default'}}, body_blocks]]])
             return self.group(el, self.classes(el, extra=('hri-faq',)), inner)
         self.todo.append(f'widget {kind}: {el.get("class")}')
         return []
@@ -495,6 +534,8 @@ class Converter:
             title = body.find(class_='elementor-heading-title')
             if title is None:
                 return []
+            if not self.is_inline(title):
+                return self.group(title, self.classes(title), self.children(title))
             return self.text_block(title, self.classes(title), tag=title.name if re.match(r'h[1-6]$', title.name) else 'p')
         if kind in ('text-editor', 'html', 'template', 'icon-box', 'icon-list', 'post-info', 'shortcode'):
             return self.children(body)

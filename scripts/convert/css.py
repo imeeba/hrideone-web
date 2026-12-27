@@ -116,10 +116,15 @@ def data_class(m):
     return whole
 
 
+# Whether the live page has an element with the class hri-style (rules written for body:has(.hri-style)
+# only apply there). build.py sets it per page.
+HRI_STYLE = True
+
+
 def selector(sel, page_id=''):
     """One selector rewritten for block markup: a list of selectors (possibly empty)."""
     sel = re.sub(r':not\(\.elementor-editor-(?:active|preview)\)', '', sel)
-    if DROP.search(sel):
+    if DROP.search(sel) or (not HRI_STYLE and 'body:has(.hri-style)' in sel):
         return []
     if WRAPPER.search(sel) and '\0' not in sel:
         # A widget and its inner wrapper are one element in block markup, except where the page's design
@@ -131,6 +136,7 @@ def selector(sel, page_id=''):
         merged = selector(re.sub(r'\s*>?\s*\.elementor-widget-container(?![\w-])', '\0' if subject else '', sel), page_id)
         return kept + [m.replace('\0', ':not(:has(> .el-widget-container))') for m in merged]
     s = ' ' + sel + ' '
+    s = re.sub(r'\.hri-i(?![\w-])', '.hri-li', s)   # the live site's icon class; ours (v2.css) is another thing
     s = re.sub(r'\[data-([\w-]+)(?:([~|^$*]?=)([^\]]*))?\]', data_class, s)
     s = re.sub(r'\.elementor-(\d+)(?![\w-])', '.hri-v2', s)               # .elementor-7 (the page wrapper)
     s = re.sub(r'\.elementor-kit-\d+', '.hri-v2', s)
@@ -142,7 +148,20 @@ def selector(sel, page_id=''):
     s = re.sub(r'\.elementor(?![\w-])', '.hri-v2', s)                      # the page wrapper
     # All of these were ancestors of the content and are one element now: same weight, one compound.
     s = re.sub(r'(?:\.hri-v2)+(?:\s*>?\s*(?:\.hri-v2)+)+', lambda m: '.hri-v2' * m.group(0).count('.hri-v2'), s)
+    # Accordion and toggle widgets are core/details blocks: item → details, title bar → summary, icon → summary::after.
+    if 'elementor-accordion' in s or 'elementor-toggle' in s or 'elementor-tab-' in s:
+        s = re.sub(r'\.elementor-tab-title\.elementor-active', 'details[open] > summary', s)
+        s = re.sub(r'\.elementor-active\s+\.elementor-(?:accordion|toggle)-icon(?![\w-])', 'details[open] > summary::after', s)
+        s = re.sub(r'\.elementor-tab-title(?![\w-])', 'summary', s)
+        s = re.sub(r'summary(\S*)\s*>?\s*\.elementor-(?:accordion|toggle)-icon(?![\w-])', r'summary\1::after', s)
+        s = re.sub(r'\.elementor-(?:accordion|toggle)-icon(?![\w-])', 'summary::after', s)
+        if re.search(r'::after\s*[\w.#\[>+~*:]', s):
+            return []                    # something inside the icon: there is nothing inside a pseudo-element
+        s = re.sub(r'\.elementor-(?:accordion|toggle)-item(?![\w-])', 'details', s)
+        s = re.sub(r'\.elementor-(?:accordion|toggle)(?![\w-])', '.hri-faq', s)
     # Wrappers that no longer exist.
+    if re.search(r'\.elementor-button-wrapper\s*$', s):
+        return []                        # a rule for the wrapper itself must not land on its parent
     s = re.sub(r'\s*>?\s*\.elementor-button-wrapper(?![\w-])', '', s)
     s = re.sub(r'\s*>?\s*\.elementor-button-(?:content-wrapper|text)(?![\w-])', '', s)
     s = re.sub(r'\.elementor-button(?![\w-])', '.wp-block-button__link', s)
@@ -271,11 +290,11 @@ TAG_AT = r'(?:(?<=^)|(?<=[\s>+~(,]))(%s)(?![\w-])'
 def retag(rules, have):
     """Block markup changes some element names (a lone <span> becomes a paragraph, a linked box a <div>).
 
-    Such elements carry `t-<old name>`, and `tx` when their new name is p, div or figure. Selectors by element
+    Such elements carry `t-<old name>`, and `hri-x` when their new name is p, div or figure. Selectors by element
     name are rewritten to follow them, without changing how strongly they apply.
     """
     marks = {n[2:] for k, n in have if k == '.' and n.startswith('t-')}
-    tx = ('.', 'tx') in have
+    tx = ('.', 'hri-x') in have
     names = [t for t in RETAG if t in marks or (tx and t in ('p', 'div', 'figure'))]
     if not names:
         return rules
@@ -283,7 +302,7 @@ def retag(rules, have):
 
     def swap(m):
         t = m.group(1)
-        own = t + ':where(:not(.tx))' if tx and t in ('p', 'div', 'figure') else t
+        own = t + ':where(:not(.hri-x))' if tx and t in ('p', 'div', 'figure') else t
         return f':is({own},:where(.t-{t}))' if t in marks else own
 
     def walk(rs):
