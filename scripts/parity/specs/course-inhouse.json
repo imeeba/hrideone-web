@@ -1,0 +1,488 @@
+{
+ "about": "In-House course page (15 pages share it). live = hrideone.com as of 27 Dec 2026; clean = the clean-block template.",
+ "sides": {
+  "live": {
+   "key": "live",
+   "base": "https://hrideone.com",
+   "path": "/courses/{name}/",
+   "slow": true
+  },
+  "loc": {
+   "key": "clean",
+   "base": "http://127.0.0.1:8899/wp",
+   "path": "/proto/{name}/"
+  },
+  "stg": {
+   "key": "clean",
+   "base": "https://new.hrideone.com",
+   "path": "/proto/{name}/",
+   "slow": true
+  }
+ },
+ "hide": [
+  "#wpadminbar",
+  "[data-elementor-type=header]",
+  "header.wp-block-template-part",
+  "[class*=cookieadmin]",
+  "html:not(.show-fab) #crsf",
+  "html:not(.show-fab) .crs-fab",
+  ".grecaptcha-badge"
+ ],
+ "sections": {
+  "hero": {
+   "live": "#crsx .hero",
+   "clean": ".crs-hero"
+  },
+  "concept": {
+   "live": "#crsx .cp",
+   "clean": ".crs-concept"
+  },
+  "problems": {
+   "live": "#crsx .pb",
+   "clean": ".crs-problems"
+  },
+  "outcomes": {
+   "live": "#crsx .oc2",
+   "clean": ".crs-outcomes"
+  },
+  "reasons": {
+   "live": "#crsx .rs",
+   "clean": ".crs-reasons"
+  },
+  "faq": {
+   "live": "#crsx .fq",
+   "clean": ".crs-faq"
+  },
+  "cta": {
+   "live": "#crsx .cta",
+   "clean": ".crs-cta"
+  },
+  "related": {
+   "live": "#crsx .rl",
+   "clean": ".crs-related"
+  },
+  "dialog": {
+   "live": "#crsm .bx",
+   "clean": ".crs-dialog__box"
+  },
+  "fab": {
+   "live": "#crsf",
+   "clean": ".crs-fab"
+  }
+ },
+ "states": [
+  {
+   "name": "00-rest",
+   "shoot": [
+    "hero",
+    "concept",
+    "problems",
+    "outcomes",
+    "reasons",
+    "faq",
+    "cta",
+    "related"
+   ]
+  },
+  {
+   "name": "10-hero-button-hover",
+   "widths": [
+    1440
+   ],
+   "do": [
+    {
+     "op": "hover",
+     "live": "#crsx .hero .btn",
+     "clean": ".crs-hero .wp-block-button__link"
+    }
+   ],
+   "shoot": [
+    "hero"
+   ],
+   "undo": [
+    {
+     "op": "away"
+    }
+   ]
+  },
+  {
+   "name": "11-hero-button-focus",
+   "widths": [
+    1440
+   ],
+   "do": [
+    {
+     "op": "focus",
+     "live": "#crsx .hero .btn",
+     "clean": ".crs-hero .wp-block-button__link"
+    }
+   ],
+   "shoot": [
+    "hero"
+   ],
+   "undo": [
+    {
+     "op": "js",
+     "sel": "document.activeElement.blur()"
+    }
+   ]
+  },
+  {
+   "name": "12-hero-poster-hover",
+   "widths": [
+    1440
+   ],
+   "do": [
+    {
+     "op": "hover",
+     "live": "#crsx .hero .po",
+     "clean": ".crs-hero__poster"
+    }
+   ],
+   "shoot": [
+    "hero"
+   ],
+   "undo": [
+    {
+     "op": "away"
+    }
+   ]
+  },
+  {
+   "name": "20-card-hover",
+   "widths": [
+    1440
+   ],
+   "do": [
+    {
+     "op": "hover",
+     "live": "#crsx .cards .cd:nth-child(1)",
+     "clean": ".crs-cards > :nth-child(1)"
+    }
+   ],
+   "shoot": [
+    "problems"
+   ],
+   "undo": [
+    {
+     "op": "away"
+    }
+   ]
+  },
+  {
+   "name": "21-toggle-hover",
+   "widths": [
+    1440
+   ],
+   "do": [
+    {
+     "op": "hover",
+     "live": "#crsx .tgl button:nth-child(2)",
+     "clean": ".crs-toggle .wp-block-button:nth-child(2) .wp-block-button__link"
+    }
+   ],
+   "shoot": [
+    "problems"
+   ],
+   "undo": [
+    {
+     "op": "away"
+    }
+   ]
+  },
+  {
+   "name": "30-outcome-hover",
+   "widths": [
+    1440
+   ],
+   "do": [
+    {
+     "op": "hover",
+     "live": "#crsx .ocs .o:nth-child(2)",
+     "clean": ".crs-outcomes__list > :nth-child(2)"
+    }
+   ],
+   "shoot": [
+    "outcomes"
+   ],
+   "undo": [
+    {
+     "op": "away"
+    }
+   ]
+  },
+  {
+   "name": "40-reason-hover",
+   "widths": [
+    1440
+   ],
+   "do": [
+    {
+     "op": "hover",
+     "live": "#crsx .rsl li:nth-child(2)",
+     "clean": ".crs-reasons__body > div:nth-of-type(2)"
+    }
+   ],
+   "shoot": [
+    "reasons"
+   ],
+   "undo": [
+    {
+     "op": "away"
+    }
+   ]
+  },
+  {
+   "name": "50-faq-hover",
+   "widths": [
+    1440
+   ],
+   "do": [
+    {
+     "op": "hover",
+     "live": "#crsx .fq .elementor-accordion-item:nth-child(2) .elementor-tab-title",
+     "clean": ".crs-faq details:nth-of-type(2) summary"
+    }
+   ],
+   "shoot": [
+    "faq"
+   ],
+   "undo": [
+    {
+     "op": "away"
+    }
+   ]
+  },
+  {
+   "name": "60-cta-button1-hover",
+   "widths": [
+    1440
+   ],
+   "do": [
+    {
+     "op": "hover",
+     "live": "#crsx .cta .bt > :nth-child(1)",
+     "clean": ".crs-cta .wp-block-button:nth-child(1) .wp-block-button__link"
+    }
+   ],
+   "shoot": [
+    "cta"
+   ],
+   "undo": [
+    {
+     "op": "away"
+    }
+   ]
+  },
+  {
+   "name": "61-cta-button2-hover",
+   "widths": [
+    1440
+   ],
+   "do": [
+    {
+     "op": "hover",
+     "live": "#crsx .cta .bt > :nth-child(2)",
+     "clean": ".crs-cta .wp-block-button:nth-child(2) .wp-block-button__link"
+    }
+   ],
+   "shoot": [
+    "cta"
+   ],
+   "undo": [
+    {
+     "op": "away"
+    }
+   ]
+  },
+  {
+   "name": "62-cta-button3-hover",
+   "widths": [
+    1440
+   ],
+   "do": [
+    {
+     "op": "hover",
+     "live": "#crsx .cta .bt > :nth-child(3)",
+     "clean": ".crs-cta .wp-block-button:nth-child(3) .wp-block-button__link"
+    }
+   ],
+   "shoot": [
+    "cta"
+   ],
+   "undo": [
+    {
+     "op": "away"
+    }
+   ]
+  },
+  {
+   "name": "70-related-hover",
+   "widths": [
+    1440
+   ],
+   "do": [
+    {
+     "op": "hover",
+     "live": "#crsx .rl .elementor-post:nth-child(1)",
+     "clean": ".crs-related figure:nth-of-type(1)"
+    }
+   ],
+   "shoot": [
+    "related"
+   ],
+   "undo": [
+    {
+     "op": "away"
+    }
+   ]
+  },
+  {
+   "name": "81-cards-flipped",
+   "do": [
+    {
+     "op": "click",
+     "live": "#crsx .tgl button:nth-child(2)",
+     "clean": ".crs-toggle .wp-block-button:nth-child(2) .wp-block-button__link",
+     "wait": 1500
+    },
+    {
+     "op": "away"
+    }
+   ],
+   "shoot": [
+    "problems"
+   ],
+   "undo": [
+    {
+     "op": "click",
+     "live": "#crsx .tgl button:nth-child(1)",
+     "clean": ".crs-toggle .wp-block-button:nth-child(1) .wp-block-button__link",
+     "wait": 1500
+    },
+    {
+     "op": "away"
+    }
+   ]
+  },
+  {
+   "name": "82-reason-3",
+   "do": [
+    {
+     "op": "click",
+     "live": "#crsx .rsl li:nth-child(3)",
+     "clean": ".crs-reasons__body > div:nth-of-type(3)",
+     "wait": 900
+    },
+    {
+     "op": "away"
+    }
+   ],
+   "shoot": [
+    "reasons"
+   ],
+   "undo": [
+    {
+     "op": "click",
+     "live": "#crsx .rsl li:nth-child(1)",
+     "clean": ".crs-reasons__body > div:nth-of-type(1)",
+     "wait": 900
+    },
+    {
+     "op": "away"
+    }
+   ]
+  },
+  {
+   "name": "83-faq-2-open",
+   "do": [
+    {
+     "op": "click",
+     "live": "#crsx .fq .elementor-accordion-item:nth-child(2) .elementor-tab-title",
+     "clean": ".crs-faq details:nth-of-type(2) summary",
+     "wait": 1200
+    },
+    {
+     "op": "away"
+    }
+   ],
+   "shoot": [
+    "faq"
+   ],
+   "undo": [
+    {
+     "op": "click",
+     "live": "#crsx .fq .elementor-accordion-item:nth-child(1) .elementor-tab-title",
+     "clean": ".crs-faq details:nth-of-type(1) summary",
+     "wait": 1200
+    },
+    {
+     "op": "away"
+    }
+   ]
+  },
+  {
+   "name": "90-dialog",
+   "do": [
+    {
+     "op": "click",
+     "live": "#crsx .hero .btn",
+     "clean": ".crs-hero .wp-block-button__link",
+     "wait": 900
+    },
+    {
+     "op": "away"
+    }
+   ],
+   "shoot": [
+    "dialog"
+   ],
+   "undo": [
+    {
+     "op": "click",
+     "live": "#crsm .x",
+     "clean": ".crs-dialog__close",
+     "wait": 600
+    }
+   ]
+  },
+  {
+   "name": "91-floating-button",
+   "do": [
+    {
+     "op": "js",
+     "sel": "document.documentElement.classList.add('show-fab')"
+    },
+    {
+     "op": "scroll",
+     "y": 0.4,
+     "wait": 1200
+    }
+   ],
+   "shoot": [
+    "fab"
+   ],
+   "undo": [
+    {
+     "op": "js",
+     "sel": "document.documentElement.classList.remove('show-fab')"
+    }
+   ]
+  },
+  {
+   "name": "95-concept-open",
+   "note": "one way: the button removes itself",
+   "do": [
+    {
+     "op": "js",
+     "live": "(document.querySelector('#crsx .cp .more')||{click(){}}).click()",
+     "clean": "(document.querySelector('.crs-concept__more')||{click(){}}).click()",
+     "wait": 900
+    }
+   ],
+   "shoot": [
+    "concept"
+   ]
+  }
+ ]
+}

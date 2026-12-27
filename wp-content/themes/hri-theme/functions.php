@@ -295,3 +295,97 @@ add_filter(
 	10,
 	2
 );
+
+
+/**
+ * In-House course pages built from plain blocks (template "page-course-inhouse"): one stylesheet and one
+ * script for all of them. The editor gets the same stylesheet, with nothing waiting for a scroll or a click.
+ */
+add_action(
+	'wp_enqueue_scripts',
+	static function () {
+		if ( ! is_page_template( 'page-course-inhouse' ) ) {
+			return;
+		}
+		$css = get_theme_file_path( 'assets/css/course-inhouse.css' );
+		$js  = get_theme_file_path( 'assets/js/course-inhouse.js' );
+		wp_enqueue_style( 'hri-course-inhouse', get_theme_file_uri( 'assets/css/course-inhouse.css' ), array( 'hri-base' ), HRI_THEME_VERSION . '-' . filemtime( $css ) );
+		wp_enqueue_script( 'hri-course-inhouse', get_theme_file_uri( 'assets/js/course-inhouse.js' ), array(), HRI_THEME_VERSION . '-' . filemtime( $js ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
+	},
+	20
+);
+
+/**
+ * These pages show the words exactly as they were typed: WordPress would otherwise swap straight quotes
+ * for curly ones, which are wider and move the line breaks of the live design.
+ */
+add_action(
+	'template_redirect',
+	static function () {
+		if ( is_page_template( 'page-course-inhouse' ) ) {
+			add_filter( 'run_wptexturize', '__return_false' );
+			wptexturize( ' ', true ); // Reads the switch again: it is remembered from the first call.
+		}
+	}
+);
+
+add_filter(
+	'block_editor_settings_all',
+	static function ( array $settings, $context ) {
+		if ( empty( $context->post ) || 'page-course-inhouse' !== get_page_template_slug( (int) $context->post->ID ) ) {
+			return $settings;
+		}
+		$css = (string) file_get_contents( get_theme_file_path( 'assets/css/course-inhouse.css' ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local theme file.
+		$css = (string) preg_replace( '/\\.crs(?![\\w-])/', '.is-root-container', $css );
+		$settings['styles'][] = array( 'css' => $css );
+		$settings['styles'][] = array( 'css' => '.is-root-container .crs-clip{max-height:none!important;-webkit-mask:none!important;mask:none!important}.is-root-container .crs-viz *,.is-root-container .crs-curve *{opacity:1!important;stroke-dashoffset:0!important}' );
+		return $settings;
+	},
+	10,
+	2
+);
+
+/**
+ * A button with the style "arrow" ends with a drawn arrow. The arrow is added when the page is shown,
+ * so the editor only ever holds the button's words.
+ */
+add_action(
+	'init',
+	static function () {
+		register_block_style(
+			'core/button',
+			array(
+				'name'  => 'arrow',
+				'label' => __( 'มีลูกศร', 'hri-theme' ),
+			)
+		);
+	}
+);
+
+add_filter(
+	'render_block_core/button',
+	static function ( string $html, array $block ): string {
+		if ( ! str_contains( (string) ( $block['attrs']['className'] ?? '' ), 'is-style-arrow' ) ) {
+			return $html;
+		}
+		$arrow = ' <span aria-hidden="true"><svg class="crs-icon" viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>';
+		return (string) preg_replace( '#(</(?:a|button)>)(?!.*</(?:a|button)>)#s', $arrow . '$1', $html, 1 );
+	},
+	10,
+	2
+);
+
+/**
+ * A question row of a course page ends with a round mark: arrow down when closed, up when open.
+ * Drawn here, so the editor keeps the plain Details block.
+ */
+add_filter(
+	'render_block_core/details',
+	static function ( string $html ): string {
+		if ( ! is_page_template( 'page-course-inhouse' ) ) {
+			return $html;
+		}
+		$mark = '<span class="crs-faq__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg><svg viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"></path></svg></span>';
+		return (string) preg_replace( '#</summary>#', $mark . '</summary>', $html, 1 );
+	}
+);

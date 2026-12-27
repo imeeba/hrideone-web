@@ -31,8 +31,9 @@ add_action(
 		foreach ( $blocks as $block ) {
 			register_block_type( HRI_CORE_DIR . 'blocks/' . $block );
 		}
-		// The parent prints each tab itself.
+		// The parent prints each tab itself; a problem card sorts its blocks into front and back.
 		register_block_type( HRI_CORE_DIR . 'blocks/tabs', array( 'skip_inner_blocks' => true ) );
+		register_block_type( HRI_CORE_DIR . 'blocks/problem-card', array( 'skip_inner_blocks' => true ) );
 	},
 	20
 );
