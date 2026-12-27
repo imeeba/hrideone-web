@@ -6,7 +6,7 @@ RUNTIME_CLASSES = '''swiper-pagination swiper-pagination-bullet swiper-paginatio
 el-swiper-button el-swiper-button-prev el-swiper-button-next hri-hero-pause all opened show stuck scrolled drag
 el-posts-container el-posts el-posts--skin-cards el-grid el-has-item-ratio el-post el-grid-item el-post__card
 el-post__thumbnail__link el-post__thumbnail el-post__badge el-post__text el-post__title el-post__read-more
-hri-i hri-l hri-b hri-bw is-linked is-on is-open hri-faq el-pagination page-numbers current prev next dots
+el-accordion-title el-tab-content hri-e hri-i hri-l hri-b hri-bw hri-f fx-hide fx-o fx-g fx-gt bx fx-tag hri-search e-loop-item e-filter-item fchips hri-x in is-linked is-on is-open hri-faq el-pagination page-numbers current prev next dots
 el-post__meta-data bq-date el-post-date bq-bar bq-ch bq-f hri-btn on'''.split()
 
 
@@ -51,6 +51,9 @@ def slides(conv, el):
 
 
 def posts(conv, el):
+    if el.select_one('article.type-courses') is not None:
+        # A row of course posters: courses are pages now, so the cards are the page's own content.
+        return conv.group(el, conv.classes(el), conv.children(conv.body(el)))
     n = len(el.select('article'))
     more = el.select_one('.elementor-post__read-more')
     a = {'className': conv.classes(el), 'count': n or 3, 'more': more.get_text(strip=True) if more else 'อ่านต่อ'}
@@ -89,7 +92,44 @@ def counter(conv, el):
     return [['core/group', {'className': conv.classes(el, body.find(class_='elementor-counter')), 'layout': {'type': 'default'}}, inner]]
 
 
-HOOKS = {'slides': slides, 'posts': posts, 'counter': counter, 'form': form, '.bq-bar': blog_bar}
+def filter_names(conv, el):
+    """Elementor's filter chips are hidden on the live page and only name the course topics: keep them as a list of names."""
+    out = []
+    for chip in el.select('.e-filter-item'):
+        slug = chip.get('data-filter', '')
+        if slug and slug != '__all':
+            out.append(['core/paragraph', {'className': f'e-filter-item d-filter d-filter--{slug}', 'content': D.esc(chip.get_text(strip=True))}, []])
+    return [['core/group', {'className': conv.classes(el, extra=('fchips',)), 'layout': {'type': 'default'}}, out]]
+
+
+def loop_grid(conv, el):
+    """Course cards: one group per course, carrying its topic classes for the filter (assets/js/site.js)."""
+    cards = []
+    for item in el.select('.e-loop-item'):
+        for extra in item.select('.fx-kw'):
+            extra.decompose()
+        topics = [c for c in item.get('class', []) if re.match(r'(topic_[a-z]+|course_category)-', c)]
+        cards.append(['core/group', {'className': ' '.join(['e-loop-item'] + topics), 'layout': {'type': 'default'}}, conv.children(item)])
+    holder = el.select_one('.elementor-loop-container')
+    return [['core/group', {'className': conv.classes(el), 'layout': {'type': 'default'}},
+             [['core/group', {'className': conv.classes(holder, extra=('el-loop-container', 'el-grid')), 'layout': {'type': 'default'}}, cards]]]]
+
+
+def search_field(conv, el):
+    """A search box cannot be a block: a line of text holds its hint, the page script turns it into the field."""
+    field = el.find('input')
+    icon = el.find('svg')
+    hint = (field.get('placeholder') or field.get('aria-label') or '') if field else ''
+    line = (conv.icon(icon) if icon else '') + D.esc(hint)
+    return [['core/paragraph', {'className': conv.classes(el, extra=('fx-s', 'hri-search')), 'content': line}, []]]
+
+
+def filter_list(conv, el):
+    """The topic buttons are drawn by the page script from the course cards: the list starts empty."""
+    return [['core/group', {'className': conv.classes(el, extra=('fx-list',)), 'layout': {'type': 'default'}}, []]]
+
+
+HOOKS = {'.fx-list': filter_list, 'taxonomy-filter': filter_names, 'loop-grid': loop_grid, '.fx-s': search_field, 'slides': slides, 'posts': posts, 'counter': counter, 'form': form, '.bq-bar': blog_bar}
 PAGE_HOOKS = {}
 
 import dom as D  # noqa: E402

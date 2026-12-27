@@ -205,13 +205,23 @@ add_action(
 			return;
 		}
 		$shared = ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) || ! file_exists( get_theme_file_path( 'assets/css/v2.min.css' ) ) ? 'assets/css/v2.css' : 'assets/css/v2.min.css';
-		foreach ( array( 'hri-v2' => $shared, 'hri-v2-page' => "assets/css/pages/{$name}.css" ) as $handle => $file ) {
+		// A page's own CSS, or the one its group shares (all course pages use courses.css).
+		$own = "assets/css/pages/{$name}.css";
+		if ( ! file_exists( get_theme_file_path( $own ) ) ) {
+			$own = 'assets/css/pages/' . strtok( $name, '_' ) . '.css';
+		}
+		foreach ( array( 'hri-v2' => $shared, 'hri-v2-page' => $own ) as $handle => $file ) {
 			$path = get_theme_file_path( $file );
 			if ( file_exists( $path ) ) {
 				wp_enqueue_style( $handle, get_theme_file_uri( $file ), array( 'hri-base' ), HRI_THEME_VERSION . '-' . filemtime( $path ) );
 			}
 		}
 		wp_enqueue_script( 'hri-site', get_theme_file_uri( 'assets/js/site.js' ), array(), HRI_THEME_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
+		// The page's own behaviour (tabs, steps, counters written for that page), when it has any.
+		$own_js = "assets/js/pages/{$name}.js";
+		if ( file_exists( get_theme_file_path( $own_js ) ) ) {
+			wp_enqueue_script( 'hri-site-page', get_theme_file_uri( $own_js ), array( 'hri-site' ), HRI_THEME_VERSION . '-' . filemtime( get_theme_file_path( $own_js ) ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
+		}
 	},
 	20
 );
@@ -242,7 +252,11 @@ add_filter(
 		if ( '' === $name ) {
 			return $settings;
 		}
-		foreach ( array( 'assets/css/v2.css', "assets/css/pages/{$name}.css" ) as $file ) {
+		$own = "assets/css/pages/{$name}.css";
+		if ( ! file_exists( get_theme_file_path( $own ) ) ) {
+			$own = 'assets/css/pages/' . strtok( $name, '_' ) . '.css';
+		}
+		foreach ( array( 'assets/css/v2.css', $own ) as $file ) {
 			$path = get_theme_file_path( $file );
 			if ( ! file_exists( $path ) ) {
 				continue;
@@ -252,6 +266,15 @@ add_filter(
 			$css = str_replace( '../../images/', get_theme_file_uri( 'assets/images/' ), $css );
 			$settings['styles'][] = array( 'css' => $css );
 		}
+		// In the editor nothing waits for a scroll or a click: show what the page script would reveal.
+		$settings['styles'][] = array(
+			'css' => '.is-root-container .rv,.is-root-container .viz,.is-root-container .crv{opacity:1!important;transform:none!important}'
+				. '.is-root-container #crsm{position:static!important;display:block!important;background:none!important;padding:24px 0!important}'
+				. '.is-root-container #crsm .bx{margin:0 auto;box-shadow:0 0 0 1px rgba(11,36,39,.15)!important}'
+				. '.is-root-container #crsf{position:static!important;opacity:1!important;transform:none!important;margin:16px auto}'
+				. '.is-root-container .fchips{display:flex!important;flex-wrap:wrap;gap:8px;padding:12px;border:1px dashed rgba(11,36,39,.3)}'
+				. '.is-root-container .clp{max-height:none!important;-webkit-mask:none!important;mask:none!important}',
+		);
 		return $settings;
 	},
 	10,

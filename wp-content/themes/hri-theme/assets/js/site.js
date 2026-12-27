@@ -326,4 +326,266 @@
 			} );
 		} );
 	}
+	// In-House course page: reveal on scroll, Key Problem / Business Outcomes switch, the reasons ring,
+	// "read more", the enquiry dialog and the floating button.
+	const course = document.getElementById( 'crsx' );
+	if ( course ) {
+		const show = new IntersectionObserver(
+			( entries ) =>
+				entries.forEach( ( entry ) => {
+					if ( entry.isIntersecting ) {
+						entry.target.classList.add( 'in' );
+						show.unobserve( entry.target );
+					}
+				} ),
+			{ threshold: 0.18 }
+		);
+		all( '.rv, .viz, .crv', course ).forEach( ( el ) => show.observe( el ) );
+		all( '.viz .dr', course ).forEach( ( path ) => {
+			try {
+				path.style.setProperty( '--L', Math.ceil( path.getTotalLength() + 2 ) );
+			} catch ( e ) {}
+		} );
+
+		const text = course.querySelector( '.cp .tx, .cp .clp' );
+		const more = course.querySelector( '.cp .more' );
+		if ( text && more ) {
+			const open = () => {
+				text.classList.remove( 'clp' );
+				more.remove();
+			};
+			if ( text.scrollHeight <= text.clientHeight + 8 ) {
+				open();
+			} else {
+				more.addEventListener( 'click', open );
+			}
+		}
+
+		const problems = course.querySelector( '.pb' );
+		const switches = all( '.tgl button', course );
+		switches.forEach( ( button ) => {
+			button.setAttribute( 'role', 'tab' );
+			button.setAttribute( 'aria-selected', button.classList.contains( 'on' ) );
+			button.addEventListener( 'click', () => {
+				problems.classList.toggle( 'oc', button.dataset.m === 'oc' );
+				switches.forEach( ( other ) => {
+					other.classList.toggle( 'on', other === button );
+					other.setAttribute( 'aria-selected', other === button );
+				} );
+			} );
+		} );
+
+		const reasons = all( '.rsl > *', course );
+		const arcs = all( '.ring .sg', course );
+		const number = course.querySelector( '.ring .rn' );
+		const pick = ( k ) => {
+			reasons.forEach( ( item, i ) => item.classList.toggle( 'on', i === k ) );
+			arcs.forEach( ( arc, i ) => {
+				arc.setAttribute( 'stroke', i === k ? '#13B4BC' : 'rgba(255,255,255,.14)' );
+				arc.setAttribute( 'stroke-width', i === k ? 16 : 12 );
+			} );
+			if ( number ) {
+				number.textContent = '0' + ( k + 1 );
+			}
+		};
+		reasons.forEach( ( item, i ) => {
+			item.tabIndex = 0;
+			item.addEventListener( 'click', () => pick( i ) );
+			item.addEventListener( 'keydown', ( event ) => {
+				if ( event.key === 'Enter' || event.key === ' ' ) {
+					event.preventDefault();
+					pick( i );
+				}
+			} );
+		} );
+		arcs.forEach( ( arc, i ) => arc.addEventListener( 'click', () => pick( i ) ) );
+		if ( reasons.length ) {
+			pick( 0 );
+		}
+
+		const dialog = document.getElementById( 'crsm' );
+		const float = document.getElementById( 'crsf' );
+		if ( dialog ) {
+			let last = null;
+			dialog.setAttribute( 'role', 'dialog' );
+			dialog.setAttribute( 'aria-modal', 'true' );
+			const close = () => {
+				dialog.classList.remove( 'on' );
+				document.body.style.overflow = '';
+				if ( last ) {
+					last.focus();
+				}
+			};
+			const closer = dialog.querySelector( '.x' );
+			if ( closer ) {
+				closer.setAttribute( 'aria-label', 'ปิด' );
+			}
+			dialog.addEventListener( 'click', ( event ) => {
+				if ( event.target === dialog || event.target.closest( '.x' ) ) {
+					close();
+				}
+			} );
+			document.addEventListener( 'keydown', ( event ) => {
+				if ( event.key === 'Escape' && dialog.classList.contains( 'on' ) ) {
+					close();
+				}
+			} );
+			document.addEventListener( 'click', ( event ) => {
+				if ( event.target.closest( '.crs-o, #crsf' ) ) {
+					event.preventDefault();
+					last = document.activeElement;
+					dialog.classList.add( 'on' );
+					document.body.style.overflow = 'hidden';
+					const field = dialog.querySelector( 'input:not([type=hidden]), textarea' );
+					if ( field ) {
+						setTimeout( () => field.focus(), 60 );
+					}
+				}
+			} );
+		}
+		const first = course.querySelector( '.hero .btn' );
+		const end = course.querySelector( '.cta' );
+		if ( float && first && end ) {
+			const place = () => {
+				const box = end.getBoundingClientRect();
+				float.classList.toggle( 'on', first.getBoundingClientRect().bottom < 0 && ! ( box.top < innerHeight && box.bottom > 0 ) );
+			};
+			addEventListener( 'scroll', place, { passive: true } );
+			place();
+		}
+	}
+	// Course list with a search box and topic filter (In-House).
+	all( '.hri-search' ).forEach( ( line ) => {
+		const box = document.createElement( 'div' );
+		box.className = line.className.replace( /\bwp-block-paragraph\b/, '' ).trim();
+		const icon = line.querySelector( '.hri-i' );
+		const field = document.createElement( 'input' );
+		field.type = 'search';
+		field.autocomplete = 'off';
+		field.placeholder = line.textContent.trim().replace( /^[•→]\s*/, '' );
+		field.setAttribute( 'aria-label', field.placeholder );
+		if ( icon ) {
+			icon.textContent = '';
+			box.append( icon );
+		}
+		box.append( field );
+		line.replaceWith( box );
+	} );
+	const list = root.querySelector( '.fx-list' );
+	const cards = all( '.cgridw .e-loop-item' );
+	if ( list && cards.length ) {
+		const groups = [ [ 'topic_self', 'Leadership · Self' ], [ 'topic_team', 'Leadership · Team' ], [ 'topic_business', 'Business' ] ];
+		const names = {};
+		let picked = null;
+		all( '.fchips' ).forEach( ( chips, i ) => {
+			if ( groups[ i ] ) {
+				all( '.e-filter-item', chips ).forEach( ( chip ) => {
+					names[ groups[ i ][ 0 ] + '-' + chip.dataset.filter ] = chip.textContent.trim();
+				} );
+			}
+		} );
+		const panel = root.querySelector( '.fx-d' );
+		if ( panel && matchMedia( '(min-width:901px)' ).matches ) {
+			panel.open = true;
+		}
+		const field = root.querySelector( '.fx-s input' );
+		const topics = ( card ) => Array.from( card.classList ).filter( ( c ) => groups.some( ( g ) => c.indexOf( g[ 0 ] + '-' ) === 0 ) );
+		const tag = ( cls, text, key ) => {
+			const button = document.createElement( 'button' );
+			button.type = 'button';
+			button.className = cls;
+			button.dataset[ key ] = '1';
+			button.textContent = text + ' ✕';
+			return button;
+		};
+		const apply = () => {
+			const words = ( field ? field.value : '' ).trim().toLowerCase();
+			let shown = 0;
+			cards.forEach( ( card ) => {
+				const ok = ( ! picked || card.classList.contains( picked ) ) && ( ! words || card.textContent.toLowerCase().indexOf( words ) > -1 );
+				card.classList.toggle( 'fx-hide', ! ok );
+				shown += ok ? 1 : 0;
+			} );
+			all( '.fx-o', list ).forEach( ( b ) => b.setAttribute( 'aria-pressed', b.dataset.slug === picked ) );
+			const top = root.querySelector( '.fx-n' );
+			if ( top ) {
+				top.textContent = 'แสดง ';
+				const strong = document.createElement( 'b' );
+				strong.textContent = shown + ' หลักสูตร';
+				top.append( strong );
+				if ( picked ) {
+					top.append( tag( 'fx-tag', names[ picked ] || picked, 'clear' ) );
+				}
+				if ( words ) {
+					top.append( tag( 'fx-tag', '“' + words + '”', 'clearq' ) );
+				}
+			}
+			const clear = root.querySelector( '.fx-clr' );
+			if ( clear ) {
+				clear.hidden = ! ( picked || words );
+			}
+			const empty = root.querySelector( '.fx-empty' );
+			if ( empty ) {
+				empty.classList.toggle( 'on', shown === 0 );
+			}
+		};
+		const count = {};
+		cards.forEach( ( card ) => topics( card ).forEach( ( k ) => ( count[ k ] = ( count[ k ] || 0 ) + 1 ) ) );
+		list.textContent = '';
+		groups.forEach( ( g ) => {
+			const rows = Object.keys( count )
+				.filter( ( k ) => k.indexOf( g[ 0 ] + '-' ) === 0 )
+				.map( ( k ) => ( { k, name: names[ k ] || k.slice( g[ 0 ].length + 1 ), n: count[ k ] } ) )
+				.sort( ( a, b ) => b.n - a.n || a.name.localeCompare( b.name ) );
+			if ( ! rows.length ) {
+				return;
+			}
+			const group = document.createElement( 'div' );
+			group.className = 'fx-g';
+			const title = document.createElement( 'p' );
+			title.className = 'fx-gt';
+			title.textContent = g[ 1 ];
+			group.append( title );
+			rows.forEach( ( row ) => {
+				const button = document.createElement( 'button' );
+				button.type = 'button';
+				button.className = 'fx-o';
+				button.dataset.slug = row.k;
+				button.setAttribute( 'aria-pressed', 'false' );
+				const mark = document.createElement( 'span' );
+				mark.className = 'bx';
+				mark.setAttribute( 'aria-hidden', 'true' );
+				const n = document.createElement( 'i' );
+				n.textContent = row.n;
+				button.append( mark, row.name, n );
+				group.append( button );
+			} );
+			list.append( group );
+		} );
+		root.addEventListener( 'click', ( event ) => {
+			const option = event.target.closest( '.fx-o' );
+			if ( option ) {
+				event.preventDefault();
+				picked = picked === option.dataset.slug ? null : option.dataset.slug;
+				apply();
+			} else if ( event.target.closest( '[data-clear]' ) ) {
+				picked = null;
+				apply();
+			} else if ( event.target.closest( '.fx-clr' ) ) {
+				picked = null;
+				if ( field ) {
+					field.value = '';
+				}
+				apply();
+			} else if ( event.target.closest( '[data-clearq]' ) && field ) {
+				field.value = '';
+				apply();
+				field.focus();
+			}
+		} );
+		if ( field ) {
+			field.addEventListener( 'input', apply );
+		}
+		apply();
+	}
 }() );

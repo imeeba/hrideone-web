@@ -145,10 +145,60 @@ def assets(text, name):
     return re.sub(r'url\(\s*(["\']?)([^)"\']+)\1\s*\)', swap, text)
 
 
+# Scripts that are already part of assets/js/site.js (ported by hand), by a word only they contain.
+PORTED_JS = ('fx-list', 'crsx')
+
+
+def page_script(root, name):
+    """The page's own inline scripts → assets/js/pages/<name>.js, with class names changed the way the markup's are."""
+    parts = []
+    for sc in root.find_all('script'):
+        code = sc.string or ''
+        if sc.get('src') or (sc.get('type') or 'text/javascript') not in ('text/javascript', 'module') or len(code.strip()) < 40:
+            continue
+        if any(word in code for word in PORTED_JS) or re.search(r'gtag\(|dataLayer|fbq\(|grecaptcha', code):
+            continue
+        code = re.sub(r'elementor-element-(\w+)', r'e-\1', code)
+        code = re.sub(r'elementor-repeater-item-(\w+)', r'ri-\1', code)
+        code = re.sub(r'\.elementor-widget-container\s*>?\s*', '', code)
+        code = re.sub(r'(?<![\w-])elementor-(?=[a-z])', 'el-', code)
+        # Elements that have another name in block markup.
+        code = re.sub(r"(?<=['\"\s,>(])article(?=[\s'\":.,>\[)])", '.el-post', code)
+        parts.append(code.strip())
+    path = f'{THEME}/assets/js/pages/{name}.js'
+    if not parts:
+        if os.path.exists(path):
+            os.remove(path)
+        return
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    head = f'/* Behaviour written for this page on the live site ({name}), with class names as in the block markup. */\n'
+    open(path, 'w').write(head + '\n'.join('( function () {\n' + p + '\n}() );' for p in parts) + '\n')
+
+
 def build(render_dir, name, hooks_mod=None, pw_page=None):
     data = json.load(open(f'{render_dir}/{name}.json'))
     soup = BeautifulSoup(data['html'], 'lxml')
     root = soup.select_one('[data-elementor-type="wp-page"]') or soup.select_one('main') or soup.body
+    if soup.select_one('#crsx'):
+        # In-House course pages: live builds the page with a script into #crsx (+ the form dialog and
+        # the floating button); the original Elementor sections stay hidden. Only the built part is the page.
+        # Related courses: the posts widget becomes the page's own row of linked posters (same look, editable).
+        for holder in soup.select('#crsx .rlp'):
+            row = soup.new_tag('div', attrs={'class': 'rlx'})
+            for art in holder.select('article'):
+                link, pic = art.find('a', href=True), art.find('img')
+                if link and pic:
+                    a = soup.new_tag('a', attrs={'class': 'rlc rv', 'href': link['href']})
+                    a.append(soup.new_tag('img', attrs={'src': pic.get('data-src') or pic['src'], 'alt': pic.get('alt', '')}))
+                    row.append(a)
+            holder.replace_with(row)
+        root = soup.new_tag('div')
+        for sel in ('#crsx', '#crsm', '#crsf'):
+            part = soup.select_one(sel)
+            if part:
+                root.append(part.extract())
+    C.HRI_STYLE = bool(soup.select_one('.hri-style'))
+    page_script(root, name)
     rules = page_css(data)
     refs = class_refs(rules)
     hooks = {}
@@ -176,9 +226,13 @@ def build(render_dir, name, hooks_mod=None, pw_page=None):
     have, tags = collect(markup)
     have |= {('.', c) for c in ('hri-v2', 'js', 'in', 'on', 'open', 'active', 'is-open', 'is-on', 'is-layout-flow', 'wp-block-group', 'wp-block-image', 'wp-block-button', 'wp-block-button__link', 'wp-block-buttons', 'wp-block-heading', 'wp-block-list', 'wp-block-details', 'wp-element-button')}
     have |= {('.', c) for c in getattr(hooks_mod, 'RUNTIME_CLASSES', ())} if hooks_mod else set()
+    # Classes the live page's scripts switch on and off (tabs, open rows, flipped cards) count as present.
+    for code in re.findall(r'<script\b[^>]*>(.*?)</script>', data['html'], flags=re.S):
+        for names in re.findall(r'classList\.(?:add|toggle|remove)\(\s*([^)]{1,80})\)', code):
+            have |= {('.', c) for c in re.findall(r'[\'"]([A-Za-z_][\w-]*)[\'"]', names)}
     tags |= {'html', 'body', 'img', 'a', 'figure', 'svg', 'path', 'summary', 'details', 'iframe', 'form', 'input', 'button', 'select', 'textarea', 'label', 'nav', 'article', 'span', 'time'}
     kept = C.purge(rules, have, tags)
-    kept = C.rewrap(kept, {'hri-l': conv.link_classes - {'is-linked'}, 'hri-bw': conv.button_classes | {'el-widget-button'}})
+    kept = C.rewrap(kept, {'hri-l': conv.link_classes - {'is-linked'}, 'hri-bw': conv.button_classes | {'el-widget-button'}, 'hri-f': {'img'}})
     kept = C.retag(kept, have)
     icons = '\n'.join(
         '.hri-v2 .hri-i--%s{--hri-icon:url("data:image/svg+xml,%s");%s}' % (k, v[0].replace('%', '%25').replace('#', '%23').replace('<', '%3C').replace('>', '%3E').replace('"', "'"), v[1])
