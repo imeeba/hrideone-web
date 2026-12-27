@@ -31,6 +31,10 @@
 		"runs": {
 			"type": "array",
 			"default": []
+		},
+		"dataOnly": {
+			"type": "boolean",
+			"default": false
 		}
 	},
 	"supports": {

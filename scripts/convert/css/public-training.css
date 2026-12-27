@@ -1,0 +1,20 @@
+/* Parts the page script draws from the class dates (next class in the hero and on each course row, filter chips). */
+.hri-v2 #hdpt .hp .nc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:16px 18px;border-radius:10px;background:rgba(19,180,188,.18);border:1px solid rgba(19,180,188,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#fff;text-decoration:none;transition:background .25s}
+.hri-v2 #hdpt .hp .nc:empty{display:none}
+.hri-v2 #hdpt .hp .nc:hover{background:rgba(19,180,188,.28)}
+.hri-v2 #hdpt .hp .nc small{grid-column:1/-1;font-size:12px;font-weight:600;color:#13B4BC}
+.hri-v2 #hdpt .hp .nc strong{font-family:var(--hf);font-size:21px;font-weight:600;letter-spacing:-.02em;line-height:1.25}
+.hri-v2 #hdpt .hp .nc em{display:block;font-style:normal;font-size:14px;color:#C9D8DC;margin-top:2px}
+.hri-v2 #hdpt .hp .nc .cd{text-align:center;background:#13B4BC;color:var(--ink);border-radius:8px;padding:6px 12px;line-height:1.1}
+.hri-v2 #hdpt .hp .nc .cd b{display:block;font-family:var(--hf);font-size:26px;font-weight:600}
+.hri-v2 #hdpt .hp .nc .cd span{font-size:11px;font-weight:500}
+.hri-v2 #hdpt .nx{font-size:14px;line-height:1.5}
+.hri-v2 #hdpt .nx small{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--td)}
+.hri-v2 #hdpt .nx small i{font-style:normal;font-weight:500;padding:1px 8px;border-radius:5px;background:#FFE9D6;color:#9A4300}
+.hri-v2 #hdpt .nx b{display:block;font-family:var(--hf);font-size:22px;font-weight:600;letter-spacing:-.02em;line-height:1.35;margin-top:4px}
+.hri-v2 #hdpt .nx span{color:var(--mute);font-size:12px}
+.hri-v2 #hdpt .bc{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.hri-v2 #hdpt .bc span{font-size:12px;font-weight:500;padding:3px 9px;border-radius:6px;border:1px solid var(--line);color:var(--txt);white-space:nowrap}
+.hri-v2 #hdpt .bc span.cur{background:var(--ink);border-color:var(--ink);color:#fff}
+.hri-v2 #hdpt .chips button{appearance:none;background:none;border:0;cursor:pointer;font-family:inherit}
+@media(max-width:900px){.hri-v2 #hdpt .rw .th:not(:has(img)){display:none}}

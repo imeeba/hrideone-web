@@ -166,6 +166,10 @@ def page_script(root, name):
         code = re.sub(r"(?<=['\"\s,>(])article(?=[\s'\":.,>\[)])", '.el-post', code)
         code = re.sub(r"(?<=['\"\s,>(])label(?=[\s'\":.,>\[)])", '.t-label', code)
         parts.append(code.strip())
+    # Behaviour written by hand for this page (where the live page drew itself with a script of its own).
+    own = os.path.join(os.path.dirname(__file__), 'js', f'{name}.js')
+    if os.path.exists(own):
+        parts.append(open(own).read().strip())
     path = f'{THEME}/assets/js/pages/{name}.js'
     if not parts:
         if os.path.exists(path):
@@ -180,7 +184,16 @@ def page_script(root, name):
 def build(render_dir, name, hooks_mod=None, pw_page=None):
     data = json.load(open(f'{render_dir}/{name}.json'))
     soup = BeautifulSoup(data['html'], 'lxml')
-    root = soup.select_one('[data-elementor-type="wp-page"]') or soup.select_one('main') or soup.body
+    root = soup.select_one('[data-elementor-type="wp-page"]') or soup.select_one('main')
+    if root is None:
+        # A hand-written page (its own HTML straight under body): the biggest box that is not site chrome.
+        own = [c for c in soup.body.find_all(['div', 'section', 'article'], recursive=False)
+               if not re.search(r'elementor|cookieadmin|wpml', ' '.join(c.get('class', [])))]
+        root = max(own, key=lambda c: len(str(c))) if own else soup.body
+        if root is not soup.body:
+            holder = soup.new_tag('div')
+            root.wrap(holder)
+            root = holder
     if soup.select_one('#crsx'):
         # In-House course pages: live builds the page with a script into #crsx (+ the form dialog and
         # the floating button); the original Elementor sections stay hidden. Only the built part is the page.
@@ -199,7 +212,10 @@ def build(render_dir, name, hooks_mod=None, pw_page=None):
             part = soup.select_one(sel)
             if part:
                 root.append(part.extract())
+    if hooks_mod and hasattr(hooks_mod, 'prepare'):
+        hooks_mod.prepare(name, soup, root)
     C.HRI_STYLE = bool(soup.select_one('.hri-style'))
+    C.OWN_AFTER = any(re.search(r'\.elementor-tab-title\s*::?after', st['css']) for st in data['styles'])
     scripted = page_script(root, name)
     rules = page_css(data)
     refs = class_refs(rules)
@@ -242,14 +258,28 @@ def build(render_dir, name, hooks_mod=None, pw_page=None):
     icons = '\n'.join(
         '.hri-v2 .hri-i--%s{--hri-icon:url("data:image/svg+xml,%s");%s}' % (k, v[0].replace('%', '%25').replace('#', '%23').replace('<', '%3C').replace('>', '%3E').replace('"', "'"), v[1])
         for k, v in sorted(conv.icons.items()))
-    inline = icons + '\n' + '\n'.join(f'.hri-v2 .{c}.{c}{{{s}}}' for c, s in sorted(conv.inline_css.items()) if ('.', c) in have)
+    # A page written by hand styles itself with rules under its own id, and its inline styles win over those:
+    # the classes that carry the inline styles need the same strength here.
+    strong = ':not(#_#_)' if name in getattr(hooks_mod, 'ASK', ()) else ''
+    # An inline style of a picture sits on the figure of its image block: the picture itself needs it too.
+    figures = set(re.findall(r'\bs-[0-9a-f]{6}\b', ' '.join(re.findall(r'<figure class="([^"]*)"', markup))))
+
+    def pic(c):
+        return f', .hri-v2 .{c}.{c}{strong} > img' if c in figures else ''
+
+    inline = icons + '\n' + '\n'.join(f'.hri-v2 .{c}.{c}{strong}{pic(c)}{{{s}}}' for c, s in sorted(conv.inline_css.items()) if ('.', c) in have)
     text = assets(C.dump(kept) + '\n' + inline + '\n', name)
+    hand = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'css', name + '.css')
+    if os.path.exists(hand):
+        text += open(hand).read()        # styles for parts a hand-written page script draws
     os.makedirs(THEME + 'assets/css/pages', exist_ok=True)
     open(THEME + f'assets/css/pages/{name}.css', 'w').write(text)
     parts = name.split('__')
     full = (data.get('title') or '').strip()
     title = re.sub(r'\s*[|\-–]\s*HRI DeOne.*$', '', full).strip()
     title = re.sub(r'^HRI DeOne\s*[|\-–]\s*', '', title).strip() or parts[-1]
+    names = getattr(hooks_mod, 'TITLES', {}) if hooks_mod else {}
+    title = names.get(name, title)      # a page whose <title> is a sentence for search engines
     meta = {'title': 'หน้าหลัก' if name == 'home' else title, 'slug': parts[-1]}
     if name == 'home':
         meta['front'] = True

@@ -427,6 +427,49 @@
 		save: () => null,
 	} );
 
+	/* ---------- Public schedule: courses without a page on this site keep their dates here ---------- */
+	registerBlockType( 'hri/public-schedule', {
+		edit( { attributes, setAttributes } ) {
+			const extra = attributes.extra || [];
+			const setCourse = ( index, values ) => setAttributes( { extra: extra.map( ( item, i ) => ( i === index ? { ...item, ...values } : item ) ) } );
+			const text = ( index, name, label, more ) =>
+				el( TextControl, { label, value: extra[ index ][ name ] || '', onChange: ( value ) => setCourse( index, { [ name ]: value } ), __nextHasNoMarginBottom: true, __next40pxDefaultSize: true, ...more } );
+			return el(
+				'div',
+				useBlockProps( { className: 'hri-runs hri-runs-edit' } ),
+				el( 'p', { className: 'hri-runs__label' }, __( 'ตารางรอบเรียน Public', 'hri-core' ) ),
+				el( 'p', null, __( 'หลักสูตรที่มีหน้าในเว็บนี้: แก้วันที่ในบล็อก "รอบเรียนและราคา" ของหน้าหลักสูตรนั้น ตารางและการ์ดในหน้านี้เปลี่ยนตามเอง', 'hri-core' ) ),
+				el( 'p', null, __( 'หลักสูตรที่ไม่มีหน้าในเว็บนี้: ใส่ชื่อ (ให้ตรงกับชื่อบนการ์ด) ลิงก์ และวันที่ด้านล่าง', 'hri-core' ) ),
+				...extra.map( ( course, index ) => {
+					const runs = course.runs || [];
+					const last = runs[ runs.length - 1 ] || {};
+					const batch = parseInt( last.batch, 10 );
+					return el(
+						'div',
+						{ key: index, className: 'hri-runs-edit__course' },
+						el( 'div', { className: 'hri-runs-edit__row' }, text( index, 'title', __( 'ชื่อหลักสูตร', 'hri-core' ) ), text( index, 'link', __( 'ลิงก์', 'hri-core' ), { type: 'url' } ) ),
+						...runs.map( ( run, r ) =>
+							runCard(
+								run,
+								r,
+								( value ) => setCourse( index, { runs: runs.map( ( item, i ) => ( i === r ? value : item ) ) } ),
+								() => setCourse( index, { runs: runs.filter( ( item, i ) => i !== r ) } )
+							)
+						),
+						el(
+							'div',
+							{ className: 'hri-runs-edit__row' },
+							el( Button, { variant: 'secondary', onClick: () => setCourse( index, { runs: [ ...runs, { batch: batch ? String( batch + 1 ) : '', days: [], time: '', venue: '', note: '', full: false } ] } ) }, __( '+ เพิ่มรอบเรียน', 'hri-core' ) ),
+							el( Button, { variant: 'link', isDestructive: true, onClick: () => setAttributes( { extra: extra.filter( ( item, i ) => i !== index ) } ) }, __( 'ลบหลักสูตรนี้', 'hri-core' ) )
+						)
+					);
+				} ),
+				el( Button, { variant: 'primary', onClick: () => setAttributes( { extra: [ ...extra, { title: '', link: '', runs: [] } ] } ) }, __( '+ เพิ่มหลักสูตรที่ไม่มีหน้าในเว็บนี้', 'hri-core' ) )
+			);
+		},
+		save: () => null,
+	} );
+
 	/* ---------- Video ---------- */
 	registerBlockType( 'hri/video-card', {
 		edit( { attributes, setAttributes } ) {

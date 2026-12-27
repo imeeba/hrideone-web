@@ -7,6 +7,12 @@
 
 defined( 'ABSPATH' ) || exit;
 
+// A page that shows its dates in its own design keeps this block only as the source of the dates
+// (Public Training reads them): nothing is drawn here.
+if ( ! empty( $attributes['dataOnly'] ) ) {
+	return;
+}
+
 $course = hri_course_normalize( $attributes );
 $price  = hri_course_price( $course );
 $runs   = hri_upcoming_runs( $course['runs'] );

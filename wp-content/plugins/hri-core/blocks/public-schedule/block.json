@@ -1,0 +1,19 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "hri/public-schedule",
+	"title": "ตารางรอบเรียน Public",
+	"category": "widgets",
+	"icon": "calendar-alt",
+	"description": "รอบเรียนที่กำลังจะมาถึงของทุกหลักสูตร อ่านจากบล็อก \"รอบเรียนและราคา\" ในหน้าของแต่ละหลักสูตร แก้วันที่ในหน้าหลักสูตร ตารางนี้เปลี่ยนตามเอง หลักสูตรที่ไม่มีหน้าในเว็บนี้ใส่วันที่ในบล็อกนี้",
+	"keywords": [ "schedule", "public", "ตาราง", "รอบเรียน" ],
+	"textdomain": "hri-core",
+	"attributes": {
+		"empty": { "type": "string", "default": "" },
+		"extra": { "type": "array", "default": [], "role": "content" }
+	},
+	"supports": { "html": false },
+	"editorScript": "hri-editor",
+	"editorStyle": "hri-course-editor",
+	"render": "file:./render.php"
+}

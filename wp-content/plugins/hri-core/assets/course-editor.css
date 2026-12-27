@@ -105,3 +105,11 @@
 .hri-runs-edit__row > .components-base-control {
 	flex: 1;
 }
+
+.hri-runs-edit__course {
+	border-block-start: 2px solid #0b6e73;
+	display: grid;
+	gap: 12px;
+	margin-block: 16px;
+	padding-block-start: 16px;
+}
