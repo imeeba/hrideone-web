@@ -178,8 +178,27 @@ header.wp-block-template-part.is-scrolled {
 		justify-content: flex-start;
 	}
 
+	/* Top items: no colour change on hover; a teal line grows under the label and its arrow, as on the live site. */
 	.hri-header .wp-block-navigation__container > .wp-block-navigation-item > .wp-block-navigation-item__content {
-		padding: 12px 11px;
+		align-items: center;
+		box-sizing: border-box;
+		display: flex;
+		min-block-size: 44px;
+		padding: 10px 11px;
+	}
+
+	.hri-header .wp-block-navigation__container > .wp-block-navigation-item:not(.hri-nav-cta) > .wp-block-navigation-item__content:hover {
+		color: inherit;
+	}
+
+	.hri-header .wp-block-navigation__container > .wp-block-navigation-item:not(.hri-nav-cta) {
+		background: linear-gradient(#13b4bc, #13b4bc) 11px calc(100% - 8px) / 0 2px no-repeat;
+		border-radius: 8px;
+		transition: background-size 0.3s var(--hri-ease);
+	}
+
+	.hri-header .wp-block-navigation__container > .wp-block-navigation-item:not(.hri-nav-cta):is(:hover, :focus-within) {
+		background-size: calc(100% - 22px) 2px;
 	}
 
 	.hri-header .wp-block-navigation__container > .has-child > .wp-block-navigation-item__content {
@@ -193,8 +212,8 @@ header.wp-block-template-part.is-scrolled {
 		inline-size: 14px;
 		justify-content: center;
 		margin: 0 11px 0 4px;
-		opacity: 0.6;
-		transition: transform var(--wp--custom--motion--base);
+		opacity: 0.55;
+		transition: transform 0.25s;
 	}
 
 	.hri-header .wp-block-navigation__container > .wp-block-navigation-item > .wp-block-navigation__submenu-icon svg {
@@ -208,6 +227,11 @@ header.wp-block-template-part.is-scrolled {
 		transform: rotate(180deg);
 	}
 
+	/* Core turns the arrow again once the sub-menu is open, which would cancel the turn above. */
+	.hri-header .wp-block-navigation__container > .has-child > .wp-block-navigation__submenu-icon > svg {
+		transform: none;
+	}
+
 	.hri-header .wp-block-navigation__container > .hri-nav-cta {
 		margin-inline: auto 4px;
 	}
@@ -217,53 +241,190 @@ header.wp-block-template-part.is-scrolled {
 		border-radius: 999px;
 		color: #fff;
 		padding-inline: 18px;
+		transition: background-color 0.25s, box-shadow 0.25s, transform 0.25s, filter 0.25s;
 	}
 
 	.hri-header .wp-block-navigation__container > .hri-nav-cta > .wp-block-navigation-item__content:hover {
 		background: var(--wp--preset--color--primary-strong);
+		box-shadow: 0 12px 26px -10px rgba(19, 180, 188, 0.65);
 		color: #fff;
+		filter: brightness(1.07) saturate(1.05);
+		transform: translateY(-2px);
 	}
 
+	/* Drop-down card. */
 	.hri-header .wp-block-navigation .has-child > .wp-block-navigation__submenu-container {
 		background: #fff;
 		border: 1px solid rgba(11, 36, 39, 0.08);
 		border-radius: 14px;
-		box-shadow: var(--wp--preset--shadow--md);
+		box-shadow: 0 18px 40px -14px rgba(11, 36, 39, 0.25), 0 2px 6px rgba(11, 36, 39, 0.05);
 		box-sizing: border-box;
-		color: var(--wp--preset--color--contrast);
+		color: var(--wp--custom--color--ink--950);
 		inline-size: max-content;
-		inset-inline: 0 auto;
-		max-inline-size: 24rem;
-		min-inline-size: 250px;
+		inset-block-start: calc(100% + 20px);
+		left: 9.5px !important;
+		max-inline-size: none;
+		min-inline-size: 250px !important;
 		padding: 8px;
+		right: auto !important;
 	}
 
-	.hri-header .wp-block-navigation .has-child .has-child > .wp-block-navigation__submenu-container {
-		inset-block-start: -9px;
-		inset-inline-start: 100%;
-		min-inline-size: 180px;
+	/* Keeps the card open while the pointer crosses the gap under the bar. */
+	.hri-header .wp-block-navigation__container > .has-child > .wp-block-navigation__submenu-container::before {
+		block-size: 22px;
+		content: "";
+		inset: -22px 0 auto;
+		position: absolute;
 	}
 
 	.hri-header .wp-block-navigation__submenu-container .wp-block-navigation-item {
 		align-items: center;
 		border-radius: 9px;
+		transition: background-color 0.2s, color 0.2s;
 	}
 
-	.hri-header .wp-block-navigation__submenu-container .wp-block-navigation-item:hover {
+	.hri-header .wp-block-navigation__submenu-container .wp-block-navigation-item:not(.has-child, .hri-all):hover,
+	.hri-header .wp-block-navigation__submenu-container:not(.hri-pane) > .has-child:hover {
 		background: #e4f5f6;
+		color: #0a5c60;
 	}
 
-	.hri-header .wp-block-navigation__submenu-container .wp-block-navigation-item__content {
+	.hri-header .wp-block-navigation .has-child .wp-block-navigation__submenu-container .wp-block-navigation-item__content {
 		box-sizing: border-box;
+		color: inherit;
 		inline-size: 100%;
-		padding: 9px 14px;
+		line-height: 1.3;
+		padding: 7px 12px;
 		white-space: nowrap;
+	}
+
+	.hri-header .wp-block-navigation__submenu-container .wp-block-navigation-item__content:hover {
+		color: inherit;
+	}
+
+	/* Two-column pane (In-House): groups on the left, the links of the active group on the right. */
+	.hri-header .wp-block-navigation .has-child > .wp-block-navigation__submenu-container.hri-pane {
+		background: linear-gradient(to right, #f2f8f8 0, #f2f8f8 262px, #fff 262px);
+		block-size: 222px;
+		inline-size: 590px;
+		left: 0 !important;
+		overflow: hidden;
+		padding: 12px 0 12px 12px;
+	}
+
+	.hri-header .hri-pane > .wp-block-navigation-item {
+		inline-size: 238px;
+		position: static;
+	}
+
+	.hri-header .hri-pane > .wp-block-navigation-item + .wp-block-navigation-item {
+		margin-block-start: 2px;
+	}
+
+	.hri-header .hri-pane > .wp-block-navigation-item:not(.has-child):hover,
+	.hri-header .hri-pane > .has-child:not(.is-on):hover {
+		background: rgba(255, 255, 255, 0.6);
+		color: inherit;
+	}
+
+	.hri-header .hri-pane > .is-on {
+		background: #fff;
+		box-shadow: 0 1px 3px rgba(11, 36, 39, 0.1);
+		color: #0a5c60;
+		font-weight: 500;
+	}
+
+	.hri-header .hri-pane > .has-child > .wp-block-navigation__submenu-icon {
+		color: #5b6f73;
+		margin-inline: auto 16px;
+		padding: 0;
+	}
+
+	.hri-header .hri-pane > .has-child > .wp-block-navigation__submenu-icon svg {
+		block-size: 10px;
+		inline-size: 10px;
+		transform: rotate(-90deg);
+	}
+
+	.hri-header .wp-block-navigation .hri-pane .has-child > .wp-block-navigation__submenu-container {
+		align-content: start;
+		background: #fff;
+		block-size: auto;
+		border: 0;
+		border-inline-start: 1px solid rgba(11, 36, 39, 0.06);
+		border-radius: 0;
+		box-shadow: none;
+		color: var(--wp--custom--color--ink--950);
+		display: none;
+		font-weight: 400;
+		gap: 0 10px;
+		grid-template-columns: 1fr 1fr;
+		inline-size: auto !important;
+		inset: 0 0 0 262px !important;
+		min-inline-size: 0 !important;
+		opacity: 1;
+		overflow: visible;
+		padding: 42px 20px 14px;
+		position: absolute;
+		visibility: visible;
+	}
+
+	.hri-header .wp-block-navigation .hri-pane .is-on > .wp-block-navigation__submenu-container {
+		display: grid;
+	}
+
+	.hri-header .hri-pane .hri-pane-title {
+		color: #5b6f73;
+		font-size: 12px;
+		font-weight: 500;
+		inset: 18px auto auto 30px;
+		letter-spacing: 0.08em;
+		line-height: 1;
+		position: absolute;
+		text-transform: uppercase;
+	}
+
+	.hri-header .wp-block-navigation .hri-pane .has-child .wp-block-navigation__submenu-container .wp-block-navigation-item__content {
+		padding: 6px 10px;
+	}
+
+	.hri-header .hri-pane .hri-all {
+		grid-column: 1 / -1;
+		margin-block-start: 6px;
+	}
+
+	.hri-header .wp-block-navigation .hri-pane .hri-all a {
+		align-items: center;
+		border-radius: 8px;
+		color: #0b6e73;
+		display: inline-flex;
+		gap: 6px;
+		inline-size: auto;
+		line-height: normal;
+		padding: 8px 10px;
+		text-decoration: none;
+	}
+
+	.hri-header .hri-pane .hri-all a:hover {
+		color: #0a5c60;
+	}
+
+	.hri-header .hri-pane .hri-all svg {
+		transition: transform 0.25s;
+	}
+
+	.hri-header .hri-pane .hri-all a:hover svg {
+		transform: translateX(3px);
 	}
 }
 
 @media (max-width: 1024px) {
 	.hri-header {
 		min-block-size: 80px;
+	}
+
+	.hri-header :is(.hri-all, .hri-pane-title) {
+		display: none;
 	}
 
 	.hri-header .hri-logo {
@@ -467,9 +628,24 @@ header.wp-block-template-part.is-scrolled {
 	inline-size: 18px;
 }
 
+.hri-footer .hri-social a[href^="mailto:"] svg {
+	block-size: 19px;
+	inline-size: 19px;
+}
+
+.hri-footer .hri-social a {
+	transition: background-color 0.25s, border-color 0.25s, transform 0.25s, opacity 0.25s;
+}
+
 .hri-footer .hri-social a:hover {
 	background: var(--hri-teal);
 	border-color: var(--hri-teal);
+	opacity: 0.9;
+	transform: translateY(-2px);
+}
+
+.hri-footer .hri-contact a:hover {
+	text-decoration: none;
 }
 
 .hri-footer__title.wp-block-heading {
@@ -782,11 +958,15 @@ h1.is-style-display {
 	display: inline-flex;
 	gap: 10px;
 	justify-content: center;
+}
+
+/* Pages converted from the live site (.hri-v2) bring the live hover rules of each button with them. */
+.wp-element-button:not(.hri-v2 *) {
 	transition: transform var(--wp--custom--motion--base) var(--hri-ease), filter var(--wp--custom--motion--base), background-color var(--wp--custom--motion--base);
 }
 
 @media (hover: hover) {
-	.wp-element-button:hover {
+	.wp-element-button:not(.hri-v2 *):hover {
 		filter: brightness(1.06);
 		transform: translateY(-2px);
 	}
@@ -1291,7 +1471,7 @@ h1.is-style-display {
 }
 
 .hri-posts--list .wp-block-query-pagination a:hover {
-	border-color: var(--wp--preset--color--primary-strong);
+	border-color: var(--wp--preset--color--primary);
 	color: var(--wp--preset--color--primary-strong);
 }
 

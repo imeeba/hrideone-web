@@ -50,6 +50,7 @@ class Converter:
         self.tags = set()           # element names the CSS selects by (css.tag_names)
         self.link_classes = set()   # classes of lone links, wrapped in a paragraph
         self.button_classes = set() # classes of button widgets, wrapped in a button row
+        self.button_link_classes = set()   # classes that sat on the link of a button widget (now on the button block's wrapper)
         self.wrap_ids = set()       # widgets that keep their inner wrapper (build.wrapped_widgets)
         self.icons = {}
         self.images = {}
@@ -176,9 +177,13 @@ class Converter:
         style = svg.get('style') or ''
         width = re.search(r'--hs:\s*([\d.]+)', style)
         line = 'hri-ln' in svg.get('class', []) or 'hri-i' in svg.get('class', []) or svg.get('fill') == 'none' or svg.get('stroke') or 'stroke-linecap' in inner
-        paint = (f"fill='none' stroke='black' stroke-width='{svg.get('stroke-width') or (width.group(1) if width else '1.8')}' stroke-linecap='round' stroke-linejoin='round'"
+        paint = (f"fill='none' stroke='black' stroke-width='{(width.group(1) if width else '') or svg.get('stroke-width') or '1.5'}' stroke-linecap='round' stroke-linejoin='round'"
                  if line else "fill='black'")
         box = svg.get('viewbox') or svg.get('viewBox') or '0 0 24 24'
+        # The live icon set draws its own icons (class hri-i) with a 1.5px line at any size.
+        if 'hri-i' in svg.get('class', []) and not width:
+            paint = "fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'"
+            inner = "<style>*{vector-effect:non-scaling-stroke}</style>" + inner
         data = f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='{box}' {paint}>{inner}</svg>".replace('"', "'")
         size = ''
         if svg.get('width') and svg.get('height') and re.fullmatch(r'[\d.]+', svg['width'] + svg['height']):
@@ -437,9 +442,10 @@ class Converter:
             # Only drawings inside.
             svgs = el.find_all('svg')
             if len(svgs) == 1 and name in INLINE:
-                # Keep the holder when the page styles "holder svg" (size of the drawing inside a badge).
-                own = [c for c in el.get('class', []) if re.search(r'\.' + re.escape(c) + r'(?![\w-])[^,{}]*[\s>]svg(?![\w-])', getattr(self, 'raw_css', ''))]
-                if not own:
+                # Keep the holder when the page styles it (a badge with its own size around a smaller drawing):
+                # its box must not land on the drawing itself.
+                own = [c for c in el.get('class', []) if re.search(r'\.' + re.escape(c) + r'(?![\w-])', getattr(self, 'raw_css', ''))]
+                if not own and not el.get('style'):
                     return self.svg(svgs[0], cls)
             if name not in INLINE and any(isinstance(c, Tag) and c.name != 'svg' and c.get('class') for c in el.children):
                 return self.group(el, cls, self.children(el))       # holders inside may carry the look
@@ -544,6 +550,7 @@ class Converter:
             b = self.attrs(self.classes(el, a), None, text=text, url=self.link(a['href']) if a.get('href') else None)   # no address: a button a script listens to
             if a.get('target') == '_blank':
                 b.update(linkTarget='_blank', rel='noreferrer noopener')
+            self.button_link_classes |= {c for c in self.classes(a).split() if not re.match(r'(el-button|el-size|el-animation|d-|is-)', c)}
             self.button_classes |= {c for c in self.classes(el).split() if not re.match(r'(el-element|el-widget|e-\w+|d-[\w-]+|s-\w+)$', c)}
             return [['core/buttons', {'className': ' '.join(('hri-bw',) + self.renamed('', 'div'))}, [['core/button', b, []]]]]
         if kind == 'html':

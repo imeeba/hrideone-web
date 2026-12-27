@@ -546,7 +546,7 @@
 .hri-v2 #mk:not(#_a) .bowlw .dims{margin-top:8px!important}
 }
 .hri-v2 #mk .dim.on p:where(:not(.hri-x)){max-height:520px}
-.hri-v2 .hri-i--fd8ede{--hri-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14'/%3E%3Cpath d='m12 5 7 7-7 7'/%3E%3C/svg%3E");}
+.hri-v2 .hri-i--2f1fc0{--hri-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cstyle%3E*{vector-effect:non-scaling-stroke}%3C/style%3E%3Cpath d='M5 12h14'/%3E%3Cpath d='m12 5 7 7-7 7'/%3E%3C/svg%3E");}
 .hri-v2 .s-044cd0.s-044cd0:not(#_#_#_#_#_#_#_#_){background-image:url(../../images/v2/5f26ab-6238.webp)}
 .hri-v2 .s-09b98f.s-09b98f:not(#_#_#_#_#_#_#_#_){background-image:url(../../images/v2/1a34e8-22.webp)}
 .hri-v2 .s-2094d5.s-2094d5:not(#_#_#_#_#_#_#_#_){background-image:url(../../images/v2/b22cd9-dowakei-growth-abstract.webp)}

@@ -349,6 +349,49 @@ def figure_classes(rules):
     return walk(rules)
 
 
+def button_link_classes(rules, names):
+    """A class that sat on the link of a button (".hri-btn") is on the button block's wrapper now: its rules, and their
+    hover and pseudo-element forms, have to reach the link inside, and must not style the wrapper itself."""
+    if not names:
+        return rules
+    name = re.compile(r'\.(?:' + '|'.join(re.escape(n) for n in sorted(names, key=len, reverse=True)) + r')(?![\w-])')
+    tail = re.compile(r'((?:::?(?:before|after)|:(?:hover|active|focus-visible|focus-within|focus|visited))+)$')
+
+    def variants(sel):
+        if not name.search(sel) or re.search(r'\([^)]*\s[^)]*\)', sel):
+            return [sel]
+        parts = re.split(r'(\s*[>+~]\s*|\s+)', sel)
+        for i in range(len(parts) - 1, -1, -2):
+            compound = parts[i]
+            if not name.search(compound) or '.wp-block-button' in compound.replace('.wp-block-button__link', ''):
+                continue
+            follows = ''.join(parts[i + 1:])
+            if '.wp-block-button__link' in follows:
+                return [sel]                      # the rule already names the link inside
+            m = tail.search(compound)
+            pseudo = m.group(1) if m else ''
+            base = compound[:len(compound) - len(pseudo)]
+            inner = re.sub(r'^a(?![\w-])', '', base.replace('.wp-block-button__link', ''))
+            if not name.search(inner):
+                continue
+            plain = parts[:i] + [base + ':not(.wp-block-button)' + pseudo] + parts[i + 1:]
+            link = parts[:i] + [inner + ' > .wp-block-button__link' + pseudo] + parts[i + 1:]
+            return [''.join(plain), ''.join(link)]
+        return [sel]
+
+    def walk(rs):
+        out = []
+        for r in rs:
+            if r[0] == 'rule':
+                out.append(('rule', [v for x in r[1] for v in variants(x)], r[2]))
+            elif r[0] == 'at':
+                out.append(('at', r[1], walk(r[2])))
+            else:
+                out.append(r)
+        return out
+    return walk(rules)
+
+
 def rewrap(rules, wrappers):
     """A lone link sits in a paragraph, a button in a button row: `parent > link` also has to reach through that wrapper.
 

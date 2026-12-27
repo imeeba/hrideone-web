@@ -291,17 +291,22 @@
 .hri-v2.hri-v2 .hri-w4:not(i):not(svg):not(svg *):not([class*="fa-"]):not([class*="eicon"]):not(#_a#_b#_c){font-weight:400!important}
 .hri-v2:not(#_a#_b) .e-1fcf9bd img{aspect-ratio:auto!important;height:100%!important;object-position:50% 18%!important}
 @media (hover:hover){
-.hri-v2 .hri-btn:not(#_a#_b#_c){transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s ease,filter .25s ease,background-color .25s ease,border-color .25s ease,color .25s ease!important}
-.hri-v2 .hri-btn:not(#_a#_b#_c):hover{transform:translateY(-2px)!important;box-shadow:0 12px 26px -10px rgba(19,180,188,.65)!important;filter:brightness(1.07) saturate(1.05)}
-.hri-v2 .hri-btn:not(#_a#_b#_c):active{transform:translateY(0)!important;box-shadow:0 4px 10px -6px rgba(19,180,188,.6)!important}
+.hri-v2 .hri-btn:not(#_a#_b#_c):not(.wp-block-button),
+.hri-v2 .hri-btn:not(#_a#_b#_c) > .wp-block-button__link{transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s ease,filter .25s ease,background-color .25s ease,border-color .25s ease,color .25s ease!important}
+.hri-v2 .hri-btn:not(#_a#_b#_c):not(.wp-block-button):hover,
+.hri-v2 .hri-btn:not(#_a#_b#_c) > .wp-block-button__link:hover{transform:translateY(-2px)!important;box-shadow:0 12px 26px -10px rgba(19,180,188,.65)!important;filter:brightness(1.07) saturate(1.05)}
+.hri-v2 .hri-btn:not(#_a#_b#_c):not(.wp-block-button):active,
+.hri-v2 .hri-btn:not(#_a#_b#_c) > .wp-block-button__link:active{transform:translateY(0)!important;box-shadow:0 4px 10px -6px rgba(19,180,188,.6)!important}
 .hri-v2 .hri-btn-o:not(#_a#_b#_c):hover{background-color:rgba(19,180,188,.12)!important;border-color:#13b4bc!important}
 .hri-v2 .hri-card:not(#_a#_b#_c){transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease,border-color .35s ease!important}
 .hri-v2 .hri-card:not(#_a#_b#_c):hover{transform:translateY(-6px)!important;box-shadow:0 26px 50px -24px rgba(11,29,38,.45)!important;border-color:rgba(19,180,188,.6)!important}
 }
-.hri-v2 .hri-btn:focus-visible,
+.hri-v2 .hri-btn:not(.wp-block-button):focus-visible,
+.hri-v2 .hri-btn > .wp-block-button__link:focus-visible,
 .hri-v2 .hri-card:focus-visible{outline:2px solid #13b4bc!important;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){
-.hri-v2 .hri-btn:hover,
+.hri-v2 .hri-btn:not(.wp-block-button):hover,
+.hri-v2 .hri-btn > .wp-block-button__link:hover,
 .hri-v2 .hri-card:hover{transform:none!important}
 }
 .hri-v2{--hi-r:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M12 5l7 7-7 7'/%3E%3C/svg%3E");--hi-r2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M12 5l7 7-7 7'/%3E%3C/svg%3E");--hi-c:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")}

@@ -74,6 +74,23 @@
 	text-decoration: none;
 }
 
+/* The drawing stands on the text line like the svg it replaces (its bottom edge on the baseline), whatever a page
+   rule for drawings says about overflow: with overflow visible it would hang from the baseline of its hidden letter. */
+.hri-v2 .hri-i {
+	overflow: hidden !important;
+}
+
+/* On the live page the box itself was the link, so its title or label was laid out without a link inside:
+   the link that carries the address here leaves no box of its own (a flex label keeps its gap and centring). */
+.hri-v2 .is-linked :where(h1, h2, h3, h4, h5, h6, p) > a:first-of-type:only-child {
+	display: contents;
+}
+
+.hri-v2 .is-linked:has(a:first-of-type:only-child:focus-visible) {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
+
 /* A small drawing inside a line of text: the page's CSS gives each one its picture (--hri-icon), shown in the text colour. */
 :where(.hri-v2) .hri-i {
 	display: inline-block;
@@ -90,6 +107,44 @@
 	user-select: none;
 }
 
+/* A drawing kept as real svg inside a text row: the same look the live icon set gives it (line 1.5px at any size). */
+.hri-v2 svg.hri-i {
+	display: inline-block !important;
+	width: 1.15em !important;
+	height: 1.15em !important;
+	min-width: 0 !important;
+	max-width: none !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	vertical-align: -0.2em !important;
+	background: none;
+	-webkit-mask: none;
+	mask: none;
+	fill: none !important;
+	stroke: currentColor !important;
+	stroke-width: 1.5px !important;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	flex: none;
+	overflow: visible !important;
+	position: static !important;
+}
+
+.hri-v2 svg.hri-i path {
+	fill: none !important;
+	stroke: inherit !important;
+	stroke-width: inherit !important;
+	vector-effect: non-scaling-stroke;
+}
+
+.hri-v2 svg.hri-i.g {
+	margin-left: 0.35em !important;
+}
+
+.hri-v2 svg.hri-i.h {
+	margin-right: 0.4em !important;
+}
+
 /* A paragraph inside a table cell. */
 :where(.hri-v2) .hri-p {
 	display: block;
@@ -97,12 +152,12 @@
 
 /* Chevrons of the article list's "next" and "previous" links. */
 .hri-v2 .page-numbers > .hri-i--next {
-	--hri-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E");
+	--hri-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E");
 	margin-inline-start: 0.35em;
 }
 
 .hri-v2 .page-numbers > .hri-i--prev {
-	--hri-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m15 18-6-6 6-6'/%3E%3C/svg%3E");
+	--hri-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m15 18-6-6 6-6'/%3E%3C/svg%3E");
 	margin-inline-end: 0.35em;
 }
 
@@ -174,10 +229,10 @@
 	content: "";
 	flex: 0 0 auto;
 	order: -1;
-	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B2427' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B2427' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important;
 	background-repeat: no-repeat !important;
 	background-position: center !important;
-	background-size: 16px !important;
+	background-size: 18px !important;
 }
 
 .hri-v2 .hri-faq details[open] > summary::after {
@@ -281,8 +336,37 @@ html:not(.js) .hri-v2 .hri-slider .swiper-slide:first-child {
 
 /* Pause button of the opening slider: beside the arrows, and beside the progress lines on small screens. */
 .hri-v2 .hri-hero .hri-hero-pause {
-	right: calc(max(var(--gut), calc((100vw - var(--wrap)) / 2 + var(--gut))) + 100px);
+	right: calc(max(var(--gut), calc((100vw - var(--wrap)) / 2 + var(--gut))) + 106px) !important;
 	left: auto;
+}
+
+/* Slider controls use the same line icons as the live site: 24px arrows and an 18px pause, 1.5px lines, never filled. */
+.hri-v2 .hri-slider .el-swiper-button svg {
+	width: 24px !important;
+	height: 24px !important;
+	fill: none !important;
+	stroke: currentColor;
+	stroke-width: 1.5;
+}
+
+.hri-v2 .hri-slider .hri-hero-pause svg {
+	width: 18px !important;
+	height: 18px !important;
+	stroke-width: 2;
+}
+
+/* The progress lines stop before the pause button; a one-line name sits at the top of its tab like a two-line one. */
+@media (min-width: 901px) {
+	.hri-v2.hri-v2 .hri-hero .swiper-pagination {
+		right: calc(max(var(--gut), calc((100vw - var(--wrap)) / 2 + var(--gut))) + 166px) !important;
+	}
+}
+
+.hri-v2.hri-v2 .hri-hero .swiper-pagination-bullet {
+	display: flex !important;
+	flex-direction: column;
+	justify-content: flex-start;
+	box-sizing: content-box;
 }
 
 @media (max-width: 900px) {
@@ -310,13 +394,31 @@ html:not(.js) .hri-v2 .hri-slider .swiper-slide:first-child {
 	font-family: inherit;
 	min-height: 48px;
 	padding: 12px 28px;
-	transition: background-color 0.16s;
+	transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s ease, filter 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease !important;
 }
 
 .hri-v2 .hri-lead .hri-lead__submit:hover,
 .hri-v2 .hri-lead .hri-lead__submit:focus-visible {
 	background: #0b6e73;
 	color: #fff;
+}
+
+/* The live site gives every button this lift on hover (its class "hri-btn", set by script on the form's button too). */
+.hri-v2 .hri-lead .hri-lead__submit:hover,
+.hri-v2 form button.el-button[type="submit"]:hover {
+	transform: translateY(-2px) !important;
+	box-shadow: 0 12px 26px -10px rgba(19, 180, 188, 0.65) !important;
+	filter: brightness(1.07) saturate(1.05);
+}
+
+.hri-v2 form button.el-button[type="submit"] {
+	transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s ease, filter 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease !important;
+}
+
+.hri-v2 .hri-lead .hri-lead__submit:active,
+.hri-v2 form button.el-button[type="submit"]:active {
+	transform: translateY(0) !important;
+	box-shadow: 0 4px 10px -6px rgba(19, 180, 188, 0.6) !important;
 }
 
 /* A button that holds paragraphs is a group in block markup. */
