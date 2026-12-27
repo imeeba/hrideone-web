@@ -1,0 +1,1562 @@
+/*
+ * In-House course page (template "page-course-inhouse"), built from core blocks.
+ * One stylesheet for the 15 course pages. Values are the live design as of 27 Dec 2026;
+ * scripts/parity/shot.py + idiff.py compare every section and state with the frozen pictures of the live page.
+ *
+ * Page:      main.crs > sections (Cover or Group) in this order: hero, concept, problems, outcomes, reasons, faq, cta, related
+ * Shared:    .crs-kicker (small italic line above a heading), h2, buttons, .is-reveal (set by course-inhouse.js)
+ * Behaviour: assets/js/course-inhouse.js
+ */
+
+/*
+ * Fraunces, upright: the file the live site gets from Google Fonts (it carries the optical size axis, so
+ * small headings are drawn sturdier). It has a name of its own because it holds upright letters only; italic
+ * words keep the theme's Fraunces. The theme's own upright file has no such axis and draws 17 to 23px
+ * headings visibly lighter. Live declares 500 and 600 only, so a 400 request is drawn at 500 there.
+ */
+@font-face {
+	font-display: swap;
+	font-family: "Fraunces Live";
+	font-style: normal;
+	font-weight: 500 600;
+	src: url("../fonts/fraunces/fraunces-latin-opsz.woff2") format("woff2");
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ---------- Page and tokens ---------- */
+.crs {
+	--ink: #061a1f;
+	--ink2: #0a2a31;
+	--ink3: #0f3840;
+	--tl: #13b4bc;
+	--tl2: #5ed6dc;
+	--pp: #f4f7f7;
+	--tx: #0e2a2f;
+	--mu: #5b7276;
+	--pad: 40px;
+	--edge: max(var(--pad), calc(50% - 600px + var(--pad)));
+
+	color: var(--tx);
+	font-family: "IBM Plex Sans Thai", sans-serif;
+	font-size: 20px;
+	font-weight: 300;
+	line-height: 1.5;
+	overflow: clip;
+}
+
+.crs *,
+.crs ::before,
+.crs ::after {
+	box-sizing: border-box;
+}
+
+/* Core gives every block in a flow layout a top margin and a width; the sections place their own children. */
+.crs > .wp-block-post-content > *,
+.crs .wp-block-group > *,
+.crs .wp-block-cover__inner-container > *,
+.crs .crs-card__face > *,
+.crs .crs-card__text > *,
+.crs details > * {
+	margin-block-start: 0;
+	max-width: none;
+}
+
+.crs .wp-block-group {
+	padding: 0;
+}
+
+.crs :is(h1, h2, h3, p, figure) {
+	margin: 0;
+	text-wrap: wrap;
+}
+
+.crs p {
+	line-height: 1.75;
+	margin: 0 0 14px;
+}
+
+.crs figure img {
+	display: block;
+	height: auto;
+	max-width: none;
+}
+
+.crs strong,
+.crs .crs-concept mark {
+	background: none;
+	color: var(--tl2);
+	font-weight: 600;
+}
+
+/* ---------- Shared: kicker, section heading ---------- */
+.crs .crs-kicker {
+	color: var(--tl);
+	font-family: Fraunces, "IBM Plex Sans Thai", serif;
+	font-size: 18px;
+	font-style: italic;
+	font-weight: 400;
+	margin: 0 0 10px;
+}
+
+.crs :is(.crs-problems, .crs-outcomes, .crs-faq) .crs-kicker {
+	color: #0b7a80;
+}
+
+.crs h2 {
+	color: inherit;
+	font-family: "IBM Plex Sans Thai", sans-serif;
+	font-size: clamp(28px, 3.2vw, 42px);
+	font-weight: 600;
+	letter-spacing: 0;
+	line-height: 1.3;
+	margin: 0 0 18px;
+}
+
+/* A Cover here shows its picture as a fixed backdrop of the section (the block's "fixed background" switch), without the scroll effect. */
+.crs .wp-block-cover > div.wp-block-cover__image-background.has-parallax {
+	background-attachment: scroll;
+	background-position: center;
+	background-size: cover;
+}
+
+/* ---------- Shared: buttons ---------- */
+.crs .wp-block-buttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 14px;
+}
+
+.crs .wp-block-button {
+	margin: 0;
+}
+
+.crs .wp-block-button__link {
+	align-items: center;
+	background: var(--tl);
+	border: 0;
+	border-radius: 999px;
+	box-shadow: none;
+	color: #04262a;
+	cursor: pointer;
+	display: inline-flex;
+	filter: none;
+	font-family: inherit;
+	font-size: 16px;
+	font-weight: 600;
+	gap: 10px;
+	height: 52px;
+	justify-content: normal;
+	line-height: 1.5;
+	outline: 0;
+	padding: 0 30px;
+	text-decoration: none;
+	transform: none;
+	transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
+	width: auto;
+}
+
+.crs .wp-block-button__link:hover {
+	box-shadow: 0 10px 28px rgba(19, 180, 188, 0.35);
+	filter: brightness(1.05);
+	transform: translateY(-2px);
+}
+
+.crs .wp-block-button.is-style-line .wp-block-button__link {
+	background: #06c755;
+	color: #fff;
+}
+
+.crs .wp-block-button.is-style-outline .wp-block-button__link {
+	background: transparent;
+	border: 0;
+	padding: 0 30px;
+	box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.6);
+	color: #fff;
+}
+
+.crs .wp-block-button.is-style-outline .wp-block-button__link:hover {
+	background: rgba(255, 255, 255, 0.08);
+}
+
+/* The site-wide button feel of the live site: lift and teal glow. The outline button keeps its own hover. */
+@media (hover: hover) {
+	.crs .wp-block-button:not(.is-style-outline, .crs-toggle > :not(.is-on)) .wp-block-button__link,
+	.crs-fab {
+		transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s, filter 0.25s, background-color 0.25s, border-color 0.25s, color 0.25s;
+	}
+
+	.crs .wp-block-button:not(.is-style-outline, .crs-toggle > :not(.is-on)) .wp-block-button__link:hover,
+	.crs-fab:hover {
+		box-shadow: 0 12px 26px -10px rgba(19, 180, 188, 0.65);
+		filter: brightness(1.07) saturate(1.05);
+		transform: translateY(-2px);
+	}
+
+	.crs .wp-block-button:not(.is-style-outline, .crs-toggle > :not(.is-on)) .wp-block-button__link:active,
+	.crs-fab:active {
+		box-shadow: 0 4px 10px -6px rgba(19, 180, 188, 0.6);
+		transform: translateY(0);
+	}
+}
+
+.crs .wp-block-button:not(.is-style-outline, .crs-toggle > :not(.is-on)) .wp-block-button__link:focus-visible,
+.crs-fab:focus-visible {
+	box-shadow: 0 0 0 4px #fff;
+	outline: 2px solid #13b4bc;
+	outline-offset: 3px;
+}
+
+/* Line icons drawn in the markup (arrow of a button, close, read more): 1.5px, never scaled. */
+.crs-icon {
+	display: inline-block;
+	fill: none;
+	flex: 0 0 auto;
+	height: 1.15em;
+	margin: 0;
+	overflow: visible;
+	stroke: currentcolor;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	stroke-width: 1.5px;
+	vertical-align: -0.2em;
+	width: 1.15em;
+}
+
+.crs-icon path {
+	vector-effect: non-scaling-stroke;
+}
+
+/* ---------- Reveal on scroll (course-inhouse.js adds the classes) ---------- */
+.crs .is-reveal {
+	opacity: 0;
+	transform: translateY(26px);
+	transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.crs .is-reveal.is-in {
+	opacity: 1;
+	transform: none;
+}
+
+/* ---------- 1. Hero (Cover) ---------- */
+.crs .crs-hero {
+	align-items: center;
+	background: var(--ink);
+	color: #fff;
+	display: flex;
+	justify-content: normal;
+	min-height: min(760px, 92vh);
+	overflow: hidden;
+	padding: clamp(96px, 12vh, 140px) 0 90px;
+	position: relative;
+}
+
+.crs .crs-hero.wp-block-cover > div.wp-block-cover__image-background.has-parallax {
+	animation: crs-zoom 22s ease-out forwards;
+	opacity: 0.42;
+	transform: scale(1.06);
+}
+
+@keyframes crs-zoom {
+	to {
+		transform: scale(1);
+	}
+}
+
+.crs .crs-hero.wp-block-cover > span.wp-block-cover__background.has-background-dim {
+	background: linear-gradient(90deg, rgba(6, 26, 31, 0.96) 0%, rgba(6, 26, 31, 0.82) 45%, rgba(6, 26, 31, 0.35) 100%), linear-gradient(0deg, var(--ink) 0%, transparent 40%);
+	opacity: 1;
+	z-index: 1;
+}
+
+/* Soft teal glow behind the poster. */
+.crs .crs-hero::after {
+	background: radial-gradient(circle, rgba(19, 180, 188, 0.35), transparent 65%);
+	border-radius: 50%;
+	content: "";
+	filter: blur(20px);
+	height: 420px;
+	position: absolute;
+	right: 6%;
+	top: 18%;
+	width: 420px;
+	z-index: 1;
+}
+
+.crs .crs-hero > .wp-block-cover__inner-container {
+	align-items: center;
+	color: inherit;
+	display: grid;
+	gap: 60px;
+	grid-template-columns: 1.25fr 0.75fr;
+	margin: 0 auto;
+	max-width: 1200px;
+	padding: 0 var(--pad);
+	position: relative;
+	width: 100%;
+	z-index: 2;
+}
+
+.crs .crs-eyebrow {
+	align-items: center;
+	color: var(--tl2);
+	display: flex;
+	font-size: 14px;
+	gap: 12px;
+	letter-spacing: 0;
+	margin: 0 0 18px;
+}
+
+.crs .crs-eyebrow::before {
+	background: var(--tl2);
+	content: "";
+	height: 1px;
+	width: 34px;
+}
+
+.crs .crs-hero h1 {
+	color: #fff;
+	font-family: "Fraunces Live", Fraunces, "IBM Plex Sans Thai", serif;
+	font-size: clamp(44px, 6.2vw, 92px);
+	font-weight: 500;
+	letter-spacing: -0.01em;
+	line-height: 1.02;
+	margin: 0 0 26px;
+}
+
+.crs .crs-hero h1 em {
+	background: linear-gradient(90deg, #5ed6dc, #13b4bc 55%, #bff3f5);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+	display: block;
+	font-style: italic;
+	font-weight: 400;
+	padding: 0 0.08em 0.08em 0;
+	font-family: Fraunces, "IBM Plex Sans Thai", serif;
+}
+
+.crs .crs-hero__tag {
+	color: #d4e4e6;
+	font-size: clamp(17px, 1.5vw, 21px);
+	line-height: 1.6;
+	margin: 0 0 36px;
+	max-width: 560px;
+}
+
+.crs .crs-hero__poster {
+	aspect-ratio: 3 / 4;
+	border-radius: 18px;
+	box-shadow: 0 40px 80px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.12);
+	justify-self: center;
+	overflow: hidden;
+	position: relative;
+	transform: rotate(4deg);
+	transition: transform 0.6s;
+	width: min(100%, 360px);
+}
+
+.crs .crs-hero__poster:hover {
+	transform: rotate(1deg) translateY(-6px);
+}
+
+.crs .crs-hero__poster img {
+	height: 100%;
+	object-fit: cover;
+	width: 100%;
+}
+
+.crs .crs-hero__poster::after {
+	background: linear-gradient(150deg, rgba(255, 255, 255, 0.18), transparent 40%);
+	content: "";
+	inset: 0;
+	position: absolute;
+}
+
+/* ---------- 2. Concept: lead text + drawing ---------- */
+.crs .crs-concept {
+	align-items: center;
+	background: linear-gradient(180deg, var(--ink) 0%, var(--ink2) 100%);
+	color: #dce9ea;
+	display: grid;
+	gap: 70px;
+	grid-template-columns: 1fr 1fr;
+	padding: 120px var(--edge);
+	position: relative;
+}
+
+.crs .crs-lead {
+	color: #fff;
+	font-size: clamp(22px, 2.1vw, 30px);
+	font-weight: 500;
+	line-height: 1.5;
+	margin: 0 0 24px;
+}
+
+.crs .crs-clip {
+	color: #a9c0c3;
+	font-size: 16px;
+	line-height: 1.85;
+}
+
+.crs .crs-clip p {
+	margin: 0 0 12px;
+}
+
+.crs .crs-clip:not(.is-open) {
+	-webkit-mask: linear-gradient(#000 60%, transparent);
+	mask: linear-gradient(#000 60%, transparent);
+	max-height: 11.1em;
+	overflow: hidden;
+}
+
+.crs .crs-concept__more {
+	background: none;
+	border: 0;
+	color: var(--tl2);
+	cursor: pointer;
+	font: inherit;
+	font-size: 15px;
+	margin-top: 6px;
+	padding: 0;
+}
+
+.crs .crs-concept__more .crs-icon {
+	margin-left: 0.35em;
+}
+
+.crs svg.crs-viz {
+	display: block;
+	height: auto;
+	justify-self: center;
+	max-width: 560px;
+	overflow: visible;
+	width: 100%;
+}
+
+.crs .crs-viz text {
+	font-family: "IBM Plex Sans Thai", sans-serif;
+	stroke: none;
+}
+
+.crs .crs-viz .f {
+	font-family: Fraunces, "IBM Plex Sans Thai", serif;
+}
+
+.crs .crs-viz .dr {
+	stroke-dasharray: var(--L, 1200);
+	stroke-dashoffset: var(--L, 1200);
+	transition: stroke-dashoffset 2.2s cubic-bezier(0.3, 0.6, 0.2, 1);
+}
+
+.crs .crs-viz.is-in .dr {
+	stroke-dashoffset: 0;
+}
+
+.crs .crs-viz .fd {
+	opacity: 0;
+	transition: opacity 0.9s ease;
+}
+
+.crs .crs-viz.is-in .fd {
+	opacity: 1;
+}
+
+.crs .crs-viz.is-in .d1 {
+	transition-delay: 0.4s;
+}
+
+.crs .crs-viz.is-in .d2 {
+	transition-delay: 0.9s;
+}
+
+.crs .crs-viz.is-in .d3 {
+	transition-delay: 1.4s;
+}
+
+.crs .crs-viz.is-in .d4 {
+	transition-delay: 1.9s;
+}
+
+.crs .crs-viz .pl {
+	animation: crs-pulse 2.6s ease-in-out infinite;
+	transform-box: fill-box;
+	transform-origin: center;
+}
+
+@keyframes crs-pulse {
+	50% {
+		opacity: 0.75;
+		transform: scale(1.08);
+	}
+}
+
+.crs .crs-viz .rot {
+	animation: crs-turn 40s linear infinite;
+	transform-origin: 280px 220px;
+}
+
+@keyframes crs-turn {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+/* ---------- 3. Problems: heading with a two-way switch, cards that flip ---------- */
+.crs .crs-problems {
+	background: #fff;
+	padding: 120px var(--edge) 110px;
+}
+
+.crs .crs-head {
+	align-items: flex-end;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 30px;
+	justify-content: space-between;
+	margin-bottom: 40px;
+}
+
+.crs .crs-toggle {
+	background: #eaf1f2;
+	border-radius: 999px;
+	display: inline-flex;
+	flex-wrap: nowrap;
+	gap: 4px;
+	padding: 5px;
+}
+
+.crs .crs-toggle .wp-block-button__link {
+	background: none;
+	border-radius: 999px;
+	color: var(--mu);
+	display: block;
+	font-size: 15px;
+	height: auto;
+	padding: 11px 22px;
+	transition: 0.25s;
+}
+
+.crs .crs-toggle .wp-block-button__link:hover {
+	background: #fff;
+	box-shadow: none;
+	color: var(--tx);
+	filter: none;
+	transform: none;
+}
+
+.crs .crs-toggle .is-on .wp-block-button__link,
+.crs .crs-toggle .is-on .wp-block-button__link:hover {
+	background: var(--ink);
+	box-shadow: 0 6px 16px rgba(6, 26, 31, 0.25);
+	color: #fff;
+}
+
+@media (hover: hover) {
+	.crs .crs-toggle .is-on .wp-block-button__link {
+		transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s, filter 0.25s, background-color 0.25s, border-color 0.25s, color 0.25s;
+	}
+
+	.crs .crs-toggle .is-on .wp-block-button__link:hover {
+		box-shadow: 0 12px 26px -10px rgba(19, 180, 188, 0.65);
+		filter: brightness(1.07) saturate(1.05);
+		transform: translateY(-2px);
+	}
+}
+
+.crs .crs-cards {
+	counter-reset: crs-card;
+	display: grid;
+	gap: 20px;
+	grid-template-columns: repeat(4, 1fr);
+}
+
+.crs .crs-card {
+	height: 460px;
+	perspective: 1400px;
+	position: relative;
+}
+
+.crs .crs-card__inner {
+	inset: 0;
+	position: absolute;
+	transform-style: preserve-3d;
+	transition: transform 0.8s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+.crs .crs-problems.is-flipped .crs-card__inner {
+	transform: rotateY(180deg);
+}
+
+.crs .crs-problems.is-flipped .crs-card:nth-child(2) .crs-card__inner {
+	transition-delay: 0.08s;
+}
+
+.crs .crs-problems.is-flipped .crs-card:nth-child(3) .crs-card__inner {
+	transition-delay: 0.16s;
+}
+
+.crs .crs-problems.is-flipped .crs-card:nth-child(4) .crs-card__inner {
+	transition-delay: 0.24s;
+}
+
+.crs .crs-card__face {
+	-webkit-backface-visibility: hidden;
+	backface-visibility: hidden;
+	border-radius: 18px;
+	color: #fff;
+	display: flex;
+	flex-direction: column;
+	inset: 0;
+	justify-content: flex-end;
+	overflow: hidden;
+	padding: 26px;
+	position: absolute;
+}
+
+.crs .crs-card__face::before {
+	background: linear-gradient(180deg, rgba(6, 26, 31, 0.15) 0%, rgba(6, 26, 31, 0.55) 40%, rgba(6, 26, 31, 0.96) 78%);
+	content: "";
+	inset: 0;
+	position: absolute;
+	z-index: 1;
+}
+
+.crs .crs-card__face > * {
+	position: relative;
+	z-index: 2;
+}
+
+.crs .crs-card__face > figure {
+	inset: 0;
+	position: absolute;
+	z-index: 0;
+}
+
+.crs .crs-card__face > figure img {
+	height: 100%;
+	object-fit: cover;
+	transition: transform 0.8s;
+	width: 100%;
+}
+
+.crs .crs-card:hover .crs-card__face > figure img {
+	transform: scale(1.05);
+}
+
+.crs .crs-card__n {
+	color: rgba(255, 255, 255, 0.88);
+	font-family: Fraunces, serif;
+	font-size: 44px;
+	font-style: italic;
+	left: 24px;
+	line-height: 1;
+	position: absolute;
+	top: 20px;
+}
+
+.crs .crs-card__n::before {
+	content: counter(crs-card, decimal-leading-zero);
+	counter-increment: crs-card;
+}
+
+.crs .crs-card__tag {
+	align-items: center;
+	align-self: flex-start;
+	-webkit-backdrop-filter: blur(6px);
+	backdrop-filter: blur(6px);
+	background: rgba(255, 255, 255, 0.14);
+	border-radius: 999px;
+	display: inline-flex;
+	font-size: 12px;
+	font-weight: 600;
+	gap: 6px;
+	margin-bottom: 12px;
+	padding: 5px 11px;
+}
+
+.crs .crs-card__tag::before {
+	background: #ff6b5e;
+	border-radius: 50%;
+	content: "";
+	height: 6px;
+	width: 6px;
+}
+
+.crs .crs-card h3 {
+	color: #fff;
+	font-family: "Fraunces Live", Fraunces, "IBM Plex Sans Thai", serif;
+	font-size: 23px;
+	font-weight: 600;
+	line-height: 1.2;
+	margin: 0 0 10px;
+	text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+}
+
+.crs .crs-card p {
+	color: #d3e1e3;
+	font-size: 14px;
+	line-height: 1.65;
+	margin: 0;
+	text-shadow: 0 1px 10px rgba(0, 0, 0, 0.4);
+}
+
+.crs .crs-card__face--back {
+	background: linear-gradient(160deg, var(--ink3), var(--ink));
+	justify-content: space-between;
+	transform: rotateY(180deg);
+}
+
+.crs .crs-card__face--back::before {
+	display: none;
+}
+
+.crs .crs-card__face--back .crs-card__tag {
+	background: rgba(19, 180, 188, 0.2);
+	color: var(--tl2);
+}
+
+.crs .crs-card__face--back .crs-card__tag::before {
+	background: var(--tl);
+}
+
+.crs .crs-card__icon {
+	background: rgba(19, 180, 188, 0.15);
+	border-radius: 50%;
+	box-shadow: inset 0 0 0 1px rgba(94, 214, 220, 0.4);
+	display: grid;
+	height: 56px;
+	margin-bottom: auto;
+	place-items: center;
+	width: 56px;
+}
+
+.crs .crs-card__icon svg {
+	height: 26px;
+	stroke-width: 1.38;
+	width: 26px;
+}
+
+/* ---------- 4. Outcomes: rising curve + numbered list ---------- */
+.crs .crs-outcomes {
+	background: linear-gradient(180deg, #fff 0%, var(--pp) 100%);
+	padding: 120px var(--edge);
+}
+
+.crs .crs-intro {
+	color: var(--mu);
+	font-size: 17px;
+	max-width: 760px;
+}
+
+.crs svg.crs-curve {
+	position: relative; /* as on live: a placed box is painted on whole pixels in its own pass */
+	display: block;
+	height: auto;
+	margin: 50px 0 0;
+	overflow: visible;
+	width: 100%;
+}
+
+.crs .crs-curve .ln {
+	stroke-dasharray: 1400;
+	stroke-dashoffset: 1400;
+	transition: stroke-dashoffset 2.4s cubic-bezier(0.3, 0.6, 0.2, 1);
+}
+
+.crs .crs-curve.is-in .ln {
+	stroke-dashoffset: 0;
+}
+
+.crs .crs-curve .ar {
+	opacity: 0;
+	transition: opacity 1.2s 0.8s;
+}
+
+.crs .crs-curve.is-in .ar {
+	opacity: 1;
+}
+
+.crs .crs-curve .dot {
+	opacity: 0;
+	transform: scale(0.4);
+	transform-box: fill-box;
+	transform-origin: center;
+	transition: opacity 0.4s, transform 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.crs .crs-curve.is-in .dot {
+	opacity: 1;
+	transform: none;
+}
+
+.crs .crs-outcomes__list {
+	counter-reset: crs-outcome;
+	display: grid;
+	gap: 22px;
+	grid-template-columns: repeat(5, 1fr);
+	margin-top: 10px;
+}
+
+.crs .crs-outcome {
+	border-top: 2px solid rgba(19, 180, 188, 0.35);
+	padding-top: 18px;
+	transition: border-color 0.3s, opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.crs .crs-outcome:hover {
+	border-color: var(--tl);
+}
+
+.crs .crs-outcome::before {
+	color: var(--tl);
+	content: counter(crs-outcome, decimal-leading-zero);
+	counter-increment: crs-outcome;
+	display: block;
+	font-family: Fraunces, serif;
+	font-size: 30px;
+	font-style: italic;
+	line-height: 1;
+	margin-bottom: 10px;
+}
+
+.crs .crs-outcome h3 {
+	color: var(--tx);
+	font-family: "Fraunces Live", Fraunces, "IBM Plex Sans Thai", serif;
+	font-size: 17px;
+	font-weight: 600;
+	line-height: 1.3;
+	margin: 0 0 10px;
+}
+
+.crs .crs-outcome p {
+	color: var(--mu);
+	font-size: 14px;
+	line-height: 1.7;
+	margin: 0;
+}
+
+/* ---------- 5. Reasons: ring + list that opens one item at a time ---------- */
+.crs .crs-reasons {
+	align-items: center;
+	background: radial-gradient(1000px 600px at 15% 40%, rgba(19, 180, 188, 0.16), transparent 60%), var(--ink);
+	color: #dce9ea;
+	display: grid;
+	gap: 80px;
+	grid-template-columns: 0.85fr 1.15fr;
+	padding: 130px var(--edge);
+}
+
+.crs svg.crs-ring {
+	position: relative; /* as on live: a placed box is painted on whole pixels in its own pass */
+	aspect-ratio: 1;
+	grid-column: 1;
+	grid-row: 1;
+	height: auto;
+	justify-self: center;
+	margin-bottom: 10px; /* the live ring sits in a box 10px taller than the drawing */
+	max-width: 440px;
+	overflow: visible;
+	width: 100%;
+}
+
+.crs .crs-ring .sg {
+	cursor: pointer;
+	transition: stroke 0.35s, stroke-width 0.35s;
+}
+
+.crs .crs-ring__center {
+	position: relative;
+	grid-column: 1;
+	grid-row: 1;
+	pointer-events: none;
+	text-align: center;
+}
+
+.crs .crs-ring__center b {
+	color: #fff;
+	display: block;
+	font-family: Fraunces, serif;
+	font-size: 66px;
+	font-style: italic;
+	font-weight: 400;
+	line-height: 1;
+}
+
+.crs .crs-ring__center span {
+	color: #8fb0b4;
+	font-size: 13px;
+	letter-spacing: 0.04em;
+}
+
+.crs .crs-reasons__body {
+	counter-reset: crs-reason;
+}
+
+.crs .crs-reasons h2 {
+	color: #fff;
+}
+
+.crs .crs-reasons .crs-intro {
+	color: #a9c0c3;
+	font-size: 16px;
+	margin-bottom: 30px;
+	max-width: none;
+}
+
+.crs .crs-reason {
+	border-top: 1px solid rgba(255, 255, 255, 0.1);
+	column-gap: 6px;
+	cursor: pointer;
+	display: grid;
+	grid-template-columns: 54px 1fr;
+	padding: 22px 0;
+	transition: opacity 0.3s;
+}
+
+.crs .crs-reason:last-child {
+	border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.crs .crs-reason::before {
+	color: #5c7b80;
+	content: counter(crs-reason, decimal-leading-zero);
+	counter-increment: crs-reason;
+	font-family: Fraunces, serif;
+	font-size: 26px;
+	font-style: italic;
+	grid-row: 1 / span 2;
+	line-height: 1.2;
+	transition: color 0.3s;
+}
+
+.crs .crs-reason > * {
+	grid-column: 2;
+}
+
+.crs .crs-reason h3 {
+	color: #fff;
+	font-family: "IBM Plex Sans Thai", sans-serif;
+	font-size: 18px;
+	font-weight: 600;
+	line-height: 1.45;
+	margin: 0 0 6px;
+}
+
+.crs .crs-reason p {
+	color: #93afb3;
+	font-size: 14.5px;
+	line-height: 1.7;
+	margin: 0;
+	max-height: 0;
+	opacity: 0;
+	overflow: hidden;
+	transition: max-height 0.5s, opacity 0.4s;
+}
+
+.crs .crs-reason.is-on::before {
+	color: var(--tl2);
+}
+
+.crs .crs-reason.is-on p {
+	max-height: 400px;
+	opacity: 1;
+}
+
+.crs .crs-reason:not(.is-on):hover h3 {
+	color: var(--tl2);
+}
+
+/* ---------- 6. FAQ (Details blocks) ---------- */
+.crs .crs-faq {
+	align-items: start;
+	background: #fff;
+	column-gap: 70px;
+	display: grid;
+	grid-template-columns: 0.75fr 1.25fr;
+	grid-template-rows: auto auto 1fr;
+	padding: 120px var(--edge);
+}
+
+.crs .crs-faq > .crs-kicker,
+.crs .crs-faq > h2 {
+	grid-column: 1;
+}
+
+.crs .crs-faq__list {
+	position: relative;
+	grid-column: 2;
+	grid-row: 1 / span 3;
+}
+
+.crs .crs-faq details {
+	border: 0;
+	border-bottom: 1px solid #dce6e7;
+	margin: 0;
+	padding: 0;
+}
+
+.crs .crs-faq summary {
+	align-items: center;
+	color: var(--tx);
+	cursor: pointer;
+	display: flex;
+	flex-direction: row;
+	font-family: "IBM Plex Sans Thai", sans-serif;
+	font-size: 17px;
+	font-weight: 600;
+	gap: 20px;
+	justify-content: space-between;
+	line-height: 1.5;
+	list-style: none;
+	padding: 22px 0;
+}
+
+.crs .crs-faq summary::-webkit-details-marker {
+	display: none;
+}
+
+.crs .crs-faq details[open] > summary {
+	color: #0e8f96;
+}
+
+.crs .crs-faq summary::after {
+	content: none; /* the theme's own mark; the row has a drawn one */
+}
+
+.crs .crs-faq__icon {
+	border-radius: 50%;
+	box-shadow: inset 0 0 0 1px #9db4b7;
+	color: var(--tx);
+	display: grid;
+	flex: 0 0 32px;
+	height: 32px;
+	place-items: center;
+	transition: 0.25s;
+	width: 32px;
+}
+
+.crs .crs-faq__icon svg {
+	display: block;
+	fill: none;
+	height: 18px;
+	overflow: visible;
+	stroke: currentcolor;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	stroke-width: 2;
+	width: 18px;
+}
+
+.crs .crs-faq details[open] > summary .crs-faq__icon {
+	background: #e3f6f7;
+	box-shadow: inset 0 0 0 1px var(--tl);
+}
+
+.crs .crs-faq details:not([open]) .crs-faq__icon svg:last-child,
+.crs .crs-faq details[open] .crs-faq__icon svg:first-child {
+	display: none;
+}
+
+.crs .crs-faq details > :not(summary) {
+	color: var(--mu);
+	font-size: 15.5px;
+	line-height: 1.75;
+	margin: 0 0 14px;
+	padding-right: 50px;
+}
+
+.crs .crs-faq details > :last-child:not(summary) {
+	margin-bottom: 0;
+	padding-bottom: 38px;
+}
+
+/* ---------- 7. Closing call (Cover) ---------- */
+.crs .crs-cta {
+	background: var(--ink);
+	color: #fff;
+	display: block;
+	min-height: 0;
+	overflow: hidden;
+	padding: 150px 0;
+	position: relative;
+	text-align: center;
+}
+
+.crs .crs-cta.wp-block-cover > div.wp-block-cover__image-background.has-parallax {
+	opacity: 0.3;
+}
+
+.crs .crs-cta.wp-block-cover > span.wp-block-cover__background.has-background-dim {
+	background: radial-gradient(800px 400px at 50% 50%, rgba(6, 26, 31, 0.4), rgba(6, 26, 31, 0.92));
+	opacity: 1;
+	z-index: 1;
+}
+
+.crs .crs-cta > .wp-block-cover__inner-container {
+	color: inherit;
+	margin: 0 auto;
+	max-width: 1200px;
+	padding: 0 var(--pad);
+	position: relative;
+	width: auto;
+	z-index: 2;
+}
+
+.crs .crs-cta .crs-kicker {
+	color: #5ed6dc;
+}
+
+.crs .crs-cta h2 {
+	color: #fff;
+	font-size: clamp(34px, 4.4vw, 58px);
+	line-height: 1.2;
+	margin: 0 0 14px;
+}
+
+.crs .crs-cta__sub {
+	color: #b8cdd0;
+	font-size: 17px;
+	margin: 0 0 38px;
+}
+
+.crs .crs-cta .wp-block-buttons {
+	justify-content: center;
+}
+
+/* ---------- 8. Related courses: four posters ---------- */
+.crs .crs-related {
+	position: relative;
+	background: var(--ink2);
+	color: #fff;
+	display: grid;
+	gap: 22px;
+	grid-template-columns: repeat(4, 1fr);
+	padding: 110px var(--edge) 120px;
+}
+
+.crs .crs-related h2 {
+	color: #fff;
+	grid-column: 1 / -1;
+	margin-bottom: 14px;
+}
+
+.crs .crs-related figure {
+	aspect-ratio: 500 / 656;
+	background: var(--ink3);
+	border-radius: 16px;
+	box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08);
+	overflow: hidden;
+	transition: transform 0.35s, box-shadow 0.35s;
+}
+
+.crs .crs-related figure:hover {
+	box-shadow: 0 0 0 1px rgba(94, 214, 220, 0.5), 0 24px 50px rgba(0, 0, 0, 0.45);
+	transform: translateY(-6px);
+}
+
+.crs .crs-related figure a {
+	display: block;
+	height: 100%;
+}
+
+/* The cards as live draws them on most pages: the picture fills the card. */
+.crs .crs-related figure img {
+	display: block;
+	height: 100%;
+	object-fit: cover;
+	transition: transform 0.7s;
+	width: 100%;
+}
+
+.crs .crs-related figure:hover img {
+	transform: scale(1.05);
+}
+
+/*
+ * Live pages that still use the old posts widget for these cards (class set by scripts/clean/course.py):
+ * the picture is 1px wider than the card, 1px off centre and 1% enlarged. Kept so the picture does not
+ * move by a pixel; drop this block once Jimmi accepts one look for all 15 pages.
+ */
+.crs .crs-related--widget figure a {
+	border-radius: 16px; /* the widget clips the picture twice (card inside card); the corner pixels need both */
+	overflow: hidden;
+	position: relative;
+}
+
+.crs .crs-related--widget figure img {
+	height: auto;
+	left: calc(50% + 1px);
+	max-width: none;
+	object-fit: fill;
+	position: absolute;
+	top: calc(50% + 1px);
+	transform: scale(1.01) translate(-50%, -50%);
+	width: calc(100% + 1px);
+}
+
+.crs .crs-related--widget figure:hover img {
+	transform: scale(1.05) translate(-50%, -50%);
+}
+
+/* ---------- Floating button (template) ---------- */
+.crs-fab {
+	align-items: center;
+	background: #13b4bc;
+	border: 0;
+	border-radius: 999px;
+	bottom: 24px;
+	box-shadow: 0 14px 34px rgba(6, 26, 31, 0.35);
+	color: #04262a;
+	cursor: pointer;
+	display: inline-flex;
+	font: 600 16px "IBM Plex Sans Thai", sans-serif;
+	gap: 10px;
+	height: 54px;
+	opacity: 0;
+	padding: 0 26px;
+	position: fixed;
+	right: 24px;
+	transform: translateY(120px);
+	transition: transform 0.45s cubic-bezier(0.3, 1.3, 0.5, 1), opacity 0.3s;
+	z-index: 9990;
+}
+
+.crs-fab.is-on {
+	opacity: 1;
+	transform: none;
+}
+
+.crs-fab:hover {
+	filter: brightness(1.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.crs *,
+	.crs-fab {
+		animation: none !important;
+		transition: none !important;
+	}
+
+	.crs .is-reveal {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1024px) {
+	.crs {
+		--pad: 28px;
+	}
+
+	.crs .crs-hero > .wp-block-cover__inner-container {
+		gap: 36px;
+		grid-template-columns: 1fr 280px;
+	}
+
+	.crs .crs-concept,
+	.crs .crs-reasons {
+		gap: 50px;
+		grid-template-columns: 1fr;
+	}
+
+	.crs .crs-faq {
+		grid-template-columns: 1fr;
+		grid-template-rows: none;
+	}
+
+	.crs .crs-faq__list {
+		grid-column: 1;
+		grid-row: auto;
+		margin-top: 50px;
+	}
+
+	.crs svg.crs-ring,
+	.crs .crs-ring__center {
+		grid-column: 1;
+	}
+
+	.crs .crs-cards {
+		grid-template-columns: repeat(2, 1fr);
+	}
+
+	.crs .crs-outcomes__list {
+		grid-template-columns: repeat(2, 1fr);
+	}
+
+	.crs .crs-related {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+
+/* ---------- Phone ---------- */
+@media (max-width: 767px) {
+	.crs {
+		--pad: 20px;
+	}
+
+	.crs .crs-hero {
+		min-height: 0;
+		padding: 64px 0 70px;
+	}
+
+	.crs .crs-hero > .wp-block-cover__inner-container {
+		gap: 40px;
+		grid-template-columns: 1fr;
+	}
+
+	.crs .crs-hero__poster {
+		max-width: 240px;
+		width: 62%;
+	}
+
+	.crs .crs-hero::after {
+		display: none;
+	}
+
+	/* The drawing shrinks with the column; its words are drawn 1.3 times larger to stay readable. */
+	.crs .crs-viz {
+		--vs: 1.3;
+	}
+
+	.crs .crs-concept,
+	.crs .crs-problems,
+	.crs .crs-outcomes,
+	.crs .crs-reasons,
+	.crs .crs-faq,
+	.crs .crs-related {
+		padding-bottom: 80px;
+		padding-top: 80px;
+	}
+
+	.crs .crs-cta {
+		padding: 100px 0;
+	}
+
+	.crs .crs-cards {
+		gap: 14px;
+		grid-template-columns: 1fr;
+	}
+
+	.crs .crs-card {
+		height: 340px;
+	}
+
+	.crs .crs-head {
+		align-items: flex-start;
+		flex-direction: column;
+	}
+
+	.crs .crs-toggle {
+		width: 100%;
+	}
+
+	.crs .crs-toggle .wp-block-button {
+		flex: 1;
+	}
+
+	.crs .crs-toggle .wp-block-button__link {
+		padding: 11px 10px;
+		width: 100%;
+	}
+
+	.crs .crs-outcomes__list {
+		gap: 6px;
+		grid-template-columns: 1fr;
+	}
+
+	.crs svg.crs-curve {
+		margin-top: 30px;
+	}
+
+	.crs svg.crs-ring {
+		max-width: 300px;
+	}
+
+	.crs .crs-cta .wp-block-button,
+	.crs .crs-cta .wp-block-button__link {
+		justify-content: center;
+		width: 100%;
+	}
+
+	.crs .crs-related {
+		gap: 14px;
+	}
+
+	.crs .crs-related--widget figure img {
+		width: 100%; /* on a phone the widget's picture is exactly as wide as the card */
+	}
+
+	.crs .crs-related h2 {
+		margin-bottom: 22px;
+	}
+
+	.crs-fab {
+		bottom: 14px;
+		justify-content: center;
+		left: 16px;
+		right: 16px;
+	}
+}
+
+/* Enquiry dialog. Lives in the template, opened by every button with the class "crs-ask". */
+.crs-dialog {
+	position: fixed;
+	inset: 0;
+	z-index: 100000;
+	display: none;
+	align-items: center;
+	justify-content: center;
+	padding: 20px;
+	background: rgba(3, 14, 17, 0.72);
+	backdrop-filter: blur(6px);
+	font-family: "IBM Plex Sans Thai", sans-serif;
+}
+
+.crs-dialog.is-on {
+	display: flex;
+}
+
+.crs-dialog__box {
+	position: relative;
+	box-sizing: border-box;
+	width: min(640px, 100%);
+	max-height: calc(100vh - 40px);
+	overflow: auto;
+	padding: 40px 40px 30px;
+	border-radius: 22px;
+	background: #fff;
+	box-shadow: 0 40px 100px rgba(0, 0, 0, 0.5);
+}
+
+.crs-dialog__box > * {
+	margin-block: 0;
+}
+
+.crs-dialog__close {
+	position: absolute;
+	top: 14px;
+	right: 14px;
+	width: 40px;
+	height: 40px;
+	padding: 8px 16px; /* as on live: the cross sits right of the middle */
+	border: 0;
+	border-radius: 50%;
+	background: #eef3f4;
+	color: #0e2a2f;
+	font-family: inherit;
+	font-size: 22px;
+	line-height: 1.5;
+	cursor: pointer;
+}
+
+.crs-dialog__close:hover {
+	background: #dde9ea;
+}
+
+.crs-dialog h2 {
+	margin: 0 0 6px;
+	color: #0e2a2f;
+	font-family: inherit;
+	font-size: 26px;
+	font-weight: 600;
+	line-height: 1.2;
+	letter-spacing: 0;
+}
+
+.crs-dialog__course {
+	margin: 0 0 22px;
+	color: #5b7276;
+	font-family: inherit;
+	font-size: 15px;
+	font-weight: 300;
+	line-height: 1.5;
+}
+
+.crs-dialog .el-form-fields-wrapper {
+	display: flex;
+	flex-wrap: wrap;
+	margin: 0 -6.5px -25px;
+}
+
+.crs-dialog .el-field-group {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	box-sizing: border-box;
+	width: 100%;
+	margin-bottom: 12px;
+	padding: 0 6.5px;
+}
+
+.crs-dialog .el-col-50 {
+	width: 50%;
+}
+
+.crs-dialog .el-mark-required label::after {
+	padding-inline-start: 0.2em;
+	color: red;
+	content: "*";
+}
+
+.crs-dialog__close .crs-icon {
+	max-width: none;
+}
+
+.crs-dialog label {
+	padding-bottom: 5px;
+	color: #0e2a2f;
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 1;
+}
+
+.crs-dialog input:not([type="checkbox"]):not([type="radio"]),
+.crs-dialog textarea {
+	flex: 1 1 100%;
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 48px;
+	padding: 10px 14px;
+	border: 1px solid #cfdcde;
+	border-radius: 12px;
+	background: #f7fafa;
+	color: #0e2a2f;
+	font-family: inherit;
+	font-size: 15px;
+	line-height: 1.4;
+}
+
+.crs-dialog input:focus,
+.crs-dialog textarea:focus {
+	border-color: #13b4bc;
+	outline: 0;
+	box-shadow: 0 0 0 3px rgba(19, 180, 188, 0.2);
+}
+
+.crs-dialog button[type="submit"] {
+	width: auto;
+	min-height: 52px;
+	margin: 0 auto;
+	padding: 14px 33px 14px 30px;
+	border: 0;
+	border-radius: 999px;
+	background: #13b4bc;
+	color: #04262a;
+	font-family: inherit;
+	font-size: 20px;
+	font-weight: 600;
+	line-height: 1;
+	cursor: pointer;
+}
+
+@media (max-width: 767px) {
+	.crs-dialog__box {
+		padding: 34px 22px 22px;
+	}
+
+	.crs-dialog .el-col-50 {
+		width: 100%;
+	}
+}

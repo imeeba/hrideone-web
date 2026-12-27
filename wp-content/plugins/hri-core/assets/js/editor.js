@@ -213,6 +213,34 @@
 		save: saveInner,
 	} );
 
+	/* ---------- Problem card (In-House course page) ---------- */
+	registerBlockType( 'hri/problem-card', {
+		edit( { attributes, setAttributes } ) {
+			const text = field( TextControl, attributes, setAttributes );
+			const inner = useInnerBlocksProps( useBlockProps( { className: 'crs-card is-editing' } ), {
+				templateLock: 'insert', // Not 'all': that would replace the texts of existing cards with the template.
+				template: [
+					[ 'core/image', { sizeSlug: 'large' } ],
+					[ 'core/heading', { level: 3, placeholder: __( 'ชื่อปัญหา', 'hri-core' ) } ],
+					[ 'core/paragraph', { placeholder: __( 'อธิบายปัญหา', 'hri-core' ) } ],
+					[ 'core/heading', { level: 3, placeholder: __( 'ชื่อผลลัพธ์ (ด้านหลัง)', 'hri-core' ) } ],
+					[ 'core/paragraph', { placeholder: __( 'อธิบายผลลัพธ์ (ด้านหลัง)', 'hri-core' ) } ],
+				],
+			} );
+			return el(
+				Fragment,
+				null,
+				el(
+					InspectorControls,
+					null,
+					el( PanelBody, { title: __( 'ป้ายบนการ์ด', 'hri-core' ) }, text( 'frontLabel', __( 'ป้ายด้านหน้า', 'hri-core' ) ), text( 'backLabel', __( 'ป้ายด้านหลัง เช่น Business Outcomes · 01', 'hri-core' ) ) )
+				),
+				el( 'div', inner )
+			);
+		},
+		save: saveInner,
+	} );
+
 	/* ---------- Flip card ---------- */
 	registerBlockType( 'hri/flip-card', {
 		edit( { attributes, setAttributes } ) {
