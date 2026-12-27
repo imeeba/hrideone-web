@@ -15,10 +15,10 @@
 .hri-v2 :is(a,:where(.t-a)){background-color:#fff0;color:#c36;text-decoration:none}
 .hri-v2 :is(a,:where(.t-a)):active,
 .hri-v2 :is(a,:where(.t-a)):hover{color:#336}
-.hri-v2 :is(a,:where(.t-a)):not([href]):not([tabindex]),
-.hri-v2 :is(a,:where(.t-a)):not([href]):not([tabindex]):focus,
-.hri-v2 :is(a,:where(.t-a)):not([href]):not([tabindex]):hover{color:inherit;text-decoration:none}
-.hri-v2 :is(a,:where(.t-a)):not([href]):not([tabindex]):focus{outline:0}
+.hri-v2 a:not([href]):not([tabindex]),
+.hri-v2 a:not([href]):not([tabindex]):focus,
+.hri-v2 a:not([href]):not([tabindex]):hover{color:inherit;text-decoration:none}
+.hri-v2 a:not([href]):not([tabindex]):focus{outline:0}
 .hri-v2 b,
 .hri-v2 strong{font-weight:bolder}
 .hri-v2 small{font-size:80%}
