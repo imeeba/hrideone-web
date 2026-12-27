@@ -164,6 +164,7 @@ if ( $hri_fields ) {
 			$hri_bad ? '<p class="hri-lead__error">' . esc_html__( 'กรุณากรอกช่องนี้ให้ถูกต้อง', 'hri-core' ) . '</p>' : ''
 		);
 	}
+	ob_start();
 	?>
 <div <?php echo get_block_wrapper_attributes( array( 'class' => 'hri-lead hri-lead--laid', 'id' => 1 === $hri_lead_instance ? 'hri-lead' : $uid ) ); // phpcs:ignore WordPress.Security.EscapeOutput -- core helper escapes. ?>>
 	<?php if ( 'error' === $state && 1 === $hri_lead_instance ) : ?>
@@ -199,6 +200,25 @@ if ( $hri_fields ) {
 	</form>
 </div>
 	<?php
+	$hri_html = (string) ob_get_clean();
+	if ( ! empty( $attributes['plain'] ) ) {
+		// Plain mode: the form's own class names, none in the shape of the earlier page builder.
+		$hri_html = (string) preg_replace_callback(
+			'/class="([^"]*)"/',
+			static function ( $m ) {
+				$hri_out = array();
+				foreach ( preg_split( '/\s+/', trim( $m[1] ) ) as $hri_c ) {
+					if ( 'e-form__buttons' === $hri_c ) {
+						continue;
+					}
+					$hri_out[] = 0 === strpos( $hri_c, 'el-' ) ? 'hri-f-' . substr( $hri_c, 3 ) : $hri_c;
+				}
+				return 'class="' . implode( ' ', $hri_out ) . '"';
+			},
+			$hri_html
+		);
+	}
+	echo $hri_html; // phpcs:ignore WordPress.Security.EscapeOutput -- escaped while built above.
 	return;
 }
 

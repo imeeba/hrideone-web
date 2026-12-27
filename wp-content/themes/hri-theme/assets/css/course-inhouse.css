@@ -253,6 +253,7 @@
 
 .crs .crs-hero.wp-block-cover > div.wp-block-cover__image-background.has-parallax {
 	animation: crs-zoom 22s ease-out forwards;
+	background-repeat: repeat;
 	opacity: 0.42;
 	transform: scale(1.06);
 }
@@ -1084,6 +1085,7 @@
 }
 
 .crs .crs-cta.wp-block-cover > div.wp-block-cover__image-background.has-parallax {
+	background-repeat: repeat;
 	opacity: 0.3;
 }
 
@@ -1385,7 +1387,8 @@
 	}
 
 	.crs .crs-related--widget figure img {
-		width: 100%; /* on a phone the widget's picture is exactly as wide as the card */
+		height: 100%; /* on a phone the widget's picture is as tall as the card and one layout step (1/64px) narrower */
+		width: calc(100% - 0.015625px);
 	}
 
 	.crs .crs-related h2 {
@@ -1474,13 +1477,13 @@
 	line-height: 1.5;
 }
 
-.crs-dialog .el-form-fields-wrapper {
+.crs-dialog .hri-f-form-fields-wrapper {
 	display: flex;
 	flex-wrap: wrap;
 	margin: 0 -6.5px -25px;
 }
 
-.crs-dialog .el-field-group {
+.crs-dialog .hri-f-field-group {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
@@ -1490,11 +1493,11 @@
 	padding: 0 6.5px;
 }
 
-.crs-dialog .el-col-50 {
+.crs-dialog .hri-f-col-50 {
 	width: 50%;
 }
 
-.crs-dialog .el-mark-required label::after {
+.crs-dialog .hri-f-mark-required label::after {
 	padding-inline-start: 0.2em;
 	color: red;
 	content: "*";
@@ -1528,6 +1531,12 @@
 	line-height: 1.4;
 }
 
+.crs-dialog input::placeholder,
+.crs-dialog textarea::placeholder {
+	color: inherit;
+	opacity: 0.6;
+}
+
 .crs-dialog input:focus,
 .crs-dialog textarea:focus {
 	border-color: #13b4bc;
@@ -1556,7 +1565,12 @@
 		padding: 34px 22px 22px;
 	}
 
-	.crs-dialog .el-col-50 {
+	.crs-dialog .hri-f-col-50 {
 		width: 100%;
 	}
+}
+
+/* The footer under an In-House course is a shade darker on the live site than on other pages. */
+.wp-site-blocks .hri-footer {
+	background-color: #0b1d26;
 }

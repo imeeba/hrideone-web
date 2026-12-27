@@ -13,7 +13,7 @@
 			}
 			event.preventDefault();
 
-			const words = button.querySelector( '.el-button-text' ) || button;
+			const words = button.querySelector( '.el-button-text, .hri-f-button-text' ) || button;
 			const label = words.textContent;
 			button.disabled = true;
 			words.textContent = form.dataset.sending;

@@ -31,6 +31,10 @@
 		"note": {
 			"type": "string",
 			"default": ""
+		},
+		"plain": {
+			"type": "boolean",
+			"default": false
 		}
 	},
 	"supports": {

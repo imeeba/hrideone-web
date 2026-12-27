@@ -161,7 +161,7 @@
 			dialog.classList.add( 'is-on' );
 			document.body.style.overflow = 'hidden';
 			setTimeout( () => {
-				const first = dialog.querySelector( 'input:not([type=hidden]),textarea' );
+				const first = dialog.querySelector( 'input:not([type=hidden]):not([tabindex="-1"]),textarea' ); // not the hidden spam trap
 				if ( first ) {
 					first.focus();
 				}

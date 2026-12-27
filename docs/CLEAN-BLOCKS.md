@@ -82,6 +82,18 @@ python3 scripts/parity/idiff.py <baseline> /tmp/cand b2b-selling-masterclass
    sits in a box 10px taller than itself. They are written down in the stylesheet where they are copied.
 7. **Do not cut animations short when measuring.** Let short ones end; end only long or endless ones.
 
+8. **A background picture set to "cover" must repeat the way live's does.** `no-repeat` and `repeat` look the
+   same, but when the box height is a fraction of a pixel Chrome scales them differently (2 colour levels over
+   half the section). Core's cover block sets `no-repeat`; the template sets `repeat` back.
+9. **The last pixel row of a shot can belong to the neighbour** when the section ends on a fraction of a pixel.
+   That row showed that the footer under a live In-House course is `#0B1D26`, darker than on other pages.
+10. **Check what gets the cursor when a dialog opens.** The first input was the hidden spam trap; live puts the
+    cursor in the name field (and shows its focus ring).
+11. **Placeholder text has its own colour rule** (live: the text colour at 60%), not seen by a style compare of
+    the field itself.
+12. **The form block has a plain mode** (`"plain":true`): same markup, class names start with `hri-f-`, none in
+    the shape of the old page builder. Converted pages keep the old names until they are rebuilt.
+
 ## Exceptions (differences that are accepted; Jimmi approves this list)
 
 See the prototype report for the current list. Rule: an exception names the picture, the size of the
