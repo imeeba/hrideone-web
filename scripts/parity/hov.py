@@ -4,6 +4,8 @@ import json, re, sys
 from playwright.sync_api import sync_playwright
 UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
 BASE = {'live': 'https://hrideone.com/', 'stg': 'https://new.hrideone.com/', 'loc': 'http://127.0.0.1:8899/wp/'}
+import os
+if os.environ.get('LOC'): BASE['loc'] = os.environ['LOC']
 FIND = """(async()=>{for(let y=0;y<document.documentElement.scrollHeight;y+=700){scrollTo(0,y);await new Promise(r=>setTimeout(r,100))}scrollTo(0,0);
 const out=[];let i=0;const seen=new Set();
 document.querySelectorAll('body *').forEach(e=>{

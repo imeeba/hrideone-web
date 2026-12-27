@@ -170,7 +170,9 @@ def page_script(root, name, hooks_mod=None):
         code = re.sub(r'\[data-elementor-type=["\']?header["\']?\]', 'header.wp-block-template-part', code)
         code = re.sub(r'\[data-elementor-type=["\']?footer["\']?\]', 'footer.wp-block-template-part', code)
         code = re.sub(r'\[data-elementor-type=["\']?wp-page["\']?\]', '.entry-content', code)
-        if 'elementor-location-header' in code[:200]:
+        # A short script that only measures the header to place the page's own sticky menu under it stays.
+        measures = 'setProperty' in code and len(code) < 1500
+        if 'elementor-location-header' in code[:200] and not measures:
             continue                     # a script about the site header itself (header.js does that here)
         code = re.sub(r'(?:header)?\.elementor-location-header', 'header.wp-block-template-part', code)
         # Moving a box to the end of body would take it out of the page area that the page's CSS is written for.
@@ -253,6 +255,19 @@ def build(render_dir, name, hooks_mod=None, pw_page=None):
             root.append(el.extract())
     if hooks_mod and hasattr(hooks_mod, 'prepare'):
         hooks_mod.prepare(name, soup, root)
+    # A custom property that a page script sets while the page runs (the height of the header above a sticky menu)
+    # was captured as an inline style: it is the script's to set, a frozen copy would pin the menu in the wrong place.
+    live_vars = set(re.findall(r"setProperty\(\s*['\"](--[\w-]+)", ' '.join(sc.string or '' for sc in soup.find_all('script'))))
+    # Only the measured offsets (--o2top, --ahtop, --lnTop, --hh ...): other properties a script sets (an item's index,
+    # an icon's size) are part of the look and stay.
+    live_vars = {v for v in live_vars if re.search(r'top$', v, re.I) or v == '--hh'}
+    if live_vars:
+        for el in root.find_all(style=True):
+            kept_style = ';'.join(d for d in el['style'].split(';') if d.strip() and d.split(':')[0].strip() not in live_vars)
+            if kept_style.strip():
+                el['style'] = kept_style
+            else:
+                del el['style']
     C.HRI_STYLE = bool(soup.select_one('.hri-style'))
     C.OWN_AFTER = any(re.search(r'\.elementor-tab-title\s*::?after', st['css']) for st in data['styles'])
     scripted = page_script(root, name, hooks_mod)
@@ -383,6 +398,9 @@ def build(render_dir, name, hooks_mod=None, pw_page=None):
     hand = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'css', name + '.css')
     if os.path.exists(hand):
         text += open(hand).read()        # styles for parts a hand-written page script draws
+    if hooks_mod and name in getattr(hooks_mod, 'HEADER_STATIC', ()):
+        # On the live page the site header scrolls away and the page's own menu sticks to the top of the window.
+        text += '\nheader.wp-block-template-part{position:relative!important;inset-block-start:auto!important}\n'
     os.makedirs(THEME + 'assets/css/pages', exist_ok=True)
     open(THEME + f'assets/css/pages/{name}.css', 'w').write(text)
     parts = name.split('__')

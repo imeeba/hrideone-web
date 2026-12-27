@@ -190,6 +190,11 @@ def filter_list(conv, el):
 HOOKS = {'.fx-list': filter_list, 'taxonomy-filter': filter_names, 'loop-grid': loop_grid, '.fx-s': search_field, 'slides': slides, 'posts': posts, 'counter': counter, 'form': form, '.bq-bar': blog_bar}
 PAGE_HOOKS = {}
 
+# Pages whose live header is not sticky (a page rule there: body:has(#o2) .elementor-location-header{position:relative}).
+# Measured with scripts/parity/stk.py; the page's own menu sticks to the top of the window instead.
+HEADER_STATIC = {'public-training__oxygen-leadership', 'public-training__ahead', 'public-training__negotiation-mastery',
+                 'public-training__the-next-director'}
+
 import dom as D  # noqa: E402
 
 

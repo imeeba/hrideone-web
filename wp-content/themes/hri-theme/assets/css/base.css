@@ -94,6 +94,17 @@ header.wp-block-template-part {
 	z-index: 50;
 }
 
+/* Pages with a menu of their own (a page script sets these body classes, as on the live site): the header slides
+   away while the reader scrolls down and comes back on the way up. */
+body.hri-pagenav header.wp-block-template-part {
+	transition: transform 0.35s ease, box-shadow 0.35s;
+}
+
+body.hri-hdhide header.wp-block-template-part {
+	box-shadow: none !important;
+	transform: translateY(calc(-100% - 40px)) !important;
+}
+
 /* On its own layer: a filter on the header itself would trap the full-screen mobile menu inside it. */
 header.wp-block-template-part::before {
 	-webkit-backdrop-filter: saturate(1.6) blur(14px);
@@ -154,7 +165,8 @@ header.wp-block-template-part.is-scrolled {
 }
 
 @media (min-width: 1025px) {
-	.is-scrolled .hri-header {
+	/* Not on pages with a menu of their own (body class hri-pagenav): there the header keeps its height, as on live. */
+	body:not(.hri-pagenav) .is-scrolled .hri-header {
 		min-block-size: 64px;
 	}
 
@@ -305,11 +317,23 @@ header.wp-block-template-part.is-scrolled {
 	/* Two-column pane (In-House): groups on the left, the links of the active group on the right. */
 	.hri-header .wp-block-navigation .has-child > .wp-block-navigation__submenu-container.hri-pane {
 		background: linear-gradient(to right, #f2f8f8 0, #f2f8f8 262px, #fff 262px);
-		block-size: 222px;
-		inline-size: 590px;
+		/* Core's own "open" rule (width/height auto, overflow visible) has the same weight and, from WordPress 7.2,
+		   comes later in the page: these three must win in any order. */
+		block-size: 222px !important;
+		inline-size: 590px !important;
 		left: 0 !important;
-		overflow: hidden;
+		overflow: hidden !important;
 		padding: 12px 0 12px 12px;
+	}
+
+	/* The pane clips its content, so its hover bridge (drawn above the card) would be cut off:
+	   the menu item itself carries the bridge across the gap. */
+	.hri-header .wp-block-navigation__container > .has-child:has(> .hri-pane):hover::after {
+		block-size: 22px;
+		content: "";
+		inline-size: 590px;
+		inset: 100% auto auto 0;
+		position: absolute;
 	}
 
 	.hri-header .hri-pane > .wp-block-navigation-item {

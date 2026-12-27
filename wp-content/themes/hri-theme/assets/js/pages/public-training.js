@@ -1,5 +1,8 @@
 /* Behaviour written for this page on the live site (public-training), with class names as in the block markup. */
 ( function () {
+(function(){function fit(){var h=document.querySelector('body:has(.hri-style) header.wp-block-template-part');if(!h)return;var n=h.querySelector('nav.el-nav-menu--dropdown');if(!n)return;n.style.removeProperty('margin-top');var d=n.getBoundingClientRect().top-h.getBoundingClientRect().bottom;var m=parseFloat(getComputedStyle(n).marginTop)||0;n.style.setProperty('margin-top',(m-d)+'px','important');}document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.el-menu-toggle'))setTimeout(fit,30)});window.addEventListener('resize',fit);})();
+}() );
+( function () {
 // Public Training: everything about dates comes from the schedule block (which reads the course pages):
 // the next class in the hero and on each course row, the numbers in the hero, the filter chips.
 const root = document.getElementById( 'hdpt' );

@@ -1304,7 +1304,6 @@
 .hri-v2 .s-55b1b8.s-55b1b8:not(#_#_#_#_#_#_#_#_){position: absolute; right: 12px; top: 12px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255,255,255,.14); color: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer}
 .hri-v2 .s-56b8be.s-56b8be:not(#_#_#_#_#_#_#_#_){box-shadow: rgba(11, 36, 39, 0.6) 0px 30px 60px -30px}
 .hri-v2 .s-60cb88.s-60cb88:not(#_#_#_#_#_#_#_#_){pointer-events: none !important}
-.hri-v2 .s-7ec76a.s-7ec76a:not(#_#_#_#_#_#_#_#_){--o2top: 65px}
 .hri-v2 .s-8420fe.s-8420fe:not(#_#_#_#_#_#_#_#_){font-family:'Bricolage Grotesque',sans-serif !important; font-weight:800 !important; letter-spacing:normal !important}
 .hri-v2 .s-89a0a6.s-89a0a6:not(#_#_#_#_#_#_#_#_){font-size: 12px; margin-top: 10px}
 .hri-v2 .s-c5fd56.s-c5fd56:not(#_#_#_#_#_#_#_#_){width: 44px; height: 44px; border-radius: 50%; border: 0; background: #0B6E73; display: flex; align-items: center; justify-content: center; cursor: pointer}
@@ -1312,3 +1311,5 @@
 .hri-v2 .s-d3a7ef.s-d3a7ef:not(#_#_#_#_#_#_#_#_){font-size:inherit; line-height:inherit; font-weight:inherit; color:inherit; margin:0; letter-spacing:inherit; text-transform:none}
 
 .hri-v2 .hri-faq.hri-faq summary::after{order:0}
+
+header.wp-block-template-part{position:relative!important;inset-block-start:auto!important}

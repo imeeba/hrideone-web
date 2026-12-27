@@ -161,6 +161,12 @@
 	margin-inline-end: 0.35em;
 }
 
+/* On the live site a button's link held one wrapper with the label, icons and drawn arrows inside it, so the link's
+   own gap never showed. Here they are direct children of the link: its gap must not push them apart. */
+.hri-v2 .wp-block-button__link {
+	gap: 0 !important;
+}
+
 /* An icon beside a button's label keeps the small gap the label had on the old site. */
 :where(.hri-v2 .wp-block-button__link) > .hri-i:first-child {
 	margin-inline-end: 5px;
