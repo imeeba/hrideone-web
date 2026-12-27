@@ -94,6 +94,14 @@ python3 scripts/parity/idiff.py <baseline> /tmp/cand b2b-selling-masterclass
 12. **The form block has a plain mode** (`"plain":true`): same markup, class names start with `hri-f-`, none in
     the shape of the old page builder. Converted pages keep the old names until they are rebuilt.
 
+13. **Right after a deploy the staging page cache (15 minutes) can serve old markup with the new stylesheet.**
+    A capture taken in that window shows a broken dialog. Check the version in the page source first.
+14. **To find where a difference comes from, swap parts between the two pages** (`SHOT_PRE`). The ring's edge
+    pixels: our drawing put into the live page gives live's exact picture, and live's whole section with
+    live's own rules put into our page gives the same 566 edge pixels as ours. So the drawing and the section
+    are right and the cause is page-level; page height, footer height, clipping on wrappers and text-rendering
+    were ruled out. Still open.
+
 ## Exceptions (differences that are accepted; Jimmi approves this list)
 
 See the prototype report for the current list. Rule: an exception names the picture, the size of the
