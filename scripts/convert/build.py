@@ -156,7 +156,7 @@ def page_script(root, name):
         code = sc.string or ''
         if sc.get('src') or (sc.get('type') or 'text/javascript') not in ('text/javascript', 'module') or len(code.strip()) < 40:
             continue
-        if any(word in code for word in PORTED_JS) or re.search(r'gtag\(|dataLayer|fbq\(|grecaptcha', code):
+        if any(word in code for word in PORTED_JS) or re.search(r'gtag\(|dataLayer|fbq\(|grecaptcha|elementor-location-header|data-elementor-type=|swiper-pagination', code):
             continue
         code = re.sub(r'elementor-element-(\w+)', r'e-\1', code)
         code = re.sub(r'elementor-repeater-item-(\w+)', r'ri-\1', code)
@@ -164,15 +164,17 @@ def page_script(root, name):
         code = re.sub(r'(?<![\w-])elementor-(?=[a-z])', 'el-', code)
         # Elements that have another name in block markup.
         code = re.sub(r"(?<=['\"\s,>(])article(?=[\s'\":.,>\[)])", '.el-post', code)
+        code = re.sub(r"(?<=['\"\s,>(])label(?=[\s'\":.,>\[)])", '.t-label', code)
         parts.append(code.strip())
     path = f'{THEME}/assets/js/pages/{name}.js'
     if not parts:
         if os.path.exists(path):
             os.remove(path)
-        return
+        return False
     os.makedirs(os.path.dirname(path), exist_ok=True)
     head = f'/* Behaviour written for this page on the live site ({name}), with class names as in the block markup. */\n'
     open(path, 'w').write(head + '\n'.join('( function () {\n' + p + '\n}() );' for p in parts) + '\n')
+    return True
 
 
 def build(render_dir, name, hooks_mod=None, pw_page=None):
@@ -198,7 +200,7 @@ def build(render_dir, name, hooks_mod=None, pw_page=None):
             if part:
                 root.append(part.extract())
     C.HRI_STYLE = bool(soup.select_one('.hri-style'))
-    page_script(root, name)
+    scripted = page_script(root, name)
     rules = page_css(data)
     refs = class_refs(rules)
     hooks = {}
@@ -207,8 +209,11 @@ def build(render_dir, name, hooks_mod=None, pw_page=None):
         hooks = {**hooks, **getattr(hooks_mod, 'PAGE_HOOKS', {}).get(name, {})}
     conv = D.Converter(refs, hooks)
     conv.tags = C.tag_names(rules)
+    if any(re.search(r'(?:^|[\s>+~])i(?=$|[\s,:.\[>+~])', x) for x in C.selectors(rules)):
+        conv.tags.add('i')
     conv.wrap_ids = wrapped_widgets(soup, '\n'.join(st['css'] for st in data['styles'] if not SKIP_STYLE.match(st.get('id') or '')))
     conv.page_name = name
+    conv.scripted = scripted
     conv.raw_css = '\n'.join(st['css'] for st in data['styles'])
     tree = conv.page(root)
     if hooks_mod and hasattr(hooks_mod, 'finish'):
@@ -232,7 +237,7 @@ def build(render_dir, name, hooks_mod=None, pw_page=None):
             have |= {('.', c) for c in re.findall(r'[\'"]([A-Za-z_][\w-]*)[\'"]', names)}
     tags |= {'html', 'body', 'img', 'a', 'figure', 'svg', 'path', 'summary', 'details', 'iframe', 'form', 'input', 'button', 'select', 'textarea', 'label', 'nav', 'article', 'span', 'time'}
     kept = C.purge(rules, have, tags)
-    kept = C.rewrap(kept, {'hri-l': conv.link_classes - {'is-linked'}, 'hri-bw': conv.button_classes | {'el-widget-button'}, 'hri-f': {'img'}})
+    kept = C.rewrap(kept, {'hri-l': conv.link_classes - {'is-linked'}, 'hri-bw': conv.button_classes | {'el-widget-button'}, 'hri-f': {'img'}, 'hri-w': {'i', 'b', 'small', 'span', 'em', 'strong', 'a', 'u', 'sup', 'sub'}})
     kept = C.retag(kept, have)
     icons = '\n'.join(
         '.hri-v2 .hri-i--%s{--hri-icon:url("data:image/svg+xml,%s");%s}' % (k, v[0].replace('%', '%25').replace('#', '%23').replace('<', '%3C').replace('>', '%3E').replace('"', "'"), v[1])

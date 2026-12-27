@@ -41,6 +41,7 @@
 
 /* A paragraph that only carries a classed link, or a button row: the wrapper takes no part in the layout. */
 .hri-v2 .hri-l,
+.hri-v2 .hri-w,
 .hri-v2 .hri-f,
 .hri-v2 .hri-bw {
 	display: contents;
@@ -286,4 +287,9 @@ html:not(.js) .hri-v2 .hri-slider .swiper-slide:first-child {
 .hri-v2 .hri-lead .hri-lead__submit:focus-visible {
 	background: #0b6e73;
 	color: #fff;
+}
+
+/* A button that holds paragraphs is a group in block markup. */
+.hri-v2 .hri-bx {
+	cursor: pointer;
 }

@@ -363,6 +363,15 @@ def tag_names(rules, acc=None):
     return acc
 
 
+def selectors(rules):
+    """Every selector, at any depth."""
+    for r in rules:
+        if r[0] == 'rule':
+            yield from r[1]
+        elif r[0] == 'at':
+            yield from selectors(r[2])
+
+
 def used_keyframes(rules):
     names = set()
     for r in rules:
