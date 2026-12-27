@@ -160,6 +160,16 @@ function hri_import_page( string $slug, bool $force = false ) {
 	if ( ! empty( $page['excerpt'] ) && ! get_post_meta( $post_id, '_genesis_description', true ) ) {
 		update_post_meta( $post_id, '_genesis_description', wp_slash( trim( $page['excerpt'] ) ) );
 	}
+	// The page that opens the site.
+	if ( ! empty( $page['front'] ) ) {
+		update_option( 'show_on_front', 'page' );
+		update_option( 'page_on_front', (int) $post_id );
+	}
+	// The title search engines show, when the live page had its own.
+	if ( ! empty( $page['seoTitle'] ) && ! get_post_meta( $post_id, '_genesis_title', true ) ) {
+		update_post_meta( $post_id, '_genesis_title', wp_slash( trim( $page['seoTitle'] ) ) );
+		update_post_meta( $post_id, '_tsf_title_no_blogname', 1 );
+	}
 	if ( ! empty( $page['featured'] ) ) {
 		$image = hri_import_image( $page['featured'] );
 		if ( ! is_wp_error( $image ) ) {

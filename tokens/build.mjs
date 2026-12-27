@@ -41,7 +41,7 @@ const frauncesFaces = [
 	{
 		fontFamily: 'Fraunces',
 		fontStyle: 'normal',
-		fontWeight: '400',
+		fontWeight: '400 600',
 		fontDisplay: 'swap',
 		src: ['file:./assets/fonts/fraunces/fraunces-latin.woff2'],
 		unicodeRange: RANGES.latin,

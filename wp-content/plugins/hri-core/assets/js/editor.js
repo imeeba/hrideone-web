@@ -53,6 +53,89 @@
 		);
 
 	/* ---------- Tabs ---------- */
+	// A drawing is shown as it will look; scripts and event handlers never reach the page (PHP cleans the output too).
+	const cleanSvg = ( code ) => {
+		const doc = new DOMParser().parseFromString( code || '', 'image/svg+xml' );
+		const root = doc.documentElement;
+		if ( ! root || 'svg' !== root.nodeName.toLowerCase() || doc.querySelector( 'parsererror' ) ) {
+			return '';
+		}
+		root.querySelectorAll( 'script, foreignObject, iframe, image' ).forEach( ( node ) => node.remove() );
+		[ root, ...root.querySelectorAll( '*' ) ].forEach( ( node ) =>
+			[ ...node.attributes ].forEach( ( attr ) => /^on/i.test( attr.name ) && node.removeAttribute( attr.name ) )
+		);
+		return new XMLSerializer().serializeToString( root );
+	};
+	registerBlockType( 'hri/svg', {
+		edit: ( { attributes, setAttributes, isSelected } ) => {
+			const [ open, setOpen ] = useState( false );
+			const [ draft, setDraft ] = useState( attributes.code );
+			const [ error, setError ] = useState( '' );
+			const apply = ( code ) => {
+				const clean = cleanSvg( code );
+				if ( ! clean ) {
+					setError( __( 'โค้ดนี้ไม่ใช่ SVG ที่ถูกต้อง จึงยังไม่เปลี่ยนภาพ', 'hri-core' ) );
+					return;
+				}
+				setError( '' );
+				setAttributes( { code: clean } );
+				setOpen( false );
+			};
+			const preview = cleanSvg( attributes.code );
+			return el(
+				Fragment,
+				null,
+				el(
+					wp.blockEditor.BlockControls,
+					{ group: 'block' },
+					el( wp.components.ToolbarButton, { onClick: () => { setDraft( attributes.code ); setOpen( true ); } }, __( 'แก้โค้ด SVG', 'hri-core' ) ),
+					el( wp.components.FormFileUpload, {
+						accept: '.svg,image/svg+xml',
+						onChange: ( event ) => {
+							const file = event.target.files[ 0 ];
+							if ( file ) {
+								file.text().then( apply );
+							}
+						},
+						render: ( { openFileDialog } ) => el( wp.components.ToolbarButton, { onClick: openFileDialog }, __( 'อัปโหลดไฟล์ .svg', 'hri-core' ) ),
+					} )
+				),
+				el(
+					InspectorControls,
+					null,
+					el(
+						PanelBody,
+						{ title: __( 'ภาพ SVG', 'hri-core' ) },
+						field( TextControl, attributes, setAttributes )( 'label', __( 'คำอธิบายภาพสำหรับผู้ใช้โปรแกรมอ่านหน้าจอ (เว้นว่างได้ถ้าเป็นภาพตกแต่ง)', 'hri-core' ) )
+					)
+				),
+				el(
+					'div',
+					useBlockProps( { className: 'hri-svg-edit' } ),
+					preview
+						? el( 'div', { dangerouslySetInnerHTML: { __html: preview } } )
+						: el( 'p', null, __( 'ยังไม่มีภาพ กด "แก้โค้ด SVG" หรือ "อัปโหลดไฟล์ .svg" ที่แถบเครื่องมือ', 'hri-core' ) ),
+					error && isSelected && el( 'p', { role: 'alert' }, error )
+				),
+				open &&
+					el(
+						wp.components.Modal,
+						{ title: __( 'โค้ด SVG ของภาพนี้', 'hri-core' ), onRequestClose: () => setOpen( false ), size: 'large' },
+						el( wp.components.TextareaControl, {
+							label: __( 'วางโค้ดที่ขึ้นต้นด้วย <svg แทนของเดิมทั้งหมด', 'hri-core' ),
+							value: draft,
+							onChange: setDraft,
+							rows: 18,
+							__nextHasNoMarginBottom: true,
+						} ),
+						error && el( 'p', { role: 'alert' }, error ),
+						el( Button, { variant: 'primary', onClick: () => apply( draft ), style: { marginTop: '16px' } }, __( 'ใช้โค้ดนี้', 'hri-core' ) )
+					)
+			);
+		},
+		save: () => null,
+	} );
+
 	registerBlockType( 'hri/tabs', {
 		edit( { attributes, setAttributes } ) {
 			const props = useBlockProps( { className: `hri-tabs is-editing is-${ attributes.layout }` } );

@@ -1,0 +1,59 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "hri/posts",
+	"title": "การ์ดบทความ",
+	"category": "widgets",
+	"icon": "grid-view",
+	"description": "การ์ดบทความ (รูป หมวด วันที่ ชื่อเรื่อง ลิงก์อ่านต่อ) อัปเดตเองเมื่อมีบทความใหม่ ใช้ได้ทั้งแถวบทความล่าสุดและหน้ารวมบทความแบบมีเลขหน้า",
+	"keywords": [
+		"blog",
+		"posts",
+		"บทความ",
+		"การ์ด"
+	],
+	"textdomain": "hri-core",
+	"attributes": {
+		"count": {
+			"type": "integer",
+			"default": 3,
+			"label": "จำนวนบทความ (ต่อหน้า)",
+			"role": "content"
+		},
+		"category": {
+			"type": "string",
+			"default": "",
+			"label": "เฉพาะหมวด (slug) เว้นว่าง = ทุกหมวด",
+			"role": "content"
+		},
+		"more": {
+			"type": "string",
+			"default": "อ่านต่อ",
+			"label": "ข้อความลิงก์",
+			"role": "content"
+		},
+		"paged": {
+			"type": "boolean",
+			"default": false,
+			"label": "แสดงเลขหน้า",
+			"role": "content"
+		},
+		"showDate": {
+			"type": "boolean",
+			"default": false,
+			"label": "แสดงวันที่",
+			"role": "content"
+		},
+		"inherit": {
+			"type": "boolean",
+			"default": false,
+			"label": "ใช้รายการของหน้านี้ (หน้าหมวดและผลค้นหา)",
+			"role": "content"
+		}
+	},
+	"supports": {
+		"html": false,
+		"autoRegister": true
+	},
+	"render": "file:./render.php"
+}

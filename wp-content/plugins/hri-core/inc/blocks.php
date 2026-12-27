@@ -25,6 +25,8 @@ add_action(
 			'lead-form', 'blog-filter', 'related-posts', 'search-form', 'search-results',
 			// Course pages.
 			'tab', 'flip-card', 'compare', 'word-rotator', 'course-nav', 'course-runs', 'video-card',
+			// Any page.
+			'svg', 'posts', 'blog-bar', 'embed',
 		);
 		foreach ( $blocks as $block ) {
 			register_block_type( HRI_CORE_DIR . 'blocks/' . $block );

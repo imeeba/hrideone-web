@@ -178,3 +178,82 @@ add_filter(
 	10,
 	2
 );
+
+/**
+ * Pages carried over from the live design (template "page-v2") have one stylesheet each, named after the
+ * page's address: /in-house/business-development/ → assets/css/pages/in-house__business-development.css.
+ * v2.css holds what all of them share; site.js runs their small behaviours (reveal on scroll, counters, slider).
+ */
+function hri_theme_v2_name( int $post_id = 0 ): string {
+	if ( ! $post_id ) {
+		if ( ! is_page() ) {
+			return '';
+		}
+		$post_id = (int) get_queried_object_id();
+	}
+	if ( 'page-v2' !== get_page_template_slug( $post_id ) ) {
+		return '';
+	}
+	return str_replace( '/', '__', trim( (string) get_page_uri( $post_id ), '/' ) );
+}
+
+add_action(
+	'wp_enqueue_scripts',
+	static function () {
+		$name = hri_theme_v2_name();
+		if ( '' === $name ) {
+			return;
+		}
+		$shared = ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) || ! file_exists( get_theme_file_path( 'assets/css/v2.min.css' ) ) ? 'assets/css/v2.css' : 'assets/css/v2.min.css';
+		foreach ( array( 'hri-v2' => $shared, 'hri-v2-page' => "assets/css/pages/{$name}.css" ) as $handle => $file ) {
+			$path = get_theme_file_path( $file );
+			if ( file_exists( $path ) ) {
+				wp_enqueue_style( $handle, get_theme_file_uri( $file ), array( 'hri-base' ), HRI_THEME_VERSION . '-' . filemtime( $path ) );
+			}
+		}
+		wp_enqueue_script( 'hri-site', get_theme_file_uri( 'assets/js/site.js' ), array(), HRI_THEME_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
+	},
+	20
+);
+
+/**
+ * Marks the document as scripted before the first paint, so content that fades in on scroll is only
+ * hidden when the script that reveals it can run.
+ */
+add_action(
+	'wp_head',
+	static function () {
+		if ( '' !== hri_theme_v2_name() ) {
+			echo "<script>document.documentElement.classList.add('js')</script>\n";
+		}
+	},
+	0
+);
+
+/**
+ * The editor shows a page-v2 page with the same two stylesheets as the site. There the content sits in
+ * `.is-root-container` instead of `main.hri-v2`, and it is never marked as scripted, so nothing is hidden
+ * waiting for a scroll.
+ */
+add_filter(
+	'block_editor_settings_all',
+	static function ( array $settings, $context ) {
+		$name = ! empty( $context->post ) ? hri_theme_v2_name( (int) $context->post->ID ) : '';
+		if ( '' === $name ) {
+			return $settings;
+		}
+		foreach ( array( 'assets/css/v2.css', "assets/css/pages/{$name}.css" ) as $file ) {
+			$path = get_theme_file_path( $file );
+			if ( ! file_exists( $path ) ) {
+				continue;
+			}
+			$css = (string) file_get_contents( $path ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local theme file.
+			$css = str_replace( '.hri-v2', '.is-root-container', $css );
+			$css = str_replace( '../../images/', get_theme_file_uri( 'assets/images/' ), $css );
+			$settings['styles'][] = array( 'css' => $css );
+		}
+		return $settings;
+	},
+	10,
+	2
+);

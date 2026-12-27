@@ -2,7 +2,8 @@
 """Shrink the self-hosted web fonts: only the characters the site uses, no hinting.
 
 Latin files keep Basic Latin plus the punctuation used on the site; Thai files keep the Thai block.
-Fraunces keeps its optical-size axis (large headings need the fine cut) and weight 400 only.
+Fraunces keeps its optical-size axis (large headings need the fine cut) and weights 400 to 600
+(headings use 500).
 Run once after replacing a font file from Fontsource; it is idempotent.
 Needs: pip install fonttools brotli
 Usage: python3 scripts/subset-fonts.py
@@ -27,8 +28,9 @@ for path in sorted(glob.glob(f"{ROOT}/*/*.woff2")):
     source = path
     if "fraunces" in path:
         font = TTFont(path)
-        if any(axis.axisTag == "wght" for axis in font["fvar"].axes):
-            font = instancer.instantiateVariableFont(font, {"wght": 400})
+        weight = next((axis for axis in font["fvar"].axes if axis.axisTag == "wght"), None)
+        if weight and (weight.minValue < 400 or weight.maxValue > 600):
+            font = instancer.instantiateVariableFont(font, {"wght": (400, 600)})
             source = path + ".ttf"
             font.flavor = None
             font.save(source)
