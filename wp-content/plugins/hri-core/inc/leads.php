@@ -276,16 +276,14 @@ function hri_lead_process( array $input ) {
 	if ( '' === $data['name'] ) {
 		$invalid[] = 'name';
 	}
-	if ( '' === $data['company'] ) {
-		$invalid[] = 'company';
-	}
 	if ( strlen( preg_replace( '/\D/', '', $data['phone'] ) ) < 8 ) {
 		$invalid[] = 'phone';
 	}
 	if ( ! is_email( $data['email'] ) ) {
 		$invalid[] = 'email';
 	}
-	if ( empty( $input['pdpa'] ) ) {
+	// A form with no tick box tells the visitor how the details are used right under the button (consent by notice).
+	if ( empty( $input['pdpa'] ) && empty( $input['notice'] ) ) {
 		$invalid[] = 'pdpa';
 	}
 	if ( $invalid ) {

@@ -106,6 +106,102 @@ $message = sprintf( '<textarea id="%1$s-message" name="message" rows="4" maxleng
 $source = home_url( '/' . trim( (string) ( $GLOBALS['wp']->request ?? '' ), '/' ) . '/' );
 $submit = '' !== (string) ( $attributes['submitLabel'] ?? '' ) ? (string) $attributes['submitLabel'] : __( 'ส่งข้อมูล', 'hri-core' );
 
+// A form laid out field by field (pages converted from the earlier site): same fields, widths and words as that page had.
+$hri_fields = array();
+foreach ( (array) ( $attributes['fields'] ?? array() ) as $hri_f ) {
+	if ( is_array( $hri_f ) && in_array( $hri_f['k'] ?? '', array( 'name', 'company', 'position', 'phone', 'email', 'message', 'pdpa' ), true ) ) {
+		$hri_fields[] = $hri_f;
+	}
+}
+if ( $hri_fields ) {
+	if ( hri_turnstile_enabled() ) {
+		wp_enqueue_script( 'hri-turnstile', 'https://challenges.cloudflare.com/turnstile/v0/api.js', array(), null, array( 'in_footer' => true, 'strategy' => 'async' ) ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion
+	}
+	$hri_types   = array( 'name' => array( 'text', 'name' ), 'company' => array( 'text', 'organization' ), 'position' => array( 'text', 'organization-title' ), 'phone' => array( 'tel', 'tel' ), 'email' => array( 'email', 'email' ) );
+	$hri_consent = false;
+	$hri_rows    = '';
+	foreach ( $hri_fields as $hri_f ) {
+		$hri_k     = (string) $hri_f['k'];
+		$hri_need  = ! empty( $hri_f['r'] );
+		$hri_bad   = in_array( $hri_k, $errors, true );
+		$hri_width = in_array( (int) ( $hri_f['w'] ?? 100 ), array( 20, 25, 33, 40, 50, 60, 66, 75, 80, 100 ), true ) ? (int) $hri_f['w'] : 100;
+		$hri_id    = $uid . '-' . $hri_k;
+		$hri_hint  = '' !== (string) ( $hri_f['p'] ?? '' ) ? ' placeholder="' . esc_attr( (string) $hri_f['p'] ) . '"' : '';
+		$hri_req   = $hri_need ? ' required aria-required="true"' : '';
+		$hri_err   = $hri_bad ? ' aria-invalid="true"' : '';
+		if ( 'pdpa' === $hri_k ) {
+			$hri_consent = true;
+			$hri_rows   .= sprintf(
+				'<div class="el-field-type-acceptance el-field-group el-column el-col-%1$d el-field-required%5$s"><div class="el-field-subgroup"><span class="el-field-option"><input type="checkbox" name="pdpa" value="1" id="%2$s" class="el-field el-size-sm el-acceptance-field" required aria-required="true"%4$s> <label for="%2$s">%3$s</label></span></div></div>',
+				$hri_width,
+				esc_attr( $hri_id ),
+				wp_kses( (string) ( $hri_f['l'] ?? '' ), array( 'a' => array( 'href' => true, 'target' => true, 'rel' => true ) ) ),
+				$hri_err,
+				$hri_bad ? ' has-error' : ''
+			);
+			continue;
+		}
+		if ( 'message' === $hri_k && 'text' === ( $hri_f['t'] ?? '' ) ) {
+			$hri_control = sprintf( '<input size="1" type="text" name="message" id="%1$s" class="el-field el-size-sm el-field-textual" maxlength="3000"%2$s%3$s%4$s>', esc_attr( $hri_id ), $hri_hint, $hri_req, $hri_err );
+			$hri_kind    = 'text';
+		} elseif ( 'message' === $hri_k ) {
+			$hri_control = sprintf( '<textarea class="el-field-textual el-field el-size-sm" name="message" id="%1$s" rows="%2$d" maxlength="3000"%3$s%4$s%5$s></textarea>', esc_attr( $hri_id ), max( 2, min( 12, (int) ( $hri_f['rows'] ?? 4 ) ) ), $hri_hint, $hri_req, $hri_err );
+			$hri_kind    = 'textarea';
+		} else {
+			$hri_control = sprintf( '<input size="1" type="%1$s" name="%2$s" id="%3$s" class="el-field el-size-sm el-field-textual" autocomplete="%4$s"%5$s%6$s%7$s>', esc_attr( $hri_types[ $hri_k ][0] ), esc_attr( $hri_k ), esc_attr( $hri_id ), esc_attr( $hri_types[ $hri_k ][1] ), $hri_hint, $hri_req, $hri_err );
+			$hri_kind    = $hri_types[ $hri_k ][0];
+		}
+		$hri_rows .= sprintf(
+			'<div class="el-field-type-%1$s el-field-group el-column el-field-group-%2$s el-col-%3$d%4$s%7$s"><label for="%5$s" class="el-field-label">%6$s</label>%8$s%9$s</div>',
+			esc_attr( $hri_kind ),
+			esc_attr( $hri_k ),
+			$hri_width,
+			$hri_need ? ' el-field-required el-mark-required' : '',
+			esc_attr( $hri_id ),
+			str_replace( '-', '&#45;', esc_html( (string) ( $hri_f['l'] ?? '' ) ) ), // A plain hyphen stays a hyphen.
+			$hri_bad ? ' has-error' : '',
+			$hri_control, // phpcs:ignore WordPress.Security.EscapeOutput -- built with esc_*() above.
+			$hri_bad ? '<p class="hri-lead__error">' . esc_html__( 'กรุณากรอกช่องนี้ให้ถูกต้อง', 'hri-core' ) . '</p>' : ''
+		);
+	}
+	?>
+<div <?php echo get_block_wrapper_attributes( array( 'class' => 'hri-lead hri-lead--laid', 'id' => 1 === $hri_lead_instance ? 'hri-lead' : $uid ) ); // phpcs:ignore WordPress.Security.EscapeOutput -- core helper escapes. ?>>
+	<?php if ( 'error' === $state && 1 === $hri_lead_instance ) : ?>
+		<p class="hri-lead__alert" role="alert"><?php esc_html_e( 'ส่งข้อมูลไม่สำเร็จ กรุณาตรวจช่องที่ทำเครื่องหมายไว้', 'hri-core' ); ?></p>
+	<?php endif; ?>
+	<form class="el-form hri-lead__form" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" data-hri-lead
+		data-endpoint="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>"
+		data-sending="<?php esc_attr_e( 'กำลังส่ง…', 'hri-core' ); ?>"
+		data-failed="<?php esc_attr_e( 'ส่งข้อมูลไม่สำเร็จ กรุณาลองใหม่ หรือโทรหาเราโดยตรง', 'hri-core' ); ?>"
+		data-done-title="<?php esc_attr_e( 'ขอบคุณ ได้รับข้อมูลของคุณแล้ว', 'hri-core' ); ?>"
+		data-done-text="<?php esc_attr_e( 'ทีมงานจะติดต่อกลับภายใน 24 ชั่วโมง (ในวันทำการ) หากต้องการด่วน โทรหาเราได้ทันที', 'hri-core' ); ?>">
+		<input type="hidden" name="action" value="hri_lead">
+		<input type="hidden" name="lang" value="<?php echo esc_attr( hri_current_language() ); ?>">
+		<input type="hidden" name="interest" value="<?php echo esc_attr( $selected ); ?>">
+		<input type="hidden" name="source" value="<?php echo esc_url( $source ); ?>">
+		<?php if ( ! $hri_consent ) : ?>
+			<input type="hidden" name="notice" value="1">
+		<?php endif; ?>
+		<div class="hri-lead__hp" aria-hidden="true"><label>Website<input type="text" name="hri_website" value="" tabindex="-1" autocomplete="off"></label></div>
+		<div class="el-form-fields-wrapper el-labels-above">
+			<?php echo $hri_rows; // phpcs:ignore WordPress.Security.EscapeOutput -- escaped while built. ?>
+			<?php if ( hri_turnstile_enabled() ) : ?>
+				<div class="el-field-group el-column el-col-100"><div class="cf-turnstile" data-sitekey="<?php echo esc_attr( HRI_TURNSTILE_SITE_KEY ); ?>"></div></div>
+			<?php endif; ?>
+			<?php if ( '' !== (string) ( $attributes['note'] ?? '' ) ) : ?>
+				<div class="el-field-type-html el-field-group el-column el-col-100"><div class="hri-rc"><?php echo wp_kses( (string) $attributes['note'], array( 'a' => array( 'href' => true, 'target' => true, 'rel' => true ) ) ); ?></div></div>
+			<?php endif; ?>
+			<div class="el-field-group el-column el-field-type-submit el-col-100 e-form__buttons">
+				<button class="wp-block-button__link wp-element-button el-button el-size-sm" type="submit"><span class="el-button-content-wrapper"><span class="el-button-text"><?php echo esc_html( $submit ); ?></span></span></button>
+			</div>
+		</div>
+		<p class="hri-lead__status" data-hri-lead-status role="status"></p>
+	</form>
+</div>
+	<?php
+	return;
+}
+
 if ( hri_turnstile_enabled() ) {
 	wp_enqueue_script( 'hri-turnstile', 'https://challenges.cloudflare.com/turnstile/v0/api.js', array(), null, array( 'in_footer' => true, 'strategy' => 'async' ) ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters -- external script, versioned by Cloudflare.
 }

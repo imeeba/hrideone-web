@@ -103,6 +103,7 @@
 .hri-v2 ::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}
 .hri-v2 select{display:block}
 .hri-v2 li,
+.hri-v2 ol,
 .hri-v2 ul{background:#fff0;border:0;font-size:100%;margin-block-end:0;margin-block-start:0;outline:0;vertical-align:baseline}
 .hri-v2 [tabindex]:not([tabindex="-1"]):not([contenteditable]):focus-visible,
 .hri-v2 a:focus-visible,
@@ -188,7 +189,6 @@
 .hri-v2 .el-widget-heading .el-heading-title[class*=el-size-] > .hri-l > a,
 .hri-v2 .el-widget-heading.el-heading-title[class*=el-size-]>a,
 .hri-v2 .el-widget-heading.el-heading-title[class*=el-size-] > .hri-l > a{color:inherit;font-size:inherit;line-height:inherit}
-.hri-v2 .e-61ccc19{--display:flex}
 .hri-v2 .e-9e75e3c{--display:flex}
 .hri-v2 .e-550bb0f{--display:flex}
 .hri-v2 .e-ee4c83b{--display:flex}
@@ -219,6 +219,7 @@
 .hri-v2{--page-title-display:none}
 .hri-v2{--teal:#00B0BD;--teal-d:#00838D;--teal-ink:#006A72;--accent:#3AD2DD;--teal-l:#E3F6F8;--brown:#351A0E;--ink:#0B1D26;--text:#333;--mute:#54595F;--yellow:#FBBD13;--red:#E30A0A;--g1:#077E60;--g2:#03A4B8;--g3:#03606A;--bg:#fff;--soft:#F4F9FA;--line:rgba(11,29,38,.1);--r:16px;--rs:10px;--pill:999px;--wrap:1200px;--gut:clamp(20px,4vw,40px);--sec:clamp(64px,9vw,112px);--ease:cubic-bezier(.2,.8,.2,1);--ease-in:cubic-bezier(.4,0,1,1);--fast:160ms;--mid:280ms;--slow:700ms;--h1:clamp(40px,6vw,72px);--h2:clamp(30px,3.6vw,44px);--h3:clamp(21px,2vw,24px);--h4:19px;--sh1:0 1px 2px rgba(11,29,38,.06),0 4px 14px -6px rgba(11,29,38,.12);--sh2:0 2px 4px rgba(11,29,38,.05),0 22px 44px -18px rgba(11,29,38,.28)}
 .hri-v2{--arr:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E")}
+.hri-v2 .hri-fbottom-wrap{background:var(--ink)}
 .hri-v2.hri-v2 .hri-fr:not(:is(i,:where(.t-i))):not(:is(svg,:where(.t-svg))):not(:is(svg,:where(.t-svg)) *):not([class*="fa-"]):not([class*="eicon"]):not(#_a#_b#_c),
 .hri-v2.hri-v2 .hri-fr:not(:is(i,:where(.t-i))):not(:is(svg,:where(.t-svg))):not(:is(svg,:where(.t-svg)) *):not([class*="fa-"]):not([class*="eicon"]):not(#_a#_b#_c) *:not(:is(i,:where(.t-i))):not(:is(svg,:where(.t-svg))):not(:is(svg,:where(.t-svg)) *):not([class*="fa-"]):not([class*="eicon"]):not(#_a#_b#_c){font-family:"Fraunces","IBM Plex Sans Thai",serif!important;font-weight:500!important;letter-spacing:-.01em!important}
 .hri-v2.hri-v2 .hri-w4:not(:is(i,:where(.t-i))):not(:is(svg,:where(.t-svg))):not(:is(svg,:where(.t-svg)) *):not([class*="fa-"]):not([class*="eicon"]):not(#_a#_b#_c){font-weight:400!important}
@@ -254,16 +255,6 @@
 .hri-v2 :is(svg,:where(.t-svg)).hri-ln:not(#_a#_b#_c#_d) *{stroke-width:var(--hs,2)!important}
 .hri-v2 :is(svg,:where(.t-svg)).hri-fa:not(#_a#_b#_c#_d){fill:none!important;stroke:var(--hc,currentColor)!important;width:var(--hw)!important;height:var(--hw)!important;overflow:visible}
 .hri-v2 :is(svg,:where(.t-svg)).hri-fa:not(#_a#_b#_c#_d) *{fill:none!important;stroke:inherit!important}
-.hri-v2 .e-con.e-parent:nth-of-type(n+4):not(.e-lazyloaded):not(.e-no-lazyload),
-.hri-v2 .e-con.e-parent:nth-of-type(n+4):not(.e-lazyloaded):not(.e-no-lazyload) *{background-image:none !important;}
-@media screen and (max-height: 1024px){
-.hri-v2 .e-con.e-parent:nth-of-type(n+3):not(.e-lazyloaded):not(.e-no-lazyload),
-.hri-v2 .e-con.e-parent:nth-of-type(n+3):not(.e-lazyloaded):not(.e-no-lazyload) *{background-image:none !important;}
-}
-@media screen and (max-height: 640px){
-.hri-v2 .e-con.e-parent:nth-of-type(n+2):not(.e-lazyloaded):not(.e-no-lazyload),
-.hri-v2 .e-con.e-parent:nth-of-type(n+2):not(.e-lazyloaded):not(.e-no-lazyload) *{background-image:none !important;}
-}
 .hri-v2 .v2sg{position:sticky;z-index:2;align-self:start}
 .hri-v2 .e-con.dwk-x{padding:0!important;margin:0!important;min-height:0!important;gap:0!important}
 .hri-v2 #mk.e-con{display:block;padding:0;margin:0;gap:normal;width:100%;max-width:none;min-height:0}
@@ -528,8 +519,12 @@
 .hri-v2 #mk .ji .jvs .sc{width:72%!important;top:60%!important}
 }
 .hri-v2 #mk{overflow:clip!important}
+.hri-v2 .tgw .v2dots{display:none}
 @media(max-width:767px){
 .hri-v2 #mk .tgw .pg .pc:not(.v2c){display:none!important}
+.hri-v2 #mk .tgw .v2dots{display:flex;gap:6px;justify-content:center;margin:12px 0!important}
+.hri-v2 #mk .tgw .v2dots :is(i,:where(.t-i)){width:22px;height:3px;border-radius:2px;background:rgba(255,255,255,.18)}
+.hri-v2 #mk .tgw .v2dots:not(:is([data-k],.d-k)) :is(i,:where(.t-i)):nth-child(1){background:#D9B56C}
 .hri-v2 #mk .bowlw :is(button,:where(.t-button)).dim:not(.on){display:none!important}
 .hri-v2 #mk .jp .jt li:not(.on){display:none!important}
 }
@@ -552,12 +547,13 @@
 }
 .hri-v2 #mk .dim.on p:where(:not(.hri-x)){max-height:520px}
 .hri-v2 .hri-i--fd8ede{--hri-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14'/%3E%3Cpath d='m12 5 7 7-7 7'/%3E%3C/svg%3E");}
-.hri-v2 .s-044cd0.s-044cd0{background-image:url(../../images/v2/5f26ab-6238.webp)}
-.hri-v2 .s-09b98f.s-09b98f{background-image:url(../../images/v2/1a34e8-22.webp)}
-.hri-v2 .s-2094d5.s-2094d5{background-image:url(../../images/v2/b22cd9-dowakei-growth-abstract.webp)}
-.hri-v2 .s-2a5a28.s-2a5a28{background-image:url(../../images/v2/8ccaf2-dowakei-hearts-abstract.webp)}
-.hri-v2 .s-31822c.s-31822c{background-image:url(../../images/v2/8ecab7-dowakei-resistance-abstract.webp)}
-.hri-v2 .s-6b4d9e.s-6b4d9e{background-image:url(../../images/v2/4bac67-dowakei-burnout-abstract.webp)}
-.hri-v2 .s-7d0f18.s-7d0f18{background-image:url(../../images/v2/16f61f-105253.webp)}
-.hri-v2 .s-d0873c.s-d0873c{--po: 1100}
-.hri-v2 .s-ebd6f6.s-ebd6f6{background-image:url(../../images/v2/d7acaa-118981.webp)}
+.hri-v2 .s-044cd0.s-044cd0:not(#_#_#_#_#_#_#_#_){background-image:url(../../images/v2/5f26ab-6238.webp)}
+.hri-v2 .s-09b98f.s-09b98f:not(#_#_#_#_#_#_#_#_){background-image:url(../../images/v2/1a34e8-22.webp)}
+.hri-v2 .s-2094d5.s-2094d5:not(#_#_#_#_#_#_#_#_){background-image:url(../../images/v2/b22cd9-dowakei-growth-abstract.webp)}
+.hri-v2 .s-2a5a28.s-2a5a28:not(#_#_#_#_#_#_#_#_){background-image:url(../../images/v2/8ccaf2-dowakei-hearts-abstract.webp)}
+.hri-v2 .s-31822c.s-31822c:not(#_#_#_#_#_#_#_#_){background-image:url(../../images/v2/8ecab7-dowakei-resistance-abstract.webp)}
+.hri-v2 .s-6b4d9e.s-6b4d9e:not(#_#_#_#_#_#_#_#_){background-image:url(../../images/v2/4bac67-dowakei-burnout-abstract.webp)}
+.hri-v2 .s-7d0f18.s-7d0f18:not(#_#_#_#_#_#_#_#_){background-image:url(../../images/v2/16f61f-105253.webp)}
+.hri-v2 .s-d0873c.s-d0873c:not(#_#_#_#_#_#_#_#_){--po: 1100}
+.hri-v2 .s-ebd6f6.s-ebd6f6:not(#_#_#_#_#_#_#_#_){background-image:url(../../images/v2/d7acaa-118981.webp)}
+

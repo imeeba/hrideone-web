@@ -159,3 +159,6 @@ if ( seatsEl && totalEl ) {
 	}
 }
 }() );
+( function () {
+var L={"al-2be542": "เลื่อนไปคลิปจาก บุญรอดบริวเวอรี่", "al-54176a": "รูปถัดไป", "al-6a870c": "ลดจำนวนผู้เรียน", "al-77278b": "เพิ่มจำนวนผู้เรียน", "al-839094": "รูปก่อนหน้า", "al-a5e253": "คลิปก่อนหน้า", "al-c28f21": "เลื่อนไปคลิปจาก SST Auto Parts", "al-e083f6": "คลิปถัดไป", "al-edf2d2": "เลือกธุรกิจของคุณ", "al-fb18ea": "เลื่อนไปคลิปจาก แคปปิตัล เทรดดิ้ง"};function go(){Object.keys(L).forEach(function(k){document.querySelectorAll('.'+k).forEach(function(e){var a=e.getAttribute('aria-label');if(!a||a==='ปุ่ม')e.setAttribute('aria-label',L[k])})})}go();document.addEventListener('DOMContentLoaded',go);addEventListener('load',go);
+}() );
