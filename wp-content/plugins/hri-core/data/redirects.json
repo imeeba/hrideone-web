@@ -1,5 +1,5 @@
 {
-	"_comment": "Old hrideone.com path (no slashes at the ends, no language prefix) => Thai target path of the new site. 'external:<course slug>' = hri_external_url of that course; '#' = not decided yet (skipped). Shared by inc/redirects.php and scripts/wxr-to-blog.py. 'unlink' = removed courses: links to them in articles become plain text.",
+	"_comment": "Old hrideone.com path (no slashes at the ends, no language prefix) => Thai target path of the new site. A full https:// address is used as it is; '#' = not decided yet (skipped). Shared by inc/redirects.php and scripts/wxr-to-blog.py. 'unlink' = removed courses: links to them in articles become plain text.",
 	"map": {
 		"courses/negotiation-skills": "/courses/negotiation-masterclass/",
 		"courses/time-and-priority-management": "/courses/time-and-priority-mastery/",
@@ -13,7 +13,7 @@
 		"courses/team-engagement-building": "/in-house/",
 		"courses/logical-and-critical-thinking": "/in-house/",
 		"courses/effective-cross-functional-communication": "/in-house/",
-		"special-project/ten-x": "external:ten-x",
+		"special-project/ten-x": "https://tenx.utcc.ac.th/",
 		"special-project/the-sales-master": "/public-training/",
 		"public-training/the-sales-master": "/public-training/",
 		"public-training/e-learning": "/in-house/",
@@ -23,7 +23,19 @@
 		"consulting": "/transformation-solutions/",
 		"courses": "/in-house/",
 		"search-courses": "/in-house/",
-		"in-house/team-simulation": "/in-house/"
+		"in-house/team-simulation": "/in-house/",
+		"special-project": "/public-training/",
+		"topic_business/sales": "/in-house/#courses",
+		"topic_business/customer": "/in-house/#courses",
+		"topic_business/strategy": "/in-house/#courses",
+		"topic_self/self-improvement": "/in-house/#courses",
+		"topic_self/thinking": "/in-house/#courses",
+		"topic_self/personal-communication": "/in-house/#courses",
+		"topic_team/team-communication": "/in-house/#courses",
+		"topic_team/coaching": "/in-house/#courses",
+		"topic_business": "/in-house/#courses",
+		"topic_self": "/in-house/#courses",
+		"topic_team": "/in-house/#courses"
 	},
 	"unlink": [
 		"courses/personality-insights-by-disc",
