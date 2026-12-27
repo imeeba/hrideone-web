@@ -13,7 +13,7 @@ import re
 DROP = re.compile(
     r'elementor-location-|data-elementor-type=|elementor-nav-menu|wpml|cookieadmin|elementor-editor|'
     r'e--ua-|elementor-screen-only|\.dialog-|elementor-lightbox|\.eicon|\.fa[srb]?\b|#wpadminbar|\.admin-bar|\.site-header|\.site-footer|'
-    r'\.page-header|\.comments?-|\.elementor-social|\.e-n-|\.elementor-sticky|:-moz-|::-moz|@-moz|\.swiper-(?!slide|wrapper|pagination|button)|\.elementor-form|\.elementor-field'
+    r'\.page-header|\.comments?-|\.elementor-social|\.e-n-|\.elementor-sticky|:-moz-|::-moz|@-moz|\.swiper-(?!slide|wrapper|pagination|button)|\.e-lazyloaded|\.e-no-lazyload'
 )
 KEEP_AT = ('@media', '@supports', '@container', '@layer')
 
@@ -295,7 +295,7 @@ def purge(rules, have, tags):
     return out
 
 
-RETAG = 'svg span a li ul ol button label strong em small b i time dl dt dd p div figure h1 h2 h3 h4 h5 h6'.split()
+RETAG = 'svg span a nav li ul ol button label strong em small b i time dl dt dd p div figure h1 h2 h3 h4 h5 h6'.split()
 TAG_AT = r'(?:(?<=^)|(?<=[\s>+~(,]))(%s)(?![\w-])'
 
 

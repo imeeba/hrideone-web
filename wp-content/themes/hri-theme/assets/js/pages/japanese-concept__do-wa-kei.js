@@ -65,7 +65,7 @@ window.jvInit=function(){
 document.querySelectorAll('#mk .jp').forEach((jp,pi)=>{const ji=jp.querySelector('.ji');const d=JV[pi];
 ji.querySelector('.jvs')?.remove();ji.querySelector('.jcap')?.remove();
 ji.insertAdjacentHTML('beforeend',`<div class="jvs">${d.sc.map((s,k)=>`<div class="sc${k?'':' on'}">${s}</div>`).join('')}</div><div class="jcap"><div><div class="kn">${d.kn[0]}</div><div class="nm">${d.nm[0]}</div></div><div class="dt">${d.sc.map((s,k)=>`<i class="${k?'':'on'}"></i>`).join('')}</div></div>`);
-const lis=[...jp.querySelectorAll('.jt li')];
+const lis=[...jp.querySelectorAll('.jt :is(li,.t-li)')];
 const set=k=>{ji.querySelectorAll('.sc').forEach((s,i)=>{s.classList.toggle('on',i==k);if(i==k)jvDraw(s)});ji.querySelectorAll('.dt i').forEach((s,i)=>s.classList.toggle('on',i==k));ji.querySelector('.kn').textContent=d.kn[k];ji.querySelector('.nm').textContent=d.nm[k];lis.forEach((l,i)=>l.classList.toggle('on',i==k))};
 ji.querySelectorAll('.jvs svg').forEach((sv,si)=>{const fid='nf'+pi+'-'+si;const df=document.createElementNS('http://www.w3.org/2000/svg','defs');df.innerHTML='<filter id="'+fid+'" x="-20%" y="-40%" width="140%" height="180%"><feDropShadow dx="0" dy="1" stdDeviation="1" flood-color="#000" flood-opacity=".9"/><feDropShadow dx="0" dy="0" stdDeviation="3" flood-color="#000" flood-opacity=".7"/></filter>';sv.prepend(df);sv.querySelectorAll('text').forEach(t=>t.setAttribute('filter','url(#'+fid+')'))});ji.querySelectorAll('.jvs svg').forEach(sv=>sv.querySelectorAll('text').forEach(t=>{const g=t.closest('g[opacity]');(g&&g.parentNode===sv)?sv.appendChild(g):sv.appendChild(t)}));lis.forEach((l,i)=>{l.onclick=()=>set(i);l.onmouseenter=()=>{if(matchMedia('(hover:hover)').matches)set(i)}});set(0);jp.jvSet=set;});
 return 'ok'};
@@ -109,7 +109,7 @@ V.off=function(){var h=document.querySelector('header.wp-block-template-part,hea
 function mode(m){var b=qa('.tg button')[m];if(b&&!b.classList.contains('on'))b.click()}
 V.pin({pick:function(){return q('.tgw')},nf:function(){return V.mob()?qa('.pg .pc').length*2:2},on:function(k){if(!V.mob()){mode(k);return}var c=Math.floor(k/2);mode(k%2);qa('.pg .pc').forEach(function(p,i){p.classList.toggle('v2c',i===c)});var t=q('.tgw .v2dots');if(t)t.setAttribute('data-k',c)}});
 V.pin({pick:function(){return q('.bowlw')},n:qa('button.dim').length||4,on:function(k){clk('button.dim',k)}});
-qa('.jp').forEach(function(p,i){V.pin({pick:function(){return qa('.jp')[i]},n:qa('.jt li',p).length||3,on:function(k){var P=qa('.jp')[i];var L=qa('.jt li',P);if(L[k])L[k].click()}})});
+qa('.jp').forEach(function(p,i){V.pin({pick:function(){return qa('.jp')[i]},n:qa('.jt :is(li,.t-li)',p).length||3,on:function(k){var P=qa('.jp')[i];var L=qa('.jt :is(li,.t-li)',P);if(L[k])L[k].click()}})});
 if(!q('.tgw .v2dots')){var g=q('.tgw .pg');if(g){var d=document.createElement('div');d.className='v2dots';d.innerHTML=qa('.pc',g).map(function(){return '<i></i>'}).join('');g.parentNode.insertBefore(d,g)}}
 qa('.pg .pc').forEach(function(p,i){if(i===0)p.classList.add('v2c')});
 function st(){V.start();setTimeout(function(){if(!document.querySelector(".v2pin"))V.start()},1500)}if(document.readyState==="complete")setTimeout(st,300);else addEventListener("load",function(){setTimeout(st,300)});})();}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(go,200)});else setTimeout(go,200)})();

@@ -13,9 +13,10 @@
 			}
 			event.preventDefault();
 
-			const label = button.textContent;
+			const words = button.querySelector( '.el-button-text' ) || button;
+			const label = words.textContent;
 			button.disabled = true;
-			button.textContent = form.dataset.sending;
+			words.textContent = form.dataset.sending;
 			status.textContent = '';
 			status.classList.remove( 'is-error' );
 
@@ -41,7 +42,7 @@
 				status.textContent = error.message || form.dataset.failed;
 				status.classList.add( 'is-error' );
 				button.disabled = false;
-				button.textContent = label;
+				words.textContent = label;
 			}
 		} );
 	} );

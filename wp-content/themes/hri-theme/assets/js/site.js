@@ -34,6 +34,18 @@
 		el.replaceWith( button );
 	} );
 
+	// A button block without an address is a control of the page's own script: reachable by keyboard like one.
+	all( 'main.hri-v2 a.wp-block-button__link:not([href])' ).forEach( ( el ) => {
+		el.setAttribute( 'role', 'button' );
+		el.tabIndex = 0;
+		el.addEventListener( 'keydown', ( event ) => {
+			if ( event.key === 'Enter' || event.key === ' ' ) {
+				event.preventDefault();
+				el.click();
+			}
+		} );
+	} );
+
 	all( '.hri-bx' ).forEach( ( el ) => {
 		el.setAttribute( 'role', 'button' );
 		el.tabIndex = 0;
@@ -634,4 +646,35 @@
 		}
 		apply();
 	}
+
+	// Light text (weight 300) reads at 400 on pages of this design. Their content carries that mark already;
+	// rows and forms drawn after load (filters, enquiry form, lists built by a page script) get it here.
+	// A page with no such mark is one of the pages that keep light text.
+	function steady() {
+		if ( ! document.querySelector( 'main.hri-v2 .hri-w4' ) ) {
+			return;
+		}
+		document.querySelectorAll( 'main.hri-v2 *:not(.hri-w4):not([data-hf])' ).forEach( function ( el ) {
+			if ( 'I' === el.tagName || el.closest( 'svg' ) ) {
+				return;
+			}
+			var own = '';
+			for ( var c = el.firstChild; c; c = c.nextSibling ) {
+				if ( 3 === c.nodeType ) {
+					own += c.nodeValue;
+				}
+			}
+			if ( ! own.trim() ) {
+				return;
+			}
+			el.setAttribute( 'data-hf', '1' );
+			if ( parseInt( getComputedStyle( el ).fontWeight, 10 ) <= 300 ) {
+				el.classList.add( 'hri-w4' );
+			}
+		} );
+	}
+	steady();
+	document.addEventListener( 'DOMContentLoaded', steady );
+	addEventListener( 'load', steady );
+	setTimeout( steady, 1500 );
 }() );

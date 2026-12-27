@@ -73,3 +73,6 @@ render();
 ( function () {
 (function(){var o=document.getElementById('o2');if(!o)return;[].forEach.call(o.querySelectorAll('[data-a] .el-button:not([href])'),function(b){b.setAttribute('role','button');b.setAttribute('tabindex','0');var w=b.closest('[data-a]');if(w&&w.hasAttribute('aria-label'))b.setAttribute('aria-label',w.getAttribute('aria-label'));b.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();b.click()}})})})();
 }() );
+( function () {
+var L={"al-397ec9": "เลือกแบบผู้นำ", "al-54176a": "รูปถัดไป", "al-749e5f": "ดูคลิปรีวิวผู้เรียน คลิปที่ 2 บน YouTube", "al-7efabd": "ดูคลิปรีวิวผู้เรียน คลิปที่ 3 บน YouTube", "al-839094": "รูปก่อนหน้า", "al-88b24b": "ปิดฟอร์ม", "al-e3216f": "เลือก Lead", "al-fd212a": "ดูคลิปรีวิวผู้เรียน คลิปที่ 1 บน YouTube"};function go(){Object.keys(L).forEach(function(k){document.querySelectorAll('.'+k).forEach(function(e){var a=e.getAttribute('aria-label');if(!a||a==='ปุ่ม')e.setAttribute('aria-label',L[k])})})}go();document.addEventListener('DOMContentLoaded',go);addEventListener('load',go);
+}() );

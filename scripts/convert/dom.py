@@ -9,7 +9,7 @@ import re
 from bs4 import NavigableString, Tag, Comment
 
 KEEP_IDS = bool(os.environ.get('HRI_KEEP_IDS'))   # debugging: every Elementor id stays as a class, for scripts that compare positions
-C_RETAG = set('svg span a li ul ol button label strong em small b i time dl dt dd p div figure h1 h2 h3 h4 h5 h6'.split())
+C_RETAG = set('svg span a nav li ul ol button label strong em small b i time dl dt dd p div figure h1 h2 h3 h4 h5 h6'.split())
 
 INLINE = {'a', 'strong', 'b', 'em', 'i', 'br', 'span', 'small', 'sup', 'sub', 'mark', 'u', 's', 'code', 'abbr', 'time', 'wbr', 'del', 'ins', 'cite', 'q', 'bdi'}
 SKIP = {'script', 'style', 'link', 'noscript', 'template', 'meta', 'title', 'head'}
@@ -54,6 +54,8 @@ class Converter:
         self.icons = {}
         self.images = {}
         self.inline_css = {}
+        self.summary_css = {}
+        self.labels = {}
         self.todo = []
         self.base = base
 
@@ -106,12 +108,22 @@ class Converter:
                     if c not in out:
                         out.append(c)
             style = el.get('style')
+            if style and el.name == 'table':
+                # A table's height is its least height; on the figure of a table block it would cut the rows off.
+                style = re.sub(r'(?<![-\w])height\s*:', 'min-height:', style)
             if style and el.name != 'svg':
                 style = '; '.join(d.strip() for d in style.split(';') if d.strip() and not re.match(r'\s*(opacity|transform|transition|visibility)\s*:', d))
                 if style:
                     c = 's-' + hashlib.md5(style.encode()).hexdigest()[:6]
                     self.inline_css[c] = style
                     out.append(c)
+        for el in els:
+            if el is None or not el.get('aria-label') or el.name not in ('button', 'a', 'div', 'span', 'summary', 'li', 'p'):
+                continue
+            # Block markup has no place for the name a screen reader says: a class carries it, the page script sets it.
+            key = 'al-' + hashlib.md5(el['aria-label'].encode()).hexdigest()[:6]
+            self.labels[key] = el['aria-label']
+            out.append(key)
         for c in extra:
             if c and c not in out:
                 out.append(c)
@@ -171,6 +183,8 @@ class Converter:
         size = ''
         if svg.get('width') and svg.get('height') and re.fullmatch(r'[\d.]+', svg['width'] + svg['height']):
             size = f"width:{svg['width']}px;height:{svg['height']}px;"
+        # The live icon script sizes line icons with custom properties on the element (--hw, --hs): keep them.
+        size += ''.join(f'{k}:{v.strip()};' for k, v in re.findall(r'(--[\w-]+)\s*:\s*([^;]+)', style))
         key = hashlib.md5((data + size).encode()).hexdigest()[:6]
         self.icons[key] = (data, size)
         path = svg.find('path')
@@ -363,6 +377,12 @@ class Converter:
             for c in el.children:
                 if isinstance(c, Tag) and c.name != 'summary':
                     inner += self.node(c)
+            if summary is not None and summary.get('style'):
+                # The details block has no place for a style on its summary line: a class on the block carries it.
+                style = '; '.join(d.strip() for d in summary['style'].split(';') if d.strip())
+                key = 'sm-' + hashlib.md5(style.encode()).hexdigest()[:6]
+                self.summary_css[key] = style
+                cls = (cls + ' ' + key).strip()
             return [['core/details', self.attrs(cls, el, summary=self.inline(summary).strip() if summary else '', showContent=True if el.has_attr('open') else None), inner]]
         if name == 'blockquote':
             inner = self.children(el)
@@ -385,16 +405,23 @@ class Converter:
             def rows(part):
                 def cell(c):
                     parts = [x for x in c.find_all(['p', 'div', 'li', 'h2', 'h3', 'h4', 'h5'], recursive=True) if not x.find(['p', 'div', 'li'])]
-                    if len(parts) > 1:
-                        return '<br>'.join(t for t in (self.inline(x).strip() for x in parts) if t)
+                    if parts:
+                        # Paragraphs of a cell stay apart: each is a line box that follows the page's paragraph rules.
+                        mark = ' '.join(('hri-p',) + (('t-p',) if 'p' in self.tags else ()))
+                        return ''.join(f'<span class="{mark}">{t}</span>' if x.name == 'p' else t + '<br>'
+                                       for x, t in ((x, self.inline(x).strip()) for x in parts) if t)
                     return self.inline(c).strip()
-                return [{'cells': [{'content': cell(c), 'tag': c.name} for c in tr.find_all(['td', 'th'], recursive=False)]}
+
+                def side(c):
+                    m = re.search(r'text-align:\s*(left|center|right)', c.get('style') or '')
+                    return {'align': m.group(1)} if m else {}
+                return [{'cells': [dict({'content': cell(c), 'tag': c.name}, **side(c)) for c in tr.find_all(['td', 'th'], recursive=False)]}
                         for tr in part.find_all('tr') if tr.find_parent('table') is el]
             head = el.find('thead')
             body_rows = [r for r in rows(el) if r['cells']]
             head_rows = rows(head) if head else []
             body_rows = body_rows[len(head_rows):] if head else body_rows
-            return [['core/table', self.attrs(cls, None, head=head_rows or None, body=body_rows), []]]
+            return [['core/table', self.attrs(cls, None, hasFixedLayout=False, head=head_rows or None, body=body_rows), []]]
         if name == 'label' and not el.find(['input', 'select', 'textarea']):
             # A clickable line the page script handles: a paragraph that keeps the name as a class.
             return self.text_block(el, ' '.join(dict.fromkeys(cls.split() + ['t-label'])), tag='p')
@@ -505,8 +532,16 @@ class Converter:
             a = body.find('a')
             if a is None:
                 return []
-            text = self.inline(a.find(class_='elementor-button-text') or a).strip()
-            b = self.attrs(self.classes(el, a), None, text=text, url=self.link(a.get('href', '')))
+            label = a.find(class_='elementor-button-text')
+            text = self.inline(label or a).strip()
+            mark = a.find(class_='elementor-button-icon')
+            drawing = mark.find('svg') if mark is not None and label is not None else None
+            if drawing is not None:
+                # The widget's own icon sits before or after the label.
+                before = list(a.descendants).index(mark) < list(a.descendants).index(label)
+                text = (self.icon(drawing) + text) if before else (text + self.icon(drawing))
+                self.button_icon = True
+            b = self.attrs(self.classes(el, a), None, text=text, url=self.link(a['href']) if a.get('href') else None)   # no address: a button a script listens to
             if a.get('target') == '_blank':
                 b.update(linkTarget='_blank', rel='noreferrer noopener')
             self.button_classes |= {c for c in self.classes(el).split() if not re.match(r'(el-element|el-widget|e-\w+|d-[\w-]+|s-\w+)$', c)}

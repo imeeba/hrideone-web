@@ -137,3 +137,6 @@ if ( chips && groups.length > 1 ) {
 	chips.replaceChildren( ...buttons );
 }
 }() );
+( function () {
+var L={"al-18d28d": "กรองตามกลุ่มหลักสูตร"};function go(){Object.keys(L).forEach(function(k){document.querySelectorAll('.'+k).forEach(function(e){var a=e.getAttribute('aria-label');if(!a||a==='ปุ่ม')e.setAttribute('aria-label',L[k])})})}go();document.addEventListener('DOMContentLoaded',go);addEventListener('load',go);
+}() );

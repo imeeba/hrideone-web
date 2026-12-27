@@ -68,8 +68,8 @@ if ( ! $hri_query->posts ) {
 				'format'    => '',
 				'current'   => $hri_page,
 				'total'     => (int) $hri_query->max_num_pages,
-				'prev_text' => esc_html__( 'ก่อนหน้า', 'hri-core' ),
-				'next_text' => esc_html__( 'ถัดไป', 'hri-core' ),
+				'prev_text' => '<span class="hri-i hri-i--prev" aria-hidden="true"></span>' . esc_html__( 'ก่อนหน้า', 'hri-core' ),
+				'next_text' => esc_html__( 'ถัดไป', 'hri-core' ) . '<span class="hri-i hri-i--next" aria-hidden="true"></span>',
 				'type'      => 'plain',
 			)
 		);

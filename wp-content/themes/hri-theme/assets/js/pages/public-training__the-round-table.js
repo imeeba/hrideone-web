@@ -102,3 +102,6 @@ if ( track && track.children.length ) {
 	}
 }
 }() );
+( function () {
+var L={"al-54176a": "รูปถัดไป", "al-839094": "รูปก่อนหน้า"};function go(){Object.keys(L).forEach(function(k){document.querySelectorAll('.'+k).forEach(function(e){var a=e.getAttribute('aria-label');if(!a||a==='ปุ่ม')e.setAttribute('aria-label',L[k])})})}go();document.addEventListener('DOMContentLoaded',go);addEventListener('load',go);
+}() );

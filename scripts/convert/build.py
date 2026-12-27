@@ -162,8 +162,14 @@ def page_script(root, name, hooks_mod=None):
             continue
         # Left out: what site.js already does, tag loaders, the live forms' own senders (the page has our form),
         # and anything that needs jQuery. A page script that only reports an event to the tag manager stays.
-        if any(word in code for word in PORTED_JS) or re.search(r'gtag\(|googletagmanager|fbq\(|grecaptcha|jQuery|data-elementor-type=|swiper-pagination', code):
+        if any(word in code for word in PORTED_JS) or re.search(r'gtag\(|googletagmanager|fbq\(|grecaptcha|jQuery|swiper-pagination|wp/v2/courses', code):
             continue
+        if 'theme-site-logo' in code or 'hri-fbottom' in code:
+            continue                     # the site-wide script that redraws the logo and the footer's last row (the theme does both)
+        # The site's header, footer and page area have other names here.
+        code = re.sub(r'\[data-elementor-type=["\']?header["\']?\]', 'header.wp-block-template-part', code)
+        code = re.sub(r'\[data-elementor-type=["\']?footer["\']?\]', 'footer.wp-block-template-part', code)
+        code = re.sub(r'\[data-elementor-type=["\']?wp-page["\']?\]', '.entry-content', code)
         if 'elementor-location-header' in code[:200]:
             continue                     # a script about the site header itself (header.js does that here)
         code = re.sub(r'(?:header)?\.elementor-location-header', 'header.wp-block-template-part', code)
@@ -172,11 +178,21 @@ def page_script(root, name, hooks_mod=None):
             code = code[:code.index(cut)] + '\n})();'
         code = re.sub(r'elementor-element-(\w+)', r'e-\1', code)
         code = re.sub(r'elementor-repeater-item-(\w+)', r'ri-\1', code)
+        # Asking a widget for its inner wrapper: most blocks have none, so the widget itself answers.
+        code = re.sub(r"([\w$.]+)\.querySelector\((['\"])\.elementor-widget-container\2\)", r"(\1.querySelector(':scope>.el-widget-container')||\1)", code)
         code = re.sub(r'\.elementor-widget-container\s*>?\s*', '', code)
         code = re.sub(r'(?<![\w-])elementor-(?=[a-z])', 'el-', code)
         # Elements that have another name in block markup.
         code = re.sub(r"(?<=['\"\s,>(])article(?=[\s'\":.,>\[)])", '.el-post', code)
         code = re.sub(r"(?<=['\"\s,>(])label(?=[\s'\":.,>\[)])", '.t-label', code)
+        # Lists whose items hold more than a line of text are groups in block markup (classes t-ol, t-ul, t-li):
+        # a selector like ".pl li" has to find those too.
+        def listed(m):
+            q, text = m.group(1), m.group(2)
+            if not re.search(r'[.#][\w-]+[^\'"]*[\s>](?:li|ol|ul)(?![\w-])', text):
+                return m.group(0)
+            return q + re.sub(r'(?<=[\s>])(li|ol|ul)(?![\w-])', lambda t: ':is(%s,.t-%s)' % (t.group(1), t.group(1)), text) + q
+        code = re.sub(r'([\'"])((?:(?!\1)[^\\\n]){2,160})\1', listed, code)
         parts.append(code.strip())
     # Behaviour written by hand for this page (where the live page drew itself with a script of its own).
     own = os.path.join(os.path.dirname(__file__), 'js', f'{name}.js')
@@ -239,8 +255,43 @@ def build(render_dir, name, hooks_mod=None, pw_page=None):
         served = set(' '.join(re.findall(r'class="([^"]*)"', open(raw_path).read())).split())
         # Only what reveals on scroll ("in", "nm-in", "anim"): other classes a script adds can be part of the layout.
         states = {c for c in added - served if re.search(r'(?:^|-)(?:in|anim)$', c)}
+        # What the page's own script builds when it starts (a tab bar, a counter row) is not page content either:
+        # baked in, the script would find its work "already done" and never wire it up.
+        raw_html = open(raw_path).read()
+        js_text = open(js_path).read()
+        made = {m.split()[0] for m in re.findall(r"\.className\s*=\s*['\"]([\w -]+)['\"]", js_text) if m.strip()}
+        gone = 0
+        raw_soup = None
+        for c in sorted(made):
+            if re.search(r'(?<![\w-])' + re.escape(c) + r'(?![\w-])', ' '.join(re.findall(r'class="([^"]*)"', raw_html))):
+                continue
+            for el in root.select('.' + c):
+                host = el.find_parent(attrs={'data-id': True})
+                el.decompose()
+                gone += 1
+                # The script may have used up the words it built from (three answers turned into three buttons):
+                # the element then gets the words it had when the server sent it.
+                if host is not None and not host.get_text(strip=True) and not host.find(['img', 'svg']):
+                    raw_soup = raw_soup or BeautifulSoup(raw_html, 'lxml')
+                    src = raw_soup.find(attrs={'data-id': host['data-id']})
+                    if src is not None and src.get_text(strip=True):
+                        host.clear()
+                        for child in list(src.children):
+                            host.append(child.extract())
+        flags = {'data-' + re.sub(r'([A-Z])', lambda m: '-' + m.group(1).lower(), f) for f in re.findall(r'dataset\.(\w+)\s*=[^=]', js_text)}
+        flags |= set(re.findall(r'setAttribute\(\s*[\'"](data-[\w-]+)[\'"]', js_text))
+        for el in root.find_all(True):
+            for key in flags:
+                if el.has_attr(key) and (key + '=') not in raw_html:
+                    del el[key]
+                    gone += 1
+        if gone:
+            print(f'  left to the page script: {gone} elements or marks it builds itself')
     rules = page_css(data)
     refs = class_refs(rules)
+    if scripted and os.path.exists(js_path):
+        # A class only the page's script asks for (".nm-optsrc": where it builds its buttons) stays in the markup too.
+        refs |= set(re.findall(r'''(?<=['"\s,>+~(])\.([A-Za-z_][\w-]*)''', open(js_path).read()))
     hooks = {}
     if hooks_mod:
         hooks = getattr(hooks_mod, 'HOOKS', {})
@@ -257,6 +308,18 @@ def build(render_dir, name, hooks_mod=None, pw_page=None):
     tree = conv.page(root)
     if hooks_mod and hasattr(hooks_mod, 'finish'):
         tree = hooks_mod.finish(conv, name, tree, soup)
+    if conv.labels:
+        # Names for screen readers (aria-label) of buttons that show only an icon: set by the page's script.
+        code = ("( function () {\nvar L=%s;function go(){Object.keys(L).forEach(function(k){document.querySelectorAll('.'+k).forEach(function(e){"
+                "var a=e.getAttribute('aria-label');if(!a||a==='ปุ่ม')e.setAttribute('aria-label',L[k])})})}"
+                "go();document.addEventListener('DOMContentLoaded',go);addEventListener('load',go);\n}() );\n") % json.dumps(conv.labels, ensure_ascii=False, sort_keys=True)
+        if not os.path.exists(js_path):
+            os.makedirs(os.path.dirname(js_path), exist_ok=True)
+            open(js_path, 'w').write(f'/* Behaviour written for this page on the live site ({name}), with class names as in the block markup. */\n')
+        open(js_path, 'a').write(code)
+    # A top container that held only styles or scripts on the old page has nothing left to show: leave it out.
+    tree = [b for b in tree if not (b[0] == 'core/group' and not b[2] and not b[1].get('anchor')
+                                    and 'e-con' in b[1].get('className', '').split() and not re.search(r'(?:^|\s)s-\w', b[1].get('className', '')))]
     # Sections are locked to their content: text, pictures and links can be edited, the layout cannot.
     for block in tree:
         if block[0] == 'core/group':
@@ -270,11 +333,17 @@ def build(render_dir, name, hooks_mod=None, pw_page=None):
     have, tags = collect(markup)
     have |= {('.', c) for c in ('hri-v2', 'js', 'in', 'on', 'open', 'active', 'is-open', 'is-on', 'is-layout-flow', 'wp-block-group', 'wp-block-image', 'wp-block-button', 'wp-block-button__link', 'wp-block-buttons', 'wp-block-heading', 'wp-block-list', 'wp-block-details', 'wp-element-button')}
     have |= {('.', c) for c in getattr(hooks_mod, 'RUNTIME_CLASSES', ())} if hooks_mod else set()
+    if 'wp:hri/lead-form {' in markup and '"fields"' in markup:
+        have |= {('.', c) for c in getattr(hooks_mod, 'FORM_CLASSES', ())}      # drawn by the form block when the page is shown
     # Classes the live page's scripts switch on and off (tabs, open rows, flipped cards) count as present.
     for code in re.findall(r'<script\b[^>]*>(.*?)</script>', data['html'], flags=re.S):
         for names in re.findall(r'classList\.(?:add|toggle|remove)\(\s*([^)]{1,80})\)', code):
             have |= {('.', c) for c in re.findall(r'[\'"]([A-Za-z_][\w-]*)[\'"]', names)}
+        for names in re.findall(r'\.className\s*=\s*[\'"]([\w -]+)[\'"]', code):
+            have |= {('.', c) for c in names.split()}        # elements the script builds
     tags |= {'html', 'body', 'img', 'a', 'figure', 'svg', 'path', 'summary', 'details', 'iframe', 'form', 'input', 'button', 'select', 'textarea', 'label', 'nav', 'article', 'span', 'time'}
+    if scripted:
+        tags |= {'i', 'b', 'em', 'strong', 'small', 'u', 'p', 'ul', 'ol', 'li', 'div', 'h3', 'h4'}     # a page script draws rows of its own with these
     kept = C.purge(rules, have, tags)
     kept = C.rewrap(kept, {'hri-l': conv.link_classes - {'is-linked'}, 'hri-bw': conv.button_classes | {'el-widget-button'}, 'hri-f': {'img'}, 'hri-w': {'i', 'b', 'small', 'span', 'em', 'strong', 'a', 'u', 'sup', 'sub'}})
     kept = C.retag(kept, have)
@@ -283,7 +352,9 @@ def build(render_dir, name, hooks_mod=None, pw_page=None):
         for k, v in sorted(conv.icons.items()))
     # A page written by hand styles itself with rules under its own id, and its inline styles win over those:
     # the classes that carry the inline styles need the same strength here.
-    strong = ':not(#_#_)' if name in getattr(hooks_mod, 'ASK', ()) else ''
+    # An inline style beats every rule of its own kind (plain or !important), whatever the rule's selector:
+    # the class that carries it gets more weight than any selector the live pages use.
+    strong = ':not(#_#_#_#_#_#_#_#_)'
     # An inline style of a picture sits on the figure of its image block: the picture itself needs it too.
     figures = set(re.findall(r'\bs-[0-9a-f]{6}\b', ' '.join(re.findall(r'<figure class="([^"]*)"', markup))))
 
@@ -291,6 +362,10 @@ def build(render_dir, name, hooks_mod=None, pw_page=None):
         return f', .hri-v2 .{c}.{c}{strong} > img' if c in figures else ''
 
     inline = icons + '\n' + '\n'.join(f'.hri-v2 .{c}.{c}{strong}{pic(c)}{{{s}}}' for c, s in sorted(conv.inline_css.items()) if ('.', c) in have)
+    inline += '\n' + '\n'.join(f'.hri-v2 .{c}.{c}.{c}{strong}>summary{{{s}}}' for c, s in sorted(conv.summary_css.items()))
+    if C.OWN_AFTER:
+        # The page draws the mark of a question row itself, after the question (the theme's own mark sits before it).
+        inline += '\n.hri-v2 .hri-faq.hri-faq summary::after{order:0}'
     text = assets(C.dump(kept) + '\n' + inline + '\n', name)
     hand = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'css', name + '.css')
     if os.path.exists(hand):

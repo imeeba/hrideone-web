@@ -77,9 +77,62 @@ def blog_bar(conv, el):
                               'button': button.get_text(strip=True) if button else 'ค้นหา'}, []]]
 
 
+FORM_CLASSES = ('el-form el-form-fields-wrapper el-labels-above el-field-group el-column el-field-label el-field el-size-sm el-field-textual '
+                'el-field-required el-mark-required el-field-type-text el-field-type-tel el-field-type-email el-field-type-textarea '
+                'el-field-type-acceptance el-field-subgroup el-field-option el-acceptance-field el-field-type-html el-field-type-submit '
+                'e-form__buttons el-button el-button-content-wrapper el-button-text hri-rc hri-lead hri-lead--laid has-error '
+                'el-field-group-name el-field-group-company el-field-group-position el-field-group-phone el-field-group-email el-field-group-message '
+                + ' '.join('el-col-%d' % n for n in (20, 25, 33, 40, 50, 60, 66, 75, 80, 100))).split()
+
+
 def form(conv, el):
-    """Elementor forms become the site's own enquiry form (leads are saved in wp-admin and e-mailed)."""
-    return [['core/group', {'className': conv.classes(el), 'layout': {'type': 'default'}}, [['hri/lead-form', {}, []]]]]
+    """Elementor forms become the site's own enquiry form (leads are saved in wp-admin and e-mailed),
+    laid out with the fields, widths and words the page's form had."""
+    fields, seen, note = [], set(), ''
+    for g in el.select('.elementor-field-group'):
+        kinds = [c[len('elementor-field-type-'):] for c in g.get('class', []) if c.startswith('elementor-field-type-')]
+        kind = kinds[0] if kinds else ''
+        label = g.find('label')
+        text = label.get_text(' ', strip=True) if label else ''
+        control = g.find(['input', 'textarea'])
+        key = {'email': 'email', 'tel': 'phone', 'textarea': 'message', 'acceptance': 'pdpa'}.get(kind)
+        if kind == 'text':
+            key = 'name' if 'ชื่อ' in text else 'company' if ('บริษัท' in text or 'องค์กร' in text) else 'position' if 'ตำแหน่ง' in text else None
+            line = key is None and 'message' not in seen     # a one-line box for what the visitor wants
+            key = 'message' if line else key
+        if kind == 'html':
+            words = g.get_text(' ', strip=True)
+            if words and 'reCAPTCHA' not in words:
+                holder = g.find('div') or g
+                note = re.sub(r'<(?!/?a\b)[^>]+>', '', holder.decode_contents()).strip()
+            continue
+        if not key or key in seen:
+            if kind not in ('submit', 'recaptcha_v3', 'recaptcha', 'hidden', ''):
+                conv.todo.append('form field left out: %s %s' % (kind, text[:40]))
+            continue
+        seen.add(key)
+        width = next((int(c.rsplit('-', 1)[1]) for c in g.get('class', []) if re.fullmatch(r'elementor-col-\d+', c)), 100)
+        f = {'k': key, 'l': text, 'w': width}
+        if key == 'pdpa':
+            f['l'] = re.sub(r'<(?!/?a\b)[^>]+>', '', label.decode_contents()).strip() if label else ''
+        if 'elementor-field-required' in g.get('class', []) or key == 'pdpa':
+            f['r'] = True
+        if control is not None and control.get('placeholder'):
+            f['p'] = control['placeholder']
+        if key == 'message' and kind == 'text':
+            f['t'] = 'text'
+        if key == 'message' and control is not None and control.get('rows'):
+            f['rows'] = int(control['rows'])
+        fields.append(f)
+    a = {}
+    button = el.select_one('button[type=submit]')
+    if {'name', 'phone', 'email'} <= seen:
+        a['fields'] = fields
+        if button is not None and button.get_text(strip=True):
+            a['submitLabel'] = button.get_text(' ', strip=True)
+        if note:
+            a['note'] = note
+    return [['core/group', {'className': conv.classes(el), 'layout': {'type': 'default'}}, [['hri/lead-form', a, []]]]]
 
 
 def counter(conv, el):
