@@ -117,6 +117,10 @@ def collect(html):
             have.add(('.', c))
         if el.get('id'):
             have.add(('#', el['id']))
+    # A server-rendered block has no markup here: its classes are in the block comment.
+    for names in re.findall(r'<!-- wp:[a-z0-9/-]+ \{[^\n]*?"className":"([^"]*)"[^\n]*? /-->', html):
+        for c in names.replace('\\u002d', '-').split():
+            have.add(('.', c))
     return have, tags
 
 
