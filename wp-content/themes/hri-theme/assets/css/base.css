@@ -390,7 +390,9 @@ header.wp-block-template-part.is-scrolled {
 		overflow: visible;
 		padding: 42px 20px 14px;
 		position: absolute;
-		visibility: visible;
+		/* As visible as the pane itself: while the pane is closed its right half must not catch the pointer
+		   (it would open the menu from below the header without touching the menu item). */
+		visibility: inherit !important;
 	}
 
 	.hri-header .wp-block-navigation .hri-pane .is-on > .wp-block-navigation__submenu-container {
