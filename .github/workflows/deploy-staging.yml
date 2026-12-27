@@ -19,6 +19,7 @@ on:
     paths:
       - wp-content/**
       - content/pages/**
+      - content/posts/**
       - scripts/package-staging.sh
       - .github/workflows/deploy-staging.yml
   workflow_dispatch:

@@ -1,20 +1,52 @@
 <!-- wp:template-part {"slug":"header","tagName":"header"} /-->
 
-<!-- wp:group {"tagName":"main","layout":{"type":"default"}} -->
-<main class="wp-block-group"><!-- wp:group {"className":"hri-pagehead hri-article","layout":{"type":"constrained","contentSize":"760px","wideSize":"1000px"}} -->
-<div class="wp-block-group hri-pagehead hri-article"><!-- wp:post-terms {"term":"category","fontSize":"small"} /-->
+<!-- wp:group {"tagName":"main","className":"hri-art","layout":{"type":"default"}} -->
+<main class="wp-block-group hri-art"><!-- wp:group {"className":"hri-art__head","layout":{"type":"constrained","contentSize":"820px"}} -->
+<div class="wp-block-group hri-art__head"><!-- wp:paragraph {"align":"center","className":"hri-art__kicker"} -->
+<p class="has-text-align-center hri-art__kicker"><a href="/blog/">HRI DeOne Blog</a></p>
+<!-- /wp:paragraph -->
 
-<!-- wp:post-title {"level":1} /-->
+<!-- wp:post-title {"textAlign":"center","level":1} /-->
 
-<!-- wp:post-date {"fontSize":"small","textColor":"contrast-muted"} /-->
+<!-- wp:group {"className":"hri-art__meta","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"center"}} -->
+<div class="wp-block-group hri-art__meta"><!-- wp:post-date /-->
 
-<!-- wp:post-featured-image {"aspectRatio":"3/2","sizeSlug":"large","align":"wide","style":{"border":{"radius":"24px"}}} /-->
-
-<!-- wp:post-content {"layout":{"type":"constrained"}} /--></div>
+<!-- wp:post-terms {"term":"category"} /--></div>
+<!-- /wp:group --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"className":"hri-pagebody","layout":{"type":"constrained"}} -->
-<div class="wp-block-group hri-pagebody"><!-- wp:hri/related-posts /--></div>
+<!-- wp:group {"className":"hri-art__cover","layout":{"type":"constrained","contentSize":"1040px"}} -->
+<div class="wp-block-group hri-art__cover"><!-- wp:post-featured-image {"aspectRatio":"16/9","sizeSlug":"large"} /--></div>
+<!-- /wp:group -->
+
+<!-- wp:post-content {"className":"hri-art__body","layout":{"type":"constrained","contentSize":"720px"}} /-->
+
+<!-- wp:group {"className":"hri-art__more","layout":{"type":"constrained","contentSize":"1180px"}} -->
+<div class="wp-block-group hri-art__more"><!-- wp:hri/related-posts {"title":"คุณอาจสนใจบทความเหล่านี้"} /--></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"hri-art__cta","layout":{"type":"constrained","contentSize":"820px"}} -->
+<div class="wp-block-group hri-art__cta"><!-- wp:heading {"textAlign":"center"} -->
+<h2 class="wp-block-heading has-text-align-center">สนใจพัฒนาผู้นำในองค์กรของคุณ?</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"align":"center"} -->
+<p class="has-text-align-center">ทักมาคุยกับทีมงานได้เลย</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons {"layout":{"type":"flex","justifyContent":"center"}} -->
+<div class="wp-block-buttons"><!-- wp:button -->
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/in-house/">ดูหลักสูตรทั้งหมด</a></div>
+<!-- /wp:button -->
+
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="https://page.line.me/hrideone" target="_blank" rel="noreferrer noopener">LINE @hrideone</a></div>
+<!-- /wp:button -->
+
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="tel:+66650979444">065-097-9444</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></div>
 <!-- /wp:group --></main>
 <!-- /wp:group -->
 
