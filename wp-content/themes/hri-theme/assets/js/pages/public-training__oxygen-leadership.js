@@ -71,7 +71,13 @@ render();
 })();
 }() );
 ( function () {
+(function(){var h=document.querySelector('header.wp-block-template-part'),o=document.getElementById('o2');if(!h||!o)return;function u(){var a=document.getElementById('wpadminbar');var m=(a&&getComputedStyle(a).position==='fixed')?a.offsetHeight:0;var r=h.getBoundingClientRect();o.style.setProperty('--o2top',Math.max(m,Math.round(r.bottom))+'px')}u();addEventListener('scroll',u,{passive:true});addEventListener('resize',u);setTimeout(u,1500)})();
+}() );
+( function () {
 (function(){var o=document.getElementById('o2');if(!o)return;[].forEach.call(o.querySelectorAll('[data-a] .el-button:not([href])'),function(b){b.setAttribute('role','button');b.setAttribute('tabindex','0');var w=b.closest('[data-a]');if(w&&w.hasAttribute('aria-label'))b.setAttribute('aria-label',w.getAttribute('aria-label'));b.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();b.click()}})})})();
+}() );
+( function () {
+(function(){function fit(){var h=document.querySelector('body:has(.hri-style) header.wp-block-template-part');if(!h)return;var n=h.querySelector('nav.el-nav-menu--dropdown');if(!n)return;n.style.removeProperty('margin-top');var d=n.getBoundingClientRect().top-h.getBoundingClientRect().bottom;var m=parseFloat(getComputedStyle(n).marginTop)||0;n.style.setProperty('margin-top',(m-d)+'px','important');}document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.el-menu-toggle'))setTimeout(fit,30)});window.addEventListener('resize',fit);})();
 }() );
 ( function () {
 var L={"al-397ec9": "เลือกแบบผู้นำ", "al-54176a": "รูปถัดไป", "al-749e5f": "ดูคลิปรีวิวผู้เรียน คลิปที่ 2 บน YouTube", "al-7efabd": "ดูคลิปรีวิวผู้เรียน คลิปที่ 3 บน YouTube", "al-839094": "รูปก่อนหน้า", "al-88b24b": "ปิดฟอร์ม", "al-e3216f": "เลือก Lead", "al-fd212a": "ดูคลิปรีวิวผู้เรียน คลิปที่ 1 บน YouTube"};function go(){Object.keys(L).forEach(function(k){document.querySelectorAll('.'+k).forEach(function(e){var a=e.getAttribute('aria-label');if(!a||a==='ปุ่ม')e.setAttribute('aria-label',L[k])})})}go();document.addEventListener('DOMContentLoaded',go);addEventListener('load',go);

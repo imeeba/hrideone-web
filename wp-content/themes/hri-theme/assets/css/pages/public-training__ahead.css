@@ -702,3 +702,5 @@
 .hri-v2 .s-f92474.s-f92474:not(#_#_#_#_#_#_#_#_){width:380px; background-image:url(../../images/v2/7e4050-ahead-cambridge-clare.webp)}
 
 .hri-v2 .hri-faq.hri-faq summary::after{order:0}
+
+header.wp-block-template-part{position:relative!important;inset-block-start:auto!important}

@@ -17,3 +17,6 @@ document.querySelectorAll('.ga-root .ga-rv,.ga-root .ga-n,.ga-root svg.ga-dia').
 document.querySelectorAll('.ga-mq .row').forEach(function(r){if(!r.dataset.dup){r.dataset.dup=1;r.innerHTML+=r.innerHTML}})}
 if(document.readyState!=='loading')run();else document.addEventListener('DOMContentLoaded',run)})();
 }() );
+( function () {
+(function(){function fit(){var h=document.querySelector('body:has(.hri-style) header.wp-block-template-part');if(!h)return;var n=h.querySelector('nav.el-nav-menu--dropdown');if(!n)return;n.style.removeProperty('margin-top');var d=n.getBoundingClientRect().top-h.getBoundingClientRect().bottom;var m=parseFloat(getComputedStyle(n).marginTop)||0;n.style.setProperty('margin-top',(m-d)+'px','important');}document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.el-menu-toggle'))setTimeout(fit,30)});window.addEventListener('resize',fit);})();
+}() );

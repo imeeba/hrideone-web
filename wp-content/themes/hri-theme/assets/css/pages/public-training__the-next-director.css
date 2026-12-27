@@ -583,3 +583,5 @@
 .hri-v2 .s-d4b992.s-d4b992:not(#_#_#_#_#_#_#_#_){left:14%; top:78%}
 .hri-v2 .s-ffb35b.s-ffb35b:not(#_#_#_#_#_#_#_#_){grid-template-columns: 330px 676px; gap: 56px; align-items: normal; padding: 48px; border-radius: 28px; background-color: rgba(255, 255, 255, 0.03); background-image: none; border: 1px solid rgba(255, 255, 255, 0.12); box-shadow: none}
 
+
+header.wp-block-template-part{position:relative!important;inset-block-start:auto!important}

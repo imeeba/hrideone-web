@@ -34,6 +34,10 @@ const fixTop = () => {
 };
 fixTop();
 addEventListener( 'resize', fixTop );
+// The header gets lower once the page is scrolled: follow its height.
+if ( header && 'ResizeObserver' in window ) {
+	new ResizeObserver( fixTop ).observe( header );
+}
 
 // Industry tabs: one panel per industry.
 const tabs = all( '[data-lean="tab"]' );

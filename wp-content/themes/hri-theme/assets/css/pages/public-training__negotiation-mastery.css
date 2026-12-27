@@ -1040,3 +1040,5 @@
 .hri-v2 .s-fce877.s-fce877:not(#_#_#_#_#_#_#_#_){position:relative; width:72px; height:72px; border-radius:50%; background:rgba(242,169,59,.95); display:flex; align-items:center; justify-content:center}
 
 .hri-v2 .hri-faq.hri-faq summary::after{order:0}
+
+header.wp-block-template-part{position:relative!important;inset-block-start:auto!important}

@@ -28,6 +28,9 @@ document.querySelectorAll('.ga-mq .row').forEach(function(r){if(!r.dataset.dup){
 if(document.readyState!=='loading')run();else document.addEventListener('DOMContentLoaded',run)})();
 }() );
 ( function () {
+(function(){function fit(){var h=document.querySelector('body:has(.hri-style) header.wp-block-template-part');if(!h)return;var n=h.querySelector('nav.el-nav-menu--dropdown');if(!n)return;n.style.removeProperty('margin-top');var d=n.getBoundingClientRect().top-h.getBoundingClientRect().bottom;var m=parseFloat(getComputedStyle(n).marginTop)||0;n.style.setProperty('margin-top',(m-d)+'px','important');}document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.el-menu-toggle'))setTimeout(fit,30)});window.addEventListener('resize',fit);})();
+}() );
+( function () {
 (function(){function go(){(function(){
 if(window.V2S)return;var ed=document.body.classList.contains("el-editor-active")||/el-preview/.test(location.search)||innerWidth>767;
 var RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
