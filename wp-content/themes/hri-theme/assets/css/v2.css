@@ -520,3 +520,8 @@ main.hri-v2 .hri-dlg.on {
 main.hri-v2 {
 	overflow-wrap: normal;
 }
+
+/* The link of a linked box sits inside its heading: it wears the heading's font, as the heading's own words did. */
+.hri-v2 .hri-card :is(h1, h2, h3, h4, h5, h6) > a:not(#_#_#_#_) {
+	font-family: inherit !important;
+}

@@ -295,7 +295,7 @@ def purge(rules, have, tags):
     return out
 
 
-RETAG = 'svg span a nav li ul ol button label strong em small b i time dl dt dd p div figure h1 h2 h3 h4 h5 h6'.split()
+RETAG = 'svg span a nav li ul ol button label strong em small b i time dl dt dd p div figure figcaption h1 h2 h3 h4 h5 h6'.split()
 TAG_AT = r'(?:(?<=^)|(?<=[\s>+~(,]))(%s)(?![\w-])'
 
 
@@ -314,6 +314,8 @@ def retag(rules, have):
 
     def swap(m):
         t = m.group(1)
+        if t == 'a' and m.string[m.end():].startswith(':not([href])'):
+            return t        # "a link without an address": what was a link on the old page had one (a linked box)
         own = t + ':where(:not(.hri-x))' if tx and t in ('p', 'div', 'figure') else t
         return f':is({own},:where(.t-{t}))' if t in marks else own
 
@@ -322,6 +324,23 @@ def retag(rules, have):
         for r in rs:
             if r[0] == 'rule':
                 out.append(('rule', [pattern.sub(swap, x) for x in r[1]], r[2]))
+            elif r[0] == 'at':
+                out.append(('at', r[1], walk(r[2])))
+            else:
+                out.append(r)
+        return out
+    return walk(rules)
+
+
+def figure_classes(rules):
+    """A class on a picture sits on the figure of its image block: "img.on" also has to find ".on > img"."""
+    pattern = re.compile(r'(?:(?<=^)|(?<=[\s>+~(,]))img((?:\.[A-Za-z_][\w-]*)+)(?![\w-])')
+
+    def walk(rs):
+        out = []
+        for r in rs:
+            if r[0] == 'rule':
+                out.append(('rule', [pattern.sub(lambda m: f':is(img{m.group(1)},{m.group(1)}>img)', x) for x in r[1]], r[2]))
             elif r[0] == 'at':
                 out.append(('at', r[1], walk(r[2])))
             else:

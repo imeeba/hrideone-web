@@ -9,7 +9,7 @@ import re
 from bs4 import NavigableString, Tag, Comment
 
 KEEP_IDS = bool(os.environ.get('HRI_KEEP_IDS'))   # debugging: every Elementor id stays as a class, for scripts that compare positions
-C_RETAG = set('svg span a nav li ul ol button label strong em small b i time dl dt dd p div figure h1 h2 h3 h4 h5 h6'.split())
+C_RETAG = set('svg span a nav li ul ol button label strong em small b i time dl dt dd p div figure figcaption h1 h2 h3 h4 h5 h6'.split())
 
 INLINE = {'a', 'strong', 'b', 'em', 'i', 'br', 'span', 'small', 'sup', 'sub', 'mark', 'u', 's', 'code', 'abbr', 'time', 'wbr', 'del', 'ins', 'cite', 'q', 'bdi'}
 SKIP = {'script', 'style', 'link', 'noscript', 'template', 'meta', 'title', 'head'}

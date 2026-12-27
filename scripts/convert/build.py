@@ -347,6 +347,7 @@ def build(render_dir, name, hooks_mod=None, pw_page=None):
     kept = C.purge(rules, have, tags)
     kept = C.rewrap(kept, {'hri-l': conv.link_classes - {'is-linked'}, 'hri-bw': conv.button_classes | {'el-widget-button'}, 'hri-f': {'img'}, 'hri-w': {'i', 'b', 'small', 'span', 'em', 'strong', 'a', 'u', 'sup', 'sub'}})
     kept = C.retag(kept, have)
+    kept = C.figure_classes(kept)
     icons = '\n'.join(
         '.hri-v2 .hri-i--%s{--hri-icon:url("data:image/svg+xml,%s");%s}' % (k, v[0].replace('%', '%25').replace('#', '%23').replace('<', '%3C').replace('>', '%3E').replace('"', "'"), v[1])
         for k, v in sorted(conv.icons.items()))
