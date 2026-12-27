@@ -10,6 +10,11 @@ Rules that make two captures comparable pixel by pixel:
 - overlays that sit on top of the sections (header, cookie bar, floating button) are hidden, see "hide" in the spec
 - with --images <baseline>/<name>/images.json every picture is served from the exact file the baseline side used,
   so a diff shows position and cropping, not a different resize of the same photo
+
+Experiments (environment variables, for finding the cause of a diff; never for a baseline):
+  SHOT_ONLY=<prefix>   only the states whose name starts with it (e.g. 00-rest)
+  SHOT_PRE=<file.js>   a function evaluated in the page after load, before the first picture
+  SHOT_ARGS="<flags>"  extra browser flags
 """
 import hashlib
 import json
@@ -113,7 +118,7 @@ def main():
     base_dir = next((o.split('=', 1)[1] for o in opts if o.startswith('--images=')), None)
     hide = ','.join(spec['hide'])
     with sync_playwright() as pw:
-        b = pw.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox', '--force-color-profile=srgb', '--font-render-hinting=none'])
+        b = pw.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox', '--force-color-profile=srgb', '--font-render-hinting=none'] + os.environ.get('SHOT_ARGS', '').split())
         for name in names:
             url = conf['base'] + conf['path'].replace('{name}', name)
             for w in widths:
@@ -146,12 +151,14 @@ def main():
                     pg.goto(url, wait_until='load', timeout=120000)
                     pg.wait_for_timeout(1500)
                     pg.add_style_tag(content=f'{hide}{{display:none!important}} html{{scroll-behavior:auto!important}} *{{caret-color:transparent!important}}')
+                    if os.environ.get('SHOT_PRE'):
+                        pg.evaluate(open(os.environ['SHOT_PRE'], encoding='utf-8').read())  # an experiment: change the page first
                     pg.evaluate(SCROLL)
                     if not base_dir:
                         json.dump(pg.evaluate(IMAGES), open(os.path.join(out, name, f'images-{w}.json'), 'w'), indent=0)
                     n = 0
                     for state in spec['states']:
-                        if w not in state.get('widths', list(SIZES)):
+                        if w not in state.get('widths', list(SIZES)) or not state['name'].startswith(os.environ.get('SHOT_ONLY', '')):
                             continue
                         try:
                             run_steps(pg, state.get('do', []), key)
