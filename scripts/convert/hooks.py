@@ -133,3 +133,184 @@ HOOKS = {'.fx-list': filter_list, 'taxonomy-filter': filter_names, 'loop-grid': 
 PAGE_HOOKS = {}
 
 import dom as D  # noqa: E402
+
+
+# ---- Public Training -------------------------------------------------------------------------------------
+import json  # noqa: E402
+import os  # noqa: E402
+
+RUNS_FILE = os.path.join(os.path.dirname(__file__), 'data', 'public-runs.json')
+
+
+# Courses that have no page on this site: their dates are kept in the schedule block of Public Training.
+EXTRA_LINKS = {
+    'Driving Growth with AI × Skooldio': 'https://at.skooldio.com/4AN1VwP',
+    'TEN X': 'https://tenx.utcc.ac.th/',
+    'Winning Negotiation 7 Weeks': 'https://page.line.me/hrideone',
+    'KEI Japan 100-Year Company': 'https://page.line.me/hrideone',
+}
+
+
+def schedule(conv, el):
+    """The year chart was drawn by a script from a hidden list: now a block that reads the course pages."""
+    runs = json.load(open(RUNS_FILE))
+    extra = [{'title': key[1:], 'link': EXTRA_LINKS.get(key[1:], ''), 'runs': value} for key, value in runs.items() if key.startswith('@')]
+    return [['hri/public-schedule', {'extra': extra}, []]]
+
+
+def nothing(conv, el):
+    return []
+
+
+PAGE_HOOKS['public-training'] = {'.gwrap': schedule, '.gkey': nothing, '.ptdata': nothing}
+
+
+def finish(conv, name, tree, soup):
+    """Last changes to a page's blocks."""
+    slug = name.split('__')[-1]
+    runs = json.load(open(RUNS_FILE)).get(slug) if name.startswith('public-training__') else None
+    if runs:
+        # The class dates of this course, edited here; the page shows nothing of it (dataOnly),
+        # the Public Training page lists them.
+        tree = tree + [['hri/course-runs', {'runs': runs, 'dataOnly': True}, []]]
+    if name in ASK:
+        tree = tree + [ask_dialog(TITLES.get(name, ''))]
+    return tree
+
+# Page names, where the live <title> is a long line written for search engines (it stays as the SEO title).
+TITLES = {
+    'public-training__lean-transformation-in-7-weeks': 'Lean Transformation in 7 Weeks',
+    'public-training__negotiation-mastery': 'Negotiation Mastery',
+    'public-training__oxygen-leadership': 'Oxygen Leadership',
+    'public-training__the-round-table': 'The Round Table',
+    'public-training__the-next-director': 'The Next Director',
+    'public-training__ahead': 'AHEAD: Cambridge',
+}
+
+
+# ---- Pages that drew themselves with a script of their own (Lean, The Round Table) -----------------------
+import copy  # noqa: E402
+import re  # noqa: E402
+
+# Pages that get the site's enquiry form in a dialog (their own form was part of the page script).
+ASK = {'public-training__lean-transformation-in-7-weeks', 'public-training__the-round-table'}
+
+
+def lean(soup, root):
+    script = next((s.string for s in soup.find_all('script') if s.string and 'const D=[' in s.string), '')
+    m = re.search(r'const D=(\[.*?\]);\s*const cur', script, re.S)
+    data = json.loads(m.group(1)) if m else []
+    names = {'h18': 'cprev', 'h19': 'cnext', 'h20': 'gprev', 'h21': 'gnext', 'h22': 'less', 'h23': 'more'}
+    for el in root.select('[data-dc-click]'):
+        key = el['data-dc-click']
+        del el['data-dc-click']
+        number = int(key[1:])
+        if number <= 4:
+            el['data-lean'] = 'tab'
+        elif number == 5:
+            el.decompose()                       # "pause": the step animation is not carried over
+        elif key in names:
+            el['data-lean'] = names[key]
+        elif number >= 24:
+            el['class'] = el.get('class', []) + ['hri-ask']
+    # Sliders: the live script repeated the slides three times; the page script does that again.
+    for sel, keep in (('.gtrack', 10), ('.ctrack', 4)):
+        track = root.select_one(sel)
+        if track is None:
+            continue
+        slides = [c for c in track.find_all(['figure', 'a']) if c.find_parent(['figure', 'a']) is None]
+        for extra in slides[keep:]:
+            extra.decompose()
+        if sel == '.ctrack':
+            for a in slides[:keep]:
+                img = a.find('img')
+                label = re.sub(r'^(เลื่อนไป|เล่น)คลิปจาก\s*', '', a.get('aria-label', ''))
+                if img is not None and label:
+                    img['alt'] = label           # the name shown under the slider is read from here
+    # The name of the clip in the middle sits between the two arrow buttons.
+    prev = root.select_one('[data-lean="cprev"]')
+    if prev is not None and prev.find_next_sibling('div') is not None:
+        first = prev.find_next_sibling('div').find('div')
+        if first is not None:
+            first['class'] = first.get('class', []) + ['lean-cname']
+    # Seat counter.
+    less = root.select_one('[data-lean="less"]')
+    if less is not None:
+        count = less.find_next_sibling('b')
+        if count is not None:
+            count['class'] = count.get('class', []) + ['lean-seats']
+            count.name = 'div'                   # buttons cannot sit inside a line of text in block markup
+        if less.parent.name == 'span':
+            less.parent.name = 'div'
+        card = less.find_parent(class_='rv')
+        if card is not None:
+            total = card.find('span', attrs={'aria-live': True})
+            if total is not None:
+                total['class'] = total.get('class', []) + ['lean-total']
+            avg = next((b for b in card.find_all('b') if 'เฉลี่ย' in b.get_text()), None)
+            if avg is not None:
+                avg['class'] = avg.get('class', []) + ['lean-avg']
+    # Industry tabs: one panel per industry, with the steps that stay after the cut.
+    two = root.select_one('#pain .two')
+    if two is None or len(data) < 2:
+        return
+    for row in two.select('div.prow'):
+        spans = row.find_all('span', recursive=False)
+        if spans and spans[-1].get_text(strip=True):
+            row.decompose()                      # a step that is cut: not shown in the end state
+    two['class'] = two.get('class', []) + ['lean-pn']
+    last = two
+    for item in data[1:]:
+        panel = copy.copy(two)
+        panel['class'] = two.get('class', []) + ['hri-off']
+        for el in panel.find_all(string=data[0]['p']):
+            el.replace_with(item['p'])
+        kept = [r[0] for r in item['r'] if not r[1]]
+        for row, title in zip(panel.select('div.prow'), kept):
+            spans = row.find_all('span', recursive=False)
+            spans[2].string = title
+        for p, text in zip(panel.select('.wst p'), item['w']):
+            p.string = text
+        last.insert_after(panel)
+        last = panel
+
+
+def round_table(soup, root):
+    pop = root.select_one('[data-rt="pop"]')
+    if pop is not None:
+        pop.decompose()                          # the enquiry dialog: the site's own form takes its place
+    track = root.select_one('[data-rt="track"]')
+    if track is not None:
+        for fig in track.find_all('figure', recursive=False):
+            if fig.get('aria-hidden') == 'true':
+                fig.decompose()                  # copies made by the live script
+    for el in root.select('[data-rt="open"]'):
+        el['class'] = el.get('class', []) + ['hri-ask']
+        del el['data-rt']
+
+
+def prepare(name, soup, root):
+    """Changes to the live DOM before it is converted."""
+    if name == 'public-training__lean-transformation-in-7-weeks':
+        lean(soup, root)
+    if name == 'public-training__the-round-table':
+        round_table(soup, root)
+    if name == 'public-training':
+        for el in root.select('.ptc-data'):
+            el.decompose()                       # hidden helper values of the old course list
+    if name == 'public-training__negotiation-mastery':
+        # An empty leftover form, and the hidden holder of the Early Bird end date (that offer has ended;
+        # the page script hides the Early Bird strip when the date is past or missing).
+        for el in root.select('#nmForm, .nmcdw'):
+            el.decompose()
+
+
+def ask_dialog(title):
+    return ['core/group', {'className': 'hri-dlg', 'anchor': 'hri-ask', 'templateLock': 'contentOnly', 'layout': {'type': 'default'}}, [
+        ['core/group', {'className': 'hri-dlg__box', 'layout': {'type': 'default'}}, [
+            ['core/paragraph', {'className': 'hri-dlg__x hri-b', 'content': 'ปิด'}, []],
+            ['core/heading', {'level': 2, 'content': 'ขอข้อมูลหลักสูตร'}, []],
+            ['core/paragraph', {'content': f'{title} · กรอกข้อมูลไว้ ทีมงานจะติดต่อกลับโดยเร็ว'}, []],
+            ['hri/lead-form', {'interest': 'public', 'compact': True}, []],
+        ]],
+    ]]

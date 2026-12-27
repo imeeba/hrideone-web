@@ -15,7 +15,7 @@ INLINE = {'a', 'strong', 'b', 'em', 'i', 'br', 'span', 'small', 'sup', 'sub', 'm
 SKIP = {'script', 'style', 'link', 'noscript', 'template', 'meta', 'title', 'head'}
 GROUP_TAGS = {'div', 'section', 'article', 'header', 'footer', 'aside', 'main', 'nav'}
 # Classes no stylesheet mentions but the page script looks for.
-JS_CLASSES = {'crs-o', 'rn', 'sg', 'dr', 'fx-list', 'fx-n', 'fx-empty', 'fx-clr', 'fx-d', 'cgridw'}
+JS_CLASSES = {'crs-o', 'rn', 'sg', 'dr', 'fx-list', 'fx-n', 'fx-empty', 'fx-clr', 'fx-d', 'cgridw', 'lean-pn', 'lean-seats', 'lean-total', 'lean-avg', 'lean-cname', 'hri-ask', 'hri-off'}
 SKIP_DATA = {'data-done', 'data-hlg', 'data-custom-edit-handle', 'data-dc-click', 'data-id', 'data-element_type', 'data-e-type', 'data-widget_type', 'data-settings', 'data-hf', 'data-elementor-type',
              'data-elementor-id', 'data-elementor-post-type', 'data-elementor-lightbox', 'data-e-action-hash'}
 STATE = {'in', 'e-lazyloaded', 'elementor-invisible', 'animated'}
@@ -66,6 +66,14 @@ class Converter:
             return 'ri-' + m.group(1)
         return c.replace('elementor-', 'el-') if c.startswith('elementor-') else c
 
+    def state_in(self, el):
+        """Is the class "in" on this element a reveal state (some rule reads ".other.in"), not a name?"""
+        others = [c for c in el.get('class', []) if c != 'in' and not re.match(r'(elementor-|e-con|e-flex|e-grid|e-child|e-parent)', c)]
+        if not others:
+            return False
+        css = getattr(self, 'raw_css', '')
+        return any(re.search(r'\.' + re.escape(c) + r'\.in(?![\w-])|\.in\.' + re.escape(c) + r'(?![\w-])', css) for c in others)
+
     def classes(self, *els, extra=()):
         out = []
         for el in els:
@@ -73,10 +81,12 @@ class Converter:
                 continue
             for c in el.get('class', []):
                 c = self.cname(c)
-                if c in STATE and not (c == 'in' and el.get('class') == ['in']):
-                    continue                      # a state the script sets; "in" alone is a name (inner wrapper)
+                if c in STATE and not (c == 'in' and not self.state_in(el)):
+                    continue                      # a state the script sets; "in" can also be a name (inner wrapper)
                 if (c in self.refs or c in JS_CLASSES or c.startswith('is-') or (KEEP_IDS and re.match(r'e-[0-9a-f]{6,8}$', c))) and c not in out:
                     out.append(c)
+            if el.has_attr('hidden') and 'hri-off' not in out:
+                out.append('hri-off')             # hidden until a script shows it (v2.css)
             for k, v in el.attrs.items():
                 # Custom data attributes are what the page's scripts and styles hook on: kept as classes
                 # (d-name, d-name--value), and the site script puts the attributes back.
@@ -307,6 +317,8 @@ class Converter:
         widget = el.get('data-widget_type')
         if widget:
             return self.widget(el, widget.split('.')[0])
+        if '-' in name:
+            return self.children(el)          # a script's own element (no box): what it holds
         if name == 'svg':
             return self.svg(el)
         cls = self.classes(el)
@@ -522,8 +534,8 @@ class Converter:
                 bar = item.select_one('.elementor-tab-title')
                 content = item.select_one('.elementor-tab-content')
                 words = self.inline(title).strip() if title else ''
-                if title is not None and 'el-accordion-title' in self.refs | {'el-accordion-title'}:
-                    marks = ' '.join(['el-accordion-title'] + list(self.renamed('a', 'span')))
+                if title is not None:
+                    marks = ' '.join([f'el-{kind}-title'] + list(self.renamed('a', 'span')))
                     words = f'<span class="{marks}">{words}</span>'
                 body_blocks = self.children(content) if content else []
                 opened = {'showContent': True} if bar is not None and 'elementor-active' in bar.get('class', []) else {}

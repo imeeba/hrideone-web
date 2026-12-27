@@ -119,6 +119,8 @@ def data_class(m):
 # Whether the live page has an element with the class hri-style (rules written for body:has(.hri-style)
 # only apply there). build.py sets it per page.
 HRI_STYLE = True
+# Does the page draw its own sign on the title bar of accordions (then the widget's icon rules are dropped)?
+OWN_AFTER = False
 
 
 def selector(sel, page_id=''):
@@ -150,6 +152,8 @@ def selector(sel, page_id=''):
     s = re.sub(r'(?:\.hri-v2)+(?:\s*>?\s*(?:\.hri-v2)+)+', lambda m: '.hri-v2' * m.group(0).count('.hri-v2'), s)
     # Accordion and toggle widgets are core/details blocks: item → details, title bar → summary, icon → summary::after.
     if 'elementor-accordion' in s or 'elementor-toggle' in s or 'elementor-tab-' in s:
+        if OWN_AFTER and re.search(r'\.elementor-(?:accordion|toggle)-icon(?![\w-])', s):
+            return []
         s = re.sub(r'\.elementor-tab-title\.elementor-active', 'details[open] > summary', s)
         s = re.sub(r'\.elementor-active\s+\.elementor-(?:accordion|toggle)-icon(?![\w-])', 'details[open] > summary::after', s)
         s = re.sub(r'\.elementor-tab-title(?![\w-])', 'summary', s)
@@ -163,7 +167,11 @@ def selector(sel, page_id=''):
     if re.search(r'\.elementor-button-wrapper\s*$', s):
         return []                        # a rule for the wrapper itself must not land on its parent
     s = re.sub(r'\s*>?\s*\.elementor-button-wrapper(?![\w-])', '', s)
-    s = re.sub(r'\s*>?\s*\.elementor-button-(?:content-wrapper|text)(?![\w-])', '', s)
+    # The button's inner wrappers: part of the link when the selector names the button, else the link itself
+    # (never the element before them: ".x .elementor-button-text" must not become a rule for ".x").
+    s = re.sub(r'(\.elementor-button(?![\w-])[^\s>+~,]*)(?:\s*>?\s*\.elementor-button-(?:content-wrapper|text)(?![\w-]))+', r'\1', s)
+    s = re.sub(r'\.elementor-button-content-wrapper(?![\w-])\s*>?\s*\.elementor-button-text(?![\w-])', '.wp-block-button__link', s)
+    s = re.sub(r'\.elementor-button-(?:content-wrapper|text)(?![\w-])', '.wp-block-button__link', s)
     s = re.sub(r'\.elementor-button(?![\w-])', '.wp-block-button__link', s)
     s = re.sub(r'\.elementor-counter(?![\w-])\s*>?\s*', '', s)
     s = re.sub(r'\s+', ' ', s).strip()

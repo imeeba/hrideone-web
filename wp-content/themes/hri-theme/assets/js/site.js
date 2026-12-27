@@ -45,6 +45,41 @@
 		} );
 	} );
 
+	// Enquiry dialog: anything with the class hri-ask opens it.
+	const ask = root.querySelector( '.hri-dlg' );
+	if ( ask ) {
+		let opener = null;
+		ask.setAttribute( 'role', 'dialog' );
+		ask.setAttribute( 'aria-modal', 'true' );
+		const close = () => {
+			ask.classList.remove( 'on' );
+			document.documentElement.style.overflow = '';
+			if ( opener ) {
+				opener.focus();
+			}
+		};
+		document.addEventListener( 'click', ( event ) => {
+			const trigger = event.target.closest( '.hri-ask' );
+			if ( trigger ) {
+				event.preventDefault();
+				opener = trigger;
+				ask.classList.add( 'on' );
+				document.documentElement.style.overflow = 'hidden';
+				const field = ask.querySelector( 'input:not([type=hidden]), textarea' );
+				if ( field ) {
+					field.focus();
+				}
+			} else if ( event.target === ask || event.target.closest( '.hri-dlg__x' ) ) {
+				close();
+			}
+		} );
+		document.addEventListener( 'keydown', ( event ) => {
+			if ( event.key === 'Escape' && ask.classList.contains( 'on' ) ) {
+				close();
+			}
+		} );
+	}
+
 	// Fade in on scroll, counting numbers.
 	all( '[data-stagger]' ).forEach( ( group ) => Array.from( group.children ).forEach( ( child, i ) => child.style.setProperty( '--i', i % 8 ) ) );
 	const count = ( el ) => {

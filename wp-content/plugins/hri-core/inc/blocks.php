@@ -22,7 +22,7 @@ add_action(
 		$blocks = array(
 			// Site parts.
 			'logo', 'company-text', 'contact-info', 'social-links', 'copyright',
-			'lead-form', 'blog-filter', 'related-posts', 'search-form', 'search-results',
+			'lead-form', 'blog-filter', 'related-posts', 'public-schedule', 'search-form', 'search-results',
 			// Course pages.
 			'tab', 'flip-card', 'compare', 'word-rotator', 'course-nav', 'course-runs', 'video-card',
 			// Any page.
