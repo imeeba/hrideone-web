@@ -1385,6 +1385,15 @@
 	}
 
 	.crs .crs-related h2 {
+		align-self: start;
+		margin-bottom: 22px;
+	}
+
+	.crs .crs-related--widget figure img {
+		width: 100%; /* on a phone the widget's picture is exactly as wide as the card */
+	}
+
+	.crs .crs-related h2 {
 		margin-bottom: 22px;
 	}
 
