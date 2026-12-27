@@ -70,6 +70,11 @@ def main(out, paths):
                 d['rects']['390'] = pg.evaluate(RECTS)
                 pg.screenshot(path=f'{out}/{slug(path)}.m.jpg', full_page=True, type='jpeg', quality=60)
                 pg.set_viewport_size({'width': 1440, 'height': 900})
+                # The page as the server sends it (before any script): build.py reads it to tell a class the
+                # page really has from a state a script sets.
+                raw = pg.request.get(SITE + path)
+                if raw.ok:
+                    open(f'{out}/{slug(path)}.raw.html', 'w').write(raw.text())
                 json.dump(d, open(f'{out}/{slug(path)}.json', 'w'), ensure_ascii=False)
                 print(slug(path), len(d['html']), len(d['styles']))
             except Exception as e:

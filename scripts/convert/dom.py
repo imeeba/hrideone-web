@@ -85,7 +85,7 @@ class Converter:
                 continue
             for c in el.get('class', []):
                 c = self.cname(c)
-                if c in STATE and not (c == 'in' and not self.state_in(el)):
+                if c in getattr(self, 'states', ()) or (c in STATE and not (c == 'in' and not self.state_in(el))):
                     continue                      # a state the script sets; "in" can also be a name (inner wrapper)
                 if (c in self.refs or c in JS_CLASSES or c.startswith('is-') or (KEEP_IDS and re.match(r'e-[0-9a-f]{6,8}$', c))) and c not in out:
                     out.append(c)
@@ -100,7 +100,7 @@ class Converter:
                 if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', name):
                     continue
                 cands = ['d-' + name]
-                if isinstance(v, str) and re.fullmatch(r'[\w-]{1,40}', v):
+                if isinstance(v, str) and re.fullmatch(r'[\w.:-]{1,40}', v):   # "lead:1", "cd.d": state names of page scripts
                     cands.append('d-' + name + '--' + v)
                 for c in cands:
                     if c not in out:
