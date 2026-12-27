@@ -6,7 +6,7 @@ RUNTIME_CLASSES = '''swiper-pagination swiper-pagination-bullet swiper-paginatio
 el-swiper-button el-swiper-button-prev el-swiper-button-next hri-hero-pause all opened show stuck scrolled drag
 el-posts-container el-posts el-posts--skin-cards el-grid el-has-item-ratio el-post el-grid-item el-post__card
 el-post__thumbnail__link el-post__thumbnail el-post__badge el-post__text el-post__title el-post__read-more
-el-accordion-title el-tab-content hri-e hri-i hri-l hri-b hri-bw hri-f fx-hide fx-o fx-g fx-gt bx fx-tag hri-search e-loop-item e-filter-item fchips hri-x in is-linked is-on is-open hri-faq el-pagination page-numbers current prev next dots
+el-accordion-title el-tab-content hri-w hri-bx t-button t-label hri-e hri-i hri-l hri-b hri-bw hri-f fx-hide fx-o fx-g fx-gt bx fx-tag hri-search e-loop-item e-filter-item fchips hri-x in is-linked is-on is-open hri-faq el-pagination page-numbers current prev next dots
 el-post__meta-data bq-date el-post-date bq-bar bq-ch bq-f hri-btn on'''.split()
 
 

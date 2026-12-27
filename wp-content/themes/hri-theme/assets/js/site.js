@@ -34,6 +34,17 @@
 		el.replaceWith( button );
 	} );
 
+	all( '.hri-bx' ).forEach( ( el ) => {
+		el.setAttribute( 'role', 'button' );
+		el.tabIndex = 0;
+		el.addEventListener( 'keydown', ( event ) => {
+			if ( event.key === 'Enter' || event.key === ' ' ) {
+				event.preventDefault();
+				el.click();
+			}
+		} );
+	} );
+
 	// Fade in on scroll, counting numbers.
 	all( '[data-stagger]' ).forEach( ( group ) => Array.from( group.children ).forEach( ( child, i ) => child.style.setProperty( '--i', i % 8 ) ) );
 	const count = ( el ) => {

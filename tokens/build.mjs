@@ -36,7 +36,7 @@ const plexFaces = ['300', '400', '500', '600'].flatMap((weight) =>
 		unicodeRange: RANGES[subset],
 	}))
 );
-// Italic headings are slanted by the browser, as on hrideone.com (no second font file).
+// The italic file is fetched only on pages that set a heading in italics (the Grand pages).
 const frauncesFaces = [
 	{
 		fontFamily: 'Fraunces',
@@ -44,6 +44,14 @@ const frauncesFaces = [
 		fontWeight: '400 600',
 		fontDisplay: 'swap',
 		src: ['file:./assets/fonts/fraunces/fraunces-latin.woff2'],
+		unicodeRange: RANGES.latin,
+	},
+	{
+		fontFamily: 'Fraunces',
+		fontStyle: 'italic',
+		fontWeight: '300 700',
+		fontDisplay: 'swap',
+		src: ['file:./assets/fonts/fraunces/fraunces-italic-latin.woff2'],
 		unicodeRange: RANGES.latin,
 	},
 ];

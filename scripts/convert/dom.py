@@ -73,8 +73,8 @@ class Converter:
                 continue
             for c in el.get('class', []):
                 c = self.cname(c)
-                if c in STATE:
-                    continue
+                if c in STATE and not (c == 'in' and el.get('class') == ['in']):
+                    continue                      # a state the script sets; "in" alone is a name (inner wrapper)
                 if (c in self.refs or c in JS_CLASSES or c.startswith('is-') or (KEEP_IDS and re.match(r'e-[0-9a-f]{6,8}$', c))) and c not in out:
                     out.append(c)
             for k, v in el.attrs.items():
@@ -185,12 +185,12 @@ class Converter:
             if c.name not in INLINE:
                 out += inner
                 continue
-            if c.name == 'i' and not inner.strip():
+            if c.name == 'i' and not inner.strip() and not ('i' in self.tags and not re.search(r'\b(fa[bsrl]?|eicon)\b', self.classes(c))):
                 continue
-            if c.name == 'span' and not inner.strip() and not c.find(True) and ('span' in self.tags or self.classes(c)):
+            if c.name in ('span', 'i') and not inner.strip() and not c.find(True) and (c.name in self.tags or self.classes(c)):
                 # A drawn line or dot: the editor drops empty elements, so it holds a no-break space.
                 marks = ' '.join(['hri-e'] + self.classes(c).split())
-                out += f'<span class="{marks}" aria-hidden="true">\u00a0</span>'
+                out += f'<{c.name} class="{marks}" aria-hidden="true">\u00a0</{c.name}>'
                 continue
             a = ''
             if c.name == 'a':
@@ -224,7 +224,10 @@ class Converter:
         html = self.inline(src if src is not None else el).strip()
         tag = tag or el.name
         cls = ' '.join(dict.fromkeys(cls.split() + list(self.renamed((src if src is not None else el).name, tag))))
-        if not html:
+        source = (src if src is not None else el).name
+        if not html and not (getattr(self, 'scripted', False) and re.match(r'(p|h[1-6])$', source) and not cls):
+            # Empty: a drawn box when it has a class; nothing otherwise. On a page with its own script an
+            # empty heading or paragraph stays (below): the script writes into it.
             return [['core/group', self.attrs(cls, el, layout={'type': 'default'}), []]] if cls else []
         if re.match(r'h[1-6]$', tag):
             return [['core/heading', self.attrs(cls, el, content=html, level=int(tag[1])), []]]
@@ -271,7 +274,8 @@ class Converter:
                     holder.append(r.__copy__() if isinstance(r, Tag) else NavigableString(str(r)))
                 html = self.inline(holder).strip()
                 if html:
-                    out.append(['core/paragraph', {'content': html}, []])
+                    # Loose text and inline elements between blocks: a paragraph that is no box of its own (v2.css).
+                    out.append(['core/paragraph', {'content': html, 'className': 'hri-w hri-x'}, []])
                 run.clear()
 
         for c in list(el.children):
@@ -351,6 +355,9 @@ class Converter:
             return []
         if name == 'hr':
             return [['core/separator', self.attrs(cls, el), []]]
+        if name == 'button' and not self.is_inline(el):
+            # A button that holds paragraphs: a group the page script makes clickable (site.js).
+            return self.group(el, ' '.join(dict.fromkeys(cls.split() + ['hri-bx', 't-button'])), self.children(el))
         if name == 'button':
             return self.text_block(el, self.classes(el, extra=('hri-b',) + (('hri-b--off',) if el.has_attr('disabled') else ())), tag='p')
         if name == 'iframe':
@@ -372,14 +379,17 @@ class Converter:
             head_rows = rows(head) if head else []
             body_rows = body_rows[len(head_rows):] if head else body_rows
             return [['core/table', self.attrs(cls, None, head=head_rows or None, body=body_rows), []]]
+        if name == 'label' and not el.find(['input', 'select', 'textarea']):
+            # A clickable line the page script handles: a paragraph that keeps the name as a class.
+            return self.text_block(el, ' '.join(dict.fromkeys(cls.split() + ['t-label'])), tag='p')
         if name in ('iframe', 'form', 'video', 'audio', 'canvas', 'input', 'select', 'textarea', 'label', 'object', 'embed'):
             self.todo.append(f'{name}: {str(el)[:160]}')
             return []
         if name in INLINE or self.is_inline(el):
             words = ''.join(t for t in el.find_all(string=True) if not isinstance(t, Comment) and not t.find_parent('svg')).strip()
             if words or el.find('svg') is None:
-                if words:
-                    return self.text_block(el, cls, tag='p')
+                if words or (el.find(['i', 'span']) and self.inline(el).strip()):
+                    return self.text_block(el, cls, tag='p')      # words, or drawn lines the page script moves
                 return self.group(el, cls, []) if (cls or el.get('id')) else []
             # Only drawings inside.
             svgs = el.find_all('svg')
@@ -502,13 +512,7 @@ class Converter:
             first_title = title is not None and num is not None and list(body.descendants).index(title) < list(body.descendants).index(num)
             return self.group(el, self.classes(el), inner[::-1] if first_title else inner)
         if kind == 'image-gallery':
-            gallery = body.find(class_='gallery') or body
-            inner = []
-            for fig in gallery.find_all(class_='gallery-item'):
-                img = fig.find('img')
-                if img is not None:
-                    inner += self.image(img, self.classes(fig), None)
-            return self.group(el, self.classes(el), self.group(None, self.classes(gallery), inner) if gallery is not body else inner)
+            return self.group(el, self.classes(el), self.gallery(body))
         if kind in ('template', 'icon-box', 'icon-list', 'post-info', 'shortcode'):
             return self.group(el, self.classes(el), self.children(body))
         if kind in ('accordion', 'toggle'):
@@ -528,6 +532,15 @@ class Converter:
         self.todo.append(f'widget {kind}: {el.get("class")}')
         return []
 
+    def gallery(self, body):
+        gallery = body.find(class_='gallery') or body
+        inner = []
+        for fig in gallery.find_all(class_='gallery-item'):
+            img = fig.find('img')
+            if img is not None:
+                inner += self.image(img, self.classes(fig), None)
+        return self.group(None, self.classes(gallery), inner) if gallery is not body else inner
+
     def bare(self, body, kind):
         """What is inside a widget's wrapper, for a widget that keeps the wrapper."""
         if kind == 'heading':
@@ -545,6 +558,8 @@ class Converter:
                 return []
             a = img.find_parent('a')
             return self.image(img, 'el-image' if 'el-image' in self.refs else '', None, a.get('href') if a and a in body.descendants else None)
+        if kind == 'image-gallery':
+            return self.gallery(body)
         return None
 
     def page(self, root):
