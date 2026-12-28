@@ -294,6 +294,52 @@ at 1600 px. That is exception 7 again (waiting for Jimmi), now for every photo w
     steps, and the new section silently took its width.
 51. Live's "more" line in a card is an inline box inside a 21px line: 15.703125px above, 0.203125px below.
 
+## Round 4, DO WA KEI (1.8.8)
+
+`/japanese-concept/do-wa-kei/` is built by `scripts/clean/dowakei.py` on the template `page-grand`, with nine
+components of its own: `gate` (opening picture), `facts`, `ask` (four cards that turn), `check` (one question),
+`bowl` (the kintsugi bowl and four dimensions), `motto`, `journey` (three parts, each a picture with three
+drawings), `apply` and `dock` (floating button, bar on a phone). 171 blocks, 22 groups (13%), 0 invalid, 0 live
+classes; the editor saves a text edit with no section changing height. Spec `scripts/parity/specs/dowakei.json`,
+frozen live captures `/mnt/project-files/parity-baseline/dowakei-2026-12-28/`.
+
+Local build against live, 43 pictures at three widths: 18 identical; 25 differ, none visibly. What is left:
+photos (live serves originals wider than 1600 px, exception 7), the number on the back of a card and its arrow
+half a pixel apart, the figures' text (live fades the box, the block fades the colour: edge pixels), one sign of
+the seal, the floating button's icon edge (35 pixels), and on a tablet the last pixel column of the opening
+picture in the harness capture only (a plain screenshot of the page does not show it).
+
+Not met on this page: "page styles at least halved". Old 58.5 KB (v2 10.2 + page 48.2, minified), new 50.2 KB
+(shared 18.3 + nine components 31.9). The old sheet was already written for this page alone and the page is
+mostly behaviour (turning cards, bowl, drawings), so there was little to drop. Reported to Jimmi with round 4.
+
+52. **A stylesheet rule copied into several component files must be a plain selector list.** `:is(.a, .b)`
+    kept in each file let the copy in a later file win over another component's own rule.
+53. **The live page loads no italic Fraunces here**: its italics are the upright face slanted by the browser. A
+    family with the upright file only ("Fraunces Upright") gives the same glyphs; the real italic is lighter.
+54. An inline `svg` in a `div` leaves room under it for the line's descenders (10px at 20px/30px). A block-level
+    `svg` does not, so that room is added to its margin, and a centred drawing sits 5px higher.
+55. A state that follows the scroll (the bowl's seams) is not repeatable after other states have scrolled the
+    page. It gets a state of its own: scroll the section to the centre, cancel its animations, wait.
+56. States that depend on the ones before them are captured in the same order on both sides. A capture of a
+    few states alone (`SHOT_ONLY`) is compared only with a capture made the same way.
+57. **CSS counters skip hidden elements.** On a phone one card shows at a time and every card said "01"; each
+    card sets its own number.
+58. A shade laid over a section must sit where live has it in the paint order. Live's dark pool was a layer
+    between the large sign and the drawing; as the background of the box holding both, the sign came out 20
+    levels brighter. It is a pseudo-element with `z-index: 0` after the sign.
+59. Live measures a block it holds in view on a phone before any card of it is open, so the tall box around it
+    depends on the block's height with the cards hidden. Gaps that live keeps outside the cards (56px + 8px
+    under the bowl) must not be row gaps of the cards.
+60. A margin on the first child of a flex item stays inside the item. When a part is wrapped in the tall box of
+    a held block inside a flex column, the space over the part moves to the box.
+61. The theme's rule for every button (`.wp-element-button:hover`: lift 2px, brighter) reaches buttons that are
+    not buttons of the site's look, such as a two-way switch. Such a control turns it off.
+62. **Live's "card" hover is decided per element as the page loads**: a site-wide script marks bordered,
+    rounded buttons as cards only when they are tall (the dimensions with two rows of text on a tablet: 137px
+    yes, 106px no), and never on a phone. The same test runs here (`is-card`, 120px). Check a hover on every
+    width before writing it down as a rule of the page.
+
 ## Round 1 result (In-House courses, 15 pages, 28 Dec 2026)
 
 Staging `/courses/<slug>/` against the frozen live captures, 805 pictures: 570 identical; 134 on the exception

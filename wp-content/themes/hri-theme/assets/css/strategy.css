@@ -1148,3 +1148,40 @@
 	   browser takes the line's height from the next font and the signs sit 8px too high. */
 	src: url("../fonts/noto-serif-jp/noto-serif-jp-900-kanji.woff2") format("woff2");
 }
+
+/* ==========================================================================================================
+ * DO WA KEI (/japanese-concept/do-wa-kei/, template "page-grand"): the executive journey page.
+ * Sections: .ts-gate (opening picture), .ts-facts, .ts-ask (cards with two sides), .ts-check (one question),
+ * .ts-bowl (four dimensions), .ts-motto, .ts-journey (three parts), .ts-apply; .ts-dock floats over the page.
+ * scripts/parity (spec "dowakei") compares every section and state with the frozen pictures of live.
+ * ========================================================================================================== */
+
+/* The kanji of this page: a cut of Noto Serif JP that holds only its signs (see the note at the 900 weight). */
+@font-face {
+	font-display: swap;
+	font-family: "Noto Serif JP";
+	font-style: normal;
+	font-weight: 400;
+	src: url("../fonts/noto-serif-jp/noto-serif-jp-400-dowakei.woff2") format("woff2");
+}
+
+@font-face {
+	font-display: swap;
+	font-family: "Noto Serif JP";
+	font-style: normal;
+	font-weight: 600;
+	src: url("../fonts/noto-serif-jp/noto-serif-jp-600-dowakei.woff2") format("woff2");
+}
+
+/*
+ * Live loads no italic Fraunces on this page: its slanted numbers and heading lines are the upright face, slanted
+ * by the browser. This family holds the upright face alone, so an italic set in it is drawn the same way.
+ */
+@font-face {
+	font-display: swap;
+	font-family: "Fraunces Upright";
+	font-style: normal;
+	font-weight: 400 600;
+	src: url("../fonts/fraunces/fraunces-latin-opsz.woff2") format("woff2");
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}

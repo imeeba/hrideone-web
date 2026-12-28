@@ -1,0 +1,362 @@
+/* Strategy pages: component "ask". Written by scripts/clean/split_css.py from assets/css/src/strategy.css; edit the source. */
+
+.ts .ts-ask {
+	--italic: "Fraunces Upright", "IBM Plex Sans Thai", serif;
+}
+
+/* ---------- Shared by the dark sections of the page ---------- */
+.ts .ts-ask {
+	background: #0b1d26;
+	color: #fff;
+	font-weight: 300;
+	padding: 120px max(24px, calc(50% - 536px));
+	position: relative;
+}
+
+.ts .ts-ask > .ts-kicker {
+	color: #13b4bc;
+	font-size: 12px;
+	letter-spacing: 0.28em;
+	margin-bottom: 18px;
+}
+
+.ts .ts-ask h2 {
+	font-size: 38px;
+	font-weight: 600;
+	letter-spacing: 0;
+	line-height: 1.3;
+	text-wrap: wrap;
+}
+
+.ts .ts-ask .ts-brief {
+	font-size: 16px;
+	line-height: 1.85;
+	opacity: 0.78;
+}
+
+/* Heading on the left, text on the right, their last lines level. */
+.ts .ts-ask {
+	column-gap: 56px;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	grid-template-rows: 1fr auto;
+}
+
+.ts .ts-ask > * {
+	grid-column: 1 / -1;
+}
+
+.ts .ts-ask > .ts-kicker {
+	align-self: end;
+	grid-column: 1;
+}
+
+.ts .ts-ask > h2 {
+	grid-column: 1;
+	grid-row: 2;
+}
+
+.ts .ts-ask > :is(.ts-brief, .ts-brief-box) {
+	align-self: end;
+	grid-column: 2;
+	grid-row: 1 / span 2;
+}
+
+.ts .ts-ask > h2,
+.ts .ts-ask > .ts-brief {
+	margin-bottom: 56px;
+}
+
+/* ---------- Ask: four cards, each with a problem on its front and a way out on its back ---------- */
+.ts .ts-ask .ts-ask__modes {
+	background: rgba(255, 255, 255, 0.06);
+	border: 1px solid rgba(255, 255, 255, 0.14);
+	border-radius: 999px;
+	display: inline-flex;
+	flex-wrap: nowrap;
+	gap: 0;
+	justify-self: start;
+	margin: 0 0 40px;
+	padding: 6px;
+	position: relative;
+}
+
+/* The knob under the chosen side. */
+.ts .ts-ask__modes::before {
+	background: linear-gradient(90deg, #0e8f96, #13b4bc);
+	border-radius: 999px;
+	bottom: 6px;
+	content: "";
+	left: 6px;
+	position: absolute;
+	top: 6px;
+	transition: transform 0.6s cubic-bezier(0.7, 0, 0.2, 1), background 0.6s;
+	width: calc(50% - 6px);
+	z-index: 1;
+}
+
+.ts .ts-ask.is-far .ts-ask__modes::before {
+	background: linear-gradient(90deg, #b8892b, #e8c268);
+	transform: translateX(100%);
+}
+
+.ts .ts-ask__modes .wp-block-button__link {
+	background: none;
+	border-radius: 0;
+	color: rgba(255, 255, 255, 0.6);
+	cursor: pointer;
+	display: block;
+	font-size: 15px;
+	font-weight: 600;
+	line-height: 1.5;
+	padding: 14px 30px;
+	position: relative;
+	transition: color 0.4s;
+	z-index: 2;
+}
+
+/* The switch does not lift like the buttons of the site. */
+.ts .ts-ask__modes .wp-block-button__link:hover {
+	filter: none;
+	transform: none;
+}
+
+.ts .ts-ask:not(.is-far) .ts-ask__modes .wp-block-button:first-child .wp-block-button__link,
+.ts .ts-ask.is-far .ts-ask__modes .wp-block-button:last-child .wp-block-button__link {
+	color: #fff;
+}
+
+/* The marks that say which card is showing: on a phone only. */
+.ts .ts-ask__dots {
+	display: none;
+}
+
+.ts .ts-ask__cards {
+	display: grid;
+	gap: 18px;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	perspective: 1400px;
+}
+
+.ts .ts-turn {
+	border-radius: 22px;
+	color: #fff;
+	min-height: 440px;
+	position: relative;
+	transform-style: preserve-3d;
+	transition: transform 0.9s cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+.ts .ts-turn:nth-child(2) {
+	transition-delay: 0.08s;
+}
+
+.ts .ts-turn:nth-child(3) {
+	transition-delay: 0.16s;
+}
+
+.ts .ts-turn:nth-child(4) {
+	transition-delay: 0.24s;
+}
+
+.ts .ts-ask.is-far .ts-turn {
+	transform: rotateY(180deg);
+}
+
+.ts .ts-turn > .ts-turn__front,
+.ts .ts-turn > .ts-turn__back {
+	-webkit-backface-visibility: hidden;
+	backface-visibility: hidden;
+	border-radius: 22px;
+	inset: 0;
+	min-height: 0;
+	overflow: hidden;
+	position: absolute;
+}
+
+.ts .ts-turn > .ts-turn__front {
+	align-items: flex-end;
+	justify-content: flex-start;
+	padding: 0;
+}
+
+.ts .ts-turn__front > .wp-block-cover__image-background {
+	background-position: center;
+	background-repeat: no-repeat;
+	background-size: cover;
+}
+
+.ts .ts-turn__front > .wp-block-cover__background {
+	background: linear-gradient(180deg, rgba(10, 60, 70, 0.18) 0%, rgba(8, 40, 48, 0.52) 42%, rgba(5, 22, 28, 0.96) 100%) !important;
+	opacity: 1 !important;
+}
+
+.ts .ts-turn__front > .wp-block-cover__inner-container {
+	color: inherit;
+	padding: 26px;
+	text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+	width: 100%;
+	z-index: 2;
+}
+
+.ts .ts-turn > .ts-turn__back {
+	background: radial-gradient(120% 90% at 20% 0%, #24414b, #0b1d26 70%);
+	border: 1px solid rgba(232, 194, 104, 0.35);
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	padding: 26px;
+	transform: rotateY(180deg);
+}
+
+/* A golden crack in the corner of the back. */
+.ts .ts-turn__back::before {
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M10 0 L30 30 L22 52 L46 74 L40 100' fill='none' stroke='%23E8C268' stroke-width='2'/%3E%3C/svg%3E") center / contain no-repeat;
+	content: "";
+	height: 120px;
+	opacity: 0.6;
+	position: absolute;
+	right: 10px;
+	top: 0;
+	width: 120px;
+}
+
+.ts .ts-turn .ts-turn__number {
+	color: #7fe3e8;
+	font-family: var(--italic);
+	font-size: 30px;
+	font-style: italic;
+	line-height: 1.5;
+}
+
+.ts .ts-turn__back .ts-turn__number {
+	color: #e8c268;
+}
+
+/* The arrow before the number of the way out. */
+.ts .ts-turn__back .ts-turn__number::before {
+	background: currentcolor;
+	content: "";
+	display: inline-block;
+	height: 1.15em;
+	margin-right: 0.219em;
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.043' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14'/%3E%3Cpath d='m12 5 7 7-7 7'/%3E%3C/svg%3E") center / contain no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.043' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14'/%3E%3Cpath d='m12 5 7 7-7 7'/%3E%3C/svg%3E") center / contain no-repeat;
+	vertical-align: -6px;
+	width: 1.15em;
+}
+
+.ts .ts-turn h4 {
+	color: inherit;
+	letter-spacing: 0;
+	text-wrap: wrap;
+	font-size: 19px;
+	font-weight: 600;
+	line-height: 1.45;
+	margin: 10px 0;
+}
+
+.ts .ts-turn__back h4 {
+	font-family: var(--serif);
+	font-size: 26px;
+	font-weight: 400;
+	line-height: 1.15;
+}
+
+.ts .ts-turn .ts-turn__line {
+	color: #e8c268;
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.5;
+	margin-bottom: 10px;
+}
+
+.ts .ts-turn p:not(.ts-turn__number, .ts-turn__line) {
+	-webkit-box-orient: vertical;
+	display: -webkit-box;
+	font-size: 13px;
+	-webkit-line-clamp: 4;
+	line-clamp: 4;
+	line-height: 1.7;
+	opacity: 0.8;
+	overflow: hidden;
+}
+
+@media (max-width: 1024px) {
+	.ts .ts-ask__cards {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 767px) {
+	.ts .ts-ask {
+		padding-block: 80px;
+	}
+
+	.ts .ts-ask h2 {
+		font-size: 28px;
+	}
+
+	.ts .ts-ask {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-rows: none;
+	}
+
+	.ts .ts-ask > .ts-kicker,
+	.ts .ts-ask > h2,
+	.ts .ts-ask > :is(.ts-brief, .ts-brief-box) {
+		grid-column: 1;
+		grid-row: auto;
+	}
+
+	.ts .ts-ask > :is(.ts-brief, .ts-brief-box) {
+		margin-top: 24px;
+	}
+
+	.ts .ts-ask > h2 {
+		margin-bottom: 0;
+	}
+
+	.ts .ts-ask__modes .wp-block-button__link {
+		padding: 12px 18px;
+	}
+
+	.ts .ts-ask__cards {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.ts .ts-turn {
+		height: 350px;
+		min-height: 350px;
+	}
+
+	/* One card at a time: the scroll turns it, then brings the next. */
+	.ts.is-live .ts-ask__cards > .ts-turn:not(.is-now) {
+		display: none;
+	}
+
+	.ts .ts-ask__dots {
+		display: flex;
+		gap: 6px;
+		justify-content: center;
+		margin: 12px 0;
+	}
+
+	.ts .ts-ask__dots i {
+		background: rgba(255, 255, 255, 0.18);
+		border-radius: 2px;
+		height: 3px;
+		width: 22px;
+	}
+
+	.ts .ts-ask__dots i.is-on {
+		background: #d9b56c;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ts .ts-turn,
+	.ts .ts-ask__modes::before {
+		transition: none;
+	}
+}

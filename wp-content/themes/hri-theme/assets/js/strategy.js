@@ -103,7 +103,7 @@
 	 * A block that stays in view on a phone while the reader scrolls through its stages (the live site's "pin"):
 	 * the block is wrapped in a tall box and sticks under the scope menu; every part of the scroll is one stage.
 	 */
-	const pin = ( { parts, count, show } ) => {
+	const pin = ( { parts, count, show, under = null, always = false } ) => {
 		let wrap = null;
 		let block = null;
 		let step = 0;
@@ -125,8 +125,8 @@
 			}
 			const menu = $( '.ts-stick' );
 			// The menu's resting place, not where its slide under the header happens to be right now.
-			const under = parseFloat( getComputedStyle( document.documentElement ).getPropertyValue( '--hh' ) ) || 0;
-			const offset = menu ? under + menu.getBoundingClientRect().height : 0;
+			const top = parseFloat( getComputedStyle( document.documentElement ).getPropertyValue( '--hh' ) ) || 0;
+			const offset = under ? under() : menu ? top + menu.getBoundingClientRect().height : 0;
 			wrap = make( 'div', 'ts-pin' );
 			block = make( 'div', 'ts-pin__block' );
 			parts[ 0 ].parentNode.insertBefore( wrap, parts[ 0 ] );
@@ -144,11 +144,13 @@
 			}
 		};
 		const update = () => {
-			if ( ! wrap || ! fits ) {
+			if ( ! wrap || ! ( fits || always ) ) {
 				return;
 			}
 			const box = wrap.getBoundingClientRect();
-			const stage = Math.max( 0, Math.min( count - 1, Math.floor( ( parseFloat( block.style.top ) - box.top ) / step + 0.001 ) ) );
+			// A block too tall to stay in view is not held: its stages follow the scroll through its own height.
+			const turn = fits ? ( parseFloat( block.style.top ) - box.top ) / step + 0.001 : ( innerHeight * 0.55 - box.top ) / ( box.height / count );
+			const stage = Math.max( 0, Math.min( count - 1, Math.floor( turn ) ) );
 			if ( stage !== current ) {
 				current = stage;
 				show( stage );
@@ -540,4 +542,284 @@
 		gallery.appendChild( track );
 		gallery.classList.add( 'is-live' );
 	} );
+
+	/*
+	 * DO WA KEI (the executive journey page). Its sections: cards with two sides, one question, a bowl with four
+	 * seams, a path with three stops, three parts, and an apply button that floats.
+	 */
+	const gate = $( '.ts-gate' );
+	// Live's own measure for a block it pins on a phone: the header's height (80px at most) and the admin bar.
+	const underHeader = () => {
+		const bar = document.getElementById( 'wpadminbar' );
+		return Math.min( header ? header.getBoundingClientRect().height : 0, 80 ) + ( bar ? bar.offsetHeight : 0 );
+	};
+	const pressable = ( node, role, run ) => {
+		node.setAttribute( 'role', role );
+		node.tabIndex = 0;
+		node.addEventListener( 'click', run );
+		node.addEventListener( 'keydown', ( event ) => {
+			if ( event.key === 'Enter' || event.key === ' ' ) {
+				event.preventDefault();
+				run();
+			}
+		} );
+	};
+	const pinWhenLoaded = ( options ) => {
+		const pinned = pin( { under: underHeader, always: true, ...options } );
+		const begin = () => setTimeout( () => pinned.start(), 300 );
+		if ( document.readyState === 'complete' ) {
+			begin();
+		} else {
+			addEventListener( 'load', begin );
+		}
+	};
+
+	/* The switch turns every card to its other side. On a phone one card shows at a time and the scroll turns it. */
+	const ask = $( '.ts-ask' );
+	const backs = $$( '.ts-turn__back' );
+	if ( ask ) {
+		const modes = $$( '.ts-ask__modes .wp-block-button__link', ask );
+		const holder = $( '.ts-ask__cards', ask );
+		const cards = $$( '.ts-turn', ask );
+		const dots = make( 'div', 'ts-ask__dots', cards.map( () => '<i></i>' ).join( '' ) );
+		dots.setAttribute( 'aria-hidden', 'true' );
+		holder.parentNode.insertBefore( dots, holder );
+		const far = ( on ) => {
+			ask.classList.toggle( 'is-far', on );
+			modes.forEach( ( mode, index ) => mode.setAttribute( 'aria-pressed', String( ( index === 1 ) === on ) ) );
+			cards.forEach( ( card ) => {
+				card.firstElementChild.inert = on;
+				card.lastElementChild.inert = ! on;
+			} );
+		};
+		const bring = ( turn ) => {
+			cards.forEach( ( card, index ) => card.classList.toggle( 'is-now', index === turn ) );
+			Array.from( dots.children ).forEach( ( dot, index ) => dot.classList.toggle( 'is-on', index === turn ) );
+		};
+		modes.forEach( ( mode, index ) => mode.addEventListener( 'click', () => far( index === 1 ) ) );
+		far( false );
+		bring( 0 );
+		pinWhenLoaded( {
+			parts: [ $( '.ts-ask__modes', ask ), dots, holder ],
+			count: cards.length * 2,
+			show: ( stage ) => {
+				far( stage % 2 === 1 );
+				bring( Math.floor( stage / 2 ) );
+			},
+		} );
+	}
+
+	/* One question: the answer chosen names the dimension to begin with, read from the back of its card. */
+	const check = $( '.ts-check' );
+	if ( check && backs.length ) {
+		const list = $( '.ts-check__options', check );
+		const options = $$( 'li', list );
+		const result = $( '.ts-check__result', check );
+		const title = $( 'h3', result );
+		const line = make( 'p', 'ts-check__line' );
+		const text = make( 'p', 'ts-check__text' );
+		const meter = make( 'div', 'ts-check__meter', backs.map( () => '<i></i>' ).join( '' ) );
+		meter.setAttribute( 'aria-hidden', 'true' );
+		title.after( line, text, meter );
+		list.setAttribute( 'role', 'radiogroup' );
+		result.setAttribute( 'aria-live', 'polite' );
+		options.forEach( ( option, choice ) => {
+			option.setAttribute( 'aria-checked', 'false' );
+			pressable( option, 'radio', () => {
+				const back = backs[ choice ];
+				if ( ! back ) {
+					return;
+				}
+				const read = ( selector ) => ( $( selector, back ) || {} ).textContent || '';
+				const place = parseInt( read( '.ts-turn__number' ), 10 ) - 1;
+				options.forEach( ( other, index ) => {
+					other.classList.toggle( 'is-on', index === choice );
+					other.setAttribute( 'aria-checked', String( index === choice ) );
+				} );
+				title.textContent = read( 'h4' );
+				line.textContent = read( '.ts-turn__line' );
+				text.textContent = read( 'p:not(.ts-turn__number, .ts-turn__line)' );
+				Array.from( meter.children ).forEach( ( mark, index ) => mark.classList.toggle( 'is-on', index === place ) );
+				result.classList.add( 'is-picked' );
+			} );
+		} );
+	}
+
+	/* The bowl: a dimension opened mends one seam with gold. Until one is opened by hand the scroll opens them in turn. */
+	const bowl = $( '.ts-bowl' );
+	if ( bowl ) {
+		const stage = $( '.ts-bowl__stage', bowl );
+		const dims = $$( '.ts-dim', bowl );
+		const seams = $$( '.ts-bowl__gold', bowl );
+		const tally = $( '.ts-bowl__count', bowl );
+		const word = tally ? tally.textContent.split( '·' )[ 0 ].trim() : '';
+		let done = [];
+		let byHand = false;
+		/*
+		 * The live site lets a card rise under the pointer only when the card is a tall one as the page loads
+		 * (its line of text takes two rows), and never on a phone. The same cards rise here.
+		 */
+		const rise = () => {
+			if ( ! phone() ) {
+				dims.forEach( ( dim ) => dim.classList.toggle( 'is-card', dim.getBoundingClientRect().height >= 120 ) );
+			}
+		};
+		if ( document.readyState === 'complete' ) {
+			rise();
+		} else {
+			addEventListener( 'load', rise );
+		}
+		const draw = ( last ) => {
+			seams.forEach( ( seam, index ) => seam.classList.toggle( 'is-on', done.includes( index ) ) );
+			dims.forEach( ( dim, index ) => {
+				dim.classList.toggle( 'is-on', index === last );
+				dim.setAttribute( 'aria-expanded', String( index === last ) );
+			} );
+			if ( tally ) {
+				tally.textContent = word + ' · ' + ( done.length === dims.length ? 'COMPLETE' : done.length + '/' + dims.length );
+			}
+		};
+		const open = ( index ) => {
+			byHand = true;
+			if ( ! done.includes( index ) ) {
+				done.push( index );
+			}
+			draw( index );
+		};
+		dims.forEach( ( dim, index ) => pressable( dim, 'button', () => open( index ) ) );
+		draw( -1 );
+		onScroll( () => {
+			if ( byHand ) {
+				return;
+			}
+			const box = stage.getBoundingClientRect();
+			const through = calm ? 1 : ( innerHeight * 0.75 - box.top ) / ( box.height * 0.9 );
+			const reachedCount = Math.max( 0, Math.min( dims.length, Math.floor( through * dims.length + 0.001 ) ) );
+			if ( reachedCount !== done.length ) {
+				done = dims.map( ( _, index ) => index ).slice( 0, reachedCount );
+				draw( reachedCount ? reachedCount - 1 : -1 );
+			}
+		} );
+		pinWhenLoaded( { parts: [ stage ], count: dims.length, show: open } );
+	}
+
+	/* The path draws itself as it comes up the screen, and each stop lights when the line reaches it. */
+	const journey = $( '.ts-journey' );
+	if ( journey ) {
+		const path = $( '.ts-journey__path', journey );
+		const stops = $$( '.ts-journey__stop', journey );
+		const marks = stops.length === 3 ? [ 0.3, 0.62, 0.98 ] : stops.map( ( _, index ) => ( index + 1 ) / stops.length - 0.02 );
+		if ( path ) {
+			onScroll( () => {
+				const box = path.getBoundingClientRect();
+				const through = calm ? 1 : Math.max( 0, Math.min( 1, ( innerHeight * 0.85 - box.top ) / ( innerHeight * 0.6 ) ) );
+				path.style.setProperty( '--po', 1100 * ( 1 - through ) );
+				stops.forEach( ( stop, index ) => stop.classList.toggle( 'is-on', through >= marks[ index ] ) );
+			} );
+		}
+
+		/* A drawing is sketched line by line when it is shown. */
+		const sketch = ( drawing ) => {
+			if ( calm ) {
+				return;
+			}
+			$$( 'path, circle, ellipse', drawing ).forEach( ( shape ) => {
+				if ( getComputedStyle( shape ).stroke === 'none' || shape.closest( '[stroke-dasharray]' ) ) {
+					return;
+				}
+				let length = 0;
+				try {
+					length = shape.getTotalLength();
+				} catch ( error ) {
+					length = 0;
+				}
+				if ( ! length ) {
+					return;
+				}
+				shape.style.transition = 'none';
+				shape.style.strokeDasharray = length;
+				shape.style.strokeDashoffset = length;
+				shape.getBoundingClientRect();
+				shape.style.transition = 'stroke-dashoffset 1.6s cubic-bezier(.4,0,.2,1)';
+				shape.style.strokeDashoffset = 0;
+				setTimeout( () => {
+					shape.style.strokeDasharray = '';
+					shape.style.strokeDashoffset = '';
+				}, 1700 );
+			} );
+		};
+		const shown = new IntersectionObserver(
+			( entries ) =>
+				entries.forEach( ( entry ) => {
+					if ( entry.isIntersecting ) {
+						const drawing = $( '.ts-leg__drawing.is-on', entry.target );
+						if ( drawing ) {
+							sketch( drawing );
+						}
+						shown.unobserve( entry.target );
+					}
+				} ),
+			{ threshold: 0.35 }
+		);
+
+		/* A part: the line chosen (a click, or the pointer over it) shows its drawing and its name. */
+		$$( '.ts-leg', journey ).forEach( ( leg ) => {
+			const scene = $( '.ts-leg__scene', leg );
+			const drawings = $$( '.ts-leg__drawing', leg );
+			const names = $$( '.ts-leg__name', leg );
+			const lines = $$( 'li', leg );
+			const dots = make( 'div', 'ts-leg__dots', drawings.map( () => '<i></i>' ).join( '' ) );
+			dots.setAttribute( 'aria-hidden', 'true' );
+			( $( '.wp-block-cover__inner-container', scene ) || scene ).appendChild( dots );
+			const choose = ( turn ) => {
+				drawings.forEach( ( drawing, index ) => {
+					drawing.classList.toggle( 'is-on', index === turn );
+					if ( index === turn ) {
+						sketch( drawing );
+					}
+				} );
+				names.forEach( ( name, index ) => name.classList.toggle( 'is-on', index === turn ) );
+				Array.from( dots.children ).forEach( ( dot, index ) => dot.classList.toggle( 'is-on', index === turn ) );
+				lines.forEach( ( line, index ) => {
+					line.classList.toggle( 'is-on', index === turn );
+					line.setAttribute( 'aria-pressed', String( index === turn ) );
+				} );
+			};
+			lines.forEach( ( line, index ) => {
+				pressable( line, 'button', () => choose( index ) );
+				line.addEventListener( 'mouseenter', () => {
+					if ( matchMedia( '(hover: hover)' ).matches ) {
+						choose( index );
+					}
+				} );
+			} );
+			choose( 0 );
+			shown.observe( scene );
+			pinWhenLoaded( { parts: [ leg ], count: lines.length, show: choose } );
+		} );
+	}
+
+	/* The apply button floats once the opening is passed, and steps aside while the apply section is on screen. */
+	const dock = $( '.ts-dock' );
+	if ( dock && gate ) {
+		const first = $( '.wp-block-button__link', gate ) || gate;
+		const apply = document.getElementById( 'apply' );
+		onScroll( () => {
+			const box = apply ? apply.getBoundingClientRect() : null;
+			const near = !! box && box.top < innerHeight && box.bottom > 0;
+			const past = phone() ? first.getBoundingClientRect().bottom < 0 : gate.getBoundingClientRect().bottom < 80;
+			dock.classList.toggle( 'is-in', past && ! near );
+		} );
+	}
+	if ( gate ) {
+		$$( 'a[href^="#"]' ).forEach( ( link ) =>
+			link.addEventListener( 'click', ( event ) => {
+				const target = link.getAttribute( 'href' ).length > 1 && document.querySelector( link.getAttribute( 'href' ) );
+				if ( target ) {
+					event.preventDefault();
+					target.scrollIntoView( { behavior: calm ? 'auto' : 'smooth' } );
+				}
+			} )
+		);
+	}
 } )();

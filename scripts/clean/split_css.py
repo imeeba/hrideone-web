@@ -42,6 +42,15 @@ COMPONENTS = {
     'thesis': ['ts-thesis'],
     'ways': ['ts-ways', 'ts-way'],
     'programs': ['ts-programs', 'ts-program'],
+    'gate': ['ts-gate'],
+    'facts': ['ts-facts', 'ts-fact'],
+    'ask': ['ts-ask', 'ts-turn'],
+    'check': ['ts-check'],
+    'bowl': ['ts-bowl', 'ts-dim'],
+    'motto': ['ts-motto'],
+    'journey': ['ts-journey', 'ts-leg'],
+    'apply': ['ts-apply'],
+    'dock': ['ts-dock'],
 }
 
 
