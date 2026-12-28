@@ -1,0 +1,125 @@
+{
+	"about": "The Privacy Notice (live: a page of its own look, root #pvx). live = hrideone.com as of 28 Dec 2026; clean = template page-light, component legal.",
+	"optional": true,
+	"sides": {
+		"live": {
+			"key": "live",
+			"base": "https://hrideone.com",
+			"path": "/privacy-notice/",
+			"slow": true
+		},
+		"loc": {
+			"key": "clean",
+			"base": "http://127.0.0.1:8899/wp",
+			"path": "/privacy-notice/"
+		},
+		"stg": {
+			"key": "clean",
+			"base": "https://new.hrideone.com",
+			"path": "/privacy-notice/",
+			"slow": true
+		}
+	},
+	"hide": [
+		"#wpadminbar",
+		"[data-elementor-type=header]",
+		"header.wp-block-template-part",
+		"[class*=cookieadmin]",
+		".grecaptcha-badge",
+		"#pvbar",
+		".lt-legal__bar"
+	],
+	"sections": {
+		"head": {
+			"live": "#pvx .ph",
+			"clean": ".lt-legal-head"
+		},
+		"contents": {
+			"live": "#pvx .tocw",
+			"clean": ".lt-legal__contents"
+		},
+		"lead": {
+			"live": "#pvx .lead",
+			"clean": ".lt-legal__lead"
+		},
+		"part-1": {
+			"live": "#pv0",
+			"clean": ".lt-legal__part >> nth=0"
+		},
+		"part-2": {
+			"live": "#pv1",
+			"clean": ".lt-legal__part >> nth=1"
+		},
+		"part-3": {
+			"live": "#pv2",
+			"clean": ".lt-legal__part >> nth=2"
+		},
+		"part-4": {
+			"live": "#pv3",
+			"clean": ".lt-legal__part >> nth=3"
+		},
+		"part-5": {
+			"live": "#pv4",
+			"clean": ".lt-legal__part >> nth=4"
+		},
+		"part-6": {
+			"live": "#pv5",
+			"clean": ".lt-legal__part >> nth=5"
+		},
+		"part-7": {
+			"live": "#pv6",
+			"clean": ".lt-legal__part >> nth=6"
+		},
+		"part-8": {
+			"live": "#pv7",
+			"clean": ".lt-legal__part >> nth=7"
+		},
+		"part-9": {
+			"live": "#pv8",
+			"clean": ".lt-legal__part >> nth=8"
+		}
+	},
+	"states": [
+		{
+			"name": "00-rest",
+			"do": [
+				{
+					"op": "away"
+				}
+			],
+			"shoot": [
+				"head",
+				"contents",
+				"lead",
+				"part-1",
+				"part-2",
+				"part-3",
+				"part-4",
+				"part-5",
+				"part-6",
+				"part-7",
+				"part-8",
+				"part-9"
+			]
+		},
+		{
+			"name": "10-third-chosen",
+			"do": [
+				{
+					"op": "click",
+					"live": "#pvx .toc a >> nth=2",
+					"clean": ".lt-legal__contents a >> nth=2",
+					"wait": 1500
+				}
+			],
+			"shoot": [
+				"contents"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		}
+	]
+}

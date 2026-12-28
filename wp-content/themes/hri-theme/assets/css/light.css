@@ -263,3 +263,14 @@
 		transition: none;
 	}
 }
+
+/* ---------- Privacy Notice: a dark opening, then numbered parts beside the list of them ---------- */
+/* Live asks for an italic Fraunces it never loads, so the browser leans the upright 400 cut. The same here: an
+   upright face under a name of its own, leaned by the browser. */
+@font-face {
+	font-display: swap;
+	font-family: "Fraunces Leaned";
+	font-style: normal;
+	font-weight: 400;
+	src: url("../fonts/fraunces/fraunces-latin-opsz.woff2") format("woff2");
+}
