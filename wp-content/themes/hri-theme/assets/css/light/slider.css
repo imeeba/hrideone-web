@@ -1,0 +1,273 @@
+/* Light pages: component "slider". Written by scripts/clean/split_css.py from assets/css/src/light.css; edit the source. */
+
+/* ---------- Home: slides ---------- */
+/* The slides lie on one another and one shows; the page script moves through them and builds what steers them. */
+.lt > .wp-block-post-content > .lt-slider {
+	--slide-edge: max(var(--gut), calc(50% - 600px + var(--gut)));
+
+	background: var(--ink);
+	display: grid;
+	overflow: hidden;
+	padding: 0;
+	position: relative;
+}
+
+.lt .lt-slide.wp-block-cover {
+	align-items: center;
+	grid-area: 1 / 1;
+	justify-content: flex-start;
+	min-height: clamp(520px, 78vh, 720px);
+	opacity: 0;
+	overflow: hidden;
+	padding: 0 var(--slide-edge) 110px;
+	transition: opacity 0.5s, visibility 0s 0.5s;
+	visibility: hidden;
+}
+
+.lt .lt-slider:not(.is-live) .lt-slide:nth-child(2),
+.lt .lt-slide.is-active {
+	opacity: 1;
+	transition: opacity 0.5s;
+	visibility: visible;
+	z-index: 1;
+}
+
+.lt .lt-slide .wp-block-cover__image-background {
+	transform: scale(1.1);
+	transition: transform 7s linear;
+}
+
+.lt .lt-slider:not(.is-live) .lt-slide:nth-child(2) .wp-block-cover__image-background,
+.lt .lt-slide.is-active .wp-block-cover__image-background {
+	transform: none;
+}
+
+.lt .lt-slide > .wp-block-cover__background.has-background-dim {
+	background: linear-gradient(90deg, rgba(11, 29, 38, 0.85) 0%, rgba(11, 29, 38, 0.55) 45%, rgba(11, 29, 38, 0.1) 100%);
+	opacity: 1;
+}
+
+.lt .lt-slide > .wp-block-cover__inner-container {
+	align-items: flex-start;
+	color: #fff;
+	cursor: pointer;
+	display: flex;
+	flex-direction: column;
+	margin: 0;
+	max-width: 720px;
+	padding-top: 8px;
+	width: auto;
+}
+
+.lt .lt-slider.is-live .lt-slide > .wp-block-cover__inner-container > * {
+	opacity: 0;
+	transform: translateY(22px);
+	transition: opacity 0.7s var(--ease), transform 0.9s var(--ease);
+}
+
+.lt .lt-slider.is-live .lt-slide.is-active > .wp-block-cover__inner-container > * {
+	opacity: 1;
+	transform: none;
+}
+
+.lt .lt-slider.is-live .lt-slide.is-active > .wp-block-cover__inner-container > :nth-child(2) {
+	transition-delay: 0.12s;
+}
+
+.lt .lt-slider.is-live .lt-slide.is-active > .wp-block-cover__inner-container > :nth-child(3) {
+	transition-delay: 0.24s;
+}
+
+.lt .lt-slide h2 {
+	color: #fff;
+	font-size: clamp(36px, 5.4vw, 64px);
+	line-height: 1.1;
+	margin-bottom: 18px;
+}
+
+.lt .lt-slide h2.lt-serif {
+	font-family: var(--serif);
+	font-weight: 500;
+	letter-spacing: -0.01em;
+}
+
+.lt .lt-slide p {
+	color: rgba(255, 255, 255, 0.85);
+	font-size: clamp(17px, 1.5vw, 20px);
+	line-height: 1.4;
+	margin-bottom: 18px;
+	max-width: 620px;
+}
+
+.lt .lt-slide .wp-block-button__link {
+	border: 0;
+	color: var(--ink);
+	gap: 10px;
+}
+
+.lt .lt-slide .is-style-arrow .wp-block-button__link::after {
+	-webkit-mask-image: var(--arrow-thin);
+	height: 20px;
+	margin-left: 0;
+	mask-image: var(--arrow-thin);
+	width: 20px;
+}
+
+/* What steers the slides: a line and a name for each, a button that stops them, and two arrows on a wide screen. */
+.lt .lt-slider__dots {
+	align-items: end;
+	bottom: 28px;
+	display: grid;
+	gap: 10px;
+	grid-template-columns: repeat(var(--n, 7), minmax(0, 1fr));
+	left: var(--slide-edge);
+	position: absolute;
+	right: calc(var(--slide-edge) + 166px);
+	z-index: 3;
+}
+
+.lt .lt-slider__dot {
+	background: none;
+	border: 0;
+	color: rgba(255, 255, 255, 0.65);
+	box-sizing: content-box;
+	cursor: pointer;
+	display: flex;
+	flex-direction: column;
+	font-family: inherit;
+	font-size: 13px;
+	font-weight: 400;
+	line-height: 1.3;
+	justify-content: flex-start;
+	min-height: 44px;
+	padding: 8px 0;
+	text-align: left;
+	transition: color 0.28s;
+}
+
+.lt .lt-slider__dot::before {
+	background: rgba(255, 255, 255, 0.25) linear-gradient(#fff, #fff) no-repeat;
+	background-size: 0 100%;
+	border-radius: 3px;
+	content: "";
+	display: block;
+	height: 3px;
+	margin-bottom: 8px;
+}
+
+.lt .lt-slider__dot[aria-current="true"] {
+	color: #fff;
+}
+
+.lt .lt-slider__dot[aria-current="true"]::before {
+	animation: lt-slider-fill var(--ms, 6500ms) linear forwards;
+}
+
+.lt .lt-slider.is-held .lt-slider__dot[aria-current="true"]::before {
+	animation-play-state: paused;
+}
+
+@keyframes lt-slider-fill {
+	to {
+		background-size: 100% 100%;
+	}
+}
+
+.lt .lt-slider__dot span {
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	display: -webkit-box;
+	overflow: hidden;
+}
+
+.lt .lt-slider__pause,
+.lt .lt-slider__prev,
+.lt .lt-slider__next {
+	align-items: center;
+	background: transparent;
+	border: 1px solid rgba(255, 255, 255, 0.35);
+	border-radius: 999px;
+	bottom: 36px;
+	color: #fff;
+	cursor: pointer;
+	display: flex;
+	height: 44px;
+	justify-content: center;
+	padding: 0;
+	position: absolute;
+	right: var(--slide-edge);
+	transition: background-color 0.28s;
+	width: 44px;
+	z-index: 3;
+}
+
+.lt .lt-slider__prev {
+	right: calc(var(--slide-edge) + 50px);
+}
+
+.lt .lt-slider__pause {
+	right: calc(var(--slide-edge) + 106px);
+}
+
+.lt .lt-slider svg {
+	fill: none;
+	height: 24px;
+	stroke: currentcolor;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	stroke-width: 1.5;
+	width: 24px;
+}
+
+.lt .lt-slider__pause svg {
+	height: 18px;
+	stroke-width: 2;
+	width: 18px;
+}
+
+.lt .lt-slider :is(h2, a, button):focus-visible {
+	outline: 2px solid var(--teal);
+	outline-offset: 3px;
+}
+
+@media (hover: hover) {
+	.lt .lt-slider__dot:hover {
+		color: #fff;
+	}
+
+	.lt .lt-slider__prev:hover,
+	.lt .lt-slider__next:hover {
+		background: rgba(255, 255, 255, 0.15);
+	}
+
+	.lt .lt-slide a.wp-block-button__link:hover {
+		background: #fff;
+		box-shadow: none;
+		filter: none;
+		transform: none;
+	}
+
+	.lt .lt-slide .is-style-arrow .wp-block-button__link:hover::after {
+		transform: translateX(4px);
+	}
+}
+
+@media (max-width: 900px) {
+	.lt .lt-slider__dots {
+		right: calc(var(--slide-edge) + 48px);
+	}
+
+	.lt .lt-slider__dot span,
+	.lt .lt-slider__prev,
+	.lt .lt-slider__next {
+		display: none;
+	}
+
+	.lt .lt-slider__pause {
+		border-color: rgba(255, 255, 255, 0.5);
+		bottom: 60.5px;
+		height: 36px;
+		right: calc(var(--slide-edge) + 2px);
+		width: 36px;
+	}
+}

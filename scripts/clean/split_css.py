@@ -65,6 +65,14 @@ LIGHT = {
     'consult': ['lt-consult', 'lt-float'],
     'tagline': ['lt-tagline'],
     'plain': ['lt-plain'],
+    'slider': ['lt-slider', 'lt-slide'],
+    'intro': ['lt-intro'],
+    'highlights': ['lt-highlights', 'lt-highlight'],
+    'services': ['lt-services', 'lt-service', 'lt-bulb'],
+    'stats': ['lt-stats', 'lt-stat'],
+    'messages': ['lt-messages', 'lt-message'],
+    'gallery': ['lt-gallery', 'lt-rail'],
+    'posts': ['lt-posts'],
 }
 FAMILIES = {'strategy': COMPONENTS, 'light': LIGHT}
 TITLES = {'strategy': 'Strategy pages', 'light': 'Light pages'}

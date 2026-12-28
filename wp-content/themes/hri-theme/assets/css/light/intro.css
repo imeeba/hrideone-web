@@ -1,0 +1,54 @@
+/* Light pages: component "intro". Written by scripts/clean/split_css.py from assets/css/src/light.css; edit the source. */
+
+/* ---------- Home: a few words under the slides ---------- */
+.lt > .wp-block-post-content > .lt-intro {
+	--edge: max(calc(10px + var(--gut)), calc(50% - 430px + var(--gut)));
+}
+
+.lt .lt-intro__wave {
+	display: block;
+	height: 34px;
+	margin: 0 auto 22px;
+	overflow: visible;
+	width: min(220px, 50%);
+}
+
+.lt .lt-intro__wave path {
+	fill: none;
+	stroke: #0e7b76;
+	stroke-linecap: round;
+	stroke-width: 2.2;
+}
+
+.lt .lt-intro__wave path:nth-child(2) {
+	stroke: #13b4bc;
+}
+
+.lt .lt-intro__wave path:nth-child(3) {
+	stroke: #0b6e73;
+}
+
+.lt.is-live .lt-intro__wave path {
+	stroke-dasharray: 700;
+	stroke-dashoffset: 700;
+	transition: stroke-dashoffset 1.6s var(--ease);
+}
+
+.lt.is-live .lt-intro__wave path:nth-child(2) {
+	transition-delay: 0.15s;
+}
+
+.lt.is-live .lt-intro__wave path:nth-child(3) {
+	transition-delay: 0.3s;
+}
+
+.lt.is-live .lt-intro.is-in .lt-intro__wave path {
+	stroke-dashoffset: 0;
+}
+
+.lt .lt-intro p {
+	color: var(--ink);
+	font-size: clamp(19px, 1.9vw, 24px);
+	line-height: 1.7;
+	text-align: center;
+}

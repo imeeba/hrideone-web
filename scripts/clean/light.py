@@ -163,7 +163,7 @@ def load(slug, live):
     for folder in (CACHE, FROZEN):
         if os.path.exists(os.path.join(folder, name)):
             return json.load(open(os.path.join(folder, name), encoding='utf-8'))
-    live.goto(LIVE % slug, wait_until='load', timeout=180000)
+    live.goto(LIVE % slug if slug != 'home' else LIVE[:-3], wait_until='load', timeout=180000)
     live.wait_for_timeout(2500)
     data = live.evaluate(GRAB)
     os.makedirs(CACHE, exist_ok=True)
@@ -171,7 +171,7 @@ def load(slug, live):
     return data
 
 
-def main(slugs):
+def main(slugs, builder=None):
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
         live = browser.new_page(user_agent=course.UA, viewport={'width': 1440, 'height': 900})
@@ -185,11 +185,12 @@ def main(slugs):
         editor.wait_for_function("window.wp&&wp.blocks&&wp.blocks.getBlockType('hri/step')&&wp.blocks.getBlockType('core/gallery')", timeout=90000)
         for slug in slugs:
             path = os.path.join(ROOT, 'content', 'pages', f'{slug}.html')
-            page = Light(slug, load(slug, live))
+            page = (builder or Light)(slug, load(slug, live))
             old = open(path, encoding='utf-8').read()
             page.old = json.loads(re.match(r'<!-- hri-page (\{.*?\}) -->', old).group(1))
             # The form keeps the fields it was given when the page was first brought over.
-            page.form = json.loads(re.search(r'<!-- wp:hri/lead-form (\{.*?\}) /-->', old).group(1))
+            form = re.search(r'<!-- wp:hri/lead-form (\{.*?\}) /-->', old)
+            page.form = json.loads(form.group(1)) if form else None
             tree = page.tree()
             markup, bad = editor.evaluate(course.SERIALIZE, tree)
             for line in bad:
