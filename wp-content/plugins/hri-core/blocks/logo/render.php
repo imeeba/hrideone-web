@@ -9,7 +9,7 @@
 defined( 'ABSPATH' ) || exit;
 
 $variants = array(
-	'color'      => array( 'logo.svg', 1836, 450 ),
+	'color'      => array( 'logo.svg', 1836, 426 ),
 	'white'      => array( 'logo-white.svg', 1836, 426 ),
 	'mark'       => array( 'mark.svg', 459, 425.7 ),
 	'mark-white' => array( 'mark-white.svg', 459, 425.7 ),
@@ -20,8 +20,11 @@ $height  = (int) round( $width * $variant[2] / $variant[1] );
 $file    = 'assets/images/logo/' . $variant[0];
 $name    = get_bloginfo( 'name' );
 
-$art = file_exists( get_theme_file_path( $file ) )
-	? sprintf( '<img src="%1$s" width="%2$d" height="%3$d" alt="%4$s" decoding="async">', esc_url( get_theme_file_uri( $file ) ), $width, $height, esc_attr( $name ) )
+// The drawing is written into the page (not linked as an image): it then sits at the exact fraction of a
+// pixel the layout gives it, as on the live site, and needs no request of its own.
+$svg = file_exists( get_theme_file_path( $file ) ) ? (string) file_get_contents( get_theme_file_path( $file ) ) : ''; // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local theme file.
+$art = str_starts_with( $svg, '<svg ' )
+	? sprintf( '<svg width="%1$d" height="%2$d" %3$s', $width, $height, substr( trim( $svg ), 5 ) )
 	: '<span class="hri-logo__text">' . esc_html( $name ) . '</span>';
 
 if ( ! empty( $attributes['link'] ) ) {

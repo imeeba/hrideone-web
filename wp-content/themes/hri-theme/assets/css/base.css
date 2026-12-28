@@ -27,6 +27,17 @@
 	line-gap-override: 0%;
 }
 
+/* Live draws its large upright English headings with the Fraunces file that carries the optical-size axis.
+   Medium and semibold live here for every clean template; a template adds other weights or italics itself. */
+@font-face {
+	font-display: swap;
+	font-family: "Fraunces Live";
+	font-style: normal;
+	font-weight: 500 600;
+	src: url("../fonts/fraunces/fraunces-latin-opsz.woff2") format("woff2");
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 /* ---------- 2. Global ---------- */
 :root {
 	--hri-ease: var(--wp--custom--motion--easing);
@@ -51,7 +62,6 @@ html {
 body {
 	-webkit-font-smoothing: antialiased;
 	overflow-wrap: break-word;
-	text-rendering: optimizeLegibility;
 }
 
 .wp-site-blocks {
@@ -130,10 +140,18 @@ header.wp-block-template-part.is-scrolled {
 	transition: min-block-size var(--wp--custom--motion--base) var(--hri-ease);
 }
 
-.hri-header .hri-logo img {
-	block-size: 35px;
-	inline-size: 149px;
+.hri-header .hri-logo :is(img, svg) {
+	block-size: 34.5px;
+	inline-size: 148.6875px;
+	inset-block-start: -0.5px;
 	max-width: none;
+	overflow: visible;
+	position: relative;
+}
+
+/* Live's footer logo is 119px wide and its height lands on a 64th of a pixel. */
+.hri-footer .hri-logo :is(img, svg) {
+	block-size: 27.59375px;
 }
 
 .hri-header .wp-block-navigation {
@@ -228,11 +246,19 @@ header.wp-block-template-part.is-scrolled {
 		transition: transform 0.25s;
 	}
 
+	/* Live's arrow: the icon box filled with the text colour and cut to a Lucide chevron. Core's own
+	   drawing has other proportions, so it is not painted. */
 	.hri-header .wp-block-navigation__container > .wp-block-navigation-item > .wp-block-navigation__submenu-icon svg {
-		block-size: 10px;
-		inline-size: 10px;
+		-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+		background: currentcolor;
+		block-size: 14px;
+		inline-size: 14px;
 		margin: 0;
-		stroke-width: 1.8;
+		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+	}
+
+	.hri-header .wp-block-navigation__container > .wp-block-navigation-item > .wp-block-navigation__submenu-icon svg path {
+		display: none;
 	}
 
 	.hri-header .wp-block-navigation__container > .has-child:is(:hover, :focus-within) > .wp-block-navigation__submenu-icon {
@@ -246,6 +272,15 @@ header.wp-block-template-part.is-scrolled {
 
 	.hri-header .wp-block-navigation__container > .hri-nav-cta {
 		margin-inline: auto 4px;
+	}
+
+	/* Live has no language links on the In-House course pages, so its menu moves over to the contact button there. */
+	.page-template-page-course-inhouse .hri-header .wp-block-navigation__container {
+		justify-content: flex-end;
+	}
+
+	.page-template-page-course-inhouse .hri-header .wp-block-navigation__container > .hri-nav-cta {
+		margin-inline-start: 12px;
 	}
 
 	.hri-header .wp-block-navigation__container > .hri-nav-cta > .wp-block-navigation-item__content {
@@ -457,9 +492,19 @@ header.wp-block-template-part.is-scrolled {
 		margin-block-end: 5px;
 	}
 
-	.hri-header .hri-logo img {
+	.hri-header .hri-logo :is(img, svg) {
 		block-size: 30px;
-		inline-size: 129px;
+		inline-size: 129.3px;
+		inset-block-start: 0.5px;
+	}
+
+	/* The live header moves the mark and the lettering by other amounts on small screens. */
+	.hri-header .hri-logo svg path {
+		transform: translateY(24px);
+	}
+
+	.hri-header .hri-logo svg path:nth-of-type(4) {
+		transform: none;
 	}
 
 	.hri-header .wp-block-navigation__responsive-container:not(.is-menu-open) {
@@ -644,6 +689,7 @@ header.wp-block-template-part.is-scrolled {
 
 .hri-footer .hri-social a {
 	background: rgba(255, 255, 255, 0.08);
+	border-radius: 50%;
 	border: 1px solid rgba(255, 255, 255, 0.18);
 	box-sizing: border-box;
 	color: #fff;
@@ -657,6 +703,13 @@ header.wp-block-template-part.is-scrolled {
 .hri-footer .hri-social a[href^="mailto:"] svg {
 	block-size: 19px;
 	inline-size: 19px;
+	stroke-width: 1.89;
+}
+
+/* Live's three filled circles sit half a pixel under the envelope's on wide screens only. */
+.hri-footer .hri-social a:not([href^="mailto:"]) {
+	inset-block-start: 0.5px;
+	position: relative;
 }
 
 .hri-footer .hri-social a {
@@ -693,6 +746,7 @@ header.wp-block-template-part.is-scrolled {
 .hri-footer .hri-contact a {
 	color: #fff;
 	display: inline-block;
+	text-shadow: 0 0 0 rgba(0, 0, 0, 0.3); /* as live: darkens the letter edges a touch */
 	font-size: 18px;
 	font-weight: 400;
 	line-height: 30px;
@@ -716,7 +770,7 @@ header.wp-block-template-part.is-scrolled {
 	border-block-start: 1px solid rgba(255, 255, 255, 0.12);
 	font-size: 14px;
 	line-height: 23px;
-	margin-block-start: 84px;
+	margin-block-start: 84.390625px;
 	padding-block-start: 20px;
 }
 
@@ -728,22 +782,27 @@ header.wp-block-template-part.is-scrolled {
 
 @media (min-width: 768px) and (max-width: 1024px) {
 	.hri-footer {
-		padding-inline: 31px;
+		padding-inline: 4%;
 	}
 
+	/* Live columns are 35%, 25% and 40% of the row, each with 10px inside. */
 	.hri-footer__cols {
-		grid-template-columns: 247px 177px minmax(0, 1fr);
+		grid-template-columns: calc((100% + 10px) * 0.35) calc((100% + 10px) * 0.25) minmax(0, 1fr);
 		padding-inline: 10px 0;
 	}
 
 	.hri-footer__cols > :last-child {
-		padding-inline-end: 9px;
+		padding-inline-end: 10px;
 	}
 
 	.hri-footer .hri-social {
 		gap: 10px;
 		justify-content: center;
-		max-inline-size: 190px;
+		max-inline-size: calc(85% - 20px);
+	}
+
+	.hri-footer .hri-social a:not([href^="mailto:"]) {
+		inset-block-start: 0;
 	}
 }
 
@@ -778,7 +837,11 @@ header.wp-block-template-part.is-scrolled {
 		gap: 10px;
 		inline-size: 152px;
 		justify-content: center;
-		margin: 0 11px 0 0;
+		margin: 0 11.5px 0 0;
+	}
+
+	.hri-footer .hri-social a:not([href^="mailto:"]) {
+		inset-block-start: 0;
 	}
 
 	.hri-footer .hri-contact {
@@ -786,7 +849,7 @@ header.wp-block-template-part.is-scrolled {
 	}
 
 	.hri-footer__bottom {
-		margin-block-start: 74px;
+		margin-block-start: 74.390625px;
 	}
 }
 

@@ -16,7 +16,7 @@
 	outline: none;
 }
 
-.hri-logo img {
+.hri-logo :is(img, svg) {
 	display: block;
 	height: auto;
 	max-width: 100%;
