@@ -564,6 +564,34 @@ Local against frozen live, 17 pictures: none identical as captured, because the 
 at 1440: companies and closing line identical; the form section differs only in the note itself; the opening
 differs weakly (photo, exception 7). The footer's half-pixel offset noted in round 2 is gone with the old page.
 
+92. A core Query Loop on a page numbers its pages `?query-1-page=2`; the site's addresses are `/blog/2/`. Core
+    also calls `/blog/2/` "not found" (the page's own text has no second page) and sends it back to `/blog/`.
+    `hri-core/inc/query-paging.php` lets the number through, hands it to the query and writes the links the
+    old way. It acts on any page that holds `core/query-pagination`.
+93. A `button` and an `input` do not take the page's font by themselves. Without `font-family: inherit` the
+    search button measured 2.5 px wider and 0.25 px lower than live's.
+94. Text under 400 weight: the light pages' body is 300; live's page numbers are 400. Compare the weight of
+    every small text, a lighter cut passes for "the same" at a glance.
+95. The local test site has no Thai language files, so dates read "12 October 2026" there and
+    "12 ตุลาคม 2026" on staging. Judge the dates on staging only.
+96. Live's search button turns the old theme's pink (#c36) under the pointer: an accident of the old theme's
+    reset, kept as live has it and listed for Jimmi.
+
+## Round 5, Blog (1.8.14)
+
+`/blog/` on `page-light`: generator `scripts/clean/blog.py` (class `Blog(Home)`), spec `specs/blog.json`,
+frozen baseline `/mnt/project-files/parity-baseline/light-blog-2026-12-28/`.
+
+- Opening `lt-hero is-dark is-tall`; section `lt-posts lt-blog`: kicker, heading, `hri/blog-bar` (kinds of
+  article in live's order through its new `first` attribute, search), then a core Query Loop of twelve cards
+  (picture, kind, date, title, read more) with `core/query-pagination`.
+- `hri/blog-bar` no longer prints the old `bq-` and `hri-btn` names (`hri-blog-bar__kinds`, `__kind`,
+  `__search`). `hri/posts` is no longer used by any page.
+- 21 blocks, 2 groups (10%), 0 invalid; editing text keeps every height. Styles 14.8 KB against 43.1 KB.
+- Local against frozen live, 16 pictures: 5 identical; every part has live's size at the three widths. What
+  differs: dates (lesson 95), card pictures (the block site's are sharper), the opening photo (weak, exception
+  7), 8 strong pixels in the search field's ring.
+
 ## Round 1 result (In-House courses, 15 pages, 28 Dec 2026)
 
 Staging `/courses/<slug>/` against the frozen live captures, 805 pictures: 570 identical; 134 on the exception

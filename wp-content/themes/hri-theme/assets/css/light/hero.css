@@ -79,3 +79,14 @@
 		border-color: var(--teal-deep);
 	}
 }
+
+/* ---------- Blog: every article, twelve to a page ---------- */
+.lt .lt-hero.is-tall {
+	align-items: flex-start;
+	display: flex;
+	min-height: min(62vh, 560px);
+}
+
+.lt .lt-hero.is-tall > .wp-block-cover__background.has-background-dim {
+	background: linear-gradient(100deg, rgba(11, 36, 39, 0.9), rgba(11, 110, 115, 0.45));
+}

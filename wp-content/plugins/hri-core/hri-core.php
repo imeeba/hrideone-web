@@ -2,7 +2,7 @@
 /**
  * Plugin Name: HRI Core
  * Description: Site features for HRI DeOne (content model, search, lead forms, images, SEO). Theme-independent.
- * Version:           1.8.13
+ * Version:           1.8.14
  * Requires at least: 6.6
  * Requires PHP: 8.1
  * Author: HRI DeOne
@@ -15,13 +15,13 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'HRI_CORE_VERSION', '1.8.13' );
+define( 'HRI_CORE_VERSION', '1.8.14' );
 define( 'HRI_CORE_DIR', __DIR__ . '/' );
 
 $hri_modules = array(
 	'cleanup', 'security', 'accessibility', 'health-report', 'performance', 'icons', 'images', 'images-optimize',
 	'content-model', 'trainers', 'course-card', 'course-filter', 'languages', 'polylang', 'company', 'leads', 'blog',
-	'redirects', 'runs', 'course-sections', 'svg', 'importer', 'upgrade', 'nav', 'search', 'search-admin', 'seo', 'schema', 'ai-seo', 'blocks',
+	'redirects', 'runs', 'course-sections', 'svg', 'importer', 'upgrade', 'nav', 'search', 'search-admin', 'query-paging', 'seo', 'schema', 'ai-seo', 'blocks',
 );
 foreach ( $hri_modules as $module ) {
 	require_once HRI_CORE_DIR . "inc/{$module}.php";
