@@ -33,6 +33,8 @@ CACHE = '/tmp/shot-img'
 
 SETTLE = """async()=>{
  await document.fonts.ready;
+ // Motion written inside a drawing (SMIL) never ends: hold it at its start so two captures show the same frame.
+ document.querySelectorAll('svg').forEach(s=>{try{s.pauseAnimations();s.setCurrentTime(0)}catch(e){}});
  await new Promise(r=>setTimeout(r,60));
  // Short animations and transitions are left to end by themselves (a browser paints a transition that was
  // cut short a little differently from one that ended); only what is long or endless is ended by hand.
@@ -62,9 +64,19 @@ def stem(url):
     """Name of an upload without size, scale or copy-number suffix."""
     name = url.split('?')[0].rsplit('/', 1)[-1]
     name = re.sub(r'\.(webp|jpe?g|png|avif|gif|svg)$', '', name, flags=re.I)
-    name = re.sub(r'-\d+x\d+$', '', name)
-    name = re.sub(r'-scaled$', '', name)
-    return name.lower()
+    # WordPress adds "-scaled", a size, or a copy number ("-1") when it stores a file; a local copy can carry
+    # several of them in a row (photo-1536x1024-1-1024x683), so strip until nothing is left to strip.
+    while True:
+        short = re.sub(r'-(\d+x\d+|scaled|\d)$', '', name)
+        if short == name:
+            return name.lower()
+        name = short
+
+
+def exact(url):
+    """Name of an upload with its size kept: only the extension, "-scaled" and a copy number are dropped."""
+    name = re.sub(r'\.(webp|jpe?g|png|avif|gif|svg)$', '', url.split('?')[0].rsplit('/', 1)[-1], flags=re.I)
+    return re.sub(r'-(scaled|\d)$', '', name).lower()
 
 
 def cached(url):
@@ -123,19 +135,23 @@ def main():
             url = conf['base'] + conf['path'].replace('{name}', name)
             for w in widths:
                 # The baseline's own picture files at this width (a narrow screen gets a smaller file from srcset).
-                swap = {}
+                swap, same = {}, {}
                 if base_dir:
                     listed = os.path.join(base_dir, name, f'images-{w}.json')
                     if not os.path.exists(listed):
                         listed = os.path.join(base_dir, name, 'images.json')
                     for u in json.load(open(listed)):
-                        swap[stem(u)] = u
+                        # Live can show two sizes of one photo (photo.webp and photo-768x512.webp). A request for
+                        # exactly one of them gets that one; any other size of the photo gets the plain file.
+                        same[exact(u)] = u
+                        if stem(u) not in swap or len(u) < len(swap[stem(u)]):
+                            swap[stem(u)] = u
                 ctx = b.new_context(viewport={'width': w, 'height': SIZES[w]}, user_agent=UA, device_scale_factor=1)
                 pg = ctx.new_page()
                 pg.route('**/*', lambda r: r.abort() if r.request.method != 'GET' else r.fallback())
                 if swap:
                     def serve(route):
-                        u = swap.get(stem(route.request.url))
+                        u = same.get(exact(route.request.url)) or swap.get(stem(route.request.url))
                         if u and route.request.resource_type == 'image':
                             try:
                                 return route.fulfill(path=cached(u))

@@ -65,6 +65,7 @@ function hri_svg_clean( string $svg ): string {
 			'femergenode'    => array( 'in' => true ),
 			'fecolormatrix'  => array( 'type' => true, 'values' => true, 'in' => true ),
 			'animate'        => array( 'attributename' => true, 'values' => true, 'dur' => true, 'repeatcount' => true, 'begin' => true, 'from' => true, 'to' => true, 'keytimes' => true, 'fill' => true ),
+			'animatemotion'  => array( 'path' => true, 'dur' => true, 'repeatcount' => true, 'begin' => true, 'rotate' => true, 'keypoints' => true, 'keytimes' => true, 'calcmode' => true, 'fill' => true ),
 			'animatetransform' => array( 'attributename' => true, 'type' => true, 'values' => true, 'dur' => true, 'repeatcount' => true, 'begin' => true, 'from' => true, 'to' => true, 'additive' => true ),
 		);
 	}
