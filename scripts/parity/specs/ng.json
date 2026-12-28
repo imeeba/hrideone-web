@@ -1,0 +1,496 @@
+{
+ "about": "Negotiation Mastery (live root #nm4, an Elementor page with its own sheet and scripts). live = hrideone.com as of 29 Dec 2026; clean = template page-light, component \"ng\".",
+ "optional": true,
+ "wake": 3000,
+ "sides": {
+  "live": {
+   "key": "live",
+   "base": "https://hrideone.com",
+   "path": "/public-training/negotiation-mastery/",
+   "slow": true
+  },
+  "loc": {
+   "key": "clean",
+   "base": "http://127.0.0.1:8899/wp",
+   "path": "/public-training/negotiation-mastery/"
+  },
+  "stg": {
+   "key": "clean",
+   "base": "https://new.hrideone.com",
+   "path": "/public-training/negotiation-mastery/",
+   "slow": true
+  }
+ },
+ "hide": [
+  "#wpadminbar",
+  "[data-elementor-type=header]",
+  "header.wp-block-template-part",
+  "[class*=cookieadmin]",
+  ".grecaptcha-badge",
+  "html body #nmFab",
+  "html body #nmBar",
+  ".lt-ng-fabs"
+ ],
+ "unstick": [
+  "#nm4 > .nx1",
+  ".lt-ng-menu"
+ ],
+ "sections": {
+  "menu": {
+   "live": "#nm4 > .nx1",
+   "clean": ".lt-ng-menu"
+  },
+  "hero": {
+   "live": "#nmHero",
+   "clean": ".lt-ng-hero"
+  },
+  "pain": {
+   "live": "#pain",
+   "clean": ".lt-ng-pain"
+  },
+  "quiz": {
+   "live": "#calc",
+   "clean": ".lt-ng-quiz"
+  },
+  "stop": {
+   "live": "#nm4 > section:nth-of-type(4)",
+   "clean": ".lt-ng-stop"
+  },
+  "cake": {
+   "live": "#nmSplit",
+   "clean": ".lt-ng-cake"
+  },
+  "method": {
+   "live": "#framework",
+   "clean": ".lt-ng-method"
+  },
+  "skills": {
+   "live": "#journey",
+   "clean": ".lt-ng-skills"
+  },
+  "after": {
+   "live": "#nm4 > section:nth-of-type(8)",
+   "clean": ".lt-ng-after"
+  },
+  "who": {
+   "live": "#nm4 > section:nth-of-type(9)",
+   "clean": ".lt-ng-who"
+  },
+  "coach": {
+   "live": "#coach",
+   "clean": ".lt-ng-coach"
+  },
+  "voices": {
+   "live": "#result",
+   "clean": ".lt-ng-voices"
+  },
+  "price": {
+   "live": "#price",
+   "clean": ".lt-ng-price"
+  },
+  "faq": {
+   "live": "#faq",
+   "clean": ".lt-ng-faq"
+  },
+  "closing": {
+   "live": "#nm4 > section:nth-of-type(15)",
+   "clean": ".lt-ng-closing"
+  },
+  "form": {
+   "live": "#nmModal > div",
+   "clean": ".lt-ng-form__box"
+  }
+ },
+ "states": [
+  {
+   "name": "00-rest",
+   "about": "Everything has risen into view; endless animations held at their start.",
+   "do": [
+    {
+     "op": "js",
+     "live": "(()=>{document.getAnimations().forEach(a=>{try{const t=a.effect&&a.effect.getComputedTiming();if(t&&t.iterations===Infinity){a.pause();a.currentTime=0}}catch(e){}})})()",
+     "clean": "(()=>{document.getAnimations().forEach(a=>{try{const t=a.effect&&a.effect.getComputedTiming();if(t&&t.iterations===Infinity){a.pause();a.currentTime=0}}catch(e){}})})()",
+     "wait": 600
+    },
+    {
+     "op": "away"
+    }
+   ],
+   "shoot": [
+    "menu",
+    "hero",
+    "pain",
+    "quiz",
+    "stop",
+    "cake",
+    "method",
+    "skills",
+    "after",
+    "who",
+    "coach",
+    "voices",
+    "price",
+    "faq",
+    "closing"
+   ]
+  },
+  {
+   "name": "10-menu-link-hover",
+   "widths": [
+    1440
+   ],
+   "do": [
+    {
+     "op": "hover",
+     "live": "#nm4 > .nx1 nav a span >> nth=1",
+     "clean": ".lt-ng-menu li a >> nth=1",
+     "wait": 900
+    }
+   ],
+   "shoot": [
+    "menu"
+   ],
+   "undo": [
+    {
+     "op": "away"
+    }
+   ]
+  },
+  {
+   "name": "12-menu-button-hover",
+   "widths": [
+    1440
+   ],
+   "do": [
+    {
+     "op": "hover",
+     "live": "#nm4 > .nx1 .nm-btn",
+     "clean": ".lt-ng-menu .wp-block-button__link",
+     "wait": 900
+    }
+   ],
+   "shoot": [
+    "menu"
+   ],
+   "undo": [
+    {
+     "op": "away"
+    }
+   ]
+  },
+  {
+   "name": "20-hero-button-hover",
+   "widths": [
+    1440
+   ],
+   "do": [
+    {
+     "op": "hover",
+     "live": "#nmHero .nm-btn >> nth=0",
+     "clean": ".lt-ng-hero .wp-block-button__link >> nth=0",
+     "wait": 900
+    }
+   ],
+   "shoot": [
+    "hero"
+   ],
+   "undo": [
+    {
+     "op": "away"
+    }
+   ]
+  },
+  {
+   "name": "30-pain-card-hover",
+   "widths": [
+    1440
+   ],
+   "do": [
+    {
+     "op": "hover",
+     "live": "#pain .nm-card >> nth=1",
+     "clean": ".lt-ng-pain .lt-ng-card >> nth=1",
+     "wait": 900
+    }
+   ],
+   "shoot": [
+    "pain"
+   ],
+   "undo": [
+    {
+     "op": "away"
+    }
+   ]
+  },
+  {
+   "name": "32-pain-more-open",
+   "do": [
+    {
+     "op": "click",
+     "live": "#pain .hmore .elementor-tab-title >> nth=0",
+     "clean": ".lt-ng-pain summary >> nth=0",
+     "wait": 1200
+    },
+    {
+     "op": "away"
+    }
+   ],
+   "shoot": [
+    "pain"
+   ],
+   "undo": [
+    {
+     "op": "click",
+     "live": "#pain .hmore .elementor-tab-title >> nth=0",
+     "clean": ".lt-ng-pain summary >> nth=0",
+     "wait": 1200
+    },
+    {
+     "op": "away"
+    }
+   ]
+  },
+  {
+   "name": "40-quiz-a",
+   "do": [
+    {
+     "op": "click",
+     "live": "#nm4 .nm-opt >> nth=0",
+     "clean": ".lt-ng-quiz__options button >> nth=0",
+     "wait": 1800
+    },
+    {
+     "op": "away"
+    }
+   ],
+   "shoot": [
+    "quiz"
+   ]
+  },
+  {
+   "name": "42-quiz-b",
+   "do": [
+    {
+     "op": "click",
+     "live": "#nm4 .nm-opt >> nth=1",
+     "clean": ".lt-ng-quiz__options button >> nth=1",
+     "wait": 1800
+    },
+    {
+     "op": "away"
+    }
+   ],
+   "shoot": [
+    "quiz"
+   ]
+  },
+  {
+   "name": "44-quiz-c",
+   "do": [
+    {
+     "op": "click",
+     "live": "#nm4 .nm-opt >> nth=2",
+     "clean": ".lt-ng-quiz__options button >> nth=2",
+     "wait": 1800
+    },
+    {
+     "op": "away"
+    }
+   ],
+   "shoot": [
+    "quiz"
+   ]
+  },
+  {
+   "name": "46-quiz-option-hover",
+   "widths": [
+    1440
+   ],
+   "do": [
+    {
+     "op": "hover",
+     "live": "#nm4 .nm-opt >> nth=0",
+     "clean": ".lt-ng-quiz__options button >> nth=0",
+     "wait": 900
+    }
+   ],
+   "shoot": [
+    "quiz"
+   ],
+   "undo": [
+    {
+     "op": "away"
+    }
+   ]
+  },
+  {
+   "name": "50-cake-split",
+   "do": [
+    {
+     "op": "click",
+     "live": "#nmSplit .nm-mode >> nth=0",
+     "clean": ".lt-ng-cake__modes button >> nth=0",
+     "wait": 1800
+    },
+    {
+     "op": "away"
+    }
+   ],
+   "shoot": [
+    "cake"
+   ],
+   "undo": [
+    {
+     "op": "click",
+     "live": "#nmSplit .nm-mode >> nth=1",
+     "clean": ".lt-ng-cake__modes button >> nth=1",
+     "wait": 1800
+    },
+    {
+     "op": "away"
+    }
+   ]
+  },
+  {
+   "name": "60-method-card-hover",
+   "widths": [
+    1440
+   ],
+   "do": [
+    {
+     "op": "hover",
+     "live": "#framework .nm-card >> nth=1",
+     "clean": ".lt-ng-method .lt-ng-card >> nth=1",
+     "wait": 900
+    }
+   ],
+   "shoot": [
+    "method"
+   ],
+   "undo": [
+    {
+     "op": "away"
+    }
+   ]
+  },
+  {
+   "name": "64-skill-hover",
+   "widths": [
+    1440
+   ],
+   "do": [
+    {
+     "op": "hover",
+     "live": "#journey .nm-jnode >> nth=2",
+     "clean": ".lt-ng-skills li >> nth=2",
+     "wait": 900
+    }
+   ],
+   "shoot": [
+    "skills"
+   ],
+   "undo": [
+    {
+     "op": "away"
+    }
+   ]
+  },
+  {
+   "name": "80-price-button-hover",
+   "widths": [
+    1440
+   ],
+   "do": [
+    {
+     "op": "hover",
+     "live": "#price .nm-btn >> nth=0",
+     "clean": ".lt-ng-price .wp-block-button__link >> nth=0",
+     "wait": 900
+    }
+   ],
+   "shoot": [
+    "price"
+   ],
+   "undo": [
+    {
+     "op": "away"
+    }
+   ]
+  },
+  {
+   "name": "86-faq-second",
+   "do": [
+    {
+     "op": "click",
+     "live": "#faq .elementor-tab-title >> nth=1",
+     "clean": ".lt-ng-faq summary >> nth=1",
+     "wait": 1200
+    },
+    {
+     "op": "away"
+    }
+   ],
+   "shoot": [
+    "faq"
+   ],
+   "undo": [
+    {
+     "op": "click",
+     "live": "#faq .elementor-tab-title >> nth=1",
+     "clean": ".lt-ng-faq summary >> nth=1",
+     "wait": 1200
+    },
+    {
+     "op": "away"
+    }
+   ]
+  },
+  {
+   "name": "90-closing-button-hover",
+   "widths": [
+    1440
+   ],
+   "do": [
+    {
+     "op": "hover",
+     "live": "#nm4 > section:nth-of-type(15) .nm-btn >> nth=0",
+     "clean": ".lt-ng-closing .wp-block-button__link >> nth=0",
+     "wait": 900
+    }
+   ],
+   "shoot": [
+    "closing"
+   ],
+   "undo": [
+    {
+     "op": "away"
+    }
+   ]
+  },
+  {
+   "name": "96-form-open",
+   "do": [
+    {
+     "op": "click",
+     "live": "#nm4 [data-nm-open] >> nth=0",
+     "clean": ".lt-ng-hero [href=\"#ng-ask\"], .lt-ng-price [href=\"#ng-ask\"] >> nth=0",
+     "wait": 1500
+    },
+    {
+     "op": "away"
+    }
+   ],
+   "shoot": [
+    "form"
+   ],
+   "undo": [
+    {
+     "op": "js",
+     "live": "document.querySelector('#nmModal button').click()",
+     "clean": "document.querySelector('.lt-ng-form__close').click()",
+     "wait": 800
+    }
+   ]
+  }
+ ]
+}

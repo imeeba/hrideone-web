@@ -114,11 +114,17 @@ def run_steps(pg, steps, key):
     for st in steps:
         s = sel(st, key)
         op = st['op']
+        if op in ('hover', 'click'):
+            # An element that never stops moving (a button with an endless glow) is never "stable":
+            # after a short wait, scroll to it directly.
+            try:
+                pg.locator(s).first.scroll_into_view_if_needed(timeout=4000)
+            except Exception:
+                pg.locator(s).first.evaluate("e => e.scrollIntoView({block: 'center'})")
+                pg.wait_for_timeout(300)
         if op == 'hover':
-            pg.locator(s).first.scroll_into_view_if_needed()
             pg.locator(s).first.hover(force=True)
         elif op == 'click':
-            pg.locator(s).first.scroll_into_view_if_needed()
             pg.locator(s).first.click(force=True)
         elif op == 'js':
             pg.evaluate(s)

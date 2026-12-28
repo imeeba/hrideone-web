@@ -192,6 +192,12 @@ Proposed in round 3, approved by Jimmi on 28 Dec 2026 (decision card, "รับ
 | 6 | Culture Strategy, "steps" section, 768 | Clean page shows a readable one-column list (1794 px tall); live is 3612 px | Live is broken at this width: its two-column grid squeezes each step's text to zero width, words stack one per line and run into the next heading |
 | 7 | People Strategy hero, all widths | Up to 36 colour levels along edges of the photo (35% of the picture, not visible side by side) | Live serves the 2400 px original; the block site caps uploads at 1600 px (site-wide speed rule in hri-core `images.php`) |
 
+Proposed at the end of round 6, approved by Jimmi on 29 Dec 2026 (decision card, "รับข้อ 10"):
+
+| # | Where | Difference | Reason |
+| --- | --- | --- | --- |
+| 10 | Next Director, Round Table, Lean, New Manager | Page styles are smaller than live's but not halved: 33 vs 60 KB, 54 vs 72, 43 vs 59, 45 vs 50 | These pages carry many drawings and behaviours of their own; PageSpeed mobile is 91 to 98 on all four, so cutting further would cost detail for little gain |
+
 ## Round 3 result, Strategy pages (local build, 28 Dec 2026)
 
 Local build against the frozen live captures, 139 pictures: 68 identical; 34 no larger than live's own repeat
