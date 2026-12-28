@@ -1,0 +1,355 @@
+{
+  "about": "DO WA KEI (/japanese-concept/do-wa-kei/): the executive journey page. live = hrideone.com as of 28 Dec 2026; clean = template page-grand with the journey components. The floating apply button and the phone bar are hidden for the section pictures and shot by themselves in the last state.",
+  "sides": {
+    "live": {
+      "key": "live",
+      "base": "https://hrideone.com",
+      "path": "/{name}/",
+      "slow": true
+    },
+    "loc": {
+      "key": "clean",
+      "base": "http://127.0.0.1:8899/wp",
+      "path": "/{name}/"
+    },
+    "stg": {
+      "key": "clean",
+      "base": "https://new.hrideone.com",
+      "path": "/{name}/",
+      "slow": true
+    }
+  },
+  "hide": [
+    "#wpadminbar",
+    "[data-elementor-type=header]",
+    "header.wp-block-template-part",
+    "[class*=cookieadmin]",
+    ".grecaptcha-badge",
+    "#mkfab",
+    "#mkbar",
+    ".ts-dock"
+  ],
+  "sections": {
+    "gate": {
+      "live": "#mk section.hero",
+      "clean": ".ts-gate"
+    },
+    "facts": {
+      "live": "#mk section.intro",
+      "clean": ".ts-facts"
+    },
+    "ask": {
+      "live": "#mk section.prob",
+      "clean": ".ts-ask"
+    },
+    "check": {
+      "live": "#mk section.qz",
+      "clean": ".ts-check"
+    },
+    "bowl": {
+      "live": "#mk section.out",
+      "clean": ".ts-bowl"
+    },
+    "motto": {
+      "live": "#mk section.quote",
+      "clean": ".ts-motto"
+    },
+    "journey": {
+      "live": "#mk section.jr",
+      "clean": ".ts-journey"
+    },
+    "apply": {
+      "live": "#mk section.cta",
+      "clean": ".ts-apply"
+    },
+    "fab": {
+      "live": "#mkfab",
+      "clean": ".ts-dock .wp-block-button:first-child .wp-block-button__link"
+    },
+    "bar": {
+      "live": "#mkbar",
+      "clean": ".ts-dock"
+    }
+  },
+  "states": [
+    {
+      "name": "00-rest",
+      "shoot": [
+        "gate",
+        "facts",
+        "ask",
+        "check",
+        "motto",
+        "journey",
+        "apply"
+      ]
+    },
+    {
+      "name": "05-bowl-rest",
+      "about": "The bowl opens its dimensions as the page scrolls, with slow transitions. A transition that an earlier picture held at its start would stay held, so the section is brought into view and its transitions are dropped: it shows where the scroll has brought it.",
+      "do": [
+        {
+          "op": "js",
+          "live": "()=>{const s=document.querySelector('#mk section.out');s.scrollIntoView({block:'center'});s.querySelectorAll('*').forEach(e=>e.getAnimations().forEach(a=>a.cancel()))}",
+          "clean": "()=>{const s=document.querySelector('.ts-bowl');s.scrollIntoView({block:'center'});s.querySelectorAll('*').forEach(e=>e.getAnimations().forEach(a=>a.cancel()))}",
+          "wait": 800
+        },
+        {
+          "op": "js",
+          "live": "()=>{const s=document.querySelector('#mk section.out');s.scrollIntoView({block:'center'});s.querySelectorAll('*').forEach(e=>e.getAnimations().forEach(a=>a.cancel()))}",
+          "clean": "()=>{const s=document.querySelector('.ts-bowl');s.scrollIntoView({block:'center'});s.querySelectorAll('*').forEach(e=>e.getAnimations().forEach(a=>a.cancel()))}",
+          "wait": 2500
+        }
+      ],
+      "shoot": [
+        "bowl"
+      ]
+    },
+    {
+      "name": "10-ask-far",
+      "about": "The switch turned to its second side: every card shows its back.",
+      "do": [
+        {
+          "op": "click",
+          "live": ".tg button:nth-of-type(2)",
+          "clean": ".ts-ask__modes .wp-block-button:nth-child(2) button",
+          "wait": 1500
+        }
+      ],
+      "shoot": [
+        "ask"
+      ],
+      "undo": [
+        {
+          "op": "click",
+          "live": ".tg button:nth-of-type(1)",
+          "clean": ".ts-ask__modes .wp-block-button:nth-child(1) button",
+          "wait": 1500
+        }
+      ]
+    },
+    {
+      "name": "20-check-picked",
+      "about": "The third answer chosen: the result box names a dimension.",
+      "do": [
+        {
+          "op": "click",
+          "live": ".qopt label:nth-of-type(3)",
+          "clean": ".ts-check__options li:nth-of-type(3)",
+          "wait": 600
+        }
+      ],
+      "shoot": [
+        "check"
+      ]
+    },
+    {
+      "name": "30-dimension-open",
+      "about": "The third dimension opened by hand. (On a phone only the line in turn is shown and the turn follows the scroll, so there is nothing to click.)",
+      "do": [
+        {
+          "op": "click",
+          "live": ".dims .dim:nth-of-type(3)",
+          "clean": ".ts-bowl .ts-dim:nth-of-type(3)",
+          "wait": 2200
+        }
+      ],
+      "shoot": [
+        "bowl"
+      ],
+      "widths": [
+        1440,
+        768
+      ]
+    },
+    {
+      "name": "32-dimension-hover",
+      "widths": [
+        1440,
+        768
+      ],
+      "about": "The pointer over the first dimension. The live site lets a card rise only when it is a tall one as the page loads (two rows of text: on a tablet, not on a wide screen).",
+      "do": [
+        {
+          "op": "hover",
+          "live": ".dims .dim:nth-of-type(1)",
+          "clean": ".ts-bowl .ts-dim:nth-of-type(1)",
+          "wait": 900
+        }
+      ],
+      "shoot": [
+        "bowl"
+      ],
+      "undo": [
+        {
+          "op": "away"
+        }
+      ]
+    },
+    {
+      "name": "40-journey-second",
+      "about": "The second line of the first part chosen: its drawing and name show. (On a phone only the line in turn is shown and the turn follows the scroll, so there is nothing to click.)",
+      "do": [
+        {
+          "op": "click",
+          "live": ".jp .jt li:nth-of-type(2)",
+          "clean": ".ts-leg li:nth-of-type(2)",
+          "wait": 2400
+        }
+      ],
+      "shoot": [
+        "journey"
+      ],
+      "undo": [
+        {
+          "op": "click",
+          "live": ".jp .jt li:nth-of-type(1)",
+          "clean": ".ts-leg li:nth-of-type(1)",
+          "wait": 2400
+        },
+        {
+          "op": "away"
+        }
+      ],
+      "widths": [
+        1440,
+        768
+      ]
+    },
+    {
+      "name": "50-gate-button-hover",
+      "widths": [
+        1440
+      ],
+      "do": [
+        {
+          "op": "hover",
+          "live": "#mk .hero .hb a.b1",
+          "clean": ".ts-gate .wp-block-button:first-child .wp-block-button__link"
+        }
+      ],
+      "shoot": [
+        "gate"
+      ],
+      "undo": [
+        {
+          "op": "away"
+        }
+      ]
+    },
+    {
+      "name": "52-gate-outline-hover",
+      "widths": [
+        1440
+      ],
+      "do": [
+        {
+          "op": "hover",
+          "live": "#mk .hero .hb a.b4",
+          "clean": ".ts-gate .wp-block-button:nth-child(2) .wp-block-button__link"
+        }
+      ],
+      "shoot": [
+        "gate"
+      ],
+      "undo": [
+        {
+          "op": "away"
+        }
+      ]
+    },
+    {
+      "name": "54-result-button-hover",
+      "widths": [
+        1440
+      ],
+      "do": [
+        {
+          "op": "hover",
+          "live": "#mk .qres a",
+          "clean": ".ts-check__result .wp-block-button__link"
+        }
+      ],
+      "shoot": [
+        "check"
+      ],
+      "undo": [
+        {
+          "op": "away"
+        }
+      ]
+    },
+    {
+      "name": "56-apply-button-hover",
+      "widths": [
+        1440
+      ],
+      "do": [
+        {
+          "op": "hover",
+          "live": "#mk .cta .btns a.b2",
+          "clean": ".ts-apply .wp-block-button:nth-child(2) .wp-block-button__link"
+        }
+      ],
+      "shoot": [
+        "apply"
+      ],
+      "undo": [
+        {
+          "op": "away"
+        }
+      ]
+    },
+    {
+      "name": "70-fab",
+      "widths": [
+        1440,
+        768
+      ],
+      "about": "The floating apply button, shown halfway down the page.",
+      "do": [
+        {
+          "op": "js",
+          "live": "()=>{document.querySelectorAll('#mkfab').forEach(e=>e.style.setProperty('display','inline-flex','important'));scrollTo(0,document.documentElement.scrollHeight*0.5)}",
+          "clean": "()=>{document.querySelectorAll('.ts-dock').forEach(e=>e.style.setProperty('display','flex','important'));scrollTo(0,document.documentElement.scrollHeight*0.5)}",
+          "wait": 900
+        }
+      ],
+      "shoot": [
+        "fab"
+      ],
+      "undo": [
+        {
+          "op": "js",
+          "live": "()=>{document.querySelectorAll('#mkfab').forEach(e=>e.style.removeProperty('display'));scrollTo(0,0)}",
+          "clean": "()=>{document.querySelectorAll('.ts-dock').forEach(e=>e.style.removeProperty('display'));scrollTo(0,0)}"
+        }
+      ]
+    },
+    {
+      "name": "72-bar",
+      "widths": [
+        390
+      ],
+      "about": "The apply bar of the phone, shown halfway down the page.",
+      "do": [
+        {
+          "op": "js",
+          "live": "()=>{document.querySelectorAll('#mkbar').forEach(e=>e.style.setProperty('display','grid','important'));scrollTo(0,document.documentElement.scrollHeight*0.5)}",
+          "clean": "()=>{document.querySelectorAll('.ts-dock').forEach(e=>e.style.setProperty('display','grid','important'));scrollTo(0,document.documentElement.scrollHeight*0.5)}",
+          "wait": 900
+        }
+      ],
+      "shoot": [
+        "bar"
+      ],
+      "undo": [
+        {
+          "op": "js",
+          "live": "()=>{document.querySelectorAll('#mkbar').forEach(e=>e.style.removeProperty('display'));scrollTo(0,0)}",
+          "clean": "()=>{document.querySelectorAll('.ts-dock').forEach(e=>e.style.removeProperty('display'));scrollTo(0,0)}"
+        }
+      ]
+    }
+  ]
+}
