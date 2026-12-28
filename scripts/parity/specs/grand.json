@@ -36,6 +36,18 @@
    "live": ".ga-stats",
    "clean": ".ts-stats"
   },
+  "thesis": {
+   "live": ".ga-intro",
+   "clean": ".ts-thesis"
+  },
+  "ways": {
+   "live": ".ga-ben",
+   "clean": ".ts-ways"
+  },
+  "programs": {
+   "live": ".ga-prog",
+   "clean": ".ts-programs"
+  },
   "quote": {
    "live": ".ga-quote",
    "clean": ".ts-quote"
@@ -63,8 +75,11 @@
    "shoot": [
     "hero",
     "stats",
+    "thesis",
+    "ways",
     "quote",
     "pillars",
+    "programs",
     "partners",
     "close"
    ]
@@ -82,6 +97,9 @@
    ],
    "shoot": [
     "diagram"
+   ],
+   "pages": [
+    "transformation-solutions"
    ]
   },
   {
@@ -103,6 +121,9 @@
     {
      "op": "away"
     }
+   ],
+   "pages": [
+    "transformation-solutions"
    ]
   },
   {
@@ -119,6 +140,33 @@
    ],
    "shoot": [
     "pillars"
+   ],
+   "undo": [
+    {
+     "op": "away"
+    }
+   ],
+   "pages": [
+    "transformation-solutions"
+   ]
+  },
+  {
+   "name": "30-program-hover",
+   "widths": [
+    1440
+   ],
+   "pages": [
+    "japanese-concept"
+   ],
+   "do": [
+    {
+     "op": "hover",
+     "live": ".ga-grid a.ga-card",
+     "clean": ".ts-programs .ts-program"
+    }
+   ],
+   "shoot": [
+    "programs"
    ],
    "undo": [
     {

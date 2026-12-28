@@ -1,7 +1,7 @@
 /* Strategy pages: component "partners". Written by scripts/clean/split_css.py from assets/css/src/strategy.css; edit the source. */
 
 /* ---------- Grand: kicker of these sections ---------- */
-.ts :is(.ts-quote, .ts-diagram, .ts-partners) > .ts-kicker {
+.ts :is(.ts-quote, .ts-diagram, .ts-partners, .ts-thesis, .ts-ways, .ts-programs) > .ts-kicker {
 	color: #03606a;
 	font-size: 14px;
 	font-weight: 500;
@@ -11,13 +11,13 @@
 	text-transform: none;
 }
 
-.ts :is(.ts-quote, .ts-diagram, .ts-partners) > .ts-kicker::before {
+.ts :is(.ts-quote, .ts-diagram, .ts-partners, .ts-thesis, .ts-ways, .ts-programs) > .ts-kicker::before {
 	background: #13b4bc;
 	height: 1.5px;
 	width: 28px;
 }
 
-.ts :is(.ts-diagram, .ts-partners) > p.ts-kicker {
+.ts :is(.ts-diagram, .ts-partners, .ts-ways) > p.ts-kicker {
 	color: #7fdde2;
 }
 
@@ -34,14 +34,14 @@
 }
 
 /* Sections come in as they are reached (only once the script runs, so the editor shows everything). */
-.ts.is-live :is(.ts-stats, .ts-quote, .ts-diagram, .ts-pillars, .ts-partners) .ts-rise {
+.ts.is-live :is(.ts-stats, .ts-quote, .ts-diagram, .ts-pillars, .ts-partners, .ts-thesis, .ts-ways, .ts-programs) .ts-rise {
 	opacity: 0;
 	transform: translateY(28px);
 	transition: opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
 	transition-delay: calc(var(--d, 0) * 90ms);
 }
 
-.ts.is-live :is(.ts-stats, .ts-quote, .ts-diagram, .ts-pillars, .ts-partners) .ts-rise.is-in {
+.ts.is-live :is(.ts-stats, .ts-quote, .ts-diagram, .ts-pillars, .ts-partners, .ts-thesis, .ts-ways, .ts-programs) .ts-rise.is-in {
 	opacity: var(--fade, 1);
 	transform: none;
 }
@@ -137,7 +137,7 @@
 		animation: none;
 	}
 
-	.ts.is-live :is(.ts-stats, .ts-quote, .ts-diagram, .ts-pillars, .ts-partners) .ts-rise {
+	.ts.is-live :is(.ts-stats, .ts-quote, .ts-diagram, .ts-pillars, .ts-partners, .ts-thesis, .ts-ways, .ts-programs) .ts-rise {
 		opacity: var(--fade, 1);
 		transform: none;
 		transition: none;

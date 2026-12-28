@@ -271,6 +271,29 @@ What was wrong in the frame, all fixed in `base.css`, the logo files and `hri-co
 47. "Fraunces Live" (the file with the optical-size axis) is declared once in `base.css` for 500 and 600;
     `strategy.css` adds upright 400 and the italics its pages need.
 
+## Round 4, Japanese Concept (1.8.7)
+
+`/japanese-concept/` is built by `scripts/clean/grand.py japanese-concept` on the template `page-grand`: it
+shares the opening picture, the figures row and the closing line with Transformation Solutions and adds three
+components of its own, `thesis` (one statement over two columns), `ways` (three rows under a kanji sign) and
+`programs` (picture cards, the first twice as tall). `grand.py` now builds whatever sections the live page has,
+in live's order. 57 blocks, 8 groups (14%), 0 invalid, 0 live classes; the editor saves a text edit with no
+section changing height. Frozen live captures: `/mnt/project-files/parity-baseline/grand-japanese-concept-2026-12-28/`.
+
+Local build against live, 20 pictures: 4 identical; 11 differ by 1 to 16 colour levels on small areas (faded
+text 1 level, button and circle edges); the 5 pictures of the hero and the programme cards differ in the photos
+only (up to 72 levels along fine detail), because live serves 2000 px originals and the block site caps uploads
+at 1600 px. That is exception 7 again (waiting for Jimmi), now for every photo wider than 1600 px.
+
+48. **A `unicode-range` on a web font moves the text.** The browser takes a line's height from the first font
+    that holds a space; with a range that leaves the space out it is the next font in the list, and the signs
+    sat 8px higher than on live. A font cut down to a few signs is declared without a range.
+49. `1fr` columns grow with their content (a long number widened its column on a tablet); live's equal columns
+    need `minmax(0, 1fr)`.
+50. A class name is checked against the whole source before use: `ts-lead` already belonged to the Culture
+    steps, and the new section silently took its width.
+51. Live's "more" line in a card is an inline box inside a 21px line: 15.703125px above, 0.203125px below.
+
 ## Round 1 result (In-House courses, 15 pages, 28 Dec 2026)
 
 Staging `/courses/<slug>/` against the frozen live captures, 805 pictures: 570 identical; 134 on the exception

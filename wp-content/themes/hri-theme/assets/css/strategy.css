@@ -1137,3 +1137,14 @@
 		grid-template-columns: 1fr;
 	}
 }
+
+/* ---------- Grand: three ways of working, each under its sign (Japanese Concept) ---------- */
+@font-face {
+	font-display: swap;
+	font-family: "Noto Serif JP";
+	font-style: normal;
+	font-weight: 900;
+	/* A cut of the font that holds eight signs only (報連相改善和道敬). No unicode-range on purpose: with one the
+	   browser takes the line's height from the next font and the signs sit 8px too high. */
+	src: url("../fonts/noto-serif-jp/noto-serif-jp-900-kanji.woff2") format("woff2");
+}

@@ -441,6 +441,17 @@
 		node.style.setProperty( '--d', Math.min( Array.from( node.parentElement.children ).indexOf( node ), 6 ) );
 	} );
 
+	/* Japanese Concept: here the turn is counted among pieces of one kind (cards, rows, columns of text). */
+	$$( '.ts-thesis > *, .ts-ways > .ts-kicker, .ts-way, .ts-programs > *' ).forEach( ( node ) => {
+		let turn = 0;
+		for ( let before = node.previousElementSibling; before && before.tagName === node.tagName && before.className === node.className; before = before.previousElementSibling ) {
+			turn++;
+		}
+		node.classList.add( 'ts-rise' );
+		node.style.setProperty( '--d', node.tagName === 'H2' ? 1 : turn );
+		rising.push( node );
+	} );
+
 	/* A figure counts up to its number the first time it is seen. */
 	const countUp = ( node ) => {
 		const text = node.firstChild;

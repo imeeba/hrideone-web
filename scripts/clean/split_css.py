@@ -39,6 +39,9 @@ COMPONENTS = {
     'diagram': ['ts-diagram'],
     'pillars': ['ts-pillar'],
     'partners': ['ts-partners', 'ts-logos'],
+    'thesis': ['ts-thesis'],
+    'ways': ['ts-ways', 'ts-way'],
+    'programs': ['ts-programs', 'ts-program'],
 }
 
 
