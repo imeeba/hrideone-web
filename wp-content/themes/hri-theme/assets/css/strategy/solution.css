@@ -1,0 +1,218 @@
+/* Strategy pages: component "solution". Written by scripts/clean/split_css.py from assets/css/src/strategy.css; edit the source. */
+
+/* ---------- Part: solution (Business) ---------- */
+.ts .ts-solution {
+	background: var(--ink);
+	color: #fff;
+	column-gap: 18px;
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	padding-block: 110px 120px;
+}
+
+.ts .ts-solution + .ts-solution {
+	padding-top: 0;
+}
+
+/* Live's row: the heading asks for the full width and the tag for its own, and both give way in proportion.
+   The label sits above the heading without taking part in that sum. */
+.ts .ts-solution__head {
+	align-items: flex-end;
+	display: flex;
+	gap: 40px;
+	grid-column: 1 / -1;
+	margin-bottom: 40px;
+	position: relative;
+}
+
+.ts .ts-solution__head .ts-kicker {
+	left: 0;
+	position: absolute;
+	right: 0;
+	top: 0;
+}
+
+.ts .ts-solution .ts-kicker {
+	color: #3ad2dd;
+}
+
+.ts .ts-solution__head h2 {
+	flex: 0 1 100%;
+	font-family: var(--serif);
+	font-size: 80px;
+	font-weight: 400;
+	line-height: 1;
+	padding-top: 37.5px;
+}
+
+.ts .ts-solution__tag {
+	color: rgba(255, 255, 255, 0.9);
+	font-size: 22px;
+	font-weight: 600;
+	max-width: 380px;
+	text-align: right;
+}
+
+.ts .ts-solution__picture {
+	background: center / cover no-repeat;
+	border-radius: 30px;
+	display: block;
+	grid-column: 1 / -1;
+	height: 620px;
+	min-height: 0;
+	overflow: hidden;
+	padding: 0;
+	position: relative;
+}
+
+/* The picture is the block's background (as on live), drawn once and filling the box. */
+.ts .ts-solution__picture > .wp-block-cover__image-background {
+	background-position: center;
+	background-repeat: no-repeat;
+	background-size: cover;
+}
+
+.ts .ts-solution__picture::after {
+	background: linear-gradient(0deg, rgba(11, 29, 38, 0.75), transparent 55%);
+	content: "";
+	inset: 0;
+	position: absolute;
+}
+
+.ts .ts-solution__picture > .wp-block-cover__inner-container {
+	position: static;
+}
+
+.ts .ts-solution__number {
+	color: rgba(255, 255, 255, 0.9);
+	font: italic 400 200px/1 var(--italic);
+	letter-spacing: -0.01em;
+	position: absolute;
+	right: 40px;
+	top: 10px;
+	z-index: 1;
+}
+
+.ts .ts-solution__quote {
+	-webkit-backdrop-filter: blur(18px);
+	backdrop-filter: blur(18px);
+	background: rgba(255, 255, 255, 0.12);
+	border: 1px solid rgba(255, 255, 255, 0.25);
+	border-radius: 22px;
+	bottom: 40px;
+	font-size: 21px;
+	left: 40px;
+	line-height: 1.7;
+	max-width: 620px;
+	padding: 30px 34px;
+	position: absolute;
+	z-index: 1;
+}
+
+.ts .ts-solution__quote strong {
+	color: #3ad2dd;
+}
+
+.ts .ts-solution__point {
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), transparent);
+	border: 1px solid rgba(255, 255, 255, 0.14);
+	border-radius: 20px;
+	margin-top: 22px;
+	padding: 30px;
+}
+
+.ts .ts-solution__point h3 {
+	color: #3ad2dd;
+	font: italic 400 30px/1.5 var(--italic);
+	letter-spacing: normal;
+	margin-bottom: 12px;
+	text-wrap: wrap;
+}
+
+.ts .ts-solution__point p {
+	color: rgba(255, 255, 255, 0.78);
+	font-size: 16.5px;
+	line-height: 1.85;
+}
+
+.ts .ts-solution__point.is-key p {
+	color: #fff;
+	font-size: 19px;
+	font-weight: 600;
+	line-height: 1.6;
+}
+
+/* ---------- Part: solution with a screen as its picture (People) ---------- */
+.ts .ts-solution__picture.is-screen {
+	background-color: #10303a;
+}
+
+.ts .ts-solution__picture.is-screen > .wp-block-cover__image-background {
+	background-position: 60% center !important; /* the block writes its own position on the element */
+	background-size: 62%;
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1024px) {
+	.ts .ts-solution {
+		grid-template-columns: minmax(0, 1fr);
+		padding-block: 84px;
+	}
+
+	.ts .ts-solution__head {
+		align-items: flex-start;
+		flex-direction: column;
+		gap: 14px;
+	}
+
+	.ts .ts-solution__head h2 {
+		align-self: stretch;
+		flex-basis: auto;
+		font-size: 56px;
+	}
+
+	.ts .ts-solution__tag {
+		text-align: left;
+	}
+
+	.ts .ts-solution__picture {
+		height: auto;
+		padding-top: 300px;
+	}
+
+	.ts .ts-solution__quote {
+		bottom: auto;
+		left: auto;
+		margin: 0 16px 16px;
+		max-width: none;
+		position: relative;
+	}
+
+	.ts .ts-solution__point + .ts-solution__point {
+		margin-top: 18px;
+	}
+}
+
+/* ---------- Phone ---------- */
+@media (max-width: 767px) {
+	.ts .ts-solution__head h2 {
+		font-size: 42px;
+	}
+
+	.ts .ts-solution__tag {
+		font-size: 19px;
+	}
+
+	.ts .ts-solution__number {
+		font-size: 110px;
+	}
+
+	.ts .ts-solution__picture {
+		padding-top: 220px;
+	}
+
+	.ts .ts-solution__quote {
+		font-size: 17px;
+		padding: 22px;
+	}
+}

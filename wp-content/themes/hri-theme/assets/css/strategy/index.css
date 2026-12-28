@@ -1,0 +1,142 @@
+/* Strategy pages: component "index". Written by scripts/clean/split_css.py from assets/css/src/strategy.css; edit the source. */
+
+/* ---------- Figure: index (People) ---------- */
+.ts .ts-index {
+	align-items: center;
+	background: linear-gradient(180deg, #0b1a20, #0e2128);
+	column-gap: 70px;
+	display: grid;
+	grid-template-columns: 0.9fr 1.1fr;
+	scroll-margin-top: calc(var(--hh, 0px) + 90px);
+}
+
+.ts .ts-index > .ts-figure__foot {
+	grid-column: 1 / -1;
+}
+
+.ts .ts-index__big {
+	-webkit-background-clip: text;
+	background-clip: text;
+	background-image: linear-gradient(180deg, #fff, #13b4bc);
+	color: transparent;
+	font: 500 150px/0.9 var(--serif);
+	letter-spacing: -0.01em;
+}
+
+.ts .ts-index__tag {
+	color: var(--gold);
+	font: italic 400 28px/1.3 var(--italic);
+	margin: 18px 0 16px;
+}
+
+.ts .ts-index__chart {
+	background: rgba(255, 255, 255, 0.03);
+	border: 1px solid rgba(255, 255, 255, 0.1);
+	border-radius: 26px;
+	display: grid;
+	grid-template-columns: 130px 1fr;
+	padding: 34px 36px;
+}
+
+.ts .ts-index__legend {
+	color: rgba(255, 255, 255, 0.7);
+	display: flex;
+	font-size: 14px;
+	gap: 18px;
+	grid-column: 1 / -1;
+	line-height: 1.5;
+}
+
+.ts .ts-index__legend em {
+	align-items: center;
+	display: flex;
+	font-style: normal;
+	gap: 8px;
+}
+
+.ts .ts-index__legend em::before {
+	background: #13b4bc;
+	border-radius: 50%;
+	content: "";
+	height: 12px;
+	width: 12px;
+}
+
+.ts .ts-index__legend em:nth-child(2)::before {
+	background: #e8c268;
+}
+
+.ts .ts-index__legend em:nth-child(3)::before {
+	background: #e98aa0;
+}
+
+.ts .ts-index__scale {
+	align-items: center;
+	border-top: 1px solid rgba(255, 255, 255, 0.07);
+	color: #fff;
+	display: flex;
+	font: italic 400 20px var(--italic);
+	height: 70px;
+}
+
+/* The track is a 2px line in the middle of its 70px row; the dots sit on it at their scores. */
+.ts .ts-index__track {
+	background: rgba(255, 255, 255, 0.14) content-box;
+	border-top: 1px solid rgba(255, 255, 255, 0.07);
+	box-sizing: border-box;
+	display: block;
+	height: 70px;
+	overflow: visible;
+	padding: 33.5px 0;
+	position: relative;
+	width: 100%;
+}
+
+.ts div.ts-index__track::before {
+	background: rgba(232, 194, 104, 0.5);
+	bottom: 19.5px;
+	content: "";
+	left: 50%;
+	position: absolute;
+	top: 19.5px;
+	width: 1px;
+}
+
+.ts .ts-index__dot {
+	background: currentcolor;
+	border-radius: 50%;
+	box-shadow: 0 0 14px currentcolor;
+	height: 18px;
+	position: absolute;
+	top: 50%;
+	transform: translate(-50%, -50%);
+	transition: left 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+	width: 18px;
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1024px) {
+	.ts .ts-index {
+		display: block;
+	}
+
+	.ts .ts-index__chart {
+		margin-top: 70px;
+	}
+}
+
+/* ---------- Phone ---------- */
+@media (max-width: 767px) {
+	.ts .ts-index__big {
+		font-size: 110px;
+	}
+
+	.ts .ts-index__chart {
+		grid-template-columns: 104px 1fr;
+		padding: 22px 18px;
+	}
+
+	.ts .ts-index__scale {
+		font-size: 16px;
+	}
+}

@@ -299,7 +299,9 @@ add_filter(
 
 /**
  * Pages built from plain blocks ("clean" templates): one stylesheet and one script per template, shared by
- * all its pages. The editor gets the same stylesheet, with nothing waiting for a scroll or a click.
+ * all its pages. A template whose pages differ in their middle sections keeps those sections' rules in
+ * assets/css/<name>/<component>.css; a page is sent only the components it holds (see hri_clean_styles()).
+ * The editor gets the same styles, with nothing waiting for a scroll or a click.
  * Template slug => array( file name in assets/css and assets/js, class of <main> ).
  *
  * @return array<string,array{0:string,1:string}>
@@ -308,6 +310,38 @@ function hri_clean_templates(): array {
 	return array(
 		'page-course-inhouse' => array( 'course-inhouse', 'crs' ),
 		'page-strategy'       => array( 'strategy', 'ts' ),
+	);
+}
+
+/**
+ * The stylesheets of a clean template for one page: the shared file, then every component whose class
+ * (<root>-<component>) the page's content names. Theme-relative paths; `.min.css` when it is there.
+ *
+ * @param string      $slug    Template slug.
+ * @param string|null $content Page content; null = every component (the editor).
+ * @return string[]
+ */
+function hri_clean_styles( string $slug, ?string $content ): array {
+	list( $name, $root ) = hri_clean_templates()[ $slug ];
+	$files               = array( "assets/css/{$name}.css" );
+	foreach ( (array) glob( get_theme_file_path( "assets/css/{$name}/*.css" ) ) as $path ) {
+		$component = basename( (string) $path, '.css' );
+		if ( str_ends_with( $component, '.min' ) ) {
+			continue;
+		}
+		if ( null === $content || str_contains( $content, "{$root}-{$component}" ) ) {
+			$files[] = "assets/css/{$name}/{$component}.css";
+		}
+	}
+	if ( null === $content || ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) ) {
+		return $files;
+	}
+	return array_map(
+		static function ( string $file ): string {
+			$min = (string) preg_replace( '/\.css$/', '.min.css', $file );
+			return file_exists( get_theme_file_path( $min ) ) ? $min : $file;
+		},
+		$files
 	);
 }
 
@@ -331,9 +365,14 @@ add_action(
 			return;
 		}
 		$name = hri_clean_templates()[ $slug ][0];
-		$css  = get_theme_file_path( "assets/css/{$name}.css" );
 		$js   = get_theme_file_path( "assets/js/{$name}.js" );
-		wp_enqueue_style( 'hri-' . $name, get_theme_file_uri( "assets/css/{$name}.css" ), array( 'hri-base' ), HRI_THEME_VERSION . '-' . filemtime( $css ) );
+		$last = 'hri-base';
+		foreach ( hri_clean_styles( $slug, (string) get_post_field( 'post_content', get_queried_object_id() ) ) as $index => $file ) {
+			$handle = 'hri-' . $name . ( $index ? '-' . basename( basename( $file, '.css' ), '.min' ) : '' );
+			wp_enqueue_style( $handle, get_theme_file_uri( $file ), array( $last ), HRI_THEME_VERSION . '-' . filemtime( get_theme_file_path( $file ) ) );
+			wp_style_add_data( $handle, 'path', get_theme_file_path( $file ) );
+			$last = $handle;
+		}
 		wp_enqueue_script( 'hri-' . $name, get_theme_file_uri( "assets/js/{$name}.js" ), array(), HRI_THEME_VERSION . '-' . filemtime( $js ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
 	},
 	20
@@ -361,7 +400,10 @@ add_filter(
 			return $settings;
 		}
 		list( $name, $root ) = hri_clean_templates()[ $slug ];
-		$css                 = (string) file_get_contents( get_theme_file_path( "assets/css/{$name}.css" ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local theme file.
+		$css                 = '';
+		foreach ( hri_clean_styles( $slug, null ) as $file ) {
+			$css .= (string) file_get_contents( get_theme_file_path( $file ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local theme file.
+		}
 		$css                 = (string) preg_replace( '/\\.' . $root . '(?![\\w-])/', '.is-root-container', $css );
 		$settings['styles'][] = array( 'css' => $css );
 		if ( 'crs' === $root ) {
