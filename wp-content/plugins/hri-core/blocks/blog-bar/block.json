@@ -32,6 +32,10 @@
 			"default": "ค้นหา",
 			"label": "ข้อความปุ่มค้นหา",
 			"role": "content"
+		},
+		"first": {
+			"type": "string",
+			"default": ""
 		}
 	},
 	"supports": {

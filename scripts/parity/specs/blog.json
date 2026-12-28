@@ -1,0 +1,200 @@
+{
+	"about": "The Blog page (live class hri-a). live = hrideone.com as of 28 Dec 2026; clean = template page-light. Both sides must hold the same articles.",
+	"optional": true,
+	"sides": {
+		"live": {
+			"key": "live",
+			"base": "https://hrideone.com",
+			"path": "/blog/",
+			"slow": true
+		},
+		"loc": {
+			"key": "clean",
+			"base": "http://127.0.0.1:8899/wp",
+			"path": "/blog/"
+		},
+		"stg": {
+			"key": "clean",
+			"base": "https://new.hrideone.com",
+			"path": "/blog/",
+			"slow": true
+		}
+	},
+	"hide": [
+		"#wpadminbar",
+		"[data-elementor-type=header]",
+		"header.wp-block-template-part",
+		"[class*=cookieadmin]",
+		".grecaptcha-badge"
+	],
+	"sections": {
+		"hero": {
+			"live": "section.hri-a.phero",
+			"clean": ".lt-hero"
+		},
+		"articles": {
+			"live": "section.hri-a.posts",
+			"clean": ".lt-blog"
+		},
+		"bar": {
+			"live": ".hri-a.posts .bq-bar",
+			"clean": ".lt-blog .hri-blog-bar"
+		},
+		"pages": {
+			"live": ".hri-a.posts .elementor-pagination",
+			"clean": ".lt-blog .wp-block-query-pagination"
+		},
+		"tagline": {
+			"live": "section.hri-a.tagband",
+			"clean": ".lt-tagline"
+		}
+	},
+	"states": [
+		{
+			"name": "00-rest",
+			"do": [
+				{
+					"op": "away"
+				}
+			],
+			"shoot": [
+				"hero",
+				"articles",
+				"tagline"
+			]
+		},
+		{
+			"name": "10-kind-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": ".bq-ch a >> nth=1",
+					"clean": ".hri-blog-bar__kind >> nth=1",
+					"wait": 900
+				}
+			],
+			"shoot": [
+				"bar"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "12-search-focus",
+			"widths": [
+				1440,
+				390
+			],
+			"do": [
+				{
+					"op": "click",
+					"live": ".bq-f input[type=search]",
+					"clean": ".hri-blog-bar__search input[type=search]",
+					"wait": 700
+				}
+			],
+			"shoot": [
+				"bar"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "14-search-button-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": ".bq-f button",
+					"clean": ".hri-blog-bar__search button",
+					"wait": 900
+				}
+			],
+			"shoot": [
+				"bar"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "20-card-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": ".hri-a.posts article >> nth=1",
+					"clean": ".lt-blog .wp-block-post >> nth=1",
+					"wait": 900
+				}
+			],
+			"shoot": [
+				"articles"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "30-page-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": ".elementor-pagination a.page-numbers >> nth=1",
+					"clean": ".wp-block-query-pagination-numbers a.page-numbers >> nth=1",
+					"wait": 900
+				}
+			],
+			"shoot": [
+				"pages"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "32-next-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": ".elementor-pagination a.next",
+					"clean": ".wp-block-query-pagination-next",
+					"wait": 900
+				}
+			],
+			"shoot": [
+				"pages"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		}
+	]
+}
