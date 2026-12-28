@@ -18,7 +18,8 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const HRI_IMPORT_HOSTS = array( 'hrideone.com', 'i.ytimg.com' );
+// www.hri-japan.co.jp: the group's own site, from which live's About page shows one leader's photo.
+const HRI_IMPORT_HOSTS = array( 'hrideone.com', 'i.ytimg.com', 'www.hri-japan.co.jp' );
 
 /**
  * A prepared page: its settings and markup, or null when there is no such file.

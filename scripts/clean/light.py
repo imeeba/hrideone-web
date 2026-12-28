@@ -27,7 +27,7 @@ from strategy import CACHE, FROZEN, GRAB, ROOT, UPLOADS
 
 LIVE = 'https://hrideone.com/%s/'
 # Live sets the opening picture in its style sheet, not in the markup.
-PICTURES = {'in-house': {'hero': '2026/09/9237.webp'}}
+PICTURES = {'in-house': {'hero': '2026/09/9237.webp'}, 'contact-us': {'hero': '2026/09/9237.webp', 'dark': True}}
 # The kinds of course, in the three sets of live's filter (class prefix of a card → name of the set).
 SETS = [('topic_self', 'Leadership · Self'), ('topic_team', 'Leadership · Team'), ('topic_business', 'Business')]
 
@@ -38,11 +38,12 @@ class Light(Catalog):
         return block
 
     def hero(self, s):
-        return self.cover(UPLOADS + PICTURES[self.slug]['hero'], 'lt-hero', [
-            self.h(s.select_one('h1'), 1),
-            self.p(s.select_one('.lead p'), 'lt-lead'),
-            ['core/buttons', {}, [self.button(s.select_one('.btnw a'), 'is-style-arrow')]],
-        ], tagName='section', templateLock='contentOnly', isRepeated=False)
+        inner = [self.h(s.select_one('h1'), 1), self.p(s.select_one('.lead p'), 'lt-lead')]
+        if s.select_one('.batch p'):                    # a small label over the heading
+            inner.insert(0, self.p(s.select_one('.batch p'), 'lt-hero__label'))
+        if s.select_one('.btnw a'):
+            inner.append(['core/buttons', {}, [self.button(s.select_one('.btnw a'), 'is-style-arrow')]])
+        return self.cover(UPLOADS + PICTURES[self.slug]['hero'], 'lt-hero is-dark' if PICTURES[self.slug].get('dark') else 'lt-hero', inner, tagName='section', templateLock='contentOnly', isRepeated=False)
 
     def statement(self, s):
         return self.group('lt-statement', [self.p(s.select_one('.state p'))], 'section', templateLock='contentOnly')

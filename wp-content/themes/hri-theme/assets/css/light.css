@@ -8,6 +8,7 @@
  *            Home: .lt-slider (Covers .lt-slide), .lt-intro, .lt-highlights, .lt-services, .lt-stats, .lt-messages,
  *            .lt-gallery, .lt-posts (a query);
  *            About: .lt-about (a picture beside words), .lt-message.is-long, .lt-social; .is-soft = pale ground;
+ *            Contact: .lt-hero.is-dark with .lt-hero__label, .lt-contact (ways, map, form), .lt-companies;
  *            or main.lt > .lt-plain for a page that is only words
  * Shared:    .lt-kicker, .lt-lead, .lt-serif (an English heading in the serif face), buttons
  * Behaviour: assets/js/light.js

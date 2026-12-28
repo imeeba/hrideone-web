@@ -1,0 +1,219 @@
+/* Light pages: component "contact". Written by scripts/clean/split_css.py from assets/css/src/light.css; edit the source. */
+
+/* ---------- Contact: ways to reach us beside the form ---------- */
+.lt .lt-contact {
+	align-items: start;
+	column-gap: clamp(24px, 4vw, 48px);
+	display: grid;
+	grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+	grid-template-rows: repeat(3, auto) 1fr;
+}
+
+.lt .lt-contact > * {
+	grid-column: 1;
+}
+
+.lt .lt-contact > * + :is(.lt-contact__way, .wp-block-hri-embed) {
+	margin-top: 14px;
+}
+
+.lt .lt-contact__way {
+	background: #fff;
+	border: 1px solid var(--line);
+	border-radius: 16px;
+	padding: 20px 24px;
+}
+
+.lt .lt-contact__way > p {
+	color: var(--ink);
+	font-size: 16px;
+	line-height: 1.75;
+}
+
+.lt .lt-contact__way > p:first-child {
+	color: var(--teal-deep);
+	font-size: 13px;
+	font-weight: 500;
+	letter-spacing: 0.08em;
+	line-height: 1.65;
+	margin-bottom: 8px;
+	text-transform: uppercase;
+}
+
+.lt .lt-contact__way.is-phone > p:last-child {
+	font-size: 26px;
+	font-weight: 600;
+	letter-spacing: 0.01em;
+}
+
+.lt .lt-contact__way a {
+	color: var(--teal-ink);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.lt .lt-contact__way.is-phone a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.lt .lt-contact > .wp-block-hri-embed {
+	border-radius: 16px;
+	filter: saturate(0.85);
+	height: 300px;
+}
+
+.lt .lt-contact__form {
+	background: #fff;
+	border-radius: 20px;
+	box-shadow: var(--shadow-high);
+	grid-column: 2;
+	grid-row: 1 / -1;
+	padding: clamp(24px, 3vw, 40px);
+}
+
+.lt .lt-contact__form > h2 {
+	font-size: clamp(24px, 2.4vw, 32px);
+	/* the spacing of a usual heading, as on live */
+	letter-spacing: calc(clamp(30px, 3.6vw, 44px) * -0.005);
+	margin-bottom: 18px;
+	text-wrap: wrap;
+}
+
+.lt .lt-contact form {
+	margin: 0;
+}
+
+.lt .lt-contact .hri-lead__hp {
+	height: 0;
+	left: -9999px;
+	overflow: hidden;
+	position: absolute;
+	width: 0;
+}
+
+.lt .lt-contact .hri-f-form-fields-wrapper {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 20px 13px;
+}
+
+.lt .lt-contact .hri-f-field-group {
+	display: flex;
+	flex: 0 0 100%;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.lt .lt-contact .hri-f-col-50 {
+	flex: 0 0 calc(50% - 6.5px);
+}
+
+.lt .lt-contact .hri-f-field-label {
+	color: #333;
+	font-size: 18px;
+	font-weight: 400;
+	line-height: 1;
+	margin-bottom: 6px;
+	padding-bottom: 5px;
+}
+
+.lt .lt-contact .hri-f-mark-required .hri-f-field-label::after {
+	color: #e30a0a;
+	content: "*";
+	padding-left: 0.2em;
+}
+
+.lt .lt-contact .hri-f-field {
+	-webkit-appearance: none;
+	appearance: none;
+	background: #fff;
+	border: 1px solid var(--line);
+	border-radius: 10px;
+	box-shadow: none;
+	color: var(--ink);
+	font: inherit;
+	font-size: 15px;
+	font-weight: 400;
+	line-height: 1.4;
+	margin: 0;
+	min-height: 47px;
+	outline: 0;
+	padding: 12px 14px;
+	transition: border-color 0.2s, box-shadow 0.2s;
+	width: 100%;
+}
+
+.lt .lt-contact .hri-f-field::placeholder {
+	color: #8aa0a3;
+	opacity: 0.6;
+}
+
+.lt .lt-contact textarea.hri-f-field {
+	height: 110px;
+	resize: vertical;
+}
+
+.lt .lt-contact .hri-f-field:focus {
+	border-color: var(--teal);
+	box-shadow: 0 0 0 3px rgba(19, 180, 188, 0.15);
+}
+
+.lt .lt-contact .hri-f-field-type-submit {
+	align-items: center;
+}
+
+.lt .lt-contact form button[type="submit"] {
+	background: var(--ink);
+	border: 0;
+	color: #fff;
+	cursor: pointer;
+	font-size: 20px;
+	font-weight: 400;
+	line-height: 1;
+	min-height: 48px;
+	padding: 14px 33px 14px 30px;
+	transition: transform 0.25s var(--ease), box-shadow 0.25s, filter 0.25s, background-color 0.25s;
+}
+
+@media (hover: hover) {
+	.lt .lt-contact form button[type="submit"]:hover {
+		background: #146c73;
+		box-shadow: 0 12px 26px -10px rgba(19, 180, 188, 0.65);
+		filter: brightness(1.07) saturate(1.05);
+		transform: translateY(-2px);
+	}
+}
+
+.lt .lt-contact .hri-lead__status:empty {
+	display: none;
+}
+
+.lt .lt-contact__form > p {
+	color: #5b6b6e;
+	font-size: 14px;
+	line-height: 1.6;
+	margin-top: 12px;
+	text-align: center;
+}
+
+.lt .lt-contact__form > p a {
+	color: #146c73;
+	text-decoration: underline;
+}
+
+@media (max-width: 900px) {
+	.lt .lt-contact {
+		display: block;
+	}
+
+	.lt .lt-contact__form {
+		margin-top: clamp(24px, 4vw, 48px);
+	}
+}
+
+@media (max-width: 767px) {
+	.lt .lt-contact .hri-f-col-50 {
+		flex-basis: 100%;
+	}
+}
