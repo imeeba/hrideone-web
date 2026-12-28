@@ -404,8 +404,8 @@ add_filter(
 );
 
 /**
- * Strategy pages: two lines of text carry a small drawn mark (the arrow after "SCROLL", the spark before a
- * figure's closing note). Drawn here, so the editor only ever holds the words.
+ * Strategy pages: a few lines of text carry a small drawn mark (the arrow after "SCROLL", the spark before a
+ * figure's closing note, the arrows between the words of a figure's label). Drawn here, so the editor only ever holds the words.
  */
 add_filter(
 	'render_block_core/paragraph',
@@ -413,6 +413,9 @@ add_filter(
 		$class = (string) ( $block['attrs']['className'] ?? '' );
 		if ( str_contains( $class, 'ts-hero__cue' ) ) {
 			return (string) preg_replace( '#</p>\s*$#', '<svg class="ts-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg></p>', $html, 1 );
+		}
+		if ( str_contains( $class, 'ts-kicker--arrows' ) ) {
+			return str_replace( ' → ', '<svg class="ts-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg> ', $html );
 		}
 		if ( str_contains( $class, 'ts-figure__note' ) ) {
 			return (string) preg_replace( '#^(\s*<p[^>]*>)#', '$1<svg class="ts-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path></svg>', $html, 1 );

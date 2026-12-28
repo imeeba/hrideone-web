@@ -31,6 +31,15 @@ FROZEN = os.environ.get('STRATEGY_DOM', '/mnt/project-files/parity-baseline/live
 GRAB = """()=>({html:document.querySelector('[data-elementor-type=wp-page]').outerHTML,title:document.title,
  desc:(document.querySelector('meta[name=description]')||{}).content||''})"""
 INLINE = {'strong', 'em', 'br', 'a', 'mark'}
+UPLOADS = 'https://hrideone.com/wp-content/uploads/'
+# Live sets its section pictures in the page's own style sheet, not in the markup, so they are listed here
+# (read from the computed styles of the live pages on 28 Dec 2026, in page order).
+PICTURES = {
+    'culture-strategy': {'hero': '2026/09/10002.webp'},
+    'business-strategy': {'hero': '2026/09/8291.webp', 'solution': ['2026/09/31275.webp', '2026/09/582.webp', '2026/09/101994.webp']},
+    'technology-strategy': {'hero': '2026/09/103088.webp', 'chapter': ['2026/09/24158.webp', '2026/09/2151966698.webp']},
+    'people-strategy': {'hero': '2026/12/people-strategy-hero-team.webp'},
+}
 
 
 class Strategy(Page):
@@ -70,7 +79,7 @@ class Strategy(Page):
 
     # --- shared sections -----------------------------------------------------------------------
     def hero(self, s):
-        url = re.sub(r'-\d+x\d+(?=\.\w+$)', '', self.old.get('featured', ''))
+        url = UPLOADS + PICTURES[self.slug]['hero']
         return ['core/cover', {
             'url': url, 'id': self.image_id(url), 'dimRatio': 0, 'isDark': True, 'hasParallax': True, 'tagName': 'section',
             'className': 'ts-hero', 'templateLock': 'contentOnly', 'layout': {'type': 'default'}}, [
@@ -96,7 +105,8 @@ class Strategy(Page):
         g = s.select_one('.g')
         inner = [self.p(g.select_one('.kk'), 'ts-kicker'), self.h(g.select_one('h2'), 2), self.p(g.select_one('p'))]
         for ix in s.select('.idx .ix'):
-            inner.append(self.p(ix, 'ts-intro__item'))
+            item = BeautifulSoup('<p><em>%s</em><strong>%s</strong>%s</p>' % (self.text(ix.span), self.text(ix.b), self.text(ix.small)), 'html.parser').p
+            inner.append(self.p(item, 'ts-intro__item'))
         return self.group('ts-intro', inner, 'section', templateLock='contentOnly')
 
     def siblings(self, s):
@@ -155,8 +165,50 @@ class Strategy(Page):
             self.p(s.select_one('.kk'), 'ts-kicker'), self.h(s.select_one('h3'), 2), self.p(s.select_one('.ld'), 'ts-lead'),
         ] + steps, 'section', templateLock='contentOnly')
 
-    FIGURES = {'ccyc': 'cycle'}
-    PARTS = {'fw': 'framework'}
+    def path(self, s):
+        """Business: three steps on a line beside a ring of ninety days that fills as the page scrolls."""
+        head = s.select_one('.hd')
+        kicker = head.select_one('.k')
+        for arrow in kicker.find_all('svg'):
+            arrow.replace_with(' → ')
+        steps = [self.step('ts-path__step' + (' is-gold' if 'g' in bst.get('class', []) else ''), [
+            self.h(bst.select_one('h4'), 3), self.p(bst.select_one('.bt'), 'ts-path__tag'), self.p(bst.select_one('p'))])
+            for bst in s.select('.bst')]
+        ring = s.select_one('.ring')
+        days = BeautifulSoup('<p><strong>90</strong> %s</p>' % self.text(ring.select_one('.u')), 'html.parser').p
+        facts = []
+        for fact in s.select('.facts > div'):
+            facts.append(self.p(BeautifulSoup('<p><strong>%s</strong><em>%s</em></p>' % (self.text(fact.b), self.text(fact.span)), 'html.parser').p, 'ts-path__fact'))
+        return self.group('ts-figure ts-path', [
+            self.group('ts-figure__head', [self.p(kicker, 'ts-kicker ts-kicker--arrows'), self.h(head.find(['h2', 'h3']), 2)]),
+            self.group('ts-path__steps', steps),
+            self.group('ts-path__days', [self.svg(ring, 'ts-path__dots'), self.p(days, 'ts-path__count'), self.p(ring.select_one('.cap'), 'ts-path__cap')]),
+            self.group('ts-path__facts', facts),
+            self.figure_foot(s),
+        ], 'section', templateLock='contentOnly')
+
+    def solution(self, s):
+        """Business: one solution = heading, a picture with its number and a quote, three points."""
+        url = UPLOADS + PICTURES[self.slug]['solution'][self.seen('solution')]
+        points = []
+        for box in s.select('.tri > *'):
+            key = box.select_one('p.k') is not None
+            points.append(self.step('ts-solution__point' + (' is-key' if key else ''), [self.h(box.select_one('small'), 3), self.p(box.select_one('p'))]))
+        return self.group('ts-part ts-solution', [
+            # The heading is as wide as the tag beside it leaves room for, so the two share a group.
+            self.group('ts-solution__head', [self.p(s.select_one('.kk'), 'ts-kicker'), self.h(s.select_one('h2'), 2), self.p(s.select_one('.mtg'), 'ts-solution__tag')]),
+            ['core/cover', {'url': url, 'id': self.image_id(url), 'dimRatio': 0, 'isDark': True, 'isRepeated': True, 'className': 'ts-solution__picture', 'layout': {'type': 'default'}}, [
+                self.p(s.select_one('.big span'), 'ts-solution__number'), self.p(s.select_one('p.gl'), 'ts-solution__quote')]],
+        ] + points, 'section', templateLock='contentOnly')
+
+    def seen(self, kind):
+        """How many sections of this kind came before on the page (their pictures are listed in order)."""
+        self.counts = getattr(self, 'counts', {})
+        self.counts[kind] = self.counts.get(kind, 0) + 1
+        return self.counts[kind] - 1
+
+    FIGURES = {'ccyc': 'cycle', 'bpath': 'path'}
+    PARTS = {'fw': 'framework', 'st': 'solution'}
 
     def tree(self):
         root = self.soup

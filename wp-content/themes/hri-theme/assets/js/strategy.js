@@ -220,4 +220,37 @@
 			addEventListener( 'load', begin );
 		}
 	}
+	/* How far a block has come up the screen: 0 as it enters near the bottom, 1 half a screen later. */
+	const progress = ( node ) => ( calm ? 1 : Math.max( 0, Math.min( 1, ( innerHeight * 0.85 - node.getBoundingClientRect().top ) / ( innerHeight * 0.5 ) ) ) );
+
+	/* Business: the line beside the three steps fills with the scroll, and the ring counts ninety days. */
+	const path = $( '.ts-path' );
+	if ( path ) {
+		const steps = $( '.ts-path__steps', path );
+		const cards = $$( '.ts-path__step', path );
+		const dots = $$( '.ts-path__dots circle', path );
+		const count = $( '.ts-path__count strong', path );
+		const days = dots.length;
+		let shown = -1;
+		path.classList.add( 'is-live' );
+		const draw = () => {
+			const q = progress( steps );
+			path.style.setProperty( '--p', q );
+			cards.forEach( ( card, index ) => card.classList.toggle( 'is-on', q >= index / cards.length ) );
+			const day = Math.round( days * Math.min( 1, q * 1.15 ) );
+			if ( day === shown ) {
+				return;
+			}
+			shown = day;
+			count.textContent = day;
+			dots.forEach( ( dot, index ) => {
+				const third = days / 3;
+				dot.setAttribute( 'fill', index < day ? ( index < third ? '#13B4BC' : index < 2 * third ? '#8fe3e6' : '#E8C268' ) : 'rgba(255,255,255,.14)' );
+				dot.style.filter = index === day - 1 ? 'drop-shadow(0 0 8px #E8C268)' : '';
+			} );
+		};
+		onScroll( draw );
+		addEventListener( 'resize', draw );
+		draw();
+	}
 } )();
