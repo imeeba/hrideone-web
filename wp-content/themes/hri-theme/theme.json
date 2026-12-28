@@ -692,6 +692,13 @@
 			]
 		},
 		{
+			"name": "page-strategy",
+			"title": "หน้า Strategy ของ Transformation Solutions (block ล้วน)",
+			"postTypes": [
+				"page"
+			]
+		},
+		{
 			"name": "page-v2",
 			"title": "หน้าดีไซน์จากเว็บจริง (เต็มความกว้าง)",
 			"postTypes": [

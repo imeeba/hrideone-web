@@ -1,0 +1,1355 @@
+/*
+ * Strategy pages of Transformation Solutions (template "page-strategy"), built from core blocks.
+ * One stylesheet for the four pages. Values are the live design as of 28 Dec 2026;
+ * scripts/parity/shot.py + idiff.py (spec "strategy") compare every section and state with the frozen pictures.
+ *
+ * Page:      main.ts > hero (Cover), .ts-ring (scope menu, sticks under the header), .ts-intro,
+ *            .ts-figure (dark, interactive: one kind per page), .ts-part (light), .ts-siblings, .ts-close
+ * Shared:    .ts-kicker, em (the highlighted words of a heading), buttons, hri/step (a numbered step)
+ * Outside:   .ts-fab and .ts-bar (pattern hri/strategy-contact)
+ * Behaviour: assets/js/strategy.js
+ */
+
+/*
+ * Fraunces as the live site gets it from Google Fonts on these pages (see course-inhouse.css for the reason):
+ * upright 400 to 600 with the optical size axis; italic at 300 and 400 only, so a heavier italic is drawn at 400.
+ */
+@font-face {
+	font-display: swap;
+	font-family: "Fraunces Live";
+	font-style: italic;
+	font-weight: 300;
+	src: url("../fonts/fraunces/fraunces-italic-latin.woff2") format("woff2");
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+	font-display: swap;
+	font-family: "Fraunces Live";
+	font-style: italic;
+	font-weight: 400;
+	src: url("../fonts/fraunces/fraunces-italic-latin.woff2") format("woff2");
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+	font-display: swap;
+	font-family: "Fraunces Live";
+	font-style: normal;
+	font-weight: 400 600;
+	src: url("../fonts/fraunces/fraunces-latin-opsz.woff2") format("woff2");
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ---------- Page and tokens ---------- */
+.ts {
+	--ink: #0b1d26;
+	--night: #0b1a20;
+	--teal: #13b4bc;
+	--teal-deep: #00838d;
+	--teal-bright: #00b0bd;
+	--gold: #e8c268;
+	--body: #3f5560;
+	--serif: "Fraunces Live", "IBM Plex Sans Thai", serif;
+	--italic: "Fraunces Live", "IBM Plex Sans Thai", serif;
+	--pad: 40px;
+	--edge: max(var(--pad), calc(50% - 600px + var(--pad)));
+
+	color: var(--ink);
+	font-family: "IBM Plex Sans Thai", sans-serif;
+	font-size: 20px;
+	font-weight: 400;
+	line-height: 1.5;
+	overflow: clip;
+	overflow-wrap: normal;
+}
+
+.ts *,
+.ts ::before,
+.ts ::after {
+	box-sizing: border-box;
+}
+
+/* Core gives every block in a flow layout a top margin and a width; the sections place their own children. */
+.ts > .wp-block-post-content > *,
+.ts .wp-block-group > *,
+.ts .wp-block-cover__inner-container > *,
+.ts .hri-step > * {
+	margin-block: 0;
+	max-width: none;
+}
+
+.ts .wp-block-group {
+	padding: 0;
+}
+
+.ts :is(h1, h2, h3, p) {
+	color: inherit;
+	margin: 0;
+}
+
+.ts :is(h1, h2, h3) {
+	letter-spacing: -0.01em;
+	text-wrap: balance;
+}
+
+.ts mark {
+	background: none;
+	color: inherit;
+}
+
+/* ---------- Shared: kicker, highlighted words, buttons ---------- */
+.ts .ts-kicker {
+	align-items: center;
+	color: var(--teal-deep);
+	display: flex;
+	font-size: 13px;
+	font-weight: 600;
+	gap: 12px;
+	letter-spacing: 0.22em;
+	text-transform: uppercase;
+}
+
+.ts .ts-kicker::before {
+	background: currentcolor;
+	content: "";
+	height: 1px;
+	width: 36px;
+}
+
+.ts :is(h1, h2) em {
+	-webkit-background-clip: text;
+	background-clip: text;
+	background-image: linear-gradient(90deg, #3ad2dd, #00b0bd 50%, #077e60);
+	color: transparent;
+	font-family: var(--italic);
+	font-style: italic;
+}
+
+.ts .wp-block-button {
+	margin: 0;
+}
+
+.ts .wp-block-button__link,
+.ts-fab .wp-block-button__link,
+.ts-bar .wp-block-button__link {
+	border: 0;
+	box-shadow: none;
+	filter: none;
+	font-family: inherit;
+	outline: 0;
+	overflow-wrap: normal;
+	text-decoration: none;
+	text-rendering: auto;
+	transform: none;
+	width: auto;
+	word-break: normal;
+}
+
+/* The site-wide button feel of the live site: lift and teal glow. */
+@media (hover: hover) {
+	.ts :is(.ts-figure, .ts-close, .ts-ring) .wp-block-button__link,
+	.ts-fab .wp-block-button__link,
+	.ts-bar .wp-block-button__link {
+		transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s, filter 0.25s, background-color 0.25s, border-color 0.25s, color 0.25s;
+	}
+
+	.ts :is(.ts-figure, .ts-close, .ts-ring) .wp-block-button__link:hover,
+	.ts-fab .wp-block-button__link:hover {
+		box-shadow: 0 12px 26px -10px rgba(19, 180, 188, 0.65);
+		filter: brightness(1.07) saturate(1.05);
+		transform: translateY(-2px);
+	}
+
+	.ts :is(.ts-figure, .ts-close, .ts-ring) .wp-block-button__link:active,
+	.ts-fab .wp-block-button__link:active {
+		box-shadow: 0 4px 10px -6px rgba(19, 180, 188, 0.6);
+		transform: translateY(0);
+	}
+
+	.ts .ts-ring .wp-block-button:not(.is-current) .wp-block-button__link:hover {
+		background-color: rgba(19, 180, 188, 0.12);
+		border-color: #13b4bc;
+	}
+
+	/* A sibling card lifts, and an arrow slides in at its corner. */
+	.ts .ts-sibling:not(.is-current) a {
+		position: relative;
+		transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+	}
+
+	.ts .ts-sibling:not(.is-current) a::after {
+		background: #13b4bc;
+		content: "";
+		font-size: 22px;
+		height: 1em;
+		-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M12 5l7 7-7 7'/%3E%3C/svg%3E") center / contain no-repeat;
+		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M12 5l7 7-7 7'/%3E%3C/svg%3E") center / contain no-repeat;
+		opacity: 0;
+		position: absolute;
+		right: 26px;
+		top: 30px;
+		transform: translateX(-8px);
+		transition: 0.35s;
+		width: 1em;
+	}
+
+	.ts .ts-sibling:not(.is-current) a:hover {
+		border-color: rgba(19, 180, 188, 0.6);
+		box-shadow: 0 26px 50px -24px rgba(11, 29, 38, 0.45);
+		transform: translateY(-6px);
+	}
+
+	.ts .ts-sibling:not(.is-current) a:hover::after {
+		opacity: 1;
+		transform: none;
+	}
+
+	.ts .ts-sibling:not(.is-current) a:hover strong {
+		color: #00838d;
+	}
+}
+
+.ts .wp-block-button__link:focus-visible,
+.ts-fab .wp-block-button__link:focus-visible,
+.ts-bar .wp-block-button__link:focus-visible {
+	box-shadow: 0 0 0 4px #fff;
+	outline: 2px solid #13b4bc;
+	outline-offset: 3px;
+}
+
+/* ---------- Hero ---------- */
+.ts .ts-hero {
+	align-items: stretch;
+	background: #0b2427 center / cover;
+	color: #fff;
+	display: flex;
+	flex-direction: column;
+	height: calc(100vh - 80px);
+	justify-content: flex-end;
+	max-height: 900px;
+	min-height: 640px;
+	overflow: hidden;
+	padding: 0 0 110px;
+	position: relative;
+}
+
+.ts .ts-hero > .wp-block-cover__image-background.has-parallax {
+	animation: ts-zoom 22s ease-out both;
+	background-attachment: scroll;
+	background-position: center;
+	background-size: cover;
+	inset: -3% auto auto -3%;
+	z-index: 0;
+}
+
+@keyframes ts-zoom {
+	from {
+		transform: scale(1.12);
+	}
+
+	to {
+		transform: scale(1.02);
+	}
+}
+
+.ts .ts-hero > .wp-block-cover__background {
+	display: none;
+}
+
+.ts .ts-hero::after {
+	background: linear-gradient(90deg, rgba(6, 22, 24, 0.82) 0%, rgba(6, 22, 24, 0.5) 45%, rgba(6, 22, 24, 0.08) 80%), linear-gradient(180deg, rgba(6, 22, 24, 0.25) 0%, rgba(6, 22, 24, 0) 40%, rgba(6, 22, 24, 0.85) 100%);
+	content: "";
+	inset: 0;
+	position: absolute;
+	z-index: 0;
+}
+
+.ts .ts-hero > .wp-block-cover__inner-container {
+	color: inherit;
+	margin: 0 auto;
+	position: static;
+	width: min(1200px, 100% - 48px);
+	z-index: 2;
+}
+
+.ts .ts-hero > .wp-block-cover__inner-container > * {
+	position: relative;
+	z-index: 2;
+}
+
+.ts .ts-hero .ts-kicker {
+	color: #7fdde2;
+	display: inline-flex;
+	font-size: 16px;
+	font-weight: 500;
+	letter-spacing: 0.08em;
+	line-height: 1.4;
+	text-shadow: 0 1px 12px rgba(0, 0, 0, 0.4);
+	text-transform: none;
+}
+
+.ts .ts-hero .ts-kicker::before {
+	background: var(--teal);
+	height: 1.5px;
+	width: 28px;
+}
+
+.ts .ts-hero h1 {
+	color: #fff;
+	font-family: var(--serif);
+	font-size: clamp(56px, 7.6vw, 124px);
+	font-weight: 400;
+	line-height: 1.02;
+	margin-top: 20px;
+	text-wrap: balance;
+}
+
+.ts .ts-hero h1 em {
+	background-image: linear-gradient(90deg, #7fdde2, #13b4bc 60%, #a6ecef);
+	font-weight: 400;
+	padding-right: 0.08em;
+}
+
+.ts .ts-hero__sub {
+	color: #fff;
+	font-size: clamp(22px, 2.2vw, 32px);
+	font-weight: 600;
+	line-height: 1.4;
+	margin-top: 34px;
+	max-width: 760px;
+	opacity: 0.88;
+	text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35);
+}
+
+.ts .ts-hero .ts-hero__side {
+	bottom: 118px;
+	font-size: 14px;
+	font-weight: 400;
+	letter-spacing: 0.12em;
+	line-height: 1.2;
+	opacity: 0.8;
+	position: absolute;
+	right: max(24px, calc((100% - 1200px) / 2));
+	text-align: right;
+}
+
+.ts .ts-hero .ts-hero__cue {
+	animation: ts-cue 2.4s ease-in-out infinite;
+	bottom: 30px;
+	font-size: 12px;
+	font-weight: 400;
+	left: 50%;
+	letter-spacing: 0.3em;
+	line-height: 1.2;
+	opacity: 0.7;
+	position: absolute;
+	transform: translateX(-50%);
+}
+
+.ts .ts-icon {
+	display: inline-block;
+	fill: none;
+	height: 1.15em;
+	overflow: visible;
+	stroke: currentcolor;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	stroke-width: 1.5px;
+	vertical-align: -0.2em;
+	width: 1.15em;
+}
+
+.ts .ts-icon path {
+	vector-effect: non-scaling-stroke;
+}
+
+.ts .ts-hero__cue .ts-icon {
+	margin-left: 0.35em;
+}
+
+@keyframes ts-cue {
+	50% {
+		opacity: 0.35;
+		transform: translate(-50%, 6px);
+	}
+}
+
+/* ---------- Scope menu ---------- */
+.ts .ts-stick {
+	position: sticky;
+	top: var(--hh, 0px);
+	transition: top 0.35s ease;
+	z-index: 40;
+}
+
+.ts .ts-ring {
+	-webkit-backdrop-filter: blur(10px);
+	backdrop-filter: blur(10px);
+	align-items: center;
+	background: rgba(8, 22, 28, 0.92);
+	border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+	display: flex;
+	gap: 22px;
+	padding: 12px max(24px, calc(50% - 566px));
+	position: relative;
+}
+
+.ts .ts-ring__mark {
+	flex: 0 0 46px;
+	height: 46px;
+	width: 46px;
+}
+
+.ts .ts-ring__mark svg {
+	display: block;
+	height: 100%;
+	width: 100%;
+}
+
+.ts .ts-ring__label {
+	color: rgba(255, 255, 255, 0.7);
+	font-size: 13px;
+	font-weight: 500;
+	line-height: 1.3;
+	white-space: nowrap;
+}
+
+.ts .ts-ring__label strong {
+	color: var(--gold);
+	display: block;
+	font-size: 17px;
+	font-style: italic;
+	font-weight: 500;
+	line-height: normal;
+}
+
+.ts .ts-ring .wp-block-buttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-left: auto;
+}
+
+.ts .ts-ring .wp-block-button__link {
+	align-items: center;
+	background: none;
+	border: 1px solid rgba(255, 255, 255, 0.16);
+	border-radius: 40px;
+	color: #cfe3e6;
+	display: flex;
+	font-size: 14px;
+	font-weight: 500;
+	gap: 8px;
+	line-height: normal;
+	padding: 8px 16px;
+	transition: 0.3s;
+}
+
+.ts .ts-ring .wp-block-button__link em {
+	color: var(--teal);
+	font: italic 500 14px var(--italic);
+}
+
+.ts .ts-ring .is-current .wp-block-button__link {
+	background: linear-gradient(135deg, #0f8f96, #13b4bc);
+	border-color: transparent;
+	box-shadow: 0 6px 24px rgba(19, 180, 188, 0.35);
+	color: #fff;
+}
+
+.ts .ts-ring .is-current .wp-block-button__link em {
+	color: #fff;
+}
+
+/* ---------- Introduction ---------- */
+.ts .ts-intro {
+	background: #fff;
+	column-gap: 80px;
+	display: grid;
+	grid-template-columns: 1.1fr 1fr;
+	grid-template-rows: 1fr auto;
+	padding: 120px var(--edge) 110px;
+}
+
+.ts .ts-intro > .ts-kicker {
+	align-self: end;
+}
+
+.ts .ts-intro > h2 {
+	font-size: 44px;
+	font-weight: 600;
+	grid-column: 1;
+	letter-spacing: normal;
+	line-height: 1.3;
+	margin-top: 22px;
+}
+
+.ts .ts-intro > h2 em {
+	font-family: inherit;
+	font-style: normal;
+}
+
+.ts .ts-intro > p:not(.ts-kicker, .ts-intro__item) {
+	align-self: end;
+	color: var(--body);
+	font-size: 19px;
+	font-weight: 400;
+	grid-column: 2;
+	grid-row: 1 / 3;
+	line-height: 1.9;
+}
+
+/* ---------- Figures (dark, interactive) ---------- */
+.ts .ts-figure {
+	--side: max(calc(24px + var(--pad)), calc(50% - 560px));
+
+	background: var(--night);
+	color: #fff;
+	overflow: clip;
+	padding: 110px var(--side);
+	position: relative;
+}
+
+.ts .ts-figure__head {
+	margin-bottom: 40px;
+}
+
+.ts .ts-figure .ts-kicker {
+	color: var(--teal);
+	display: block;
+	font-weight: 500;
+	letter-spacing: 0.18em;
+	line-height: normal;
+}
+
+.ts .ts-figure .ts-kicker::before {
+	content: none;
+}
+
+.ts .ts-figure h2 {
+	color: #fff;
+	font-family: var(--serif);
+	font-size: clamp(32px, 3.6vw, 52px);
+	font-weight: 500;
+	line-height: 1.1;
+	max-width: 720px;
+}
+
+.ts .ts-figure h2 em {
+	background-image: linear-gradient(90deg, #13b4bc, #8fe3e6);
+	font-weight: 500;
+}
+
+.ts .ts-figure__sub {
+	color: rgba(255, 255, 255, 0.72);
+	font-size: 18px;
+	font-weight: 400;
+	line-height: 1.7;
+	max-width: 640px;
+}
+
+.ts .ts-figure__foot {
+	align-items: center;
+	border-top: 1px solid rgba(255, 255, 255, 0.1);
+	display: flex;
+	gap: 24px;
+	margin-top: 88px;
+	padding-top: 36px;
+}
+
+.ts .ts-figure__note {
+	color: rgba(255, 255, 255, 0.8);
+	font-size: 18px;
+	font-weight: 400;
+}
+
+.ts .ts-figure__note .ts-icon {
+	margin-right: 0.4em;
+}
+
+/* The link itself is the row's item, so it narrows to its longest word before the note gives way. */
+.ts .ts-figure__foot .wp-block-buttons,
+.ts .ts-figure__foot .wp-block-button {
+	display: contents;
+}
+
+.ts .ts-figure__foot .wp-block-button__link {
+	margin-left: auto;
+	background: linear-gradient(135deg, #0f8f96, #13b4bc);
+	border-radius: 40px;
+	color: #fff;
+	display: block;
+	font-size: 20px;
+	font-weight: 600;
+	line-height: 1.5;
+	padding: 15px 30px;
+	text-align: start;
+}
+
+/* ---------- Figure: cycle (Culture) ---------- */
+.ts .ts-cycle {
+	background: radial-gradient(800px 600px at 25% 50%, rgba(19, 180, 188, 0.16), transparent 65%), var(--night);
+	column-gap: 60px;
+	display: grid;
+	grid-template-columns: 1.05fr 1fr;
+}
+
+.ts .ts-cycle > .ts-figure__head {
+	align-items: end;
+	column-gap: 40px;
+	display: grid;
+	grid-column: 1 / -1;
+	grid-template-columns: minmax(0, 1fr) fit-content(420px);
+}
+
+.ts .ts-cycle > .ts-figure__head > :is(.ts-kicker, h2) {
+	grid-column: 1;
+}
+
+.ts .ts-cycle .ts-figure__sub {
+	grid-column: 2;
+	grid-row: 1 / 3;
+	max-width: 420px;
+}
+
+.ts .ts-cycle > .ts-figure__foot {
+	grid-column: 1 / -1;
+}
+
+.ts .ts-cycle__ring {
+	align-self: center;
+	aspect-ratio: 1;
+	position: relative;
+	width: min(540px, 100%);
+}
+
+.ts .ts-cycle__arcs,
+.ts .ts-cycle__arcs svg {
+	display: block;
+	height: 100%;
+	inset: 0;
+	position: absolute;
+	width: 100%;
+}
+
+.ts .ts-cycle__centre {
+	align-items: center;
+	background: radial-gradient(circle, rgba(232, 194, 104, 0.16), transparent 70%);
+	border-radius: 50%;
+	color: #fff;
+	display: flex;
+	flex-direction: column;
+	font-size: 19px;
+	font-weight: 600;
+	inset: 30%;
+	justify-content: center;
+	line-height: 1.35;
+	position: absolute;
+	text-align: center;
+}
+
+.ts .ts-cycle__centre strong {
+	color: var(--gold);
+	display: block;
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 1.5;
+}
+
+.ts .ts-cycle__node {
+	align-items: center;
+	background: var(--night);
+	border: 1.5px solid rgba(255, 255, 255, 0.18);
+	border-radius: 50%;
+	color: inherit;
+	cursor: pointer;
+	display: flex;
+	flex-direction: column;
+	font: inherit;
+	height: 104px;
+	justify-content: center;
+	margin: 0;
+	padding: 0;
+	position: absolute;
+	text-align: center;
+	transform: translate(-50%, -50%);
+	transition: 0.5s;
+	width: 104px;
+}
+
+.ts .ts-cycle__node span {
+	color: rgba(255, 255, 255, 0.5);
+	font: italic 500 15px var(--italic);
+}
+
+.ts .ts-cycle__node b {
+	color: rgba(255, 255, 255, 0.6);
+	font: italic 500 21px var(--italic);
+}
+
+.ts .ts-cycle__node.is-done {
+	border-color: rgba(19, 180, 188, 0.6);
+}
+
+.ts .ts-cycle__node.is-done b {
+	color: #fff;
+}
+
+.ts .ts-cycle__node.is-on {
+	background: radial-gradient(circle, #13b4bc, #0f6d73);
+	border-color: #8fe3e6;
+	box-shadow: 0 0 0 10px rgba(19, 180, 188, 0.14), 0 0 44px rgba(19, 180, 188, 0.55);
+	height: 124px;
+	width: 124px;
+}
+
+.ts .ts-cycle__node.is-on :is(span, b) {
+	color: #fff;
+}
+
+.ts .ts-cycle__steps {
+	align-self: center;
+	counter-reset: ts-step;
+}
+
+.ts .ts-cycle__step {
+	background: rgba(255, 255, 255, 0.03);
+	border: 1px solid rgba(19, 180, 188, 0.3);
+	border-radius: 26px;
+	counter-increment: ts-step;
+	padding: 40px;
+}
+
+.ts .ts-cycle__step + .ts-cycle__step {
+	margin-top: 16px;
+}
+
+.ts .ts-cycle.is-live .ts-cycle__step {
+	margin-top: 0;
+}
+
+.ts .ts-cycle.is-live .ts-cycle__step:not(.is-on) {
+	display: none;
+}
+
+.ts .ts-cycle__step::before {
+	color: var(--teal);
+	content: counter(ts-step, decimal-leading-zero);
+	display: block;
+	font: italic 500 64px/1 var(--italic);
+	letter-spacing: -0.01em;
+}
+
+.ts .ts-cycle.is-live .ts-cycle__step::before {
+	content: attr(data-n);
+}
+
+.ts .ts-cycle__step h3 {
+	color: #fff;
+	font: italic 500 44px/1.1 var(--italic);
+	margin: 6px 0 4px;
+}
+
+.ts .ts-cycle__tag {
+	color: var(--gold);
+	font-size: 13px;
+	font-weight: 600;
+	letter-spacing: 0.16em;
+}
+
+.ts .ts-cycle__step > p:not(.ts-cycle__tag) {
+	color: rgba(255, 255, 255, 0.78);
+	font-size: 17px;
+	font-weight: 400;
+	line-height: 1.75;
+	margin-top: 18px;
+}
+
+.ts .ts-cycle__bar {
+	display: flex;
+	gap: 6px;
+	margin-top: 30px;
+}
+
+.ts .ts-cycle__bar i {
+	background: rgba(255, 255, 255, 0.12);
+	border-radius: 4px;
+	flex: 1;
+	height: 4px;
+}
+
+.ts .ts-cycle__bar i.is-on {
+	background: linear-gradient(90deg, #13b4bc, #8fe3e6);
+}
+
+/* ---------- Part: numbered steps (Culture) ---------- */
+.ts .ts-part {
+	padding: 120px var(--edge);
+}
+
+.ts .ts-steps {
+	background: #fbfaf7;
+	counter-reset: ts-step;
+	overflow: hidden;
+	padding-bottom: 130px;
+	position: relative;
+}
+
+.ts .ts-part > h2 {
+	font-family: var(--serif);
+	font-size: 64px;
+	font-weight: 400;
+	line-height: 1.02;
+	margin: 18px 0 22px;
+	max-width: 900px;
+}
+
+.ts .ts-lead {
+	color: var(--body);
+	font-size: 19px;
+	line-height: 1.85;
+	max-width: 720px;
+}
+
+.ts .ts-steps__step {
+	align-items: baseline;
+	border-top: 1px solid rgba(11, 29, 38, 0.12);
+	column-gap: 30px;
+	counter-increment: ts-step;
+	display: grid;
+	grid-template-columns: 110px 330px 1fr;
+	grid-template-rows: auto 1fr;
+	padding: 34px 0;
+	position: relative;
+}
+
+.ts .ts-lead + .ts-steps__step {
+	margin-top: 70px;
+}
+
+.ts .ts-steps__step:hover {
+	background: #fff;
+}
+
+.ts .ts-steps__step::before {
+	color: var(--teal-bright);
+	content: counter(ts-step, decimal-leading-zero);
+	display: block;
+	font: italic 300 56px/1 var(--italic);
+	grid-row: 1 / 3;
+}
+
+.ts .ts-steps__step h3 {
+	color: inherit;
+	font-family: var(--serif);
+	font-size: 46px;
+	font-weight: 500;
+	grid-column: 2;
+	line-height: 1.05;
+}
+
+.ts .ts-steps__tag {
+	align-self: start;
+	color: var(--teal-deep);
+	font-size: 12px;
+	font-weight: 600;
+	grid-column: 2;
+	grid-row: 2;
+	letter-spacing: 0.18em;
+	margin-top: 10px;
+	text-transform: uppercase;
+}
+
+.ts .ts-steps__step > p:not(.ts-steps__tag) {
+	color: var(--body);
+	font-size: 16px;
+	grid-column: 3;
+	grid-row: 1 / 3;
+	line-height: 1.85;
+}
+
+/* ---------- Sibling scopes ---------- */
+.ts .ts-siblings {
+	background: #f4f9fa;
+	column-gap: 18px;
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	padding: 100px var(--edge);
+}
+
+.ts .ts-siblings > :is(.ts-kicker, h2) {
+	grid-column: 1 / -1;
+}
+
+.ts .ts-siblings > h2 {
+	font-family: var(--serif);
+	font-size: 40px;
+	font-weight: 500;
+	line-height: 1.15;
+	margin: 16px 0 40px;
+}
+
+.ts .ts-sibling {
+	display: flex;
+}
+
+.ts .ts-sibling a {
+	background: #fff;
+	border: 1px solid rgba(11, 29, 38, 0.08);
+	border-radius: 18px;
+	color: var(--ink);
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	min-height: 190px;
+	padding: 30px 26px;
+	text-decoration: none;
+}
+
+.ts .ts-sibling.is-current a {
+	background: var(--ink);
+	color: #fff;
+}
+
+.ts .ts-sibling em {
+	color: var(--teal-bright);
+	font-family: var(--italic);
+	font-size: 34px;
+	font-weight: 300;
+	margin-bottom: auto;
+}
+
+.ts .ts-sibling mark {
+	color: var(--teal-deep);
+	display: block;
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.2em;
+}
+
+/* The small label shares its line with the card's own text size, as on live: that sets how high it sits. */
+.ts .ts-sibling mark::before {
+	content: "\200b";
+	font-size: 20px;
+	letter-spacing: 0;
+	line-height: 30px;
+}
+
+.ts .ts-sibling.is-current mark {
+	color: #3ad2dd;
+}
+
+.ts .ts-sibling strong {
+	display: block;
+	font-size: 22px;
+	font-weight: 400;
+	line-height: max(1.5em, 30px);
+}
+
+/* ---------- Closing line ---------- */
+.ts .ts-close {
+	background: #0b2427;
+	color: #fff;
+	padding: 120px max(24px, calc(50% - 600px));
+	text-align: center;
+}
+
+.ts .ts-close h2 {
+	color: #fff;
+	font-family: var(--serif);
+	font-size: 64px;
+	font-weight: 500;
+	line-height: 1.15;
+	margin: 0 auto 48px;
+	max-width: 1000px;
+}
+
+.ts .ts-close h2 em {
+	background-image: linear-gradient(90deg, #7fdde2, #13b4bc 60%, #a6ecef);
+	font-weight: 400;
+	padding-right: 0.08em;
+}
+
+.ts .ts-close .wp-block-buttons {
+	display: block;
+}
+
+.ts .ts-close .wp-block-button__link {
+	align-items: center;
+	background: var(--teal);
+	border-radius: 999px;
+	color: #fff;
+	display: inline-flex;
+	font-size: 16px;
+	font-weight: 500;
+	height: 52px;
+	line-height: 1;
+	padding: 0 30px;
+}
+
+.ts.is-live .ts-close > * {
+	opacity: 0;
+	transform: translateY(28px);
+	transition: opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.ts.is-live .ts-close > .wp-block-buttons {
+	transition-delay: 90ms;
+}
+
+.ts.is-live .ts-close > .is-in {
+	opacity: 1;
+	transform: none;
+}
+
+/* ---------- Floating contact button and phone bar ---------- */
+.ts-fab,
+.ts-bar {
+	opacity: 0;
+	pointer-events: none;
+	transform: translateY(24px);
+	transition: opacity 0.4s, transform 0.4s;
+	z-index: 60;
+}
+
+.ts-fab.is-in,
+.ts-bar.is-in {
+	opacity: 1;
+	pointer-events: auto;
+	transform: none;
+}
+
+.wp-block-buttons.ts-fab {
+	bottom: 28px;
+	display: block;
+	position: fixed;
+	right: 28px;
+}
+
+.ts-fab .wp-block-button__link {
+	align-items: center;
+	background: linear-gradient(135deg, #0f8f96, #13b4bc);
+	border-radius: 50px;
+	box-shadow: 0 12px 34px rgba(19, 180, 188, 0.45);
+	color: #fff;
+	display: flex;
+	font: 600 16px "IBM Plex Sans Thai", sans-serif;
+	gap: 10px;
+	padding: 12px 24px 12px 12px;
+}
+
+.ts-fab .wp-block-button__link::before {
+	background: var(--gold, #e8c268);
+	border-radius: 50%;
+	color: #0b1a20;
+	content: "?";
+	display: grid;
+	font: 600 15px "IBM Plex Sans Thai", sans-serif;
+	height: 34px;
+	place-items: center;
+	width: 34px;
+}
+
+.wp-block-buttons.ts-bar {
+	display: none;
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1024px) {
+	.ts {
+		--pad: 28px;
+	}
+
+	.ts .ts-intro {
+		display: block;
+		padding-block: 84px;
+	}
+
+	.ts .ts-intro > h2 {
+		font-size: 36px;
+	}
+
+	.ts .ts-intro > p:not(.ts-kicker, .ts-intro__item) {
+		margin-top: 26px;
+	}
+
+	.ts .ts-cycle {
+		display: block;
+	}
+
+	.ts .ts-cycle > .ts-figure__head {
+		display: block;
+	}
+
+	.ts .ts-cycle > .ts-figure__head > .ts-figure__sub {
+		margin-top: 40px;
+	}
+
+	.ts .ts-cycle__steps {
+		margin-top: 60px;
+	}
+
+	.ts .ts-part {
+		padding-block: 84px;
+	}
+
+	.ts .ts-siblings {
+		grid-template-columns: 1fr 1fr;
+		padding-block: 80px;
+	}
+
+	.ts .ts-sibling:nth-of-type(n + 4) {
+		margin-top: 18px;
+	}
+}
+
+/* Below this width the figure heading is under 34px, where live leaves letter spacing and wrapping alone. */
+@media (max-width: 944px) {
+	.ts .ts-figure h2 {
+		letter-spacing: normal;
+		text-wrap: wrap;
+	}
+}
+
+/* ---------- Phone ---------- */
+@media (max-width: 767px) {
+	.ts {
+		--pad: 20px;
+	}
+
+	.ts .ts-hero {
+		height: auto;
+		min-height: 620px;
+		padding-bottom: 84px;
+	}
+
+	.ts .ts-hero::after {
+		background: linear-gradient(180deg, rgba(6, 22, 24, 0.2) 0%, rgba(6, 22, 24, 0.55) 45%, rgba(6, 22, 24, 0.9) 100%);
+	}
+
+	.ts .ts-hero h1 {
+		font-size: clamp(38px, 11.5vw, 52px);
+	}
+
+	.ts .ts-hero__sub {
+		font-size: 21px;
+	}
+
+	.ts .ts-hero .ts-hero__side {
+		display: none;
+	}
+
+	.ts .ts-ring {
+		gap: 10px;
+		overflow-x: auto;
+		padding: 10px 14px;
+	}
+
+	.ts .ts-ring__label {
+		display: none;
+	}
+
+	.ts .ts-ring__mark {
+		flex-basis: 36px;
+		height: 36px;
+		width: 36px;
+	}
+
+	.ts .ts-ring .wp-block-buttons {
+		flex-wrap: nowrap;
+		margin-left: 0;
+	}
+
+	.ts .ts-ring .wp-block-button__link {
+		font-size: 13px;
+		padding: 7px 12px;
+		white-space: nowrap;
+	}
+
+	.ts .ts-intro {
+		padding-block: 64px;
+	}
+
+	.ts .ts-intro > h2 {
+		font-size: 28px;
+	}
+
+	.ts .ts-intro > p:not(.ts-kicker, .ts-intro__item) {
+		font-size: 17px;
+	}
+
+	.ts .ts-figure__foot {
+		margin-top: 56px;
+	}
+
+	.ts .ts-cycle__ring {
+		margin-bottom: -85px;
+		transform: scale(0.72);
+		transform-origin: 50% 0;
+	}
+
+	.ts .ts-cycle__node {
+		height: 74px;
+		width: 74px;
+	}
+
+	.ts .ts-cycle__node.is-on {
+		height: 86px;
+		width: 86px;
+	}
+
+	.ts .ts-cycle__node b {
+		font-size: 15px;
+	}
+
+	.ts .ts-cycle__centre {
+		font-size: 14px;
+	}
+
+	.ts .ts-cycle__steps {
+		margin-top: 12px;
+	}
+
+	.ts .ts-cycle__step {
+		padding: 18px 20px;
+	}
+
+	.ts .ts-cycle__step::before {
+		font-size: 34px;
+	}
+
+	.ts .ts-cycle__step h3 {
+		font-size: 30px;
+		letter-spacing: -0.15px;
+		margin-top: 2px;
+		text-wrap: wrap;
+	}
+
+	.ts .ts-cycle__step > p:not(.ts-cycle__tag) {
+		font-size: 15px;
+		line-height: 1.6;
+		margin-top: 8px;
+	}
+
+	.ts .ts-part > h2 {
+		font-size: 44px;
+	}
+
+	.ts .ts-steps__step {
+		display: block;
+	}
+
+	.ts .ts-steps__step + .ts-steps__step {
+		margin-top: 16px;
+	}
+
+	.ts .ts-steps__step::before {
+		font-size: 40px;
+	}
+
+	.ts .ts-steps__step h3 {
+		font-size: 36px;
+		margin-top: 6px;
+	}
+
+	.ts .ts-steps__step > p:not(.ts-steps__tag) {
+		margin-top: 6px;
+	}
+
+	.ts .ts-siblings {
+		column-gap: 10px;
+	}
+
+	/* Live gives the serif face only to Latin text of 34px and more (see docs/CLEAN-BLOCKS.md). */
+	.ts .ts-siblings > h2 {
+		font-family: inherit;
+		font-size: 32px;
+		font-weight: 400;
+		letter-spacing: -0.2px;
+		text-wrap: wrap;
+	}
+
+	.ts .ts-sibling:nth-of-type(n + 4) {
+		margin-top: 10px;
+	}
+
+	.ts .ts-sibling a {
+		min-height: 150px;
+		padding: 20px 18px;
+	}
+
+	.ts .ts-sibling strong {
+		font-size: 17px;
+	}
+
+	.ts .ts-close {
+		padding-block: 80px;
+	}
+
+	.ts .ts-close h2 {
+		font-size: 34px;
+	}
+
+	.wp-block-buttons.ts-fab {
+		display: none;
+	}
+
+	.wp-block-buttons.ts-bar {
+		align-items: stretch;
+		background: rgba(8, 22, 28, 0.96);
+		bottom: 0;
+		display: grid;
+		font-family: "IBM Plex Sans Thai", sans-serif;
+		gap: 8px;
+		grid-template-columns: 2fr 1fr 1fr;
+		left: 0;
+		padding: 10px 12px;
+		position: fixed;
+		right: 0;
+	}
+
+	/* The links fill their cells, so the borderless first one is as tall as the others. */
+	.ts-bar .wp-block-button {
+		display: flex;
+	}
+
+	.ts-bar .wp-block-button__link {
+		flex: 1;
+		background: none;
+		border: 1px solid rgba(255, 255, 255, 0.2);
+		border-radius: 30px;
+		color: #fff;
+		display: block;
+		font-size: 14px;
+		font-weight: 600;
+		padding: 12px 6px;
+		text-align: center;
+	}
+
+	.ts-bar .wp-block-button:first-child .wp-block-button__link {
+		background: #13b4bc;
+		border: 0;
+	}
+
+	body:has(.ts-bar) {
+		padding-bottom: 72px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ts .ts-hero > .wp-block-cover__image-background.has-parallax,
+	.ts .ts-hero .ts-hero__cue {
+		animation: none;
+	}
+
+	.ts .ts-figure *,
+	.ts.is-live .ts-close > * {
+		transition: none !important;
+	}
+
+	.ts.is-live .ts-close > * {
+		opacity: 1;
+		transform: none;
+	}
+}

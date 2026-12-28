@@ -1,0 +1,352 @@
+{
+ "about": "Strategy pages under Transformation Solutions (Business, Technology, People, Culture). live = hrideone.com as of 28 Dec 2026; clean = template page-strategy. Pages differ in their middle sections, so a missing section is skipped (optional).",
+ "optional": true,
+ "sides": {
+  "live": {
+   "key": "live",
+   "base": "https://hrideone.com",
+   "path": "/transformation-solutions/{name}/",
+   "slow": true
+  },
+  "loc": {
+   "key": "clean",
+   "base": "http://127.0.0.1:8899/wp",
+   "path": "/transformation-solutions/{name}/"
+  },
+  "stg": {
+   "key": "clean",
+   "base": "https://new.hrideone.com",
+   "path": "/transformation-solutions/{name}/",
+   "slow": true
+  }
+ },
+ "hide": [
+  "#wpadminbar",
+  "[data-elementor-type=header]",
+  "header.wp-block-template-part",
+  "[class*=cookieadmin]",
+  ".grecaptcha-badge",
+  "html:not(.show-fab) #tsfab",
+  "html:not(.show-fab) #tsbar",
+  "html:not(.show-fab) .ts-fab",
+  "html:not(.show-fab) .ts-bar"
+ ],
+ "sections": {
+  "hero": {
+   "live": ".ga-hero",
+   "clean": ".ts-hero"
+  },
+  "ring": {
+   "live": "#tsring",
+   "clean": ".ts-ring"
+  },
+  "intro": {
+   "live": "#mk section.intro",
+   "clean": ".ts-intro"
+  },
+  "figure1": {
+   "live": "#mk .tsxw >> nth=0",
+   "clean": ".ts-figure >> nth=0"
+  },
+  "figure2": {
+   "live": "#mk .tsxw >> nth=1",
+   "clean": ".ts-figure >> nth=1"
+  },
+  "part1": {
+   "live": "#mk > :is(section.st,section.ch,section.fw,section.pi) >> nth=0",
+   "clean": ".ts-part >> nth=0"
+  },
+  "part2": {
+   "live": "#mk > :is(section.st,section.ch,section.fw,section.pi) >> nth=1",
+   "clean": ".ts-part >> nth=1"
+  },
+  "part3": {
+   "live": "#mk > :is(section.st,section.ch,section.fw,section.pi) >> nth=2",
+   "clean": ".ts-part >> nth=2"
+  },
+  "siblings": {
+   "live": "#mk section.sib",
+   "clean": ".ts-siblings"
+  },
+  "close": {
+   "live": ".ga-close",
+   "clean": ".ts-close"
+  },
+  "fab": {
+   "live": "#tsfab",
+   "clean": ".ts-fab"
+  },
+  "bar": {
+   "live": "#tsbar",
+   "clean": ".ts-bar"
+  }
+ },
+ "states": [
+  {
+   "name": "00-rest",
+   "shoot": [
+    "hero",
+    "ring",
+    "intro",
+    "figure1",
+    "figure2",
+    "part1",
+    "part2",
+    "part3",
+    "siblings",
+    "close"
+   ]
+  },
+  {
+   "name": "10-ring-hover",
+   "widths": [
+    1440
+   ],
+   "do": [
+    {
+     "op": "hover",
+     "live": "#tsring .ps a:not(.on)",
+     "clean": ".ts-ring a:not([aria-current])"
+    }
+   ],
+   "shoot": [
+    "ring"
+   ],
+   "undo": [
+    {
+     "op": "away"
+    }
+   ]
+  },
+  {
+   "name": "20-figure-button-hover",
+   "widths": [
+    1440
+   ],
+   "do": [
+    {
+     "op": "hover",
+     "live": "#mk .tsxw .hri-btn",
+     "clean": ".ts-figure .wp-block-button__link"
+    }
+   ],
+   "shoot": [
+    "figure1"
+   ],
+   "undo": [
+    {
+     "op": "away"
+    }
+   ]
+  },
+  {
+   "name": "21-node-hover",
+   "widths": [
+    1440
+   ],
+   "do": [
+    {
+     "op": "hover",
+     "live": ".ccyc .nd:nth-of-type(3)",
+     "clean": ".ts-cycle__node:nth-of-type(3)"
+    }
+   ],
+   "shoot": [
+    "figure1"
+   ],
+   "undo": [
+    {
+     "op": "away"
+    }
+   ],
+   "pages": [
+    "culture-strategy"
+   ]
+  },
+  {
+   "name": "22-people-item-hover",
+   "widths": [
+    1440
+   ],
+   "do": [
+    {
+     "op": "hover",
+     "live": ".plb .pit:nth-of-type(3)",
+     "clean": ".ts-phases__item:nth-of-type(3)"
+    }
+   ],
+   "shoot": [
+    "part1",
+    "part2",
+    "part3"
+   ],
+   "undo": [
+    {
+     "op": "away"
+    }
+   ],
+   "pages": [
+    "people-strategy"
+   ]
+  },
+  {
+   "name": "30-sibling-hover",
+   "widths": [
+    1440
+   ],
+   "do": [
+    {
+     "op": "hover",
+     "live": "#mk .sib a.c:not(.on)",
+     "clean": ".ts-siblings a:not([aria-current])"
+    }
+   ],
+   "shoot": [
+    "siblings"
+   ],
+   "undo": [
+    {
+     "op": "away"
+    }
+   ]
+  },
+  {
+   "name": "40-close-button-hover",
+   "widths": [
+    1440
+   ],
+   "do": [
+    {
+     "op": "hover",
+     "live": ".ga-close a",
+     "clean": ".ts-close .wp-block-button__link"
+    }
+   ],
+   "shoot": [
+    "close"
+   ],
+   "undo": [
+    {
+     "op": "away"
+    }
+   ]
+  },
+  {
+   "name": "51-node-2",
+   "do": [
+    {
+     "op": "click",
+     "live": ".ccyc .nd[data-i=\"2\"]",
+     "clean": ".ts-cycle__node:nth-of-type(2)",
+     "wait": 1200
+    },
+    {
+     "op": "away"
+    }
+   ],
+   "shoot": [
+    "figure1"
+   ],
+   "undo": [
+    {
+     "op": "click",
+     "live": ".ccyc .nd[data-i=\"1\"]",
+     "clean": ".ts-cycle__node:nth-of-type(1)",
+     "wait": 1200
+    },
+    {
+     "op": "away"
+    }
+   ],
+   "pages": [
+    "culture-strategy"
+   ]
+  },
+  {
+   "name": "52-node-4",
+   "do": [
+    {
+     "op": "click",
+     "live": ".ccyc .nd[data-i=\"4\"]",
+     "clean": ".ts-cycle__node:nth-of-type(4)",
+     "wait": 1200
+    },
+    {
+     "op": "away"
+    }
+   ],
+   "shoot": [
+    "figure1"
+   ],
+   "undo": [
+    {
+     "op": "click",
+     "live": ".ccyc .nd[data-i=\"1\"]",
+     "clean": ".ts-cycle__node:nth-of-type(1)",
+     "wait": 1200
+    },
+    {
+     "op": "away"
+    }
+   ],
+   "pages": [
+    "culture-strategy"
+   ]
+  },
+  {
+   "name": "53-node-5",
+   "do": [
+    {
+     "op": "click",
+     "live": ".ccyc .nd[data-i=\"5\"]",
+     "clean": ".ts-cycle__node:nth-of-type(5)",
+     "wait": 1200
+    },
+    {
+     "op": "away"
+    }
+   ],
+   "shoot": [
+    "figure1"
+   ],
+   "undo": [
+    {
+     "op": "click",
+     "live": ".ccyc .nd[data-i=\"1\"]",
+     "clean": ".ts-cycle__node:nth-of-type(1)",
+     "wait": 1200
+    },
+    {
+     "op": "away"
+    }
+   ],
+   "pages": [
+    "culture-strategy"
+   ]
+  },
+  {
+   "name": "91-floating",
+   "do": [
+    {
+     "op": "js",
+     "sel": "document.documentElement.classList.add('show-fab')"
+    },
+    {
+     "op": "scroll",
+     "y": 0.4,
+     "wait": 1200
+    }
+   ],
+   "shoot": [
+    "fab",
+    "bar"
+   ],
+   "undo": [
+    {
+     "op": "js",
+     "sel": "document.documentElement.classList.remove('show-fab')"
+    }
+   ]
+  }
+ ]
+}

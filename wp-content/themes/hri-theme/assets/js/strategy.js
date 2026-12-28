@@ -1,0 +1,223 @@
+/**
+ * Strategy pages (template "page-strategy"): the small behaviours of the page.
+ * Markup comes from core blocks; this file adds only what reacts (stage buttons, progress marks) and never content.
+ */
+( () => {
+	const page = document.querySelector( 'main.ts' );
+	if ( ! page ) {
+		return;
+	}
+	const $ = ( selector, root = page ) => root.querySelector( selector );
+	const $$ = ( selector, root = page ) => Array.from( root.querySelectorAll( selector ) );
+	const calm = matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
+	const phone = () => innerWidth < 768;
+	const make = ( tag, className, html = '' ) => {
+		const node = document.createElement( tag );
+		node.className = className;
+		node.innerHTML = html;
+		return node;
+	};
+	const onScroll = ( run ) => {
+		let frame = 0;
+		const queue = () => {
+			if ( ! frame ) {
+				frame = requestAnimationFrame( () => {
+					frame = 0;
+					run();
+				} );
+			}
+		};
+		addEventListener( 'scroll', queue, { passive: true } );
+		addEventListener( 'resize', queue );
+		run();
+	};
+	page.classList.add( 'is-live' );
+
+	/* The site header slides away on the way down and returns on the way up; the scope menu sticks under it. */
+	const header = document.querySelector( 'header.wp-block-template-part' );
+	const adminBar = () => {
+		const bar = document.getElementById( 'wpadminbar' );
+		return bar && getComputedStyle( bar ).position === 'fixed' ? bar.offsetHeight : 0;
+	};
+	const measure = () => {
+		let top = adminBar();
+		if ( header && ! document.body.classList.contains( 'hri-hdhide' ) ) {
+			const style = getComputedStyle( header );
+			if ( style.display !== 'none' && ( style.position === 'sticky' || style.position === 'fixed' ) ) {
+				top = ( parseFloat( style.top ) || 0 ) + header.offsetHeight;
+			}
+		}
+		document.documentElement.style.setProperty( '--hh', top + 'px' );
+	};
+	document.body.classList.add( 'hri-pagenav' );
+	let lastY = scrollY;
+	addEventListener(
+		'scroll',
+		() => {
+			const y = scrollY;
+			if ( Math.abs( y - lastY ) < 6 ) {
+				return;
+			}
+			const menuOpen = header && header.querySelector( '.is-menu-open, [aria-expanded="true"]' );
+			document.body.classList.toggle( 'hri-hdhide', y > lastY && y > 320 && ! menuOpen );
+			lastY = y;
+			measure();
+		},
+		{ passive: true }
+	);
+	addEventListener( 'resize', measure );
+	addEventListener( 'load', measure );
+	measure();
+
+	/* The scope menu marks the page it is on. */
+	$$( '.ts-ring .is-current a, .ts-sibling.is-current a' ).forEach( ( link ) => link.setAttribute( 'aria-current', 'page' ) );
+
+	/* The opening picture drifts a little; the same picture stays behind it, so its edges never show the bare colour. */
+	const hero = $( '.ts-hero' );
+	const backdrop = hero && $( '.wp-block-cover__image-background', hero );
+	if ( backdrop ) {
+		hero.style.backgroundImage = backdrop.style.backgroundImage;
+	}
+
+	/* Floating contact button (wide screens) and contact bar (phones): shown once the hero is scrolled past. */
+	const contact = Array.from( document.querySelectorAll( '.ts-fab, .ts-bar' ) );
+	onScroll( () => {
+		const past = ! hero || hero.getBoundingClientRect().bottom < 80;
+		contact.forEach( ( node ) => node.classList.toggle( 'is-in', past ) );
+	} );
+
+	/* The closing line comes in when it is reached. */
+	const seen = new IntersectionObserver(
+		( entries ) =>
+			entries.forEach( ( entry ) => {
+				if ( entry.isIntersecting ) {
+					entry.target.classList.add( 'is-in' );
+					seen.unobserve( entry.target );
+				}
+			} ),
+		{ threshold: 0.15 }
+	);
+	$$( '.ts-close > *' ).forEach( ( node ) => seen.observe( node ) );
+
+	/*
+	 * A block that stays in view on a phone while the reader scrolls through its stages (the live site's "pin"):
+	 * the block is wrapped in a tall box and sticks under the scope menu; every part of the scroll is one stage.
+	 */
+	const pin = ( { parts, count, show } ) => {
+		let wrap = null;
+		let block = null;
+		let step = 0;
+		let fits = false;
+		let current = -1;
+		const undo = () => {
+			if ( wrap ) {
+				parts.forEach( ( part ) => wrap.parentNode.insertBefore( part, wrap ) );
+				wrap.remove();
+				wrap = null;
+			}
+		};
+		const setup = () => {
+			undo();
+			current = -1;
+			fits = false;
+			if ( ! phone() ) {
+				return;
+			}
+			const menu = $( '.ts-stick' );
+			// The menu's resting place, not where its slide under the header happens to be right now.
+			const under = parseFloat( getComputedStyle( document.documentElement ).getPropertyValue( '--hh' ) ) || 0;
+			const offset = menu ? under + menu.getBoundingClientRect().height : 0;
+			wrap = make( 'div', 'ts-pin' );
+			block = make( 'div', 'ts-pin__block' );
+			parts[ 0 ].parentNode.insertBefore( wrap, parts[ 0 ] );
+			wrap.appendChild( block );
+			parts.forEach( ( part ) => block.appendChild( part ) );
+			const room = innerHeight - offset;
+			const height = block.getBoundingClientRect().height;
+			step = Math.round( innerHeight * 0.55 );
+			fits = ! calm && height <= room - 12;
+			if ( fits ) {
+				wrap.style.height = Math.round( height + count * step ) + 'px';
+				block.style.position = 'sticky';
+				block.style.zIndex = '1';
+				block.style.top = Math.round( offset + Math.max( 0, ( room - height ) / 2 ) ) + 'px';
+			}
+		};
+		const update = () => {
+			if ( ! wrap || ! fits ) {
+				return;
+			}
+			const box = wrap.getBoundingClientRect();
+			const stage = Math.max( 0, Math.min( count - 1, Math.floor( ( parseFloat( block.style.top ) - box.top ) / step + 0.001 ) ) );
+			if ( stage !== current ) {
+				current = stage;
+				show( stage );
+			}
+		};
+		let width = innerWidth;
+		let timer = 0;
+		addEventListener( 'resize', () => {
+			clearTimeout( timer );
+			timer = setTimeout( () => {
+				if ( Math.abs( innerWidth - width ) < 2 && phone() ) {
+					return;
+				}
+				width = innerWidth;
+				setup();
+				update();
+			}, 250 );
+		} );
+		return {
+			start() {
+				setup();
+				onScroll( update );
+			},
+		};
+	};
+
+	/* Culture: five stages on a ring. A stage button shows its card; on a phone the stages follow the scroll. */
+	const cycle = $( '.ts-cycle' );
+	if ( cycle ) {
+		const ring = $( '.ts-cycle__ring', cycle );
+		const steps = $$( '.ts-cycle__step', cycle );
+		const arcs = $$( '.ts-cycle__arcs circle', cycle ).slice( 0, steps.length );
+		const nodes = steps.map( ( step, index ) => {
+			const number = String( index + 1 ).padStart( 2, '0' );
+			const angle = ( -90 + ( index * 360 ) / steps.length ) * ( Math.PI / 180 );
+			const node = make( 'button', 'ts-cycle__node', `<span>${ number }</span><b></b>` );
+			node.type = 'button';
+			node.lastChild.textContent = $( 'h3', step ).textContent;
+			node.style.left = 50 + 40 * Math.cos( angle ) + '%';
+			node.style.top = 50 + 40 * Math.sin( angle ) + '%';
+			ring.appendChild( node );
+			step.dataset.n = number;
+			step.appendChild( make( 'div', 'ts-cycle__bar', steps.map( ( _, i ) => `<i${ i <= index ? ' class="is-on"' : '' }></i>` ).join( '' ) ) ).setAttribute( 'aria-hidden', 'true' );
+			return node;
+		} );
+		const show = ( stage ) => {
+			nodes.forEach( ( node, index ) => {
+				node.classList.toggle( 'is-done', index < stage );
+				node.classList.toggle( 'is-on', index === stage );
+				node.setAttribute( 'aria-pressed', index === stage ? 'true' : 'false' );
+			} );
+			steps.forEach( ( step, index ) => step.classList.toggle( 'is-on', index === stage ) );
+			arcs.forEach( ( arc, index ) => {
+				const lit = index < stage;
+				arc.setAttribute( 'stroke', lit ? 'url(#cg)' : 'rgba(255,255,255,.12)' );
+				arc.setAttribute( 'stroke-width', lit ? 0.9 : 0.5 );
+				arc.style.filter = lit ? 'drop-shadow(0 0 1.5px #13B4BC)' : '';
+			} );
+		};
+		nodes.forEach( ( node, index ) => node.addEventListener( 'click', () => show( index ) ) );
+		cycle.classList.add( 'is-live' );
+		show( 0 );
+		// A stage chosen by hand stays until the scroll reaches another one, as on the live site.
+		const pinned = pin( { parts: [ ring, $( '.ts-cycle__steps', cycle ) ], count: steps.length, show } );
+		const begin = () => setTimeout( () => pinned.start(), 300 );
+		if ( document.readyState === 'complete' ) {
+			begin();
+		} else {
+			addEventListener( 'load', begin );
+		}
+	}
+} )();

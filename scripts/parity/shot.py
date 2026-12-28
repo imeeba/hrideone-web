@@ -176,12 +176,16 @@ def main():
                     for state in spec['states']:
                         if w not in state.get('widths', list(SIZES)) or not state['name'].startswith(os.environ.get('SHOT_ONLY', '')):
                             continue
+                        if name not in state.get('pages', [name]):
+                            continue                       # a state only some pages of the template have
                         try:
                             run_steps(pg, state.get('do', []), key)
                             pg.evaluate(SETTLE)
                             for sec in state['shoot']:
                                 s = spec['sections'][sec][key]
                                 loc = pg.locator(s).first
+                                if spec.get('optional') and not (pg.locator(s).count() and loc.evaluate('e=>e.getClientRects().length>0')):
+                                    continue               # pages of this template differ in their sections
                                 loc.scroll_into_view_if_needed()
                                 pg.evaluate(SETTLE)
                                 loc.screenshot(path=os.path.join(d, f"{state['name']}--{sec}.png"), animations='allow', caret='hide')

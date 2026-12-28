@@ -1,0 +1,16 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "hri/step",
+	"title": "ขั้นตอน",
+	"category": "design",
+	"icon": "editor-ol",
+	"description": "หนึ่งขั้นของลำดับขั้นตอน มีหัวข้อกับคำอธิบาย เลขลำดับใส่ให้เองและเรียงใหม่เมื่อย้ายขั้น",
+	"textdomain": "hri-core",
+	"supports": {
+		"html": false,
+		"reusable": false
+	},
+	"editorScript": "hri-editor",
+	"render": "file:./render.php"
+}

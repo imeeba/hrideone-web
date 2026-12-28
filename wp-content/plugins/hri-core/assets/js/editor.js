@@ -241,6 +241,20 @@
 		save: saveInner,
 	} );
 
+	/* ---------- Step (numbered sequence) ---------- */
+	registerBlockType( 'hri/step', {
+		edit() {
+			const inner = useInnerBlocksProps( useBlockProps( { className: 'hri-step' } ), {
+				template: [
+					[ 'core/heading', { level: 4, placeholder: __( 'ชื่อขั้นตอน', 'hri-core' ) } ],
+					[ 'core/paragraph', { placeholder: __( 'คำอธิบาย', 'hri-core' ) } ],
+				],
+			} );
+			return el( 'div', inner );
+		},
+		save: saveInner,
+	} );
+
 	/* ---------- Flip card ---------- */
 	registerBlockType( 'hri/flip-card', {
 		edit( { attributes, setAttributes } ) {
