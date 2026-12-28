@@ -42,6 +42,9 @@
 	);
 	// A heading rises with the small line over it and the sentence under it.
 	$$( '.lt-kicker' ).forEach( ( kicker ) => {
+		if ( kicker.parentElement.matches( '.lt-about' ) ) {
+			return; // these rise as one, see below
+		}
 		const parts = [ kicker ];
 		for ( let next = kicker.nextElementSibling; next && next.matches( 'h2, .lt-lead' ); next = next.nextElementSibling ) {
 			parts.push( next );
@@ -346,8 +349,10 @@
 
 	/* ---------- Home: what draws itself or counts when it comes into view ---------- */
 	$$( '.lt-intro, .lt-highlights, .lt-posts' ).forEach( ( part ) => seen.observe( part ) );
-	$$( '.lt-message > *, .lt-stats' ).forEach( ( part ) => {
-		part.classList.add( 'lt-rise' );
+	$$( '.lt-message > *, .lt-stats, .lt-about > *' ).forEach( ( part ) => {
+		if ( ! part.matches( 'svg' ) ) {
+			part.classList.add( 'lt-rise' ); // a drawing draws itself instead
+		}
 		seen.observe( part );
 	} );
 	$$( '.lt-highlight' ).forEach( ( card, index ) => {

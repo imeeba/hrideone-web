@@ -1,0 +1,146 @@
+{
+	"about": "The About page (live class hri-a). live = hrideone.com as of 28 Dec 2026; clean = template page-light.",
+	"optional": true,
+	"sides": {
+		"live": {
+			"key": "live",
+			"base": "https://hrideone.com",
+			"path": "/about/",
+			"slow": true
+		},
+		"loc": {
+			"key": "clean",
+			"base": "http://127.0.0.1:8899/wp",
+			"path": "/about/"
+		},
+		"stg": {
+			"key": "clean",
+			"base": "https://new.hrideone.com",
+			"path": "/about/",
+			"slow": true
+		}
+	},
+	"hide": [
+		"#wpadminbar",
+		"[data-elementor-type=header]",
+		"header.wp-block-template-part",
+		"[class*=cookieadmin]",
+		".grecaptcha-badge"
+	],
+	"sections": {
+		"mission": {
+			"live": "section.hri-a.ab-hero",
+			"clean": ".lt-about.is-first"
+		},
+		"vision": {
+			"live": "section.hri-a.ab-row.rev",
+			"clean": ".lt-about.is-flipped"
+		},
+		"value": {
+			"live": "section.hri-a.ab-row:not(.rev)",
+			"clean": ".lt-about:not(.is-first):not(.is-flipped)"
+		},
+		"messages": {
+			"live": "section.hri-a.msg",
+			"clean": ".lt-messages"
+		},
+		"clients": {
+			"live": "section.hri-a.logos",
+			"clean": ".lt-clients"
+		},
+		"social": {
+			"live": "section.hri-a.social",
+			"clean": ".lt-social"
+		},
+		"posts": {
+			"live": "section.hri-a.posts",
+			"clean": ".lt-posts"
+		},
+		"tagline": {
+			"live": "section.hri-a.tagband",
+			"clean": ".lt-tagline"
+		}
+	},
+	"states": [
+		{
+			"name": "00-rest",
+			"do": [
+				{
+					"op": "away"
+				}
+			],
+			"shoot": [
+				"mission",
+				"vision",
+				"value",
+				"messages",
+				"clients",
+				"social",
+				"posts",
+				"tagline"
+			]
+		},
+		{
+			"name": "34-post-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": ".hri-a.posts article >> nth=1",
+					"clean": ".lt-posts .wp-block-post >> nth=1",
+					"wait": 1500
+				}
+			],
+			"shoot": [
+				"posts"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "36-posts-button-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": ".hri-a.posts .btnw a",
+					"clean": ".lt-posts .wp-block-button__link",
+					"wait": 900
+				}
+			],
+			"shoot": [
+				"posts"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "40-logos-all",
+			"about": "Every client shown.",
+			"do": [
+				{
+					"op": "click",
+					"live": ".hri-a .hlg-more .elementor-button",
+					"clean": ".lt-clients .wp-block-button__link",
+					"wait": 3200
+				},
+				{
+					"op": "away"
+				}
+			],
+			"shoot": [
+				"clients"
+			]
+		}
+	]
+}
