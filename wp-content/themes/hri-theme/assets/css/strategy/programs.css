@@ -1,0 +1,202 @@
+/* Strategy pages: component "programs". Written by scripts/clean/split_css.py from assets/css/src/strategy.css; edit the source. */
+
+/* ---------- Grand: kicker of these sections ---------- */
+.ts :is(.ts-quote, .ts-diagram, .ts-partners, .ts-thesis, .ts-ways, .ts-programs) > .ts-kicker {
+	color: #03606a;
+	font-size: 14px;
+	font-weight: 500;
+	letter-spacing: 0.08em;
+	line-height: 1.4;
+	padding: 9.453125px 0 0.953125px;
+	text-transform: none;
+}
+
+.ts :is(.ts-quote, .ts-diagram, .ts-partners, .ts-thesis, .ts-ways, .ts-programs) > .ts-kicker::before {
+	background: #13b4bc;
+	height: 1.5px;
+	width: 28px;
+}
+
+/* Sections come in as they are reached (only once the script runs, so the editor shows everything). */
+.ts.is-live :is(.ts-stats, .ts-quote, .ts-diagram, .ts-pillars, .ts-partners, .ts-thesis, .ts-ways, .ts-programs) .ts-rise {
+	opacity: 0;
+	transform: translateY(28px);
+	transition: opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+	transition-delay: calc(var(--d, 0) * 90ms);
+}
+
+.ts.is-live :is(.ts-stats, .ts-quote, .ts-diagram, .ts-pillars, .ts-partners, .ts-thesis, .ts-ways, .ts-programs) .ts-rise.is-in {
+	opacity: var(--fade, 1);
+	transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ts.is-live :is(.ts-stats, .ts-quote, .ts-diagram, .ts-pillars, .ts-partners, .ts-thesis, .ts-ways, .ts-programs) .ts-rise {
+		opacity: var(--fade, 1);
+		transform: none;
+		transition: none;
+	}
+}
+
+/* ---------- Grand: picture cards of the programmes, the first twice as tall (Japanese Concept) ---------- */
+.ts .ts-programs {
+	color: #0b2427;
+	column-gap: 20px;
+	display: grid;
+	grid-template-columns: 1.25fr 1fr;
+	grid-template-rows: auto auto 330px 330px;
+	padding: 140px max(24px, calc(50% - 600px));
+	row-gap: 20px;
+}
+
+.ts .ts-programs > .ts-kicker,
+.ts .ts-programs > h2 {
+	grid-column: 1 / -1;
+}
+
+.ts .ts-programs > h2 {
+	color: #0b2427;
+	font-family: var(--serif);
+	font-size: 72px;
+	font-weight: 500;
+	line-height: 1.05;
+	margin: -4px 0 36px;
+}
+
+.ts .ts-programs > h2 em {
+	background-image: linear-gradient(90deg, #2f6b6e, #13b4bc 70%, #5cc9cf);
+	padding-right: 0.08em;
+}
+
+.ts .ts-program {
+	align-items: flex-end;
+	border-radius: 18px;
+	color: #fff;
+	isolation: isolate;
+	justify-content: flex-start;
+	min-height: 0;
+	overflow: hidden;
+	padding: 30px 34px;
+	transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s;
+}
+
+.ts .ts-program:nth-of-type(1) {
+	grid-row: span 2;
+}
+
+.ts .ts-program > .wp-block-cover__image-background {
+	background-position: center;
+	background-repeat: no-repeat;
+	background-size: cover;
+	transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+	z-index: -2;
+}
+
+.ts .ts-program > .wp-block-cover__background {
+	background: linear-gradient(180deg, rgba(0, 0, 0, 0) 30%, rgba(5, 20, 22, 0.9)) !important;
+	opacity: 1 !important;
+	z-index: -1;
+}
+
+.ts .ts-program > .wp-block-cover__inner-container {
+	position: static;
+	width: 100%;
+}
+
+.ts .ts-program:has(h3 a):hover > .wp-block-cover__image-background {
+	transform: scale(1.06);
+}
+
+/* Stronger than the rule that lets a card rise into place, which also sets its transform. */
+@media (hover: hover) {
+	.ts .ts-program:has(h3 a):hover {
+		box-shadow: 0 26px 50px -24px rgba(11, 29, 38, 0.45);
+		transform: translateY(-6px) !important;
+		transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s !important;
+	}
+}
+
+.ts .ts-program .ts-program__label {
+	color: #7fdde2;
+	font-size: 12px;
+	font-weight: 500;
+	letter-spacing: 0.16em;
+	line-height: 1.2;
+}
+
+.ts .ts-program h3 {
+	color: #fff;
+	font-family: var(--serif);
+	font-size: 32px;
+	font-weight: 400;
+	letter-spacing: -0.01em;
+	line-height: 1.15;
+	margin: 8px 0 10px;
+}
+
+.ts .ts-program:nth-of-type(1) h3 {
+	font-size: 46px;
+}
+
+.ts .ts-program h3 a {
+	color: inherit;
+	text-decoration: none;
+}
+
+/* The whole card is the link. */
+.ts .ts-program h3 a::after {
+	content: "";
+	inset: 0;
+	position: absolute;
+}
+
+.ts .ts-program p:not(.ts-program__label, .ts-program__more) {
+	font-size: 15px;
+	line-height: 1.6;
+	opacity: 0.82;
+}
+
+.ts .ts-program .ts-program__more {
+	border-bottom: 1px solid #13b4bc;
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 1.2;
+	margin: 15.703125px 0 0.203125px; /* live: an inline box inside a 21px line, 14px under the text */
+	width: fit-content;
+}
+
+.ts .ts-program__more .ts-icon {
+	margin-left: 0.35em;
+}
+
+@media (max-width: 767px) {
+	.ts .ts-programs {
+		grid-template-columns: 1fr;
+		grid-template-rows: none;
+		padding-block: 80px;
+	}
+
+	.ts .ts-programs > h2 {
+		font-size: 42px;
+	}
+
+	.ts .ts-program {
+		min-height: 380px;
+	}
+
+	.ts .ts-program:nth-of-type(1) {
+		grid-row: auto;
+	}
+
+	.ts .ts-program h3,
+	.ts .ts-program:nth-of-type(1) h3 {
+		font-size: 28px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ts .ts-program,
+	.ts .ts-program > .wp-block-cover__image-background {
+		transition: none;
+	}
+}

@@ -30,6 +30,10 @@ PICTURES = {
         'hero': '2026/09/8291.webp',
         'pillars': ['2026/09/8291.webp', '2026/09/103088.webp', '2026/09/7380.webp', '2026/09/10002.webp'],
     },
+    'japanese-concept': {
+        'hero': '2026/09/105253.webp',
+        'programs': ['2026/09/105253.webp', '2026/09/22.webp', '2026/09/431.webp'],
+    },
 }
 # Names inside the drawing: live's → ours.
 DRAWING = {'ga-node': 'ts-diagram__node', 'ga-nn': 'ts-diagram__number', 'ga-nl': 'ts-diagram__name', 'ga-ns': 'ts-diagram__sub',
@@ -53,11 +57,14 @@ class Grand(Strategy):
         for stat in s.select('.ga-stat'):
             title = stat.select_one('.ga-n .elementor-heading-title')
             unit = title.find('small')
-            unit_text = self.text(unit)
-            unit.decompose()
-            inner.append(self.make('%s<em>%s</em>' % (self.text(title), unit_text), 'ts-stat'))
+            unit_text = ''
+            if unit:                                   # a figure can stand without a unit
+                unit_text = '<em>%s</em>' % self.text(unit)
+                unit.decompose()
+            inner.append(self.make(self.text(title) + unit_text, 'ts-stat'))
             inner.append(self.p(stat.select_one('.ga-l p'), 'ts-stat__line'))
-        return self.group('ts-stats', inner, 'section', templateLock='contentOnly')
+        count_ = len(inner) // 2
+        return self.group('ts-stats' if count_ == 3 else 'ts-stats ts-stats--%d' % count_, inner, 'section', templateLock='contentOnly')
 
     def quote(self, s):
         left = s.select('.ga-ql .ga-qp p')
@@ -118,18 +125,65 @@ class Grand(Strategy):
             ['core/gallery', {'linkTo': 'none', 'className': 'ts-logos', 'columns': 8, 'imageCrop': False}, logos],
         ], 'section', templateLock='contentOnly')
 
+    def lead(self, s):
+        """Japanese Concept: one large statement over two columns of text."""
+        kicker = s.select_one('.ga-kick .elementor-heading-title')
+        for br in kicker.find_all('br'):
+            br.replace_with(' ')
+        return self.group('ts-thesis', [
+            self.p(kicker, 'ts-kicker'),
+            self.h(s.select_one('.ga-h2 h2'), 2),
+        ] + [self.p(text) for text in s.select('.ga-cols p')], 'section', templateLock='contentOnly')
+
+    def ways(self, s):
+        """Japanese Concept: three ways of working, each under its sign."""
+        rows = []
+        for row in s.select('.ga-row'):
+            rows.append(self.group('ts-way', [
+                self.p(row.select_one('.ga-kj .elementor-heading-title'), 'ts-way__sign'),
+                self.p(row.select_one('.ga-tag .elementor-heading-title'), 'ts-way__name'),
+                self.h(row.select_one('.ga-h3 h3'), 3),
+                self.p(row.select_one('.ga-p p')),
+            ]))
+        return self.group('ts-ways', [self.p(s.select_one('.ga-kick .elementor-heading-title'), 'ts-kicker')] + rows,
+                          'section', templateLock='contentOnly')
+
+    def programs(self, s):
+        """Japanese Concept: picture cards, the first twice as tall. A card with a page of its own links to it."""
+        cards = []
+        for card, path in zip(s.select('.ga-card'), PICTURES[self.slug]['programs']):
+            url = UPLOADS + path
+            title = self.rich(card.select_one('.ga-ct h3'))
+            if card.name == 'a':
+                title = '<a href="%s">%s</a>' % (local(card['href']), title)
+            inner = [
+                self.p(card.select_one('.ga-m .elementor-heading-title'), 'ts-program__label'),
+                ['core/heading', {'content': title, 'level': 3}, []],
+                self.p(card.select_one('.ga-cp p')),
+            ]
+            more = card.select_one('.ga-ex .elementor-heading-title')
+            if more:
+                inner.append(self.make(self.text(more), 'ts-program__more'))
+            cards.append(['core/cover', {'url': url, 'id': self.image_id(url), 'dimRatio': 0, 'isDark': True, 'isRepeated': True,
+                                         'className': 'ts-program', 'layout': {'type': 'default'}}, inner])
+        return self.group('ts-programs', [
+            self.p(s.select_one('.ga-kick .elementor-heading-title'), 'ts-kicker'),
+            self.h(s.select_one('.ga-big h2'), 2),
+        ] + cards, 'section', templateLock='contentOnly')
+
     def tree(self):
-        root = self.soup
+        """The sections the live page has, in its order."""
         strategy.PICTURES[self.slug] = PICTURES[self.slug]
-        return [
-            self.hero(root.select_one('.ga-hero')),
-            self.stats(root.select_one('.ga-stats')),
-            self.quote(root.select_one('.ga-quote')),
-            self.diagram(root.select_one('.ga-diasec')),
-            self.pillars(root.select_one('.ga-pil')),
-            self.partners(root.select_one('.ga-partner')),
-            self.close(root.select_one('.ga-close')),
-        ]
+        makers = {'ga-hero': self.hero, 'ga-stats': self.stats, 'ga-quote': self.quote, 'ga-diasec': self.diagram,
+                  'ga-pil': self.pillars, 'ga-partner': self.partners, 'ga-intro': self.lead, 'ga-ben': self.ways,
+                  'ga-prog': self.programs, 'ga-close': self.close}
+        out = []
+        for section in self.soup.select('.ga-root'):
+            names = [c for c in section.get('class', []) if c in makers]
+            if not names:
+                raise SystemExit('unknown section: %s' % ' '.join(section.get('class', [])))
+            out.append(makers[names[0]](section))
+        return out
 
     def header(self):
         head = dict(self.old)
