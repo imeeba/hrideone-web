@@ -135,6 +135,17 @@ on this list is a failure. Approved by Jimmi on 28 Dec 2026 ("ทำตามท
 | 4 | Related cards, 768 | Card corner pixels, up to 9 colour levels | Not visible |
 | 5 | Related cards, all 15 pages | One look (picture fills the card) on every page | Live mixes two looks: 10 pages still use the old posts widget, which draws the picture 1 px off; one look is easier to keep |
 
+## Round 1 result (In-House courses, 15 pages, 28 Dec 2026)
+
+Staging `/courses/<slug>/` against the frozen live captures, 805 pictures: 570 identical; 134 on the exception
+list (dialog 45, related cards 41, ring 38, outcomes on a phone 10); 87 no larger than live's own repeat noise;
+14 above it, all looked at and not visible to the eye:
+
+- Proactive Leadership, concept at three widths (6): the radar sweep is held a frame apart (up to 1.2%).
+- Floating button on three pages (3): the whole button sits 1 px lower in the capture.
+- High-Performance Leadership on a phone (3): live's bolder text state on that load, over more text (0.3 to 0.6%).
+- B2B and Coaching, problem cards on a phone (2): live showed two sizes of one photo; the harness can serve one.
+
 ## Whole-site plan
 
 After the prototype Jimmi said go (28 Dec 2026). Seven rounds, in this order: (1) In-House courses, 15 pages;
