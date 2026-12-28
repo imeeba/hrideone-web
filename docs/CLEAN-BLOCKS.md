@@ -592,6 +592,34 @@ frozen baseline `/mnt/project-files/parity-baseline/light-blog-2026-12-28/`.
   differs: dates (lesson 95), card pictures (the block site's are sharper), the opening photo (weak, exception
   7), 8 strong pixels in the search field's ring.
 
+Blog on staging against frozen live (16 pictures): 6 identical, 3 within live's noise. The rest: card pictures
+(sharper than live's), the opening photo (weak), 8 strong pixels in the search ring, 34 in the "next" arrow.
+Dates read in Thai there. `/blog/2/` answers with the second twelve.
+
+97. Live can ask for a font cut it never loads. The Privacy Notice asks for italic Fraunces at 300 while only
+    the upright 400 to 600 is loaded, so the browser leans the upright 400 itself. A real italic is 10% narrower
+    and lighter. The clean page declares the upright file under a name of its own ("Fraunces Leaned") and lets
+    the browser lean it: same width to 1/100 px.
+98. A number drawn by a counter in `::before` with a colour run through its letters: when the box is made taller
+    to hold room under the number, the run stretches with it. Give the run the number's own height
+    (`background-size`).
+99. A margin on a `::before` block collapses with the next block's margin; live's number sits in a box of its
+    own, so both stay. A fixed height on the `::before` keeps the heading's margin.
+100. The light pages balance headings and tighten their letters; a page with a look of its own (the notice)
+     needs `text-wrap: wrap` and `letter-spacing: normal` on its headings, and 300 on its paragraphs.
+
+## Round 5, Privacy Notice (1.8.15)
+
+`/privacy-notice/` on `page-light`, component `legal`: generator `scripts/clean/privacy.py`, spec
+`specs/privacy.json`, frozen baseline `/mnt/project-files/parity-baseline/light-privacy-2026-12-28/`.
+
+- `lt-legal-head` (kind, title, count); `lt-legal`: `lt-legal__contents` (only its title is content: the list
+  of parts is drawn by `light.js` from the headings, as live's script does), `lt-legal__lead`, nine
+  `lt-legal__part` (heading, paragraphs, one core table); the last part's text sits on `lt-legal__card`.
+  The numbers 01 to 09 are counted by the styles. The reading bar is `lt-legal__bar`.
+- 82 blocks, 14 groups (17%), 0 invalid; editing text keeps every height. Styles 9.6 KB against 29.3 KB.
+- Local against frozen live, 39 pictures at three widths: 38 identical, 1 differs by one colour level.
+
 ## Round 1 result (In-House courses, 15 pages, 28 Dec 2026)
 
 Staging `/courses/<slug>/` against the frozen live captures, 805 pictures: 570 identical; 134 on the exception

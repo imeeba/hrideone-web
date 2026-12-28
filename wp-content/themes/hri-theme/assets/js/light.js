@@ -485,4 +485,62 @@
 		document.addEventListener( 'click', () => setTimeout( update, 50 ) );
 		update();
 	}
+
+	// The notice: the list of its parts is drawn from the headings, follows the reading and a bar shows how far it is.
+	const legal = document.querySelector( '.lt-legal' );
+	const contents = legal && legal.querySelector( '.lt-legal__contents' );
+	if ( contents ) {
+		const parts = [ ...legal.querySelectorAll( '.lt-legal__part' ) ];
+		const list = document.createElement( 'nav' );
+		list.setAttribute( 'aria-label', contents.textContent.trim() );
+		parts.forEach( ( part, at ) => {
+			const link = document.createElement( 'a' );
+			const number = document.createElement( 'span' );
+			const name = document.createElement( 'span' );
+			if ( ! part.id ) {
+				part.id = 'part-' + ( at + 1 );
+			}
+			link.href = '#' + part.id;
+			number.textContent = String( at + 1 ).padStart( 2, '0' );
+			name.textContent = ( part.querySelector( 'h2' ) || part ).textContent.trim();
+			link.append( number, name );
+			list.append( link );
+		} );
+		contents.append( list );
+		const links = [ ...list.children ];
+		const bar = document.createElement( 'div' );
+		bar.className = 'lt-legal__bar';
+		document.body.append( bar );
+		let now = -1;
+		const follow = () => {
+			const header = document.querySelector( 'header.wp-block-template-part, header' );
+			const under = header ? Math.max( 0, header.getBoundingClientRect().bottom ) : 0;
+			legal.style.setProperty( '--legal-top', ( innerWidth > 900 ? under + 24 : under ) + 'px' );
+			let at = 0;
+			parts.forEach( ( part, i ) => {
+				if ( part.getBoundingClientRect().top < innerHeight * 0.4 ) {
+					at = i;
+				}
+			} );
+			if ( at !== now ) {
+				now = at;
+				links.forEach( ( link, i ) => {
+					link.classList.toggle( 'is-current', i === at );
+					if ( i === at ) {
+						link.setAttribute( 'aria-current', 'true' );
+					} else {
+						link.removeAttribute( 'aria-current' );
+					}
+				} );
+				if ( innerWidth <= 900 && links[ at ] ) {
+					list.scrollTo( { left: links[ at ].offsetLeft - 20, behavior: 'smooth' } );
+				}
+			}
+			const box = legal.getBoundingClientRect();
+			bar.style.width = Math.max( 0, Math.min( 1, -box.top / Math.max( 1, box.height - innerHeight ) ) ) * 100 + '%';
+		};
+		addEventListener( 'scroll', follow, { passive: true } );
+		addEventListener( 'resize', follow );
+		follow();
+	}
 } )();
