@@ -1,0 +1,157 @@
+{
+	"about": "The Contact page (live class hri-a). live = hrideone.com as of 28 Dec 2026; clean = template page-light. The map is hidden on both sides: its tiles come from another site and are never the same twice.",
+	"optional": true,
+	"sides": {
+		"live": {
+			"key": "live",
+			"base": "https://hrideone.com",
+			"path": "/contact-us/",
+			"slow": true
+		},
+		"loc": {
+			"key": "clean",
+			"base": "http://127.0.0.1:8899/wp",
+			"path": "/contact-us/"
+		},
+		"stg": {
+			"key": "clean",
+			"base": "https://new.hrideone.com",
+			"path": "/contact-us/",
+			"slow": true
+		}
+	},
+	"hide": [
+		"#wpadminbar",
+		"[data-elementor-type=header]",
+		"header.wp-block-template-part",
+		"[class*=cookieadmin]",
+		".grecaptcha-badge"
+	],
+	"blank": [
+		".ct-map iframe",
+		"iframe.wp-block-hri-embed"
+	],
+	"sections": {
+		"hero": {
+			"live": "section.hri-a.phero",
+			"clean": ".lt-hero"
+		},
+		"contact": {
+			"live": "section.hri-a.ct",
+			"clean": ".lt-contact"
+		},
+		"companies": {
+			"live": "section.hri-a.sec:not(.ct)",
+			"clean": ".lt-companies"
+		},
+		"tagline": {
+			"live": "section.hri-a.tagband",
+			"clean": ".lt-tagline"
+		}
+	},
+	"states": [
+		{
+			"name": "00-rest",
+			"do": [
+				{
+					"op": "away"
+				}
+			],
+			"shoot": [
+				"hero",
+				"contact",
+				"companies",
+				"tagline"
+			]
+		},
+		{
+			"name": "10-field-focus",
+			"widths": [
+				1440,
+				390
+			],
+			"do": [
+				{
+					"op": "click",
+					"live": ".hri-a.ct #form-field-name",
+					"clean": ".lt-contact input[name=name]",
+					"wait": 700
+				}
+			],
+			"shoot": [
+				"contact"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "12-send-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": ".hri-a.ct button[type=submit]",
+					"clean": ".lt-contact button[type=submit]",
+					"wait": 900
+				}
+			],
+			"shoot": [
+				"contact"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "14-phone-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": ".hri-a.ct .ct-tel a",
+					"clean": ".lt-contact__way.is-phone a",
+					"wait": 900
+				}
+			],
+			"shoot": [
+				"contact"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "20-company-link-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": ".hri-a .gcard a >> nth=0",
+					"clean": ".lt-company a >> nth=0",
+					"wait": 900
+				}
+			],
+			"shoot": [
+				"companies"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		}
+	]
+}

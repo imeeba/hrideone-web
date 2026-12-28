@@ -528,6 +528,42 @@ photo (lesson 87), article thumbnails (as on Home), ends of the three drawn line
 100 blocks, 8 groups (8%), sections `contentOnly`, a text edit keeps every height. Styles 17.1 KB (shared plus
 six components) against 59.7 KB.
 
+About on staging (1.8.12): the second leader's photo stayed a link to the group's site, because the importer
+takes pictures from named hosts only; `www.hri-japan.co.jp` is named from 1.8.13 on, so the photo is copied into
+the media library on the next import.
+
+88. A page can set `scroll-padding` on `html` (live does, for its fixed header). Bringing a section into view then
+    stops that far from the top, and a section a little lower than the screen is drawn only in part: the rest of
+    its picture is white. `shot.py` now sets the padding to 0 on both sides.
+89. A part whose content comes from another site and is never the same twice (a map) keeps its room but is not
+    drawn: `"blank"` in the spec.
+90. Where an accepted exception removes a row (the reCAPTCHA note), everything under it starts on another
+    fraction of a pixel and no picture below is identical. To check the rest, give the row's room back for one
+    capture (a margin of the row's height, never committed) and compare: Contact's companies and closing line are
+    identical that way.
+91. Live's contact form is plainer than the form of the other light pages (labels 18px in #333, a dark button
+    that is not full width). The pin is live, so the component has its own form rules.
+
+## Round 5, Contact (1.8.13)
+
+`/contact-us/` on the light template. Generator `python3 scripts/clean/contact.py` (class Contact(Light)), spec
+`scripts/parity/specs/contact.json`, frozen live baseline `parity-baseline/light-contact-2026-12-28/`.
+
+| Part | Blocks |
+| --- | --- |
+| Opening (`lt-hero is-dark`, with `lt-hero__label`) | Cover: label, h1, sentence |
+| Ways to reach us (`lt-contact is-soft`) | two `hri/step` cards (`lt-contact__way`, `is-phone`), `hri/embed` map, Group `lt-contact__form`: heading, `hri/lead-form`, note |
+| Companies of the group (`lt-companies`) | heading, two `hri/step` cards (`lt-company`) |
+| Closing line | as on the other light pages |
+
+28 blocks, 4 groups (14%), no invalid block, sections `contentOnly`, a text edit keeps every height. Styles
+11.0 KB against 42.9 KB.
+
+Local against frozen live, 17 pictures: none identical as captured, because the form has no reCAPTCHA note
+(exception 1: 59px on a desktop, 41px on a tablet, 59px on a phone). With the row's room given back (lesson 90)
+at 1440: companies and closing line identical; the form section differs only in the note itself; the opening
+differs weakly (photo, exception 7). The footer's half-pixel offset noted in round 2 is gone with the old page.
+
 ## Round 1 result (In-House courses, 15 pages, 28 Dec 2026)
 
 Staging `/courses/<slug>/` against the frozen live captures, 805 pictures: 570 identical; 134 on the exception

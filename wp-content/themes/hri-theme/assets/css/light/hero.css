@@ -45,6 +45,34 @@
 	color: var(--ink);
 }
 
+/* ---------- Contact: the darker opening with a small label ---------- */
+.lt .lt-hero.is-dark {
+	padding-bottom: clamp(56px, 6vw, 88px);
+}
+
+.lt .lt-hero.is-dark > .wp-block-cover__background.has-background-dim {
+	background: linear-gradient(100deg, rgba(11, 36, 39, 0.94), rgba(11, 36, 39, 0.6) 58%, rgba(11, 110, 115, 0.25));
+}
+
+.lt .lt-hero.is-dark .lt-lead {
+	color: rgba(255, 255, 255, 0.86);
+	font-size: clamp(17px, 1.4vw, 20px);
+	line-height: 1.6;
+}
+
+.lt .lt-hero__label {
+	background: rgba(19, 180, 188, 0.18);
+	border: 1px solid rgba(127, 227, 232, 0.35);
+	border-radius: 999px;
+	color: #7fe3e8;
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 1.65;
+	margin-bottom: 14px;
+	padding: 3px 14px;
+	width: fit-content;
+}
+
 /* ---------- Hover ---------- */
 @media (hover: hover) {
 	.lt .lt-hero .wp-block-button__link:hover {

@@ -75,6 +75,8 @@ LIGHT = {
     'posts': ['lt-posts'],
     'about': ['lt-about'],
     'social': ['lt-social'],
+    'contact': ['lt-contact'],
+    'companies': ['lt-companies', 'lt-company'],
 }
 FAMILIES = {'strategy': COMPONENTS, 'light': LIGHT}
 TITLES = {'strategy': 'Strategy pages', 'light': 'Light pages'}
