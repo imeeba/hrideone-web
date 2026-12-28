@@ -316,6 +316,26 @@ function hri_clean_templates(): array {
 }
 
 /**
+ * The kind of an article shown as a small sign (class "lt-badge") says nothing when the article was only left in
+ * the site's default category, so it is not printed then.
+ */
+add_filter(
+	'render_block_core/post-terms',
+	static function ( $html, $block ) {
+		if ( ! str_contains( (string) ( $block['attrs']['className'] ?? '' ), 'lt-badge' ) ) {
+			return $html;
+		}
+		$terms = get_the_terms( get_the_ID(), 'category' );
+		if ( is_array( $terms ) && 1 === count( $terms ) && (int) get_option( 'default_category' ) === (int) $terms[0]->term_id ) {
+			return '';
+		}
+		return $html;
+	},
+	10,
+	2
+);
+
+/**
  * The stylesheets of a clean template for one page: the shared file, then every component whose class
  * (<root>-<component>) the page's content names. Theme-relative paths; `.min.css` when it is there.
  *

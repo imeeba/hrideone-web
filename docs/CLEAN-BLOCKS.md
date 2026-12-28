@@ -437,6 +437,60 @@ Lessons:
 74. Chrome's smooth scrolling makes a quick scroll-through skip parts that appear on view; the harness turns it
     off, a hand-written probe must do the same before judging what is revealed.
 
+## Round 5, Home (1.8.11)
+
+Home is a page of the light family (template `page-light`, `assets/css/src/light.css`, `assets/js/light.js`).
+Generator `python3 scripts/clean/home.py`; spec `scripts/parity/specs/home.json` (path `/`); frozen live baseline
+`/mnt/project-files/parity-baseline/light-home-2026-12-28/` (49 pictures at 1440, 768 and 390).
+
+Blocks (147, 10 groups = 7%, 0 invalid, every section `contentOnly`):
+
+| Part | Blocks | Component |
+|---|---|---|
+| Slides | a Group of seven Covers (`lt-slide`: heading, sentence, button); a hidden h1 before them | `slider` |
+| Words under the slides | drawing (`hri/svg`) + paragraph | `intro` |
+| Three courses | three Images with a link and a caption | `highlights` |
+| Services | three `hri/step` (number, heading, text, link) + the drawing (`hri/svg`) | `services` |
+| Figures | four paragraphs, the number in `<strong>` | `stats` |
+| Clients | as on the In-House page | `clients` |
+| Leaders | two Media & Text, each with a Quote (the name and role are its citation) | `messages` |
+| Pictures | a Gallery (`lt-rail`) | `gallery` |
+| Articles | a Query of the three newest posts: featured image, category, title, read more | `posts` |
+| Closing line | as on the In-House page | `tagline` |
+
+What the script builds from them: the row of names under the slides, the stop button and the two arrows; the
+count-up of the figures; the two round buttons of the row of pictures (shown only where the row is wider than the
+screen). Without the script the first slide shows and everything else is plain content.
+
+Result, local build against the frozen live pictures (49): 21 identical, 14 within live's own noise. The rest:
+
+- Slides: 0 strong pixels; the photo differs by up to 18 levels (a Cover's `<img>` is scaled by another path
+  than live's CSS background; same finding as the In-House opening, exception 7).
+- Leaders: the top pixel row of the second photo (live draws it on a half pixel), and the edges of the name.
+- Article cards: the pictures (live stretches the 300px file; here the browser picks a file that fits) and the
+  moment of the hover zoom.
+- Highlights: 6 pixels at the card corners.
+
+Styles of the page: 26.9 KB minified (shared file + ten components) against 91.2 KB before.
+
+Lessons:
+
+75. A `<button>` centres what is in it. A row of buttons whose labels have one or two lines needs
+    `display: flex; flex-direction: column; justify-content: flex-start`, or the short ones sit lower.
+76. `font: 400 13px/1.3 inherit` is not a valid shorthand and is dropped whole; set the parts.
+77. Live can load a font for a handful of signs (Kanit for the 01, 02, 03 inside the drawing of the services). Check
+    `document.fonts` for families the design tokens do not name; the theme carries a cut with the digits only.
+78. A line that live draws with `position: absolute` takes no room. A measured box that starts at the same place as
+    its first child says so.
+79. Probing a part that rises into view right after a quick scroll measures it 18px low on both sites. Wait for
+    the rise (or read the boxes relative to the row) before believing an offset.
+80. Elementor's post cards fit a picture by its shape with a class set by script (wider than the frame: by
+    height). The same is done here (`is-wide`), or 16:9 pictures are a third of a percent larger.
+81. A kind of article that is only the site's default category is not printed (`lt-badge` filter in
+    functions.php): live removes it the same way.
+82. A rule placed after a media query wins over it at equal weight. Where a component's narrow-screen rule comes
+    before the rule it changes, give it more weight or move it.
+
 ## Round 1 result (In-House courses, 15 pages, 28 Dec 2026)
 
 Staging `/courses/<slug>/` against the frozen live captures, 805 pictures: 570 identical; 134 on the exception

@@ -1,0 +1,370 @@
+{
+	"about": "The home page (live class hri-a plus the opening slider). live = hrideone.com as of 28 Dec 2026; clean = template page-light. The slider is stopped and set on a named slide before every picture, so two captures show the same slide.",
+	"optional": true,
+	"sides": {
+		"live": {
+			"key": "live",
+			"base": "https://hrideone.com",
+			"path": "/",
+			"slow": true
+		},
+		"loc": {
+			"key": "clean",
+			"base": "http://127.0.0.1:8899/wp",
+			"path": "/"
+		},
+		"stg": {
+			"key": "clean",
+			"base": "https://new.hrideone.com",
+			"path": "/",
+			"slow": true
+		}
+	},
+	"hide": [
+		"#wpadminbar",
+		"[data-elementor-type=header]",
+		"header.wp-block-template-part",
+		"[class*=cookieadmin]",
+		".grecaptcha-badge"
+	],
+	"sections": {
+		"slider": {
+			"live": "section.hri-hero",
+			"clean": ".lt-slider"
+		},
+		"intro": {
+			"live": "section.hri-a.intro",
+			"clean": ".lt-intro"
+		},
+		"highlights": {
+			"live": "section.hri-a.hl",
+			"clean": ".lt-highlights"
+		},
+		"services": {
+			"live": "section.hri-a.services",
+			"clean": ".lt-services"
+		},
+		"stats": {
+			"live": "section.hri-a.stats-sec",
+			"clean": ".lt-stats"
+		},
+		"clients": {
+			"live": "section.hri-a.logos",
+			"clean": ".lt-clients"
+		},
+		"messages": {
+			"live": "section.hri-a.msg",
+			"clean": ".lt-messages"
+		},
+		"gallery": {
+			"live": "section.hri-a.gallery",
+			"clean": ".lt-gallery"
+		},
+		"posts": {
+			"live": "section.hri-a.posts",
+			"clean": ".lt-posts"
+		},
+		"tagline": {
+			"live": "section.hri-a.tagband",
+			"clean": ".lt-tagline"
+		}
+	},
+	"states": [
+		{
+			"name": "00-rest",
+			"about": "Slider stopped on the first slide.",
+			"do": [
+				{
+					"op": "js",
+					"live": "(()=>{const p=document.querySelector('.hri-hero-pause');if(p.getAttribute('aria-pressed')!=='true')p.click();document.querySelector('.hri-hero .elementor-slides-wrapper').swiper.slideToLoop(0,0)})()",
+					"clean": "(()=>{const p=document.querySelector('.lt-slider__pause');if(p.getAttribute('aria-pressed')!=='true')p.click();document.querySelectorAll('.lt-slider__dot')[0].click()})()",
+					"wait": 2500
+				}
+			],
+			"shoot": [
+				"slider",
+				"intro",
+				"highlights",
+				"services",
+				"stats",
+				"clients",
+				"messages",
+				"gallery",
+				"posts",
+				"tagline"
+			]
+		},
+		{
+			"name": "10-slide-2",
+			"do": [
+				{
+					"op": "js",
+					"live": "(()=>{const p=document.querySelector('.hri-hero-pause');if(p.getAttribute('aria-pressed')!=='true')p.click();document.querySelector('.hri-hero .elementor-slides-wrapper').swiper.slideToLoop(1,0)})()",
+					"clean": "(()=>{const p=document.querySelector('.lt-slider__pause');if(p.getAttribute('aria-pressed')!=='true')p.click();document.querySelectorAll('.lt-slider__dot')[1].click()})()",
+					"wait": 2500
+				}
+			],
+			"shoot": [
+				"slider"
+			],
+			"undo": [
+				{
+					"op": "js",
+					"live": "(()=>{const p=document.querySelector('.hri-hero-pause');if(p.getAttribute('aria-pressed')!=='true')p.click();document.querySelector('.hri-hero .elementor-slides-wrapper').swiper.slideToLoop(0,0)})()",
+					"clean": "(()=>{const p=document.querySelector('.lt-slider__pause');if(p.getAttribute('aria-pressed')!=='true')p.click();document.querySelectorAll('.lt-slider__dot')[0].click()})()",
+					"wait": 1500
+				}
+			]
+		},
+		{
+			"name": "12-slide-6",
+			"about": "A slide whose heading is English only (serif) and has no dark layer.",
+			"do": [
+				{
+					"op": "js",
+					"live": "(()=>{const p=document.querySelector('.hri-hero-pause');if(p.getAttribute('aria-pressed')!=='true')p.click();document.querySelector('.hri-hero .elementor-slides-wrapper').swiper.slideToLoop(5,0)})()",
+					"clean": "(()=>{const p=document.querySelector('.lt-slider__pause');if(p.getAttribute('aria-pressed')!=='true')p.click();document.querySelectorAll('.lt-slider__dot')[5].click()})()",
+					"wait": 2500
+				}
+			],
+			"shoot": [
+				"slider"
+			],
+			"undo": [
+				{
+					"op": "js",
+					"live": "(()=>{const p=document.querySelector('.hri-hero-pause');if(p.getAttribute('aria-pressed')!=='true')p.click();document.querySelector('.hri-hero .elementor-slides-wrapper').swiper.slideToLoop(0,0)})()",
+					"clean": "(()=>{const p=document.querySelector('.lt-slider__pause');if(p.getAttribute('aria-pressed')!=='true')p.click();document.querySelectorAll('.lt-slider__dot')[0].click()})()",
+					"wait": 1500
+				}
+			]
+		},
+		{
+			"name": "14-arrow-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": ".hri-hero .elementor-swiper-button-next",
+					"clean": ".lt-slider__next",
+					"wait": 900
+				}
+			],
+			"shoot": [
+				"slider"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "16-slide-button-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": ".hri-hero .swiper-slide-active .elementor-slide-button",
+					"clean": ".lt-slide.is-active .wp-block-button__link",
+					"wait": 900
+				}
+			],
+			"shoot": [
+				"slider"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "20-highlight-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": ".hri-a.hl a.poster >> nth=1",
+					"clean": ".lt-highlight >> nth=1",
+					"wait": 1500
+				}
+			],
+			"shoot": [
+				"highlights"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "22-service-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": ".hri-a .bulbmap .bm-item >> nth=0",
+					"clean": ".lt-service >> nth=0",
+					"wait": 1200
+				}
+			],
+			"shoot": [
+				"services"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "24-service-link-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": ".hri-a .bulbmap .bm-more a >> nth=0",
+					"clean": ".lt-service p:last-child a >> nth=0",
+					"wait": 1200
+				}
+			],
+			"shoot": [
+				"services"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "30-gallery-next",
+			"about": "The row of pictures moved on by one step.",
+			"widths": [
+				768,
+				390
+			],
+			"do": [
+				{
+					"op": "click",
+					"live": ".hri-a.gallery .railctl button >> nth=1",
+					"clean": ".lt-gallery__next",
+					"wait": 1800
+				},
+				{
+					"op": "away"
+				}
+			],
+			"shoot": [
+				"gallery"
+			],
+			"undo": [
+				{
+					"op": "click",
+					"live": ".hri-a.gallery .railctl button >> nth=0",
+					"clean": ".lt-gallery__prev",
+					"wait": 1500
+				},
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "32-gallery-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": ".hri-a.gallery figure.gallery-item >> nth=1",
+					"clean": ".lt-gallery .wp-block-image >> nth=1",
+					"wait": 1200
+				}
+			],
+			"shoot": [
+				"gallery"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "34-post-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": ".hri-a.posts article >> nth=1",
+					"clean": ".lt-posts .wp-block-post >> nth=1",
+					"wait": 1500
+				}
+			],
+			"shoot": [
+				"posts"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "36-posts-button-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": ".hri-a.posts .btnw a",
+					"clean": ".lt-posts .wp-block-button__link",
+					"wait": 900
+				}
+			],
+			"shoot": [
+				"posts"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "40-logos-all",
+			"about": "Every client shown.",
+			"do": [
+				{
+					"op": "click",
+					"live": ".hri-a .hlg-more .elementor-button",
+					"clean": ".lt-clients .wp-block-button__link",
+					"wait": 3200
+				},
+				{
+					"op": "away"
+				}
+			],
+			"shoot": [
+				"clients"
+			]
+		}
+	]
+}
