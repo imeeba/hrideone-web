@@ -369,6 +369,10 @@ Live is broken at these widths: the large number takes the whole row, so the gro
 at the right edge of the screen and is cut off. The clean page shows the number with the name beside it. The
 head keeps live's height, so everything under it is in the same place.
 
+Exception 9 (accepted by Jimmi, 28 Dec 2026): **Article thumbnails are sharper than live.** Live stretches a
+small thumbnail file over the card; the block site serves a file of the right size. Same picture, same box,
+finer detail, so every card with an article thumbnail (Blog, Home) differs from the frozen picture.
+
 63. **A dynamic block needs `supports.anchor` to keep an anchor.** Without it the generator's check dropped
     the attribute silently and links to the areas found nothing.
 64. `hidden` on a block's wrapper loses against the block's own `display`; a control the script puts away
@@ -619,6 +623,84 @@ Dates read in Thai there. `/blog/2/` answers with the second twelve.
   The numbers 01 to 09 are counted by the styles. The reading bar is `lt-legal__bar`.
 - 82 blocks, 14 groups (17%), 0 invalid; editing text keeps every height. Styles 9.6 KB against 29.3 KB.
 - Local against frozen live, 39 pictures at three widths: 38 identical, 1 differs by one colour level.
+
+## Round 6, Public Training (1.8.16)
+
+`/public-training/` on `page-light`, component `pub`: generator `scripts/clean/public.py`, spec
+`specs/public.json`, frozen baseline `/mnt/project-files/parity-baseline/light-public-2026-12-28/`.
+
+- Parts: `lt-pubhero` (cover; the card `lt-pubhero__next` and the figures `lt-pubhero__stats` are plain text the
+  script fills), `lt-pubwhy` (three `hri/step` cards with an `hri/svg` sign), `lt-pubcourses` (head, then one
+  `hri/step` row a course: picture, kind, name, sentence, link; the course colour is the step's new `tone`),
+  `lt-pubyear` (the schedule block and the key), `lt-pubband`.
+- Script `assets/js/light/pub.js`: a component may now bring a script of its own
+  (`assets/js/<template>/<component>.js`), loaded only on pages that name the component. It reads every class
+  from the schedule block and writes the next class into the opening and the rows, sorts the rows, builds the
+  filter and draws the year chart (`lt-gantt`) in place of the block's table. Past or coming is decided in the
+  browser, so a cached page is right every day.
+- Class data: a run can now carry `more` (label + days: final presentation, study trip, follow-up), `name`,
+  `label` (words in place of the dates), `month` (YYYY-MM, days not fixed yet) and `span` (only first and last
+  day known), editable in the "รอบเรียนและราคา" block and in the schedule block. `days` are the class days only.
+- 114 blocks, 6 groups (5%), 0 invalid; editing text keeps every height. Styles 20.3 KB against 51.0 KB;
+  old `pages/public-training.css` and `.js` removed.
+- Local against frozen live, 24 pictures at three widths: 6 identical, 18 within live's own repeat noise
+  (at most 50 strong pixels: the "o" of the mail address in the closing band; the square of the chart key).
+
+Lessons:
+
+101. Live holds its page scripts back until the visitor first moves (the cache plugin's "delay JS"). A page a
+     script draws is empty in a plain capture: the spec key `wake` moves the pointer once and waits.
+102. A page that shows days to go and a today line can only be compared on the day its baseline was frozen,
+     with the same class dates on both sides.
+103. Live adds its font helper classes (`hri-fr`, `hri-w4`) to some script-drawn parts only on some loads. The
+     frozen pictures decide: the figures in the opening are the text face at 600, the date on the card is 300.
+104. Live's serif file does have figures: where figures look sans on live the helper class was simply absent.
+     The year in the schedule heading is serif only from 1215px (heading 34px or larger).
+105. `backdrop-filter` stops blurring when an ancestor carries an animation: animate the blurred element itself.
+106. A circle drawn with `radial-gradient` is dithered and differs from a `border-radius` circle by one level
+     all over: draw it as an inline SVG background.
+107. A sign that comes from a fallback font on live (the square before the chart key, from Noto Sans JP) is
+     drawn by the styles, sized from the frozen picture, so it does not depend on the visitor's fonts.
+108. A flex item with `font-size: 0` text still takes part in `gap`: an icon-only button needs `gap: 0`.
+109. Rows without a wrapper: a grid with `1fr auto auto auto 1fr` rows centres three text blocks beside a
+     picture that spans all five rows.
+110. Live overrides its own breakpoints in later rules (row arrow hidden from 760px, not 900px; band buttons
+     left-aligned only from 760px): read the widths off the pictures, not off the first rule found.
+
+## Round 6, AHEAD: Cambridge (1.8.16)
+
+`/public-training/ahead/` on `page-light`, component `ah`: generator `scripts/clean/ahead.py`, spec
+`specs/ahead.json`, frozen baseline `/mnt/project-files/parity-baseline/light-ahead-2026-12-28/` (46 pictures).
+
+- Parts: `lt-ah-menu` (the page's own sticky menu; the site header is not sticky on this page), `lt-ah-hero`
+  (cover, facts as a list), `lt-ah-stats` (list), `lt-ah-pain` (ordered list, numbers by counter),
+  `lt-ah-keys`, `lt-ah-strip` (core gallery), `lt-ah-agenda` (core details, numerals by counter),
+  `lt-ah-speakers` and `lt-ah-price` (`hri/step` cards), `lt-ah-band` (cover).
+- Script `assets/js/light/ah.js`: on a phone each agenda item opens the first time it scrolls into view, as on
+  live. Nothing else on the page needs a script.
+- 138 blocks, 6 groups (4%), 0 invalid; editing text keeps every height. Component styles 18.5 KB against the
+  old page sheet of 64.7 KB; old `pages/public-training__ahead.css` and `.js` removed.
+- Local against frozen live, 46 pictures at three widths: every size equal, 5 identical, 27 within live's own
+  repeat noise. The rest differ only in photographs (hero, closing band, the strip) and in the gradient of the
+  large italic headings by a few levels.
+- As on the earlier block page, "apply" buttons go to the application form's address; live opens the same form
+  in a layer over the page.
+
+Lessons:
+
+111. A sticky page menu is drawn over every section the harness scrolls to. Spec key `unstick` names the
+     elements to hold in the flow while pictures are taken.
+112. Live loads italic Fraunces without the optical-size axis: the italic is the cut for 14px at every size.
+     The upright file has the axis. Text widths gave it away; pin `"opsz" 14` where live uses the italic.
+113. A cover's `min-height` copied from a rule that never applied on live made the hero too tall: read the
+     computed value.
+114. Base rules of a core block (details: border, padding, the "+" sign) must be reset inside a component
+     that draws its own.
+115. A core gallery caps a figure at the screen's width: a strip that scrolls sideways needs `max-width: none`.
+116. An overlay rule that only exists under a breakpoint on live (the hero's top-to-bottom shade under 1025px)
+     is easy to miss when the wide screen is matched first: capture the narrow widths before calling a part done.
+117. A media rule placed before the plain rule it corrects loses. Keep a component's media rules after its
+     plain rules.
 
 ## Round 1 result (In-House courses, 15 pages, 28 Dec 2026)
 

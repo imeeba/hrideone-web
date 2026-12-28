@@ -45,6 +45,9 @@ if ( $next ) {
 		/* translators: %s: list of class days */
 		$lines[] = esc_html( sprintf( __( 'เรียน %s', 'hri-core' ), hri_run_days( $next['days'] ) ) );
 	}
+	foreach ( $next['more'] as $item ) {
+		$lines[] = esc_html( $item['label'] . ' ' . hri_run_range( $item['days'] ) );
+	}
 	if ( $next['venue'] ) {
 		$lines[] = esc_html( $next['venue'] );
 	}

@@ -1,0 +1,413 @@
+{
+	"about": "The AHEAD: Cambridge course page (live root #ah). live = hrideone.com as of 28 Dec 2026; clean = template page-light, component \"ahead\".",
+	"optional": true,
+	"wake": 3000,
+	"sides": {
+		"live": {
+			"key": "live",
+			"base": "https://hrideone.com",
+			"path": "/public-training/ahead/",
+			"slow": true
+		},
+		"loc": {
+			"key": "clean",
+			"base": "http://127.0.0.1:8899/wp",
+			"path": "/public-training/ahead/"
+		},
+		"stg": {
+			"key": "clean",
+			"base": "https://new.hrideone.com",
+			"path": "/public-training/ahead/",
+			"slow": true
+		}
+	},
+	"hide": [
+		"#wpadminbar",
+		"[data-elementor-type=header]",
+		"header.wp-block-template-part",
+		"[class*=cookieadmin]",
+		".grecaptcha-badge"
+	],
+	"unstick": [
+		"#ah .ah-sn",
+		".lt-ah-menu"
+	],
+	"sections": {
+		"menu": {
+			"live": "#ah .ah-sn",
+			"clean": ".lt-ah-menu"
+		},
+		"hero": {
+			"live": "#ah .ah-hero",
+			"clean": ".lt-ah-hero"
+		},
+		"stats": {
+			"live": "#ah .gx-stats",
+			"clean": ".lt-ah-stats"
+		},
+		"pain": {
+			"live": "#pain",
+			"clean": ".lt-ah-pain"
+		},
+		"keys": {
+			"live": "#keys",
+			"clean": ".lt-ah-keys"
+		},
+		"strip": {
+			"live": "#ah .gx-stripw",
+			"clean": ".lt-ah-strip"
+		},
+		"agenda": {
+			"live": "#agenda",
+			"clean": ".lt-ah-agenda"
+		},
+		"speakers": {
+			"live": "#speaker",
+			"clean": ".lt-ah-speakers"
+		},
+		"price": {
+			"live": "#price",
+			"clean": ".lt-ah-price"
+		},
+		"band": {
+			"live": "#contact",
+			"clean": ".lt-ah-band"
+		}
+	},
+	"states": [
+		{
+			"name": "00-rest",
+			"do": [
+				{
+					"op": "away"
+				}
+			],
+			"shoot": [
+				"menu",
+				"hero",
+				"stats",
+				"pain",
+				"keys",
+				"strip",
+				"agenda",
+				"speakers",
+				"price",
+				"band"
+			]
+		},
+		{
+			"name": "10-menu-link-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": "#ah .ah-links a >> nth=1",
+					"clean": ".lt-ah-menu li a >> nth=1",
+					"wait": 900
+				}
+			],
+			"shoot": [
+				"menu"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "12-menu-button-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": "#ah .ah-sn .hri-btn",
+					"clean": ".lt-ah-menu .wp-block-button__link",
+					"wait": 900
+				}
+			],
+			"shoot": [
+				"menu"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "20-hero-button-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": "#ah .ah-hero .hri-btn >> nth=0",
+					"clean": ".lt-ah-hero .wp-block-button__link >> nth=0",
+					"wait": 900
+				}
+			],
+			"shoot": [
+				"hero"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "22-hero-outline-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": "#ah .ah-hero .hri-btn >> nth=1",
+					"clean": ".lt-ah-hero .wp-block-button__link >> nth=1",
+					"wait": 900
+				}
+			],
+			"shoot": [
+				"hero"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "30-pain-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": "#pain .ah-pc >> nth=1",
+					"clean": ".lt-ah-pain li >> nth=1",
+					"wait": 900
+				}
+			],
+			"shoot": [
+				"pain"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "40-agenda-open",
+			"do": [
+				{
+					"op": "click",
+					"live": "#agenda h3 >> nth=0",
+					"clean": ".lt-ah-agenda summary >> nth=0",
+					"wait": 900
+				},
+				{
+					"op": "away"
+				}
+			],
+			"shoot": [
+				"agenda"
+			],
+			"undo": [
+				{
+					"op": "click",
+					"live": "#agenda h3 >> nth=0",
+					"clean": ".lt-ah-agenda summary >> nth=0",
+					"wait": 900
+				},
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "42-agenda-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": "#agenda h3 >> nth=1",
+					"clean": ".lt-ah-agenda summary >> nth=1",
+					"wait": 900
+				}
+			],
+			"shoot": [
+				"agenda"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "50-speaker-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": "#speaker .ah-spc >> nth=1",
+					"clean": ".lt-ah-speaker >> nth=1",
+					"wait": 900
+				}
+			],
+			"shoot": [
+				"speakers"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "60-price-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": "#price .ah-pcd >> nth=0",
+					"clean": ".lt-ah-plan >> nth=0",
+					"wait": 900
+				}
+			],
+			"shoot": [
+				"price"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "62-price-button-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": "#price .hri-btn >> nth=1",
+					"clean": ".lt-ah-price .wp-block-button__link >> nth=1",
+					"wait": 900
+				}
+			],
+			"shoot": [
+				"price"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "64-price-outline-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": "#price .hri-btn >> nth=2",
+					"clean": ".lt-ah-price .wp-block-button__link >> nth=2",
+					"wait": 900
+				}
+			],
+			"shoot": [
+				"price"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "70-band-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": "#contact .hri-btn >> nth=0",
+					"clean": ".lt-ah-band .wp-block-button__link >> nth=0",
+					"wait": 900
+				}
+			],
+			"shoot": [
+				"band"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "72-band-line-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": "#contact .hri-btn >> nth=1",
+					"clean": ".lt-ah-band .wp-block-button__link >> nth=1",
+					"wait": 900
+				}
+			],
+			"shoot": [
+				"band"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "74-band-phone-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": "#contact .hri-btn >> nth=2",
+					"clean": ".lt-ah-band .wp-block-button__link >> nth=2",
+					"wait": 900
+				}
+			],
+			"shoot": [
+				"band"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		}
+	]
+}
