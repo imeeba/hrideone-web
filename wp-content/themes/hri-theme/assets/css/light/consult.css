@@ -1,0 +1,217 @@
+/* Light pages: component "consult". Written by scripts/clean/split_css.py from assets/css/src/light.css; edit the source. */
+
+.lt .lt-consult form button[type="submit"] {
+	background: var(--ink);
+	border-color: var(--ink);
+	color: #fff;
+}
+
+/* ---------- Consult: a word, a picture and two ways to reach us beside the form ---------- */
+.lt .lt-consult {
+	align-items: start;
+	background: var(--soft);
+	display: grid;
+	gap: clamp(28px, 4vw, 56px);
+	grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.25fr);
+}
+
+.lt .lt-consult__side {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 16px;
+}
+
+.lt .lt-consult__side > h2,
+.lt .lt-consult__side > .wp-block-image {
+	flex: 0 0 100%;
+}
+
+.lt .lt-consult__side > .wp-block-image img {
+	aspect-ratio: 4 / 3;
+	border-radius: 16px;
+	display: block;
+	height: auto;
+	margin: 18px 0 20px;
+	max-height: 340px;
+	object-fit: cover;
+	width: 100%;
+}
+
+.lt .lt-consult__side > p {
+	color: var(--mute);
+	font-size: 16px;
+}
+
+.lt .lt-consult__side > p a {
+	color: var(--teal-ink);
+	font-weight: 500;
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 3px;
+}
+
+.lt .lt-consult .hri-lead {
+	background: #fff;
+	border: 1px solid var(--line);
+	border-radius: 20px;
+	box-shadow: var(--shadow-high);
+	padding: clamp(22px, 3vw, 36px);
+}
+
+.lt .lt-consult form {
+	margin: 0;
+}
+
+.lt .lt-consult .hri-lead__hp {
+	height: 0;
+	left: -9999px;
+	overflow: hidden;
+	position: absolute;
+	width: 0;
+}
+
+.lt .lt-consult .hri-f-form-fields-wrapper {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 20px 13px;
+}
+
+.lt .lt-consult .hri-f-field-group {
+	display: flex;
+	flex: 0 0 100%;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.lt .lt-consult .hri-f-col-50 {
+	flex: 0 0 calc(50% - 6.5px);
+}
+
+.lt .lt-consult .hri-f-field-label {
+	color: var(--ink);
+	font-size: 14.5px;
+	font-weight: 500;
+	line-height: 1;
+	margin-bottom: 6px;
+	padding-bottom: 5px;
+}
+
+.lt .lt-consult .hri-f-mark-required .hri-f-field-label::after {
+	color: #e30a0a;
+	content: "*";
+	padding-left: 0.2em;
+}
+
+.lt .lt-consult .hri-f-field {
+	-webkit-appearance: none;
+	appearance: none;
+	background: #fff;
+	border: 1.5px solid var(--line);
+	border-radius: 10px;
+	box-shadow: none;
+	color: #1f2124;
+	font: inherit;
+	font-size: 15.5px;
+	font-weight: 400;
+	line-height: 1.4;
+	margin: 0;
+	min-height: 48px;
+	outline: 0;
+	padding: 10px 14px;
+	transition: border-color 0.2s, box-shadow 0.2s;
+	width: 100%;
+}
+
+.lt .lt-consult .hri-f-field:focus {
+	border-color: var(--teal);
+	box-shadow: 0 0 0 4px rgba(19, 180, 188, 0.16);
+}
+
+.lt .lt-consult form button[type="submit"] {
+	cursor: pointer;
+	font-size: 16px;
+	line-height: 1;
+	min-height: 52px;
+	padding: 14px 33px 14px 30px;
+	transition: background 0.2s;
+	width: 100%;
+}
+
+.lt .lt-consult .hri-lead__status:empty {
+	display: none;
+}
+
+/* The two buttons that stay at the corner of the screen once the opening is passed. */
+.lt .lt-float {
+	align-items: flex-end;
+	bottom: 24px;
+	flex-direction: column;
+	gap: 10px;
+	opacity: 0;
+	pointer-events: none;
+	position: fixed;
+	right: 24px;
+	transform: translateY(12px);
+	transition: opacity 0.3s, transform 0.3s;
+	z-index: 40;
+}
+
+.lt .lt-float.is-on {
+	opacity: 1;
+	pointer-events: auto;
+	transform: none;
+}
+
+.lt .lt-float .wp-block-button__link {
+	border: 1px solid #0b5a6b;
+	box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+	color: #0b5a6b;
+	font-size: 15px;
+	font-weight: 600;
+	gap: 8px;
+	line-height: 1.65;
+	min-height: 0;
+	padding: 12px 20px;
+}
+
+.lt .lt-float .lt-line .wp-block-button__link {
+	border: 0;
+	color: #fff;
+}
+
+.lt .lt-float .lt-line .wp-block-button__link::before {
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.087' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719'/%3E%3C/svg%3E") center / contain no-repeat;
+	background: currentcolor;
+	content: "";
+	flex: none;
+	height: 17.25px;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.087' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719'/%3E%3C/svg%3E") center / contain no-repeat;
+	width: 17.25px;
+}
+
+/* ---------- Hover ---------- */
+@media (hover: hover) {
+	.lt .lt-consult form button[type="submit"]:hover {
+		background: var(--teal-deep);
+		border-color: var(--teal-deep);
+	}
+}
+
+@media (max-width: 900px) {
+	.lt .lt-consult {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@media (max-width: 767px) {
+	.lt .lt-consult .hri-f-col-50 {
+		flex-basis: 100%;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.lt .lt-float {
+		transition: none;
+	}
+}

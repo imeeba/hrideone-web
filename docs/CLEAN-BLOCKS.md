@@ -380,6 +380,58 @@ head keeps live's height, so everything under it is in the same place.
 67. When live is broken at a width, keep the broken part's height (here a second line of kicker and a text
     column one gap short), so the rest of the section still compares pixel by pixel.
 
+## Round 4, the In-House page and the light template family (1.8.10)
+
+`/in-house/` uses live's light "hri-a" system, which Home, About, Contact and the Public Training page also
+use. It is the first page of a second template family: template `page-light` (`main.lt`), styles in
+`assets/css/src/light.css` (split by `scripts/clean/split_css.py` into `light.css` + `light/<component>.css`,
+the same way as the Strategy family), behaviour in `assets/js/light.js`, generator
+`python3 scripts/clean/light.py in-house` (run in `scripts/clean`), spec `specs/light.json`.
+
+Components: `hero` (Cover), `statement`, `courses`, `nudge`, `reasons`, `clients`, `faq`, `consult` (with the two
+buttons that stay on screen), `tagline`. Shared: `lt-kicker`, `lt-lead`, `lt-serif`, buttons.
+
+How the content is kept simple for the client:
+
+- A course is a core image with a caption: the kind in `<em>`, then the linked title. The list of kinds over
+  the grid is a core list (set name, kinds under it). The page script turns that list into the filter panel
+  (search box, options with counts, the line "แสดง n หลักสูตร", chips, clear) and hides the list. A new course
+  is a new picture; a new kind is a new list item. The search reads the caption and the picture's alt text
+  (live also searched hidden keyword text that the block page does not carry).
+- The clients are a core gallery; the script shows sixteen and the button brings the rest.
+- The questions are core details blocks; the script keeps one open.
+- A reason is an `hri/step` with a heading and a paragraph; the star is drawn by the stylesheet.
+
+Result (local build against the frozen live pictures, 53 pictures at 1440 / 768 / 390): 6 identical, 47
+differ, 29 of them within live's own repeat noise; 7 are the consult section, which is shorter by live's
+reCAPTCHA row (exception 1: 60 px on desktop and tablet, 59 px on a phone, where the fields also stack as on
+live). What is left above the noise: the hero photo (exception 7, no strong pixel), the closing line and the
+floating buttons, both of which sit on a different fraction of a pixel because the page above them is 60.19 px
+shorter, and the chat icon of the LINE button (a mask instead of an inline drawing, 116 pixels).
+137 blocks, 10 groups (7%), 0 invalid, 0 Elementor classes; a text edit in the editor keeps every section's
+height. Styles: 22.6 KB minified for the whole page against 82.2 KB for the old page stylesheet; the old
+`pages/in-house.css` and `pages/in-house.js` are removed. Baseline:
+`/mnt/project-files/parity-baseline/light-in-house-2026-12-28/`.
+
+Lessons:
+
+68. Layout rounds every length down to 1/64 px. A box built from "2.81px + a 26.39px line" came out 1/64 px
+    shorter than live's "line-height 1.65 inside a taller box", and that 1/64 moved every 1px line below it by
+    a pixel. Compare section tops to three decimals before looking at pictures.
+69. A core gallery sizes its pictures with `figure.wp-block-image:not(#individual-image)`, which weighs as much
+    as an id. A grid of logos needs the same selector to set its own widths and to hide items.
+70. Live sets English headings in Fraunces by script, only where the computed size is 34px or more and the text
+    has no Thai. With fluid sizes that is a width rule: the section heading turns serif from 945px, the closing
+    line from 1134px. On tablet and phone both are IBM Plex Sans Thai on live.
+71. The Cover's dim layer is hidden by `.has-background-dim-0`; a gradient drawn on that layer needs the class in
+    its selector. A photo that should fill the section is a plain Cover image, not a repeated background.
+72. A grid's row gap also falls between the heading rows of the section. Where the cards wrap to more rows, give
+    the later cards a top margin instead of a row gap.
+73. A site-wide rule can live outside the page's own stylesheets (live's button lift, glow and brightness on
+    hover comes from the global custom code). Read hover values from the live element, not from the rules list.
+74. Chrome's smooth scrolling makes a quick scroll-through skip parts that appear on view; the harness turns it
+    off, a hand-written probe must do the same before judging what is revealed.
+
 ## Round 1 result (In-House courses, 15 pages, 28 Dec 2026)
 
 Staging `/courses/<slug>/` against the frozen live captures, 805 pictures: 570 identical; 134 on the exception

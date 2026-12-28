@@ -1,0 +1,30 @@
+/* Light pages: component "nudge". Written by scripts/clean/split_css.py from assets/css/src/light.css; edit the source. */
+
+/* ---------- A question with one button ---------- */
+.lt .lt-nudge {
+	align-items: center;
+	background: var(--teal-light);
+	display: flex;
+	flex-wrap: wrap;
+	gap: 24px;
+	justify-content: center;
+}
+
+.lt .lt-nudge h3 {
+	font-size: clamp(21px, 2vw, 24px);
+	font-weight: 500;
+}
+
+.lt .lt-nudge .wp-block-button__link {
+	background: var(--ink);
+	border-color: var(--ink);
+	color: #fff;
+}
+
+/* ---------- Hover ---------- */
+@media (hover: hover) {
+	.lt .lt-nudge .wp-block-button__link:hover {
+		background: var(--teal-deep);
+		border-color: var(--teal-deep);
+	}
+}

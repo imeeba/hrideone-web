@@ -311,6 +311,7 @@ function hri_clean_templates(): array {
 		'page-course-inhouse' => array( 'course-inhouse', 'crs' ),
 		'page-strategy'       => array( 'strategy', 'ts' ),
 		'page-grand'          => array( 'strategy', 'ts' ),
+		'page-light'          => array( 'light', 'lt' ),
 	);
 }
 

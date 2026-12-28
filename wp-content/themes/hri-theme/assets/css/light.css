@@ -1,0 +1,235 @@
+/*
+ * Pages of the light design (template "page-light"), built from core blocks. The In-House page is the first.
+ * Values are the live design as of 28 Dec 2026; scripts/parity/shot.py + idiff.py (spec "light") compare
+ * every section and state with the frozen pictures.
+ *
+ * Page:      main.lt > .lt-hero (Cover), .lt-statement, .lt-courses, .lt-nudge, .lt-reasons, .lt-clients,
+ *            .lt-faq, .lt-consult (with the buttons that stay on screen, .lt-float), .lt-tagline
+ * Shared:    .lt-kicker, .lt-lead, .lt-serif (an English heading in the serif face), buttons
+ * Behaviour: assets/js/light.js
+ * Written by scripts/clean/split_css.py from assets/css/src/light.css (edit the source); the components
+ * of a page are in assets/css/light/<component>.css.
+ */
+
+/* ---------- Page and tokens ---------- */
+.lt {
+	--ink: #0b2427;
+	--text: #33474a;
+	--mute: #5b6f73;
+	--teal: #13b4bc;
+	--teal-deep: #0b6e73;
+	--teal-ink: #0a5c60;
+	--teal-light: #e4f5f6;
+	--soft: #f2f8f8;
+	--line: rgba(11, 36, 39, 0.1);
+	--serif: "Fraunces Live", "IBM Plex Sans Thai", serif;
+	--ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+	--shadow: 0 1px 2px rgba(11, 29, 38, 0.06), 0 4px 14px -6px rgba(11, 29, 38, 0.12);
+	--shadow-high: 0 2px 4px rgba(11, 29, 38, 0.05), 0 22px 44px -18px rgba(11, 29, 38, 0.28);
+	--gut: clamp(20px, 4vw, 40px);
+	/* Live's sections keep 10px at each side and centre a 1200px column inside; the text starts one gutter in. */
+	--edge: max(calc(10px + var(--gut)), calc(50% - 600px + var(--gut)));
+	--arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M12 5l7 7-7 7'/%3E%3C/svg%3E");
+
+	background: #fff;
+	color: var(--text);
+	font-family: "IBM Plex Sans Thai", sans-serif;
+	font-size: 17px;
+	font-weight: 300;
+	line-height: 1.65;
+	overflow: clip;
+	overflow-wrap: normal;
+}
+
+.lt *,
+.lt ::before,
+.lt ::after {
+	box-sizing: border-box;
+}
+
+/* Core gives every block in a flow layout a top margin and a width; the sections place their own children. */
+.lt > .wp-block-post-content > *,
+.lt .wp-block-group > *,
+.lt .wp-block-cover__inner-container > *,
+.lt .wp-block-details > *,
+.lt .hri-step > * {
+	margin-block: 0;
+	max-width: none;
+}
+
+.lt .wp-block-group {
+	padding: 0;
+}
+
+.lt :is(h1, h2, h3, p, ul, li, figure) {
+	color: inherit;
+	margin: 0;
+}
+
+.lt :is(h1, h2, h3) {
+	color: var(--ink);
+	font-weight: 600;
+	letter-spacing: -0.005em;
+	line-height: 1.2;
+	text-wrap: balance;
+}
+
+.lt p {
+	font-weight: 400;
+}
+
+/* A section: 10px at each side as on live, the column inside it, and the same space over and under. */
+.lt > .wp-block-post-content > .wp-block-group {
+	padding: clamp(48px, 5vw, 72px) var(--edge);
+}
+
+/* ---------- Shared: small line over a heading, heading, sentence under it, buttons ---------- */
+.lt .lt-kicker {
+	align-items: center;
+	color: var(--teal-deep);
+	display: flex;
+	font-size: 16px;
+	font-weight: 500;
+	gap: 10px;
+	letter-spacing: 0.01em;
+	line-height: 1.65;
+	padding-top: 2.82px;
+}
+
+.lt .lt-kicker::before {
+	background: var(--teal);
+	border-radius: 2px;
+	content: "";
+	height: 2px;
+	width: 28px;
+}
+
+.lt h2 {
+	font-size: clamp(30px, 3.6vw, 44px);
+}
+
+/* Live sets an English heading in the serif face only where it is 34px or larger: from 945px of width for a heading. */
+@media (min-width: 945px) {
+	.lt .lt-serif {
+		font-family: var(--serif);
+		font-weight: 500;
+		letter-spacing: -0.01em;
+	}
+}
+
+.lt .wp-block-buttons {
+	gap: 0;
+}
+
+.lt .wp-block-button {
+	margin: 0;
+}
+
+.lt .wp-block-button__link {
+	align-content: normal;
+	align-items: center;
+	background: #fff;
+	border: 1px solid rgba(11, 110, 115, 0.45);
+	border-radius: 999px;
+	box-shadow: none;
+	color: var(--teal-ink);
+	display: inline-flex;
+	filter: none;
+	font-family: inherit;
+	font-size: 16px;
+	font-weight: 500;
+	gap: 0;
+	justify-content: center;
+	line-height: 1.2;
+	min-height: 48px;
+	outline: 0;
+	overflow-wrap: normal;
+	padding: 12px 24px;
+	text-decoration: none;
+	text-rendering: auto;
+	transform: none;
+	transition: transform 0.25s var(--ease), box-shadow 0.25s, filter 0.25s, background-color 0.25s, border-color 0.25s, color 0.25s;
+	width: auto;
+	word-break: normal;
+}
+
+.lt .wp-block-button__link:focus-visible {
+	outline: 2px solid var(--teal);
+	outline-offset: 2px;
+}
+
+.lt .wp-block-button__link:active {
+	transform: scale(0.97);
+}
+
+/* A button that leads somewhere ends with an arrow; the one the theme adds for other templates is not used. */
+.lt .is-style-arrow .wp-block-button__link > span {
+	display: none;
+}
+
+.lt .is-style-arrow .wp-block-button__link::after {
+	-webkit-mask: var(--arrow) center / contain no-repeat;
+	background: currentcolor;
+	content: "";
+	flex: none;
+	height: 16px;
+	margin-left: 4px;
+	mask: var(--arrow) center / contain no-repeat;
+	transition: transform 280ms var(--ease);
+	width: 16px;
+}
+
+@media (hover: hover) {
+	.lt .wp-block-button__link:hover {
+		background: var(--teal-light);
+		border-color: var(--teal-deep);
+		box-shadow: none;
+		filter: none;
+		transform: none;
+	}
+
+	/* A button that leads somewhere lifts a little and glows. */
+	.lt a.wp-block-button__link:hover {
+		box-shadow: 0 12px 26px -10px rgba(19, 180, 188, 0.65);
+		filter: brightness(1.07) saturate(1.05);
+		transform: translateY(-2px);
+	}
+
+	.lt .is-style-arrow .wp-block-button__link:hover::after {
+		transform: translateX(5px);
+	}
+}
+
+/* What comes into view rises into place once (the page script marks it; without the script it is simply there). */
+.lt.is-live .lt-rise {
+	opacity: 0;
+	transform: translateY(18px);
+	transition: opacity 0.8s var(--ease), transform 0.9s var(--ease);
+}
+
+.lt.is-live .lt-rise.is-in {
+	opacity: 1;
+	transform: none;
+}
+
+.lt .lt-line .wp-block-button__link {
+	background: #06c755;
+	border-color: #06c755;
+	color: #fff;
+}
+
+/* ---------- Hover ---------- */
+@media (hover: hover) {
+	.lt .lt-line .wp-block-button__link:hover {
+		background: #06c755;
+		border-color: #06c755;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.lt.is-live .lt-rise {
+		opacity: 1;
+		transform: none;
+		transition: none;
+	}
+}

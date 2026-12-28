@@ -1,0 +1,1 @@
+.lt .lt-statement{--edge: max(calc(10px + var(--gut)), calc(50% - 430px + var(--gut)))}.lt .lt-statement p{color:var(--ink);font-size:clamp(20px,2.1vw,27px);font-weight:300;line-height:1.6;text-align:center}.lt .lt-statement strong{color:var(--teal-ink);font-weight:500}
