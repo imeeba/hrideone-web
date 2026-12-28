@@ -1,0 +1,432 @@
+/**
+ * Strategy pages (template "page-strategy"): the small behaviours of the page.
+ * Markup comes from core blocks; this file adds only what reacts (stage buttons, progress marks) and never content.
+ */
+( () => {
+	const page = document.querySelector( 'main.ts' );
+	if ( ! page ) {
+		return;
+	}
+	const $ = ( selector, root = page ) => root.querySelector( selector );
+	const $$ = ( selector, root = page ) => Array.from( root.querySelectorAll( selector ) );
+	const calm = matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
+	const phone = () => innerWidth < 768;
+	const make = ( tag, className, html = '' ) => {
+		const node = document.createElement( tag );
+		node.className = className;
+		node.innerHTML = html;
+		return node;
+	};
+	const onScroll = ( run ) => {
+		let frame = 0;
+		const queue = () => {
+			if ( ! frame ) {
+				frame = requestAnimationFrame( () => {
+					frame = 0;
+					run();
+				} );
+			}
+		};
+		addEventListener( 'scroll', queue, { passive: true } );
+		addEventListener( 'resize', queue );
+		run();
+	};
+	page.classList.add( 'is-live' );
+
+	/* The site header slides away on the way down and returns on the way up; the scope menu sticks under it. */
+	const header = document.querySelector( 'header.wp-block-template-part' );
+	const adminBar = () => {
+		const bar = document.getElementById( 'wpadminbar' );
+		return bar && getComputedStyle( bar ).position === 'fixed' ? bar.offsetHeight : 0;
+	};
+	const measure = () => {
+		let top = adminBar();
+		if ( header && ! document.body.classList.contains( 'hri-hdhide' ) ) {
+			const style = getComputedStyle( header );
+			if ( style.display !== 'none' && ( style.position === 'sticky' || style.position === 'fixed' ) ) {
+				top = ( parseFloat( style.top ) || 0 ) + header.offsetHeight;
+			}
+		}
+		document.documentElement.style.setProperty( '--hh', top + 'px' );
+	};
+	document.body.classList.add( 'hri-pagenav' );
+	let lastY = scrollY;
+	addEventListener(
+		'scroll',
+		() => {
+			const y = scrollY;
+			if ( Math.abs( y - lastY ) < 6 ) {
+				return;
+			}
+			const menuOpen = header && header.querySelector( '.is-menu-open, [aria-expanded="true"]' );
+			document.body.classList.toggle( 'hri-hdhide', y > lastY && y > 320 && ! menuOpen );
+			lastY = y;
+			measure();
+		},
+		{ passive: true }
+	);
+	addEventListener( 'resize', measure );
+	addEventListener( 'load', measure );
+	measure();
+
+	/* The scope menu marks the page it is on. */
+	$$( '.ts-ring .is-current a, .ts-sibling.is-current a' ).forEach( ( link ) => link.setAttribute( 'aria-current', 'page' ) );
+
+	/* The opening picture drifts a little; the same picture stays behind it, so its edges never show the bare colour. */
+	const hero = $( '.ts-hero' );
+	const backdrop = hero && $( '.wp-block-cover__image-background', hero );
+	if ( backdrop ) {
+		hero.style.backgroundImage = backdrop.style.backgroundImage;
+	}
+
+	/* Floating contact button (wide screens) and contact bar (phones): shown once the hero is scrolled past. */
+	const contact = Array.from( document.querySelectorAll( '.ts-fab, .ts-bar' ) );
+	onScroll( () => {
+		const past = ! hero || hero.getBoundingClientRect().bottom < 80;
+		contact.forEach( ( node ) => node.classList.toggle( 'is-in', past ) );
+	} );
+
+	/* The closing line comes in when it is reached. */
+	const seen = new IntersectionObserver(
+		( entries ) =>
+			entries.forEach( ( entry ) => {
+				if ( entry.isIntersecting ) {
+					entry.target.classList.add( 'is-in' );
+					seen.unobserve( entry.target );
+				}
+			} ),
+		{ threshold: 0.15 }
+	);
+	$$( '.ts-close > *' ).forEach( ( node ) => seen.observe( node ) );
+
+	/*
+	 * A block that stays in view on a phone while the reader scrolls through its stages (the live site's "pin"):
+	 * the block is wrapped in a tall box and sticks under the scope menu; every part of the scroll is one stage.
+	 */
+	const pin = ( { parts, count, show } ) => {
+		let wrap = null;
+		let block = null;
+		let step = 0;
+		let fits = false;
+		let current = -1;
+		const undo = () => {
+			if ( wrap ) {
+				parts.forEach( ( part ) => wrap.parentNode.insertBefore( part, wrap ) );
+				wrap.remove();
+				wrap = null;
+			}
+		};
+		const setup = () => {
+			undo();
+			current = -1;
+			fits = false;
+			if ( ! phone() ) {
+				return;
+			}
+			const menu = $( '.ts-stick' );
+			// The menu's resting place, not where its slide under the header happens to be right now.
+			const under = parseFloat( getComputedStyle( document.documentElement ).getPropertyValue( '--hh' ) ) || 0;
+			const offset = menu ? under + menu.getBoundingClientRect().height : 0;
+			wrap = make( 'div', 'ts-pin' );
+			block = make( 'div', 'ts-pin__block' );
+			parts[ 0 ].parentNode.insertBefore( wrap, parts[ 0 ] );
+			wrap.appendChild( block );
+			parts.forEach( ( part ) => block.appendChild( part ) );
+			const room = innerHeight - offset;
+			const height = block.getBoundingClientRect().height;
+			step = Math.round( innerHeight * 0.55 );
+			fits = ! calm && height <= room - 12;
+			if ( fits ) {
+				wrap.style.height = Math.round( height + count * step ) + 'px';
+				block.style.position = 'sticky';
+				block.style.zIndex = '1';
+				block.style.top = Math.round( offset + Math.max( 0, ( room - height ) / 2 ) ) + 'px';
+			}
+		};
+		const update = () => {
+			if ( ! wrap || ! fits ) {
+				return;
+			}
+			const box = wrap.getBoundingClientRect();
+			const stage = Math.max( 0, Math.min( count - 1, Math.floor( ( parseFloat( block.style.top ) - box.top ) / step + 0.001 ) ) );
+			if ( stage !== current ) {
+				current = stage;
+				show( stage );
+			}
+		};
+		let width = innerWidth;
+		let timer = 0;
+		addEventListener( 'resize', () => {
+			clearTimeout( timer );
+			timer = setTimeout( () => {
+				if ( Math.abs( innerWidth - width ) < 2 && phone() ) {
+					return;
+				}
+				width = innerWidth;
+				setup();
+				update();
+			}, 250 );
+		} );
+		return {
+			start() {
+				setup();
+				onScroll( update );
+			},
+		};
+	};
+
+	/* Culture: five stages on a ring. A stage button shows its card; on a phone the stages follow the scroll. */
+	const cycle = $( '.ts-cycle' );
+	if ( cycle ) {
+		const ring = $( '.ts-cycle__ring', cycle );
+		const steps = $$( '.ts-cycle__step', cycle );
+		const arcs = $$( '.ts-cycle__arcs circle', cycle ).slice( 0, steps.length );
+		const nodes = steps.map( ( step, index ) => {
+			const number = String( index + 1 ).padStart( 2, '0' );
+			const angle = ( -90 + ( index * 360 ) / steps.length ) * ( Math.PI / 180 );
+			const node = make( 'button', 'ts-cycle__node', `<span>${ number }</span><b></b>` );
+			node.type = 'button';
+			node.lastChild.textContent = $( 'h3', step ).textContent;
+			node.style.left = 50 + 40 * Math.cos( angle ) + '%';
+			node.style.top = 50 + 40 * Math.sin( angle ) + '%';
+			ring.appendChild( node );
+			step.dataset.n = number;
+			step.appendChild( make( 'div', 'ts-cycle__bar', steps.map( ( _, i ) => `<i${ i <= index ? ' class="is-on"' : '' }></i>` ).join( '' ) ) ).setAttribute( 'aria-hidden', 'true' );
+			return node;
+		} );
+		const show = ( stage ) => {
+			nodes.forEach( ( node, index ) => {
+				node.classList.toggle( 'is-done', index < stage );
+				node.classList.toggle( 'is-on', index === stage );
+				node.setAttribute( 'aria-pressed', index === stage ? 'true' : 'false' );
+			} );
+			steps.forEach( ( step, index ) => step.classList.toggle( 'is-on', index === stage ) );
+			arcs.forEach( ( arc, index ) => {
+				const lit = index < stage;
+				arc.setAttribute( 'stroke', lit ? 'url(#cg)' : 'rgba(255,255,255,.12)' );
+				arc.setAttribute( 'stroke-width', lit ? 0.9 : 0.5 );
+				arc.style.filter = lit ? 'drop-shadow(0 0 1.5px #13B4BC)' : '';
+			} );
+		};
+		nodes.forEach( ( node, index ) => node.addEventListener( 'click', () => show( index ) ) );
+		cycle.classList.add( 'is-live' );
+		show( 0 );
+		// A stage chosen by hand stays until the scroll reaches another one, as on the live site.
+		const pinned = pin( { parts: [ ring, $( '.ts-cycle__steps', cycle ) ], count: steps.length, show } );
+		const begin = () => setTimeout( () => pinned.start(), 300 );
+		if ( document.readyState === 'complete' ) {
+			begin();
+		} else {
+			addEventListener( 'load', begin );
+		}
+	}
+	/* How far a block has come up the screen: 0 as it enters near the bottom, 1 half a screen later. */
+	const progress = ( node ) => ( calm ? 1 : Math.max( 0, Math.min( 1, ( innerHeight * 0.85 - node.getBoundingClientRect().top ) / ( innerHeight * 0.5 ) ) ) );
+
+	/* Business: the line beside the three steps fills with the scroll, and the ring counts ninety days. */
+	const path = $( '.ts-path' );
+	if ( path ) {
+		const steps = $( '.ts-path__steps', path );
+		const cards = $$( '.ts-path__step', path );
+		const dots = $$( '.ts-path__dots circle', path );
+		const count = $( '.ts-path__count strong', path );
+		const days = dots.length;
+		let shown = -1;
+		path.classList.add( 'is-live' );
+		const draw = () => {
+			const q = progress( steps );
+			path.style.setProperty( '--p', q );
+			cards.forEach( ( card, index ) => card.classList.toggle( 'is-on', q >= index / cards.length ) );
+			const day = Math.round( days * Math.min( 1, q * 1.15 ) );
+			if ( day === shown ) {
+				return;
+			}
+			shown = day;
+			count.textContent = day;
+			dots.forEach( ( dot, index ) => {
+				const third = days / 3;
+				dot.setAttribute( 'fill', index < day ? ( index < third ? '#13B4BC' : index < 2 * third ? '#8fe3e6' : '#E8C268' ) : 'rgba(255,255,255,.14)' );
+				dot.style.filter = index === day - 1 ? 'drop-shadow(0 0 8px #E8C268)' : '';
+			} );
+		};
+		onScroll( draw );
+		addEventListener( 'resize', draw );
+		draw();
+	}
+
+	/* Technology: the line through the seven stops fills with the scroll; sparks run along it and waste falls off. */
+	const flow = $( '.ts-flow' );
+	if ( flow ) {
+		const rail = $( '.ts-flow__rail', flow );
+		const stops = $$( '.ts-flow__node', flow );
+		const line = make( 'div', 'ts-flow__line', '<i></i>' );
+		line.setAttribute( 'aria-hidden', 'true' );
+		[ 0, 1.1, 2.2, 3.3 ].forEach( ( delay ) => {
+			line.appendChild( make( 'span', 'ts-flow__spark' ) ).style.animationDelay = delay + 's';
+		} );
+		[ 8, 14, 21, 27, 33, 39 ].forEach( ( left, index ) => {
+			const waste = line.appendChild( make( 'span', 'ts-flow__waste' ) );
+			waste.style.left = left + '%';
+			waste.style.animationDelay = index * 0.5 + 's';
+		} );
+		rail.insertBefore( line, rail.firstChild );
+		flow.classList.add( 'is-live' );
+		onScroll( () => {
+			const q = progress( rail );
+			flow.style.setProperty( '--p', q );
+			stops.forEach( ( stop, index ) => stop.classList.toggle( 'is-on', q >= index / 6.2 ) );
+		} );
+	}
+
+	/* People: the picture follows the chosen line of the problems list; left alone, the list moves on by itself. */
+	const problems = $( '.ts-problems' );
+	if ( problems ) {
+		const pictures = $$( '.ts-problems__picture', problems );
+		const lines = $$( '.ts-problems__list li', problems );
+		const bar = $( '.ts-problems__pictures', problems ).appendChild( make( 'span', 'ts-problems__progress', '<i></i>' ) ).firstChild;
+		const every = 4000;
+		let current = 0;
+		let chosen = false;
+		let visible = false;
+		let since = 0;
+		const show = ( index ) => {
+			current = index;
+			pictures.forEach( ( picture, i ) => picture.classList.toggle( 'is-on', i === index ) );
+			lines.forEach( ( line, i ) => line.classList.toggle( 'is-on', i === index ) );
+			since = performance.now();
+		};
+		const choose = ( index ) => {
+			chosen = true;
+			show( index );
+			bar.style.width = '0';
+		};
+		lines.forEach( ( line, index ) => {
+			line.tabIndex = 0;
+			line.addEventListener( 'mouseenter', () => choose( index ) );
+			line.addEventListener( 'click', () => choose( index ) );
+			line.addEventListener( 'keydown', ( event ) => {
+				if ( event.key === 'Enter' || event.key === ' ' ) {
+					event.preventDefault();
+					choose( index );
+				}
+			} );
+		} );
+		problems.classList.add( 'is-live' );
+		show( 0 );
+		new IntersectionObserver( ( entries ) => {
+			visible = entries[ 0 ].isIntersecting;
+			if ( visible ) {
+				since = performance.now();
+			}
+		} ).observe( problems );
+		const tick = ( now ) => {
+			if ( visible && ! chosen && ! calm ) {
+				let part = ( now - since ) / every;
+				if ( part >= 1 ) {
+					show( ( current + 1 ) % lines.length );
+					part = 0;
+				}
+				bar.style.width = part * 100 + '%';
+			}
+			requestAnimationFrame( tick );
+		};
+		requestAnimationFrame( tick );
+		const pinned = pin( { parts: [ problems ], count: lines.length, show: choose } );
+		const begin = () => setTimeout( () => pinned.start(), 300 );
+		if ( document.readyState === 'complete' ) {
+			begin();
+		} else {
+			addEventListener( 'load', begin );
+		}
+	}
+
+	/* People: four symptoms drift towards the one cause as the stage comes up the screen; a line joins each to it. */
+	const converge = $( '.ts-converge' );
+	if ( converge ) {
+		const stage = $( '.ts-converge__stage', converge );
+		const symptoms = $$( '.ts-converge__symptom', stage );
+		const ns = 'http://www.w3.org/2000/svg';
+		const drawing = document.createElementNS( ns, 'svg' );
+		drawing.setAttribute( 'class', 'ts-converge__lines' );
+		drawing.setAttribute( 'viewBox', '0 0 100 100' );
+		drawing.setAttribute( 'preserveAspectRatio', 'none' );
+		drawing.setAttribute( 'aria-hidden', 'true' );
+		drawing.innerHTML = '<defs><linearGradient id="ts-converge-line" x1="0" x2="1"><stop offset="0" stop-color="#3ad2dd"/><stop offset="1" stop-color="#077e60"/></linearGradient></defs>';
+		const joins = symptoms.map( () => drawing.appendChild( document.createElementNS( ns, 'path' ) ) );
+		stage.insertBefore( drawing, stage.firstChild );
+		const from = () => ( phone() ? [ [ 28, 6 ], [ 72, 20 ], [ 28, 80 ], [ 72, 94 ] ] : [ [ 14, 16 ], [ 86, 20 ], [ 12, 82 ], [ 88, 80 ] ] );
+		const to = () => ( phone() ? [ [ 26, 12 ], [ 74, 12 ], [ 26, 88 ], [ 74, 88 ] ] : [ [ 27, 24 ], [ 73, 24 ], [ 27, 76 ], [ 73, 76 ] ] );
+		const place = ( p ) => {
+			converge.style.setProperty( '--p', p );
+			const width = stage.clientWidth;
+			const height = stage.clientHeight;
+			const a = from();
+			const b = to();
+			const radius = ( phone() ? 95 : 130 ) * ( 0.72 + 0.28 * p ) + 4;
+			symptoms.forEach( ( symptom, index ) => {
+				const x = a[ index ][ 0 ] + ( b[ index ][ 0 ] - a[ index ][ 0 ] ) * p;
+				const y = a[ index ][ 1 ] + ( b[ index ][ 1 ] - a[ index ][ 1 ] ) * p;
+				symptom.style.left = x + '%';
+				symptom.style.top = y + '%';
+				const dx = ( x / 100 ) * width - width / 2;
+				const dy = ( y / 100 ) * height - height / 2;
+				const far = Math.hypot( dx, dy ) || 1;
+				const endX = ( ( width / 2 + ( dx / far ) * radius ) / width ) * 100;
+				const endY = ( ( height / 2 + ( dy / far ) * radius ) / height ) * 100;
+				const join = joins[ index ];
+				join.setAttribute( 'd', 'M' + x + ' ' + y + ' Q ' + ( x + endX ) / 2 + ' ' + y + ' ' + endX + ' ' + endY );
+				const length = join.getTotalLength();
+				join.style.strokeDasharray = length + ' ' + length;
+				join.style.strokeDashoffset = length * ( 1 - Math.min( 1, p * 1.2 ) );
+				join.style.opacity = 0.3 + 0.7 * p;
+			} );
+		};
+		let last = -1;
+		const follow = () => {
+			let p = 1;
+			if ( ! calm ) {
+				const box = stage.getBoundingClientRect();
+				const start = innerHeight * 0.85;
+				const end = innerHeight * 0.5 - box.height / 2;
+				p = Math.max( 0, Math.min( 1, ( start - box.top ) / ( start - end ) ) );
+				p = p * p * ( 3 - 2 * p );
+			}
+			if ( Math.abs( p - last ) > 0.002 ) {
+				last = p;
+				place( p );
+			}
+		};
+		addEventListener( 'resize', () => {
+			last = -1;
+		} );
+		onScroll( follow );
+	}
+
+	/* People: the dots of the index start in the middle and move to their scores when the chart is seen. */
+	const index = $( '.ts-index' );
+	if ( index ) {
+		const dots = [];
+		$$( 'svg.ts-index__track', index ).forEach( ( drawing ) => {
+			const track = make( 'div', 'ts-index__track' );
+			track.setAttribute( 'aria-hidden', 'true' );
+			Array.from( drawing.querySelectorAll( 'circle' ) ).forEach( ( circle ) => {
+				const dot = track.appendChild( make( 'span', 'ts-index__dot' ) );
+				dot.style.color = circle.getAttribute( 'fill' );
+				dot.style.left = '50%';
+				dots.push( [ dot, circle.getAttribute( 'cx' ) ] );
+			} );
+			drawing.replaceWith( track );
+		} );
+		const score = () => dots.forEach( ( [ dot, left ] ) => ( dot.style.left = left ) );
+		const watch = new IntersectionObserver(
+			( entries ) => {
+				if ( entries.some( ( entry ) => entry.isIntersecting ) ) {
+					score();
+					watch.disconnect();
+				}
+			},
+			{ threshold: 0.35 }
+		);
+		watch.observe( index );
+	}
+} )();

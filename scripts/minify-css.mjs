@@ -11,7 +11,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const dirs = ['wp-content/themes/hri-theme/assets/css', 'wp-content/plugins/hri-core/assets'];
+const dirs = ['wp-content/themes/hri-theme/assets/css', 'wp-content/themes/hri-theme/assets/css/strategy', 'wp-content/plugins/hri-core/assets'];
 let before = 0;
 let after = 0;
 for (const d of dirs) {

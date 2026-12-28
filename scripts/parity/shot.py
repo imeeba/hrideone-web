@@ -166,7 +166,8 @@ def main():
                 try:
                     pg.goto(url, wait_until='load', timeout=120000)
                     pg.wait_for_timeout(1500)
-                    pg.add_style_tag(content=f'{hide}{{display:none!important}} html{{scroll-behavior:auto!important}} *{{caret-color:transparent!important}}')
+                    # scroll-margin off: a section that is also a jump target would be shot from another scroll position
+                    pg.add_style_tag(content=f'{hide}{{display:none!important}} html{{scroll-behavior:auto!important}} *{{caret-color:transparent!important;scroll-margin:0!important}}')
                     if os.environ.get('SHOT_PRE'):
                         pg.evaluate(open(os.environ['SHOT_PRE'], encoding='utf-8').read())  # an experiment: change the page first
                     pg.evaluate(SCROLL)
@@ -176,12 +177,16 @@ def main():
                     for state in spec['states']:
                         if w not in state.get('widths', list(SIZES)) or not state['name'].startswith(os.environ.get('SHOT_ONLY', '')):
                             continue
+                        if name not in state.get('pages', [name]):
+                            continue                       # a state only some pages of the template have
                         try:
                             run_steps(pg, state.get('do', []), key)
                             pg.evaluate(SETTLE)
                             for sec in state['shoot']:
                                 s = spec['sections'][sec][key]
                                 loc = pg.locator(s).first
+                                if spec.get('optional') and not (pg.locator(s).count() and loc.evaluate('e=>e.getClientRects().length>0')):
+                                    continue               # pages of this template differ in their sections
                                 loc.scroll_into_view_if_needed()
                                 pg.evaluate(SETTLE)
                                 loc.screenshot(path=os.path.join(d, f"{state['name']}--{sec}.png"), animations='allow', caret='hide')

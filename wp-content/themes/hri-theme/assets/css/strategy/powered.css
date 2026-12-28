@@ -1,0 +1,136 @@
+/* Strategy pages: component "powered". Written by scripts/clean/split_css.py from assets/css/src/strategy.css; edit the source. */
+
+/* ---------- Part: powered by (People) ---------- */
+.ts .ts-powered {
+	align-items: center;
+	background: #0b1d26;
+	color: #fff;
+	column-gap: 70px;
+	display: grid;
+	grid-template-columns: 1fr 1.25fr;
+	grid-template-rows: 1fr auto auto auto auto 1fr;
+	padding-top: 110px;
+}
+
+.ts .ts-powered > * {
+	grid-column: 1;
+}
+
+.ts .ts-powered > .ts-kicker {
+	color: #3ad2dd;
+	grid-row: 2;
+}
+
+.ts .ts-powered > h2 {
+	color: inherit;
+	grid-row: 3;
+	font-size: 60px;
+	font-weight: 400;
+	line-height: 1.05;
+	margin: 16px 0 20px;
+}
+
+.ts .ts-powered > h2 em {
+	font-weight: 500;
+}
+
+.ts .ts-powered > h2 + p {
+	color: rgba(255, 255, 255, 0.75);
+	grid-row: 4;
+	font-size: 18px;
+	line-height: 1.85;
+}
+
+/* On live this line also takes the spacing of a whole section (it shares a class name with one), kept as it looks. */
+.ts .ts-powered__stat {
+	align-items: baseline;
+	display: flex;
+	gap: 16px;
+	grid-row: 5;
+	margin-top: 34px;
+	padding: 110px 0 120px;
+}
+
+.ts .ts-powered__stat strong {
+	-webkit-background-clip: text;
+	background-clip: text;
+	background-image: linear-gradient(90deg, #3ad2dd, #00b0bd, #077e60);
+	color: transparent;
+	font: 400 96px/1 var(--serif);
+	letter-spacing: -0.01em;
+}
+
+.ts .ts-powered__stat em {
+	font-size: 16px;
+	font-style: normal;
+	font-weight: 600;
+	line-height: 1.5;
+	max-width: 200px;
+}
+
+.ts .ts-powered__screens {
+	display: grid;
+	gap: 18px;
+	grid-column: 2;
+	grid-row: 1 / -1;
+	grid-template-columns: 1fr 1fr;
+}
+
+.ts .ts-powered__screen {
+	aspect-ratio: 1 / 1;
+	background: #fff;
+	border: 1px solid rgba(11, 29, 38, 0.06);
+	border-radius: 22px;
+	box-shadow: 0 30px 60px -30px rgba(11, 29, 38, 0.35);
+	min-height: 0;
+	overflow: hidden;
+	padding: 0;
+}
+
+.ts .ts-powered__screen > .wp-block-cover__image-background {
+	background-position: center;
+	background-repeat: no-repeat;
+	background-size: contain;
+}
+
+.ts .ts-powered__screen > .wp-block-cover__background {
+	display: none;
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1024px) {
+	.ts .ts-powered {
+		display: block;
+	}
+
+	.ts .ts-powered {
+		padding-block: 110px 120px;
+	}
+
+	.ts .ts-powered__stat {
+		padding-block: 84px;
+	}
+
+	.ts .ts-powered__screens {
+		margin-top: 44px;
+	}
+}
+
+/* ---------- Phone ---------- */
+@media (max-width: 767px) {
+	.ts .ts-powered {
+		padding-top: 72px;
+	}
+
+	.ts .ts-powered > h2 {
+		font-size: 44px;
+	}
+
+	.ts .ts-powered__stat strong {
+		font-size: 72px;
+	}
+
+	.ts .ts-powered__screens {
+		gap: 10px;
+	}
+}

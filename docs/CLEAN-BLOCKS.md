@@ -63,6 +63,28 @@ python3 scripts/parity/idiff.py <baseline> /tmp/cand b2b-selling-masterclass
 - What the script adds: reveal on scroll, the "read on" button, the flip switch, the open reason and the ring's
   centre, the dialog's close button, the floating button.
 
+## The Strategy template (Transformation Solutions: Business, Technology, People, Culture)
+
+- Template `page-strategy` (`main.ts`), behaviour `assets/js/strategy.js`, floating button and phone bar =
+  pattern `hri/strategy-contact`. Generator `scripts/clean/strategy.py <slug>`; harness spec `strategy`
+  (frozen live captures: project files `parity-baseline/strategy-2026-12-28/`, 139 pictures).
+- Every page: hero (**Cover**), scope menu (`ts-ring` in a sticky holder), introduction, then its own middle
+  sections, sibling cards, closing line. A middle section is a "figure" (dark, reacts to the scroll) or a
+  "part"; each kind is one component with its own builder in the generator:
+  Culture `cycle` + `steps`; Business `path` + `solution`; Technology `flow` + `chapter`;
+  People `problems` (in the introduction), `converge`, `solution`, `index`, `powered`.
+- A numbered item is the block `hri/step` ("ขั้นตอน"); its number is a CSS counter. Pictures that live draws as
+  CSS backgrounds are **Cover** blocks with "repeated background", so the browser draws them the same way.
+- **Styles are written in one source, `assets/css/src/strategy.css`, and split by
+  `scripts/clean/split_css.py`** into `assets/css/strategy.css` (shared) and `assets/css/strategy/<component>.css`.
+  A page is sent the shared file and the components its content names (`hri_clean_styles()`); then
+  `node scripts/minify-css.mjs`. Edit the source, never the split files.
+- What the server adds when the page is shown: the arrow after "SCROLL", the spark before a closing note, the
+  arrows of a figure label, the round marks of the Technology line, the arrows of the problems list, the arrow of
+  a button that jumps down the page.
+- What the script adds: the header that slides away, the pin on a phone (Culture stages, People problems),
+  every figure's progress with the scroll, the joining lines of `converge`, the dots of `index`.
+
 ## Lessons (each cost a failed diff; do not relearn them)
 
 1. **WordPress swaps straight quotes for curly ones** (`wptexturize`), also on the whole template output. Curly
@@ -122,6 +144,34 @@ python3 scripts/parity/idiff.py <baseline> /tmp/cand b2b-selling-masterclass
 20. **Semibold Fraunces labels inside an infographic use the optical-size file, medium ones do not** (measured,
     not explained).
 
+21. **A sticky bar with a blurred backdrop is drawn again when its container's end pushes it**, and its text
+    comes out a shade off. Use live's own arrangement: a plain sticky holder around the bar, the bar itself
+    `position: relative`, both inside the group that bounds the sticking.
+22. **Live's site script decides fonts at load:** an element with its own Latin text of 34 px or more gets
+    Fraunces, letter-spacing -0.01em and balanced wrapping; below 34 px a heading keeps its own font, the
+    kit's letter-spacing (-0.005em) and normal wrapping. A heading that crosses 34 px between widths changes.
+23. **`#mk *{margin:0}` on live cancels most margins written in a figure's own CSS**; only the `!important`
+    ones survive. Measure, do not read the rule.
+24. **Core's defaults change text widths and positions:** button links carry `word-break: break-word` and
+    `align-content: center` (a stretched link centres its text; live leaves it at the top), the theme adds
+    `text-rendering: optimizeLegibility`, body `overflow-wrap: break-word`. Reset them inside a clean template.
+25. **Core `.wp-block-buttons` is a centred flex row and outranks a single class.** Use `.wp-block-buttons.x`;
+    make the wrappers `display: contents` where live's link itself is the flex item.
+26. **A Cover writes its picture position on the element**; a different position needs `!important`.
+27. **A computed `top` with a transition is a mid-way value just after load.** Read the custom property.
+28. **Bold Thai needs the 700 file** (live loads IBM Plex Sans Thai 300 to 700); without it the browser
+    thickens 600 and every bold line is a few pixels wider.
+29. **Where live nests an inline icon in a line box, its place is exact to 1/64 px.** Give the icon the same
+    box (padding to the line's height) instead of centring it; a centred icon lands a pixel off at some widths.
+30. **A class name shared by two things on live carries both rules.** People's "70+" line has the class of a
+    whole section and so its padding (110/120 px); the clean page keeps the look, with a comment.
+31. **A section that is also a jump target has `scroll-margin`, which moves the harness's scroll.** `shot.py`
+    turns scroll margins off on both sides.
+32. **Component files load after the shared file.** A component rule that relied on a shared rule further down
+    the source (tablet padding of all parts) wins after the split; give the component its own rule there.
+33. **Harness states run in sequence on one page.** A run of only the click states has another scroll history
+    than a full run; do not compare the two.
+
 ## Exceptions (differences that are accepted; Jimmi approves this list)
 
 Rule: an exception names the picture, the size of the difference and the reason. A difference that is not
@@ -134,6 +184,26 @@ on this list is a failure. Approved by Jimmi on 28 Dec 2026 ("ทำตามท
 | 3 | Outcomes, 390 | 12 pixels, 1 colour level, at line ends | Not visible |
 | 4 | Related cards, 768 | Card corner pixels, up to 9 colour levels | Not visible |
 | 5 | Related cards, all 15 pages | One look (picture fills the card) on every page | Live mixes two looks: 10 pages still use the old posts widget, which draws the picture 1 px off; one look is easier to keep |
+
+Proposed in round 3, waiting for Jimmi:
+
+| # | Where | Difference | Reason |
+| --- | --- | --- | --- |
+| 6 | Culture Strategy, "steps" section, 768 | Clean page shows a readable one-column list (1794 px tall); live is 3612 px | Live is broken at this width: its two-column grid squeezes each step's text to zero width, words stack one per line and run into the next heading |
+| 7 | People Strategy hero, all widths | Up to 36 colour levels along edges of the photo (35% of the picture, not visible side by side) | Live serves the 2400 px original; the block site caps uploads at 1600 px (site-wide speed rule in hri-core `images.php`) |
+
+## Round 3 result, Strategy pages (local build, 28 Dec 2026)
+
+Local build against the frozen live captures, 139 pictures: 68 identical; 34 no larger than live's own repeat
+noise; 37 above it. Of those 37: 12 are the opening photo (the title's Fraunces a hair lighter over the photo,
+at most 4 levels, and exception 7); 2 are exception 6 and the tablet floating button over it; the rest are
+weak differences of 1 to 9 levels in resampled section photos on tablet and phone, and a few small ones:
+Business introduction on a phone (third item's title 2.3 px right: live's flex shrinks the number, 4639
+pixels), People joining lines (90 pixels), People dots on a phone (17 pixels).
+
+Per page: Culture 88 blocks, 12 groups (14%); Business 113, 18 (16%); Technology 81, 11 (14%); People 101,
+18 (18%); 0 invalid, 0 Elementor classes. Styles sent per page (minified): Culture 22.0 KB, Business 24.5,
+Technology 24.0, People 31.3; the converted pages sent 61.7, 64.4, 65.0 and 77.7 KB.
 
 ## Round 1 result (In-House courses, 15 pages, 28 Dec 2026)
 

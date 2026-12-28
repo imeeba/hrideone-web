@@ -298,19 +298,82 @@ add_filter(
 
 
 /**
- * In-House course pages built from plain blocks (template "page-course-inhouse"): one stylesheet and one
- * script for all of them. The editor gets the same stylesheet, with nothing waiting for a scroll or a click.
+ * Pages built from plain blocks ("clean" templates): one stylesheet and one script per template, shared by
+ * all its pages. A template whose pages differ in their middle sections keeps those sections' rules in
+ * assets/css/<name>/<component>.css; a page is sent only the components it holds (see hri_clean_styles()).
+ * The editor gets the same styles, with nothing waiting for a scroll or a click.
+ * Template slug => array( file name in assets/css and assets/js, class of <main> ).
+ *
+ * @return array<string,array{0:string,1:string}>
  */
+function hri_clean_templates(): array {
+	return array(
+		'page-course-inhouse' => array( 'course-inhouse', 'crs' ),
+		'page-strategy'       => array( 'strategy', 'ts' ),
+	);
+}
+
+/**
+ * The stylesheets of a clean template for one page: the shared file, then every component whose class
+ * (<root>-<component>) the page's content names. Theme-relative paths; `.min.css` when it is there.
+ *
+ * @param string      $slug    Template slug.
+ * @param string|null $content Page content; null = every component (the editor).
+ * @return string[]
+ */
+function hri_clean_styles( string $slug, ?string $content ): array {
+	list( $name, $root ) = hri_clean_templates()[ $slug ];
+	$files               = array( "assets/css/{$name}.css" );
+	foreach ( (array) glob( get_theme_file_path( "assets/css/{$name}/*.css" ) ) as $path ) {
+		$component = basename( (string) $path, '.css' );
+		if ( str_ends_with( $component, '.min' ) ) {
+			continue;
+		}
+		if ( null === $content || str_contains( $content, "{$root}-{$component}" ) ) {
+			$files[] = "assets/css/{$name}/{$component}.css";
+		}
+	}
+	if ( null === $content || ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) ) {
+		return $files;
+	}
+	return array_map(
+		static function ( string $file ): string {
+			$min = (string) preg_replace( '/\.css$/', '.min.css', $file );
+			return file_exists( get_theme_file_path( $min ) ) ? $min : $file;
+		},
+		$files
+	);
+}
+
+/**
+ * The clean template of the page being shown, or an empty string.
+ */
+function hri_clean_template(): string {
+	foreach ( array_keys( hri_clean_templates() ) as $slug ) {
+		if ( is_page_template( $slug ) ) {
+			return $slug;
+		}
+	}
+	return '';
+}
+
 add_action(
 	'wp_enqueue_scripts',
 	static function () {
-		if ( ! is_page_template( 'page-course-inhouse' ) ) {
+		$slug = hri_clean_template();
+		if ( '' === $slug ) {
 			return;
 		}
-		$css = get_theme_file_path( 'assets/css/course-inhouse.css' );
-		$js  = get_theme_file_path( 'assets/js/course-inhouse.js' );
-		wp_enqueue_style( 'hri-course-inhouse', get_theme_file_uri( 'assets/css/course-inhouse.css' ), array( 'hri-base' ), HRI_THEME_VERSION . '-' . filemtime( $css ) );
-		wp_enqueue_script( 'hri-course-inhouse', get_theme_file_uri( 'assets/js/course-inhouse.js' ), array(), HRI_THEME_VERSION . '-' . filemtime( $js ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
+		$name = hri_clean_templates()[ $slug ][0];
+		$js   = get_theme_file_path( "assets/js/{$name}.js" );
+		$last = 'hri-base';
+		foreach ( hri_clean_styles( $slug, (string) get_post_field( 'post_content', get_queried_object_id() ) ) as $index => $file ) {
+			$handle = 'hri-' . $name . ( $index ? '-' . basename( basename( $file, '.css' ), '.min' ) : '' );
+			wp_enqueue_style( $handle, get_theme_file_uri( $file ), array( $last ), HRI_THEME_VERSION . '-' . filemtime( get_theme_file_path( $file ) ) );
+			wp_style_add_data( $handle, 'path', get_theme_file_path( $file ) );
+			$last = $handle;
+		}
+		wp_enqueue_script( 'hri-' . $name, get_theme_file_uri( "assets/js/{$name}.js" ), array(), HRI_THEME_VERSION . '-' . filemtime( $js ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
 	},
 	20
 );
@@ -322,7 +385,7 @@ add_action(
 add_action(
 	'template_redirect',
 	static function () {
-		if ( is_page_template( 'page-course-inhouse' ) ) {
+		if ( '' !== hri_clean_template() ) {
 			add_filter( 'run_wptexturize', '__return_false' );
 			wptexturize( ' ', true ); // Reads the switch again: it is remembered from the first call.
 		}
@@ -332,13 +395,20 @@ add_action(
 add_filter(
 	'block_editor_settings_all',
 	static function ( array $settings, $context ) {
-		if ( empty( $context->post ) || 'page-course-inhouse' !== get_page_template_slug( (int) $context->post->ID ) ) {
+		$slug = empty( $context->post ) ? '' : (string) get_page_template_slug( (int) $context->post->ID );
+		if ( ! isset( hri_clean_templates()[ $slug ] ) ) {
 			return $settings;
 		}
-		$css = (string) file_get_contents( get_theme_file_path( 'assets/css/course-inhouse.css' ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local theme file.
-		$css = (string) preg_replace( '/\\.crs(?![\\w-])/', '.is-root-container', $css );
+		list( $name, $root ) = hri_clean_templates()[ $slug ];
+		$css                 = '';
+		foreach ( hri_clean_styles( $slug, null ) as $file ) {
+			$css .= (string) file_get_contents( get_theme_file_path( $file ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local theme file.
+		}
+		$css                 = (string) preg_replace( '/\\.' . $root . '(?![\\w-])/', '.is-root-container', $css );
 		$settings['styles'][] = array( 'css' => $css );
-		$settings['styles'][] = array( 'css' => '.is-root-container .crs-clip{max-height:none!important;-webkit-mask:none!important;mask:none!important}.is-root-container .crs-viz *,.is-root-container .crs-curve *{opacity:1!important;stroke-dashoffset:0!important}' );
+		if ( 'crs' === $root ) {
+			$settings['styles'][] = array( 'css' => '.is-root-container .crs-clip{max-height:none!important;-webkit-mask:none!important;mask:none!important}.is-root-container .crs-viz *,.is-root-container .crs-curve *{opacity:1!important;stroke-dashoffset:0!important}' );
+		}
 		return $settings;
 	},
 	10,
@@ -370,6 +440,79 @@ add_filter(
 		}
 		$arrow = ' <span aria-hidden="true"><svg class="crs-icon" viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>';
 		return (string) preg_replace( '#(</(?:a|button)>)(?!.*</(?:a|button)>)#s', $arrow . '$1', $html, 1 );
+	},
+	10,
+	2
+);
+
+const HRI_SPARK = '<svg class="ts-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path></svg>';
+
+/**
+ * Strategy pages: every stop of the Technology line opens with a round mark, its number or, at the goal, a spark.
+ */
+add_filter(
+	'render_block_hri/step',
+	static function ( string $html, array $block ): string {
+		$class = (string) ( $block['attrs']['className'] ?? '' );
+		if ( ! str_contains( $class, 'ts-flow__node' ) ) {
+			return $html;
+		}
+		$mark = '<span class="ts-flow__mark" aria-hidden="true">' . ( str_contains( $class, 'is-goal' ) ? HRI_SPARK : '' ) . '</span>';
+		return (string) preg_replace( '#^(\s*<div[^>]*>)#', '$1' . $mark, $html, 1 );
+	},
+	10,
+	2
+);
+
+/**
+ * Strategy pages: every line of the problems list ends with an arrow, and a button that jumps down the page
+ * carries an arrow down. Drawn here, so the editor only ever holds the words.
+ */
+add_filter(
+	'render_block_core/list',
+	static function ( string $html, array $block ): string {
+		if ( ! str_contains( (string) ( $block['attrs']['className'] ?? '' ), 'ts-problems__list' ) ) {
+			return $html;
+		}
+		return str_replace( '</li>', '<svg class="ts-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></li>', $html );
+	},
+	10,
+	2
+);
+add_filter(
+	'render_block_core/button',
+	static function ( string $html, array $block ): string {
+		$attrs = $block['attrs'];
+		if ( ! str_contains( (string) ( $attrs['className'] ?? '' ), 'is-style-outline' ) || ! str_contains( $html, 'href="#' ) || ! is_page_template( 'page-strategy' ) ) {
+			return $html;
+		}
+		return (string) preg_replace( '#</a>#', '<svg class="ts-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg></a>', $html, 1 );
+	},
+	10,
+	2
+);
+
+/**
+ * Strategy pages: a few lines of text carry a small drawn mark (the arrow after "SCROLL", the spark before a
+ * figure's closing note, the arrows between the words of a figure's label). Drawn here, so the editor only ever holds the words.
+ */
+add_filter(
+	'render_block_core/paragraph',
+	static function ( string $html, array $block ): string {
+		$class = (string) ( $block['attrs']['className'] ?? '' );
+		if ( str_contains( $class, 'ts-hero__cue' ) ) {
+			return (string) preg_replace( '#</p>\s*$#', '<svg class="ts-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg></p>', $html, 1 );
+		}
+		if ( str_contains( $class, 'ts-kicker--arrows' ) ) {
+			return str_replace( ' → ', '<svg class="ts-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg> ', $html );
+		}
+		if ( str_contains( $class, 'ts-chapter__note' ) ) {
+			return (string) preg_replace( '#^(\s*<p[^>]*>)#', '$1' . HRI_SPARK, $html, 1 );
+		}
+		if ( str_contains( $class, 'ts-figure__note' ) ) {
+			return (string) preg_replace( '#^(\s*<p[^>]*>)#', '$1<svg class="ts-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path></svg>', $html, 1 );
+		}
+		return $html;
 	},
 	10,
 	2

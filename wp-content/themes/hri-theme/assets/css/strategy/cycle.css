@@ -1,0 +1,268 @@
+/* Strategy pages: component "cycle". Written by scripts/clean/split_css.py from assets/css/src/strategy.css; edit the source. */
+
+/* ---------- Figure: cycle (Culture) ---------- */
+.ts .ts-cycle {
+	background: radial-gradient(800px 600px at 25% 50%, rgba(19, 180, 188, 0.16), transparent 65%), var(--night);
+	column-gap: 60px;
+	display: grid;
+	grid-template-columns: 1.05fr 1fr;
+}
+
+.ts .ts-cycle > .ts-figure__head {
+	align-items: end;
+	column-gap: 40px;
+	display: grid;
+	grid-column: 1 / -1;
+	grid-template-columns: minmax(0, 1fr) fit-content(420px);
+}
+
+.ts .ts-cycle > .ts-figure__head > :is(.ts-kicker, h2) {
+	grid-column: 1;
+}
+
+.ts .ts-cycle .ts-figure__sub {
+	grid-column: 2;
+	grid-row: 1 / 3;
+	max-width: 420px;
+}
+
+.ts .ts-cycle > .ts-figure__foot {
+	grid-column: 1 / -1;
+}
+
+.ts .ts-cycle__ring {
+	align-self: center;
+	aspect-ratio: 1;
+	position: relative;
+	width: min(540px, 100%);
+}
+
+.ts .ts-cycle__arcs,
+.ts .ts-cycle__arcs svg {
+	display: block;
+	height: 100%;
+	inset: 0;
+	position: absolute;
+	width: 100%;
+}
+
+.ts .ts-cycle__centre {
+	align-items: center;
+	background: radial-gradient(circle, rgba(232, 194, 104, 0.16), transparent 70%);
+	border-radius: 50%;
+	color: #fff;
+	display: flex;
+	flex-direction: column;
+	font-size: 19px;
+	font-weight: 600;
+	inset: 30%;
+	justify-content: center;
+	line-height: 1.35;
+	position: absolute;
+	text-align: center;
+}
+
+.ts .ts-cycle__centre strong {
+	color: var(--gold);
+	display: block;
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 1.5;
+}
+
+.ts .ts-cycle__node {
+	align-items: center;
+	background: var(--night);
+	border: 1.5px solid rgba(255, 255, 255, 0.18);
+	border-radius: 50%;
+	color: inherit;
+	cursor: pointer;
+	display: flex;
+	flex-direction: column;
+	font: inherit;
+	height: 104px;
+	justify-content: center;
+	margin: 0;
+	padding: 0;
+	position: absolute;
+	text-align: center;
+	transform: translate(-50%, -50%);
+	transition: 0.5s;
+	width: 104px;
+}
+
+.ts .ts-cycle__node span {
+	color: rgba(255, 255, 255, 0.5);
+	font: italic 500 15px var(--italic);
+}
+
+.ts .ts-cycle__node b {
+	color: rgba(255, 255, 255, 0.6);
+	font: italic 500 21px var(--italic);
+}
+
+.ts .ts-cycle__node.is-done {
+	border-color: rgba(19, 180, 188, 0.6);
+}
+
+.ts .ts-cycle__node.is-done b {
+	color: #fff;
+}
+
+.ts .ts-cycle__node.is-on {
+	background: radial-gradient(circle, #13b4bc, #0f6d73);
+	border-color: #8fe3e6;
+	box-shadow: 0 0 0 10px rgba(19, 180, 188, 0.14), 0 0 44px rgba(19, 180, 188, 0.55);
+	height: 124px;
+	width: 124px;
+}
+
+.ts .ts-cycle__node.is-on :is(span, b) {
+	color: #fff;
+}
+
+.ts .ts-cycle__steps {
+	align-self: center;
+	counter-reset: ts-step;
+}
+
+.ts .ts-cycle__step {
+	background: rgba(255, 255, 255, 0.03);
+	border: 1px solid rgba(19, 180, 188, 0.3);
+	border-radius: 26px;
+	counter-increment: ts-step;
+	padding: 40px;
+}
+
+.ts .ts-cycle__step + .ts-cycle__step {
+	margin-top: 16px;
+}
+
+.ts .ts-cycle.is-live .ts-cycle__step {
+	margin-top: 0;
+}
+
+.ts .ts-cycle.is-live .ts-cycle__step:not(.is-on) {
+	display: none;
+}
+
+.ts .ts-cycle__step::before {
+	color: var(--teal);
+	content: counter(ts-step, decimal-leading-zero);
+	display: block;
+	font: italic 500 64px/1 var(--italic);
+	letter-spacing: -0.01em;
+}
+
+.ts .ts-cycle.is-live .ts-cycle__step::before {
+	content: attr(data-n);
+}
+
+.ts .ts-cycle__step h3 {
+	color: #fff;
+	font: italic 500 44px/1.1 var(--italic);
+	margin: 6px 0 4px;
+}
+
+.ts .ts-cycle__tag {
+	color: var(--gold);
+	font-size: 13px;
+	font-weight: 600;
+	letter-spacing: 0.16em;
+}
+
+.ts .ts-cycle__step > p:not(.ts-cycle__tag) {
+	color: rgba(255, 255, 255, 0.78);
+	font-size: 17px;
+	font-weight: 400;
+	line-height: 1.75;
+	margin-top: 18px;
+}
+
+.ts .ts-cycle__bar {
+	display: flex;
+	gap: 6px;
+	margin-top: 30px;
+}
+
+.ts .ts-cycle__bar i {
+	background: rgba(255, 255, 255, 0.12);
+	border-radius: 4px;
+	flex: 1;
+	height: 4px;
+}
+
+.ts .ts-cycle__bar i.is-on {
+	background: linear-gradient(90deg, #13b4bc, #8fe3e6);
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1024px) {
+	.ts .ts-cycle {
+		display: block;
+	}
+
+	.ts .ts-cycle > .ts-figure__head {
+		display: block;
+	}
+
+	.ts .ts-cycle > .ts-figure__head > .ts-figure__sub {
+		margin-top: 40px;
+	}
+
+	.ts .ts-cycle__steps {
+		margin-top: 60px;
+	}
+}
+
+/* ---------- Phone ---------- */
+@media (max-width: 767px) {
+	.ts .ts-cycle__ring {
+		margin-bottom: -85px;
+		transform: scale(0.72);
+		transform-origin: 50% 0;
+	}
+
+	.ts .ts-cycle__node {
+		height: 74px;
+		width: 74px;
+	}
+
+	.ts .ts-cycle__node.is-on {
+		height: 86px;
+		width: 86px;
+	}
+
+	.ts .ts-cycle__node b {
+		font-size: 15px;
+	}
+
+	.ts .ts-cycle__centre {
+		font-size: 14px;
+	}
+
+	.ts .ts-cycle__steps {
+		margin-top: 12px;
+	}
+
+	.ts .ts-cycle__step {
+		padding: 18px 20px;
+	}
+
+	.ts .ts-cycle__step::before {
+		font-size: 34px;
+	}
+
+	.ts .ts-cycle__step h3 {
+		font-size: 30px;
+		letter-spacing: -0.15px;
+		margin-top: 2px;
+		text-wrap: wrap;
+	}
+
+	.ts .ts-cycle__step > p:not(.ts-cycle__tag) {
+		font-size: 15px;
+		line-height: 1.6;
+		margin-top: 8px;
+	}
+}
