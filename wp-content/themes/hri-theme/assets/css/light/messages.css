@@ -113,3 +113,97 @@
 		grid-row: 2;
 	}
 }
+
+/* ---------- About: the longer words of the two leaders ---------- */
+.lt .lt-message.is-long.wp-block-media-text {
+	align-items: start;
+	column-gap: clamp(28px, 5vw, 64px);
+	grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+}
+
+.lt .lt-message.is-long.has-media-on-the-right {
+	grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+}
+
+.lt .lt-message.is-long > * {
+	align-self: start;
+}
+
+.lt .lt-message.is-long > .wp-block-media-text__media {
+	aspect-ratio: 4 / 3;
+	border-radius: 16px;
+	position: sticky;
+	top: 120px;
+}
+
+.lt .lt-message.is-long > .wp-block-media-text__media img {
+	object-position: 50% 18%;
+}
+
+.lt .lt-message.is-long p {
+	color: var(--mute);
+	font-size: 16px;
+	line-height: 1.85;
+	margin-bottom: 12px;
+}
+
+.lt .lt-message.is-long p:first-child {
+	color: var(--text);
+	font-size: 17px;
+	line-height: 1.65;
+	margin-bottom: 20px;
+}
+
+.lt .lt-message.is-long p:nth-last-child(2) {
+	color: var(--ink);
+	font-size: 18px;
+	font-weight: 600;
+	line-height: 1.65;
+	margin: 28px 0 0;
+}
+
+.lt .lt-message.is-long p:last-child {
+	font-size: 15px;
+	line-height: 1.65;
+	margin: 4px 0 0;
+}
+
+@media (max-width: 900px) {
+	.lt .lt-message.is-long > .wp-block-media-text__media {
+		position: static;
+	}
+}
+
+@media (max-width: 800px) {
+	.lt .lt-message.is-long.wp-block-media-text,
+	.lt .lt-message.is-long.has-media-on-the-right {
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: clamp(28px, 5vw, 64px);
+	}
+
+	.lt .lt-message.is-long > .wp-block-media-text__media {
+		grid-column: 1;
+		grid-row: 1;
+		justify-self: stretch;
+		max-width: none;
+	}
+
+	.lt .lt-message.is-long > .wp-block-media-text__content {
+		grid-column: 1;
+		grid-row: 2;
+	}
+}
+
+/* ---------- About: the company's work for society ---------- */
+/* Live writes the small line over these two headings as plain text: a little larger, in the colour of the text,
+   without the short rule before it. */
+.lt .lt-messages.is-soft > .lt-kicker {
+	color: var(--text);
+	display: block;
+	font-size: 17px;
+	padding-top: 0;
+}
+
+.lt .lt-messages.is-soft > .lt-kicker::before {
+	content: none;
+}

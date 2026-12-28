@@ -364,7 +364,7 @@ invalid block; a text edit saved from the editor leaves every section's height a
 Styles: old 58.1 KB and 60.8 KB (shared v2 10.2 + the page's own sheet), new 34.9 KB (shared 18.3 + four
 components 16.6). That is 40% less, not half. Reported to Jimmi with round 4.
 
-Proposed exception 8 (waiting for Jimmi): **Leadership Development, head of each course group, 768 and 390.**
+Exception 8 (accepted by Jimmi, 28 Dec 2026): **Leadership Development, head of each course group, 768 and 390.**
 Live is broken at these widths: the large number takes the whole row, so the group's name ("Lead Self") starts
 at the right edge of the screen and is cut off. The clean page shows the number with the name beside it. The
 head keeps live's height, so everything under it is in the same place.
@@ -490,6 +490,43 @@ Lessons:
     functions.php): live removes it the same way.
 82. A rule placed after a media query wins over it at equal weight. Where a component's narrow-screen rule comes
     before the rule it changes, give it more weight or move it.
+
+83. Live's wrappers can double a margin: the sentence under an About heading has its margin on the wrapper and on
+    the paragraph (36px over it, 24px under), and nothing collapses them. Read the gap between the boxes, not the
+    declared margin.
+84. In a flow of paragraphs two margins that meet collapse into the larger one. Where live keeps both (a grid
+    item, a wrapper), write the sum.
+85. A heading can inherit a letter spacing in pixels from a wrapper with another font size. The smaller About
+    headings carry the spacing of a usual heading (`clamp(30px, 3.6vw, 44px) * -0.005`).
+86. Chrome places an inline drawing on whole pixels by its outer box. A drawing given padding to sit inside a tile
+    lands on another fraction than live's bare drawing; draw the tile behind it (`::before` of the section) and
+    leave the drawing its own box.
+87. A picture live loads from another site (the second leader's photo on About) is brought into the media library
+    by the importer like any other. The test machine cannot reach that site, so both captures show an empty
+    frame there and the local copy of the block is marked invalid; staging has the picture.
+
+Home on staging (1.8.11): the same numbers as on the test machine (49 pictures: 21 identical, 14 within live's
+noise, no strong pixel in the posts button hover). PageSpeed mobile 99 (LCP 0.5 s). Its accessibility check named
+two things, fixed with 1.8.12: the dots of the slides had no name once their words are hidden on a small screen
+(`aria-label`), and the three course pictures were links without a name (live keeps the words inside the link;
+here the picture's alt carries them).
+
+## Round 5, About (1.8.12)
+
+`/about/` on the light template. Generator `python3 scripts/clean/about.py` (class About(Home)), spec
+`scripts/parity/specs/about.json`, frozen live baseline `parity-baseline/light-about-2026-12-28/`.
+
+| Part | Blocks |
+| --- | --- |
+| Mission, Vision, Core Value (`lt-about`, `is-first`, `is-flipped`, `is-soft`) | Group: Image (or `hri/svg` drawing), small line, heading, sentence, text |
+| Leaders (`lt-messages is-soft`) | Media & Text `lt-message is-long`: opening words, text, name, position as paragraphs |
+| Clients, newest articles, closing line | as on Home and In-House |
+| Social Impact (`lt-social`) | Group: small line, heading, two paragraphs |
+
+Local against frozen live, 29 pictures: 7 identical, 15 within live's noise. The rest: the second leader's
+photo (lesson 87), article thumbnails (as on Home), ends of the three drawn lines (135 px at most).
+100 blocks, 8 groups (8%), sections `contentOnly`, a text edit keeps every height. Styles 17.1 KB (shared plus
+six components) against 59.7 KB.
 
 ## Round 1 result (In-House courses, 15 pages, 28 Dec 2026)
 

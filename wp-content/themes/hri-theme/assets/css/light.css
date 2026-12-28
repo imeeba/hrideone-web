@@ -7,6 +7,7 @@
  *            .lt-faq, .lt-consult (with the buttons that stay on screen, .lt-float), .lt-tagline;
  *            Home: .lt-slider (Covers .lt-slide), .lt-intro, .lt-highlights, .lt-services, .lt-stats, .lt-messages,
  *            .lt-gallery, .lt-posts (a query);
+ *            About: .lt-about (a picture beside words), .lt-message.is-long, .lt-social; .is-soft = pale ground;
  *            or main.lt > .lt-plain for a page that is only words
  * Shared:    .lt-kicker, .lt-lead, .lt-serif (an English heading in the serif face), buttons
  * Behaviour: assets/js/light.js
@@ -239,6 +240,11 @@
 		opacity: 0;
 		transform: translateY(18px);
 	}
+}
+
+/* ---------- About: a part on the pale ground ---------- */
+.lt > .wp-block-post-content > .is-soft {
+	background: var(--soft);
 }
 
 /* ---------- Hover ---------- */

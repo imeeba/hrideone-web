@@ -7,6 +7,7 @@
  *            .lt-faq, .lt-consult (with the buttons that stay on screen, .lt-float), .lt-tagline;
  *            Home: .lt-slider (Covers .lt-slide), .lt-intro, .lt-highlights, .lt-services, .lt-stats, .lt-messages,
  *            .lt-gallery, .lt-posts (a query);
+ *            About: .lt-about (a picture beside words), .lt-message.is-long, .lt-social; .is-soft = pale ground;
  *            or main.lt > .lt-plain for a page that is only words
  * Shared:    .lt-kicker, .lt-lead, .lt-serif (an English heading in the serif face), buttons
  * Behaviour: assets/js/light.js
@@ -2300,6 +2301,297 @@
 	.lt .lt-posts .wp-block-post-template {
 		grid-template-columns: minmax(0, 1fr);
 	}
+}
+
+/* ---------- About: a part on the pale ground ---------- */
+.lt > .wp-block-post-content > .is-soft {
+	background: var(--soft);
+}
+
+/* ---------- About: a picture beside a few words ---------- */
+.lt .lt-about {
+	--gap: clamp(28px, 6vw, 80px);
+
+	column-gap: var(--gap);
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	grid-template-rows: 1fr repeat(4, auto) 1fr;
+}
+
+.lt > .wp-block-post-content > .lt-about.is-first {
+	padding-top: clamp(48px, 7vw, 88px);
+}
+
+.lt .lt-about > * {
+	grid-column: 1;
+}
+
+.lt .lt-about > .lt-kicker {
+	font-size: 14px;
+	grid-row: 2;
+	letter-spacing: 0.08em;
+	margin-bottom: 12px;
+	padding-top: 0;
+	text-transform: uppercase;
+}
+
+.lt .lt-about > .lt-kicker::before {
+	width: 24px;
+}
+
+.lt .lt-about > :is(h1, h2) {
+	font-size: clamp(28px, 3.2vw, 40px);
+	grid-row: 3;
+}
+
+/* The page's own heading is large enough for the serif face at every width. */
+.lt .lt-about > h1 {
+	font-family: var(--serif);
+	font-size: clamp(40px, 5.2vw, 64px);
+	font-weight: 500;
+	letter-spacing: -0.01em;
+	line-height: 1.08;
+	text-wrap: wrap;
+}
+
+/* The smaller headings reach 34px, and with it the serif face, at 1063px of width. */
+@media (max-width: 1062.98px) {
+	.lt .lt-about > h2.lt-serif {
+		font-family: inherit;
+		font-weight: 600;
+		/* live takes the spacing from the size of a usual heading, not from this smaller one */
+		letter-spacing: calc(clamp(30px, 3.6vw, 44px) * -0.005);
+	}
+}
+
+.lt .lt-about > .lt-lead {
+	color: var(--teal-ink);
+	font-size: clamp(19px, 1.8vw, 22px);
+	grid-row: 4;
+	line-height: 1.5;
+	margin: 36px 0 24px;
+}
+
+.lt .lt-about > p:last-child {
+	color: var(--mute);
+	font-size: 16.5px;
+	grid-row: 5;
+	line-height: 1.85;
+}
+
+.lt .lt-about > .wp-block-image,
+.lt .lt-about:has(> .lt-about__wave)::before {
+	align-self: center;
+	aspect-ratio: 4 / 3;
+	border-radius: 20px;
+	grid-column: 2;
+	grid-row: 1 / -1;
+	overflow: hidden;
+	width: 100%;
+}
+
+.lt .lt-about.is-flipped > * {
+	grid-column: 2;
+}
+
+.lt .lt-about.is-flipped > .wp-block-image {
+	grid-column: 1;
+}
+
+.lt .lt-about > .wp-block-image img {
+	display: block;
+	height: 100%;
+	object-fit: cover;
+	width: 100%;
+}
+
+/* The drawing sits in the middle of a tile of the picture's shape: three lines, 180px high. The tile is drawn
+   behind it, so that the drawing starts on the same fraction of a pixel as on live. */
+.lt .lt-about:has(> .lt-about__wave)::before {
+	background: linear-gradient(135deg, #f2f8f8, #e4f5f6);
+	content: "";
+}
+
+.lt .lt-about.is-soft:has(> .lt-about__wave)::before {
+	background: var(--soft);
+}
+
+.lt .lt-about > .lt-about__wave {
+	align-self: center;
+	display: block;
+	grid-column: 2;
+	grid-row: 1 / -1;
+	height: 180px;
+	margin: 0 10%;
+	width: 80%;
+}
+
+.lt .lt-about__wave path {
+	fill: none;
+	stroke: #0e7b76;
+	stroke-linecap: round;
+	stroke-width: 2.5px;
+	vector-effect: non-scaling-stroke;
+}
+
+.lt .lt-about__wave path:nth-child(2) {
+	stroke: #13b4bc;
+}
+
+.lt .lt-about__wave path:nth-child(3) {
+	stroke: #0b6e73;
+}
+
+.lt.is-live .lt-about__wave path {
+	stroke-dasharray: 700;
+	stroke-dashoffset: 700;
+	transition: stroke-dashoffset 1.6s var(--ease);
+}
+
+.lt.is-live .lt-about__wave path:nth-child(2) {
+	transition-delay: 0.15s;
+}
+
+.lt.is-live .lt-about__wave path:nth-child(3) {
+	transition-delay: 0.3s;
+}
+
+.lt.is-live .lt-about__wave.is-in path {
+	stroke-dashoffset: 0;
+}
+
+@media (max-width: 900px) {
+	.lt .lt-about {
+		display: block;
+	}
+
+	.lt .lt-about > .wp-block-image,
+	.lt .lt-about:has(> .lt-about__wave)::before {
+		display: block;
+		margin-bottom: var(--gap);
+	}
+
+	.lt .lt-about > .lt-about__wave {
+		margin: calc(-37.5% - 90px - var(--gap)) 10% calc(37.5% - 90px + var(--gap));
+	}
+}
+
+/* ---------- About: the longer words of the two leaders ---------- */
+.lt .lt-message.is-long.wp-block-media-text {
+	align-items: start;
+	column-gap: clamp(28px, 5vw, 64px);
+	grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+}
+
+.lt .lt-message.is-long.has-media-on-the-right {
+	grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+}
+
+.lt .lt-message.is-long > * {
+	align-self: start;
+}
+
+.lt .lt-message.is-long > .wp-block-media-text__media {
+	aspect-ratio: 4 / 3;
+	border-radius: 16px;
+	position: sticky;
+	top: 120px;
+}
+
+.lt .lt-message.is-long > .wp-block-media-text__media img {
+	object-position: 50% 18%;
+}
+
+.lt .lt-message.is-long p {
+	color: var(--mute);
+	font-size: 16px;
+	line-height: 1.85;
+	margin-bottom: 12px;
+}
+
+.lt .lt-message.is-long p:first-child {
+	color: var(--text);
+	font-size: 17px;
+	line-height: 1.65;
+	margin-bottom: 20px;
+}
+
+.lt .lt-message.is-long p:nth-last-child(2) {
+	color: var(--ink);
+	font-size: 18px;
+	font-weight: 600;
+	line-height: 1.65;
+	margin: 28px 0 0;
+}
+
+.lt .lt-message.is-long p:last-child {
+	font-size: 15px;
+	line-height: 1.65;
+	margin: 4px 0 0;
+}
+
+@media (max-width: 900px) {
+	.lt .lt-message.is-long > .wp-block-media-text__media {
+		position: static;
+	}
+}
+
+@media (max-width: 800px) {
+	.lt .lt-message.is-long.wp-block-media-text,
+	.lt .lt-message.is-long.has-media-on-the-right {
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: clamp(28px, 5vw, 64px);
+	}
+
+	.lt .lt-message.is-long > .wp-block-media-text__media {
+		grid-column: 1;
+		grid-row: 1;
+		justify-self: stretch;
+		max-width: none;
+	}
+
+	.lt .lt-message.is-long > .wp-block-media-text__content {
+		grid-column: 1;
+		grid-row: 2;
+	}
+}
+
+/* ---------- About: the company's work for society ---------- */
+/* Live writes the small line over these two headings as plain text: a little larger, in the colour of the text,
+   without the short rule before it. */
+.lt .lt-social > .lt-kicker,
+.lt .lt-messages.is-soft > .lt-kicker {
+	color: var(--text);
+	display: block;
+	font-size: 17px;
+	padding-top: 0;
+}
+
+.lt .lt-social > .lt-kicker::before,
+.lt .lt-messages.is-soft > .lt-kicker::before {
+	content: none;
+}
+
+.lt .lt-social > .lt-kicker,
+.lt .lt-social > h2 {
+	justify-content: center;
+	text-align: center;
+}
+
+.lt .lt-social > h2 {
+	margin-bottom: clamp(32px, 4vw, 52px);
+}
+
+.lt .lt-social > p:not(.lt-kicker) {
+	color: var(--mute);
+	font-size: 17px;
+	line-height: 1.9;
+	text-align: center;
+}
+
+.lt .lt-social > h2 + p:not(.lt-kicker) {
+	color: var(--ink);
+	font-size: clamp(19px, 1.8vw, 22px);
 }
 
 /* ---------- Hover ---------- */
