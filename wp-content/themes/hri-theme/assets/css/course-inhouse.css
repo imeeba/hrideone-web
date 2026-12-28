@@ -13,15 +13,8 @@
  * small headings are drawn sturdier). It has a name of its own because it holds upright letters only; italic
  * words keep the theme's Fraunces. The theme's own upright file has no such axis and draws 17 to 23px
  * headings visibly lighter. Live declares 500 and 600 only, so a 400 request is drawn at 500 there.
+ * The face itself ("Fraunces Live") is declared once, in base.css.
  */
-@font-face {
-	font-display: swap;
-	font-family: "Fraunces Live";
-	font-style: normal;
-	font-weight: 500 600;
-	src: url("../fonts/fraunces/fraunces-latin-opsz.woff2") format("woff2");
-	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
 
 /* ---------- Page and tokens ---------- */
 .crs {
@@ -1547,4 +1540,13 @@
 /* The footer under an In-House course is a shade darker on the live site than on other pages. */
 .wp-site-blocks .hri-footer {
 	background-color: #0b1d26;
+}
+
+/* So is the ink of the header menu and its contact button. */
+.wp-site-blocks .hri-header {
+	--wp--custom--color--ink--950: #0b1d26;
+}
+
+.wp-site-blocks .hri-header .wp-block-navigation__responsive-container-open {
+	color: #0b2427; /* the menu sign keeps the usual ink on live */
 }

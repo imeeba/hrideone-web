@@ -239,6 +239,38 @@ Lessons from this page:
 40. Live's cards (`hri-card`) lift 6px with a shadow on hover, set with `!important` in a site-wide rule
     that is not in the page's own styles. Read hover rules from the running page, not from the page's files.
 
+## Round 2 result: the frame every page shares (header and footer, 1.8.6)
+
+Spec `frame` (`scripts/parity/specs/frame.json`) shoots the header and the footer of any page, at rest and with
+the footer's phone number and a social circle hovered. Frozen live captures of three kinds of page
+(Transformation Solutions, Contact, an In-House course): `/mnt/project-files/parity-baseline/frame-2026-12-28/`.
+`python3 scripts/parity/frame_count.py <baseline> <candidate>` counts the differences outside the language
+links, which live has and the block site leaves out until EN/JA return (Jimmi's standing decision: EN/JA on hold).
+
+Local build against live, 24 pictures: Transformation Solutions and the course page have no strong pixel left
+(4 identical, 15 differ by 1 to 9 colour levels on at most 153 pixels: the arrows and the menu sign are drawn
+through a mask, circle edges). The 5 footer pictures of the Contact page still differ: that page is an old
+converted page whose content ends half a pixel off, which moves every letter of the footer; it is rebuilt in
+round 5. Culture Strategy (19 of 38 identical, was 18) and B2B (41 of 54, the rest on the exception list) were
+run again after the shared changes.
+
+What was wrong in the frame, all fixed in `base.css`, the logo files and `hri-core/blocks/logo`:
+
+41. The theme's logo was another drawing of the same mark. Live's header writes the logo into the page as an
+    `svg` and moves the mark and the lettering by other amounts on small screens (36 and 12 units on wide
+    screens, 24 and 0 below 1025px). The block now writes the same drawing inline; the rule is in `base.css`.
+42. **Match live's boxes to 1/64 px, never nudge until one page matches.** The picture of a half-pixel edge
+    depends on where the footer starts on that page; an offset tuned on one page was wrong on the next.
+43. Live's tablet footer is in percent (4% at the sides, columns 35/25/40%, social row 85% minus 20px); whole
+    pixel values were up to 0.4px off. On wide screens the three filled circles sit 0.5px under the envelope's.
+44. Live's footer phone number carries `text-shadow: 0 0 0 rgba(0,0,0,.3)`, which changes the letter edges by
+    up to 3 levels. Look for such leftovers with the computed styles of every ancestor, not by eye.
+45. The theme's `text-rendering: optimizeLegibility` on `body` is gone (live uses `auto`).
+46. Live's header differs by page: the In-House course pages have no language links, so the menu sits against
+    the contact button, and its ink is the darker `#0b1d26` (the menu sign keeps `#0b2427`).
+47. "Fraunces Live" (the file with the optical-size axis) is declared once in `base.css` for 500 and 600;
+    `strategy.css` adds upright 400 and the italics its pages need.
+
 ## Round 1 result (In-House courses, 15 pages, 28 Dec 2026)
 
 Staging `/courses/<slug>/` against the frozen live captures, 805 pictures: 570 identical; 134 on the exception

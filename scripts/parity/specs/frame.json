@@ -1,0 +1,96 @@
+{
+ "about": "The frame every page shares: site header and footer. live = hrideone.com as of 28 Dec 2026; clean = the block theme's template parts. Run it on a few kinds of page (the footer is darker under In-House course pages).",
+ "optional": true,
+ "sides": {
+  "live": {
+   "key": "live",
+   "base": "https://hrideone.com",
+   "path": "/{name}/",
+   "slow": true
+  },
+  "loc": {
+   "key": "clean",
+   "base": "http://127.0.0.1:8899/wp",
+   "path": "/{name}/"
+  },
+  "stg": {
+   "key": "clean",
+   "base": "https://new.hrideone.com",
+   "path": "/{name}/",
+   "slow": true
+  }
+ },
+ "hide": [
+  "#wpadminbar",
+  "[class*=cookieadmin]",
+  ".grecaptcha-badge",
+  "#tsfab",
+  "#tsbar",
+  ".ts-fab",
+  ".ts-bar",
+  "#crsf",
+  ".crs-fab",
+  ".crs-bar"
+ ],
+ "sections": {
+  "header": {
+   "live": "[data-elementor-type=header]",
+   "clean": "header.wp-block-template-part"
+  },
+  "footer": {
+   "live": "[data-elementor-type=footer]",
+   "clean": "footer.wp-block-template-part"
+  }
+ },
+ "states": [
+  {
+   "name": "00-rest",
+   "shoot": [
+    "header",
+    "footer"
+   ]
+  },
+  {
+   "name": "10-footer-phone-hover",
+   "widths": [
+    1440
+   ],
+   "do": [
+    {
+     "op": "hover",
+     "live": "[data-elementor-type=footer] a[href^=\"tel:\"]",
+     "clean": "footer.wp-block-template-part a[href^=\"tel:\"]"
+    }
+   ],
+   "shoot": [
+    "footer"
+   ],
+   "undo": [
+    {
+     "op": "away"
+    }
+   ]
+  },
+  {
+   "name": "11-footer-social-hover",
+   "widths": [
+    1440
+   ],
+   "do": [
+    {
+     "op": "hover",
+     "live": "[data-elementor-type=footer] a[href*=\"facebook\"]",
+     "clean": "footer.wp-block-template-part a[href*=\"facebook\"]"
+    }
+   ],
+   "shoot": [
+    "footer"
+   ],
+   "undo": [
+    {
+     "op": "away"
+    }
+   ]
+  }
+ ]
+}
