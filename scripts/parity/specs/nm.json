@@ -1,0 +1,514 @@
+{
+ "about": "The New Manager (live root #nmx, an Elementor page with its own sheet and scripts). live = hrideone.com as of 29 Dec 2026; clean = template page-light, component \"nm\". Endless animations are held at their start before the pictures.",
+ "optional": true,
+ "wake": 3000,
+ "sides": {
+  "live": {
+   "key": "live",
+   "base": "https://hrideone.com",
+   "path": "/public-training/professional-brand-new-manager/",
+   "slow": true
+  },
+  "loc": {
+   "key": "clean",
+   "base": "http://127.0.0.1:8899/wp",
+   "path": "/public-training/professional-brand-new-manager/"
+  },
+  "stg": {
+   "key": "clean",
+   "base": "https://new.hrideone.com",
+   "path": "/public-training/professional-brand-new-manager/",
+   "slow": true
+  }
+ },
+ "hide": [
+  "#wpadminbar",
+  "[data-elementor-type=header]",
+  "header.wp-block-template-part",
+  "[class*=cookieadmin]",
+  ".grecaptcha-badge",
+  "html body #nmfab",
+  ".lt-nm-fab"
+ ],
+ "unstick": [
+  "#nmx > nav.sn",
+  ".lt-nm-menu",
+  "#nmx .wtm",
+  ".lt-nm-leader__days"
+ ],
+ "sections": {
+  "hero": {
+   "live": "#nmx > section.hero",
+   "clean": ".lt-nm-hero"
+  },
+  "menu": {
+   "live": "#nmx > nav.sn",
+   "clean": ".lt-nm-menu"
+  },
+  "shift": {
+   "live": "#nmx > section.shift",
+   "clean": ".lt-nm-shift"
+  },
+  "pain": {
+   "live": "#nm-pain",
+   "clean": ".lt-nm-pain"
+  },
+  "out": {
+   "live": "#nm-out",
+   "clean": ".lt-nm-out"
+  },
+  "quote": {
+   "live": "#nmx > section.qt",
+   "clean": ".lt-nm-quote"
+  },
+  "leader": {
+   "live": "#nm-leader",
+   "clean": ".lt-nm-leader"
+  },
+  "speakers": {
+   "live": "#nm-spk",
+   "clean": ".lt-nm-speakers"
+  },
+  "voices": {
+   "live": "#nmx > section.vc",
+   "clean": ".lt-nm-voices"
+  },
+  "price": {
+   "live": "#nm-price",
+   "clean": ".lt-nm-price"
+  },
+  "faq": {
+   "live": "#nm-faq",
+   "clean": ".lt-nm-faq"
+  },
+  "closing": {
+   "live": "#nmx > section.cl",
+   "clean": ".lt-nm-closing"
+  }
+ },
+ "states": [
+  {
+   "name": "00-rest",
+   "about": "Endless animations (hero photo, rotating word, dashed lines) held at their start.",
+   "do": [
+    {
+     "op": "js",
+     "live": "(()=>{document.getAnimations().forEach(a=>{try{const t=a.effect&&a.effect.getComputedTiming();if(t&&t.iterations===Infinity){a.pause();a.currentTime=0}}catch(e){}})})()",
+     "clean": "(()=>{document.getAnimations().forEach(a=>{try{const t=a.effect&&a.effect.getComputedTiming();if(t&&t.iterations===Infinity){a.pause();a.currentTime=0}}catch(e){}})})()",
+     "wait": 600
+    },
+    {
+     "op": "away"
+    }
+   ],
+   "shoot": [
+    "hero",
+    "menu",
+    "shift",
+    "pain",
+    "out",
+    "quote",
+    "leader",
+    "speakers",
+    "voices",
+    "price",
+    "faq",
+    "closing"
+   ]
+  },
+  {
+   "name": "10-menu-link-hover",
+   "widths": [
+    1440
+   ],
+   "do": [
+    {
+     "op": "hover",
+     "live": "#nmx .sn a.lk >> nth=1",
+     "clean": ".lt-nm-menu li a >> nth=1",
+     "wait": 900
+    }
+   ],
+   "shoot": [
+    "menu"
+   ],
+   "undo": [
+    {
+     "op": "away"
+    }
+   ]
+  },
+  {
+   "name": "12-menu-button-hover",
+   "widths": [
+    1440
+   ],
+   "do": [
+    {
+     "op": "hover",
+     "live": "#nmx .sn a.btn",
+     "clean": ".lt-nm-menu .wp-block-button__link",
+     "wait": 900
+    }
+   ],
+   "shoot": [
+    "menu"
+   ],
+   "undo": [
+    {
+     "op": "away"
+    }
+   ]
+  },
+  {
+   "name": "20-hero-button-hover",
+   "widths": [
+    1440
+   ],
+   "do": [
+    {
+     "op": "hover",
+     "live": "#nmx .hero .cta a >> nth=0",
+     "clean": ".lt-nm-hero .wp-block-button__link >> nth=0",
+     "wait": 900
+    }
+   ],
+   "shoot": [
+    "hero"
+   ],
+   "undo": [
+    {
+     "op": "away"
+    }
+   ]
+  },
+  {
+   "name": "22-hero-outline-hover",
+   "widths": [
+    1440
+   ],
+   "do": [
+    {
+     "op": "hover",
+     "live": "#nmx .hero .cta a >> nth=1",
+     "clean": ".lt-nm-hero .wp-block-button__link >> nth=1",
+     "wait": 900
+    }
+   ],
+   "shoot": [
+    "hero"
+   ],
+   "undo": [
+    {
+     "op": "away"
+    }
+   ]
+  },
+  {
+   "name": "30-shift-multiplier",
+   "do": [
+    {
+     "op": "click",
+     "live": "#nmx .tg button >> nth=1",
+     "clean": ".lt-nm-shift__modes button >> nth=1",
+     "wait": 3400
+    },
+    {
+     "op": "js",
+     "live": "(()=>{document.getAnimations().forEach(a=>{try{const t=a.effect&&a.effect.getComputedTiming();if(t&&t.iterations===Infinity){a.pause();a.currentTime=0}}catch(e){}})})()",
+     "clean": "(()=>{document.getAnimations().forEach(a=>{try{const t=a.effect&&a.effect.getComputedTiming();if(t&&t.iterations===Infinity){a.pause();a.currentTime=0}}catch(e){}})})()",
+     "wait": 300
+    },
+    {
+     "op": "away"
+    }
+   ],
+   "shoot": [
+    "shift"
+   ],
+   "undo": [
+    {
+     "op": "click",
+     "live": "#nmx .tg button >> nth=0",
+     "clean": ".lt-nm-shift__modes button >> nth=0",
+     "wait": 1800
+    },
+    {
+     "op": "js",
+     "live": "(()=>{document.getAnimations().forEach(a=>{try{const t=a.effect&&a.effect.getComputedTiming();if(t&&t.iterations===Infinity){a.pause();a.currentTime=0}}catch(e){}})})()",
+     "clean": "(()=>{document.getAnimations().forEach(a=>{try{const t=a.effect&&a.effect.getComputedTiming();if(t&&t.iterations===Infinity){a.pause();a.currentTime=0}}catch(e){}})})()",
+     "wait": 300
+    },
+    {
+     "op": "away"
+    }
+   ]
+  },
+  {
+   "name": "40-pain-card-hover",
+   "widths": [
+    1440
+   ],
+   "do": [
+    {
+     "op": "hover",
+     "live": "#nmx .pc >> nth=1",
+     "clean": ".lt-nm-card >> nth=1",
+     "wait": 900
+    }
+   ],
+   "shoot": [
+    "pain"
+   ],
+   "undo": [
+    {
+     "op": "away"
+    }
+   ]
+  },
+  {
+   "name": "42-pain-card-turned",
+   "do": [
+    {
+     "op": "click",
+     "live": "#nmx .pc >> nth=0",
+     "clean": ".lt-nm-card >> nth=0",
+     "wait": 1500
+    },
+    {
+     "op": "away"
+    }
+   ],
+   "shoot": [
+    "pain"
+   ],
+   "undo": [
+    {
+     "op": "click",
+     "live": "#nmx .pc >> nth=0",
+     "clean": ".lt-nm-card >> nth=0",
+     "wait": 1500
+    },
+    {
+     "op": "away"
+    }
+   ]
+  },
+  {
+   "name": "50-out-second",
+   "do": [
+    {
+     "op": "click",
+     "live": "#nmx .qd .q >> nth=1",
+     "clean": ".lt-nm-out__picks button >> nth=1",
+     "wait": 1500
+    },
+    {
+     "op": "away"
+    }
+   ],
+   "shoot": [
+    "out"
+   ],
+   "undo": [
+    {
+     "op": "click",
+     "live": "#nmx .qd .q >> nth=0",
+     "clean": ".lt-nm-out__picks button >> nth=0",
+     "wait": 1500
+    },
+    {
+     "op": "away"
+    }
+   ]
+  },
+  {
+   "name": "52-out-pick-hover",
+   "widths": [
+    1440
+   ],
+   "do": [
+    {
+     "op": "hover",
+     "live": "#nmx .qd .q >> nth=2",
+     "clean": ".lt-nm-out__picks button >> nth=2",
+     "wait": 900
+    }
+   ],
+   "shoot": [
+    "out"
+   ],
+   "undo": [
+    {
+     "op": "away"
+    }
+   ]
+  },
+  {
+   "name": "60-leader-day-hover",
+   "widths": [
+    1440
+   ],
+   "do": [
+    {
+     "op": "hover",
+     "live": "#nmx .lt7 button >> nth=2",
+     "clean": ".lt-nm-leader__letters button >> nth=2",
+     "wait": 900
+    }
+   ],
+   "shoot": [
+    "leader"
+   ],
+   "undo": [
+    {
+     "op": "away"
+    }
+   ]
+  },
+  {
+   "name": "70-speaker-second",
+   "do": [
+    {
+     "op": "click",
+     "live": "#nmx .sc >> nth=1",
+     "clean": ".lt-nm-speaker >> nth=1",
+     "wait": 1500
+    },
+    {
+     "op": "away"
+    }
+   ],
+   "shoot": [
+    "speakers"
+   ],
+   "undo": [
+    {
+     "op": "click",
+     "live": "#nmx .sc >> nth=0",
+     "clean": ".lt-nm-speaker >> nth=0",
+     "wait": 1500
+    },
+    {
+     "op": "away"
+    }
+   ]
+  },
+  {
+   "name": "72-speaker-hover",
+   "widths": [
+    1440
+   ],
+   "do": [
+    {
+     "op": "hover",
+     "live": "#nmx .sc >> nth=2",
+     "clean": ".lt-nm-speaker >> nth=2",
+     "wait": 900
+    }
+   ],
+   "shoot": [
+    "speakers"
+   ],
+   "undo": [
+    {
+     "op": "away"
+    }
+   ]
+  },
+  {
+   "name": "76-voice-hover",
+   "widths": [
+    1440
+   ],
+   "do": [
+    {
+     "op": "hover",
+     "live": "#nmx .vg a >> nth=1",
+     "clean": ".lt-nm-voices .hri-video >> nth=1",
+     "wait": 900
+    }
+   ],
+   "shoot": [
+    "voices"
+   ],
+   "undo": [
+    {
+     "op": "away"
+    }
+   ]
+  },
+  {
+   "name": "80-price-button-hover",
+   "widths": [
+    1440
+   ],
+   "do": [
+    {
+     "op": "hover",
+     "live": "#nm-price a.btn >> nth=0",
+     "clean": ".lt-nm-price .wp-block-button__link >> nth=0",
+     "wait": 900
+    }
+   ],
+   "shoot": [
+    "price"
+   ],
+   "undo": [
+    {
+     "op": "away"
+    }
+   ]
+  },
+  {
+   "name": "86-faq-second",
+   "do": [
+    {
+     "op": "click",
+     "live": "#nm-faq summary >> nth=1",
+     "clean": ".lt-nm-faq summary >> nth=1",
+     "wait": 1200
+    },
+    {
+     "op": "away"
+    }
+   ],
+   "shoot": [
+    "faq"
+   ],
+   "undo": [
+    {
+     "op": "click",
+     "live": "#nm-faq summary >> nth=0",
+     "clean": ".lt-nm-faq summary >> nth=0",
+     "wait": 1200
+    },
+    {
+     "op": "away"
+    }
+   ]
+  },
+  {
+   "name": "90-closing-button-hover",
+   "widths": [
+    1440
+   ],
+   "do": [
+    {
+     "op": "hover",
+     "live": "#nmx .cl a.btn >> nth=0",
+     "clean": ".lt-nm-closing .wp-block-button__link >> nth=0",
+     "wait": 900
+    }
+   ],
+   "shoot": [
+    "closing"
+   ],
+   "undo": [
+    {
+     "op": "away"
+    }
+   ]
+  }
+ ]
+}
