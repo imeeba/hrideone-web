@@ -1,0 +1,70 @@
+/* Light pages: component "tagline". Written by scripts/clean/split_css.py from assets/css/src/light.css; edit the source. */
+
+/* ---------- Closing line ---------- */
+.lt .lt-tagline {
+	background: var(--soft);
+	text-align: center;
+}
+
+.lt .lt-tagline__wave {
+	display: block;
+	height: 34px;
+	margin: 0 auto 18px;
+	overflow: visible;
+	width: min(220px, 50%);
+}
+
+.lt .lt-tagline__wave path {
+	fill: none;
+	stroke: #0e7b76;
+	stroke-linecap: round;
+	stroke-width: 2.2;
+}
+
+.lt .lt-tagline__wave path:nth-child(2) {
+	stroke: #13b4bc;
+}
+
+.lt .lt-tagline__wave path:nth-child(3) {
+	stroke: #0b6e73;
+}
+
+.lt.is-live .lt-tagline__wave path {
+	stroke-dasharray: 700;
+	stroke-dashoffset: 700;
+	transition: stroke-dashoffset 1.6s var(--ease);
+}
+
+.lt.is-live .lt-tagline__wave path:nth-child(2) {
+	transition-delay: 0.15s;
+}
+
+.lt.is-live .lt-tagline__wave path:nth-child(3) {
+	transition-delay: 0.3s;
+}
+
+.lt.is-live .lt-tagline.is-in .lt-tagline__wave path {
+	stroke-dashoffset: 0;
+}
+
+.lt .lt-tagline p {
+	color: var(--ink);
+	font-size: clamp(24px, 3vw, 36px);
+	font-weight: 500;
+	line-height: 1.3;
+}
+
+/* The same rule of 34px for the closing line: serif from 1134px of width. */
+@media (min-width: 1134px) {
+	.lt .lt-tagline p {
+		font-family: var(--serif);
+		letter-spacing: -0.01em;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.lt.is-live .lt-tagline__wave path {
+		stroke-dashoffset: 0;
+		transition: none;
+	}
+}

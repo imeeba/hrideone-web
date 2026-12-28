@@ -1,0 +1,417 @@
+{
+	"about": "Pages of the light design (live class hri-a): the In-House page first. live = hrideone.com as of 28 Dec 2026; clean = template page-light. A page does not have every section, so a missing one is skipped (optional).",
+	"optional": true,
+	"sides": {
+		"live": {
+			"key": "live",
+			"base": "https://hrideone.com",
+			"path": "/{name}/",
+			"slow": true
+		},
+		"loc": {
+			"key": "clean",
+			"base": "http://127.0.0.1:8899/wp",
+			"path": "/{name}/"
+		},
+		"stg": {
+			"key": "clean",
+			"base": "https://new.hrideone.com",
+			"path": "/{name}/",
+			"slow": true
+		}
+	},
+	"hide": [
+		"#wpadminbar",
+		"[data-elementor-type=header]",
+		"header.wp-block-template-part",
+		"[class*=cookieadmin]",
+		".grecaptcha-badge"
+	],
+	"sections": {
+		"hero": {
+			"live": "section.hri-a.phero",
+			"clean": ".lt-hero"
+		},
+		"statement": {
+			"live": "section.hri-a.statement",
+			"clean": ".lt-statement"
+		},
+		"courses": {
+			"live": "section.hri-a.catalog",
+			"clean": ".lt-courses"
+		},
+		"nudge": {
+			"live": "section.hri-a.midcta",
+			"clean": ".lt-nudge"
+		},
+		"reasons": {
+			"live": "section.hri-a.whysec",
+			"clean": ".lt-reasons"
+		},
+		"clients": {
+			"live": "section.hri-a.logos",
+			"clean": ".lt-clients"
+		},
+		"faq": {
+			"live": "section.hri-a.faq",
+			"clean": ".lt-faq"
+		},
+		"consult": {
+			"live": "section.hri-a.formsec",
+			"clean": ".lt-consult"
+		},
+		"tagline": {
+			"live": "section.hri-a.tagband",
+			"clean": ".lt-tagline"
+		},
+		"float": {
+			"live": ".hd-float",
+			"clean": ".lt-float"
+		}
+	},
+	"states": [
+		{
+			"name": "00-rest",
+			"shoot": [
+				"hero",
+				"statement",
+				"courses",
+				"nudge",
+				"reasons",
+				"clients",
+				"faq",
+				"consult",
+				"tagline"
+			]
+		},
+		{
+			"name": "10-filter",
+			"about": "One kind of course chosen in the side list.",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "click",
+					"live": ".hri-a .fx-o >> nth=5",
+					"clean": ".lt-filter__option >> nth=5",
+					"wait": 900
+				},
+				{
+					"op": "away"
+				}
+			],
+			"shoot": [
+				"courses"
+			]
+		},
+		{
+			"name": "12-search",
+			"about": "The choice taken back, then a word typed in the search box.",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "click",
+					"live": ".hri-a .fx-o >> nth=5",
+					"clean": ".lt-filter__option >> nth=5",
+					"wait": 400
+				},
+				{
+					"op": "js",
+					"live": "(()=>{const i=document.querySelector('.hri-a .fx-s input');i.value='coach';i.dispatchEvent(new Event('input',{bubbles:true}))})()",
+					"clean": "(()=>{const i=document.querySelector('.lt-filter__search input');i.value='coach';i.dispatchEvent(new Event('input',{bubbles:true}))})()",
+					"wait": 900
+				},
+				{
+					"op": "away"
+				}
+			],
+			"shoot": [
+				"courses"
+			]
+		},
+		{
+			"name": "14-clear",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "click",
+					"live": ".hri-a .fx-clr",
+					"clean": ".lt-courses__clear",
+					"wait": 900
+				},
+				{
+					"op": "away"
+				}
+			],
+			"shoot": [
+				"courses"
+			]
+		},
+		{
+			"name": "16-filter-open",
+			"about": "On a tablet and a phone the list of kinds is folded; here it is opened.",
+			"widths": [
+				768,
+				390
+			],
+			"do": [
+				{
+					"op": "click",
+					"live": ".hri-a .fx-d summary",
+					"clean": ".lt-filter summary",
+					"wait": 900
+				},
+				{
+					"op": "away"
+				}
+			],
+			"shoot": [
+				"courses"
+			]
+		},
+		{
+			"name": "18-filter-small",
+			"widths": [
+				768,
+				390
+			],
+			"do": [
+				{
+					"op": "click",
+					"live": ".hri-a .fx-o >> nth=5",
+					"clean": ".lt-filter__option >> nth=5",
+					"wait": 900
+				},
+				{
+					"op": "away"
+				}
+			],
+			"shoot": [
+				"courses"
+			]
+		},
+		{
+			"name": "20-option-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": ".hri-a .fx-o >> nth=3",
+					"clean": ".lt-filter__option >> nth=3",
+					"wait": 600
+				}
+			],
+			"shoot": [
+				"courses"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "22-card-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": ".hri-a .cgridw .e-loop-item >> nth=1",
+					"clean": ".lt-card >> nth=1",
+					"wait": 1500
+				}
+			],
+			"shoot": [
+				"courses"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "24-reason-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": ".hri-a .why >> nth=1",
+					"clean": ".lt-reason >> nth=1",
+					"wait": 900
+				}
+			],
+			"shoot": [
+				"reasons"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "26-logo-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": ".hri-a .hlg .gallery-item >> nth=2",
+					"clean": ".lt-logos .wp-block-image >> nth=2",
+					"wait": 900
+				}
+			],
+			"shoot": [
+				"clients"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "28-logos-all",
+			"about": "Every client shown.",
+			"do": [
+				{
+					"op": "click",
+					"live": ".hri-a .hlg-more .elementor-button",
+					"clean": ".lt-clients .wp-block-button__link",
+					"wait": 3200
+				},
+				{
+					"op": "away"
+				}
+			],
+			"shoot": [
+				"clients"
+			]
+		},
+		{
+			"name": "30-faq-second",
+			"about": "The second question opened; the first one closes.",
+			"do": [
+				{
+					"op": "click",
+					"live": ".hri-a .qas .elementor-tab-title >> nth=1",
+					"clean": ".lt-faq summary >> nth=1",
+					"wait": 1200
+				},
+				{
+					"op": "away"
+				}
+			],
+			"shoot": [
+				"faq"
+			]
+		},
+		{
+			"name": "32-field-focus",
+			"do": [
+				{
+					"op": "focus",
+					"live": "#form-field-name",
+					"clean": ".lt-consult form [name=name]",
+					"wait": 600
+				}
+			],
+			"shoot": [
+				"consult"
+			]
+		},
+		{
+			"name": "34-hero-button-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": ".hri-a.phero .hri-btn",
+					"clean": ".lt-hero .wp-block-button__link",
+					"wait": 900
+				}
+			],
+			"shoot": [
+				"hero"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "36-nudge-button-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": ".hri-a.midcta .hri-btn",
+					"clean": ".lt-nudge .wp-block-button__link",
+					"wait": 900
+				}
+			],
+			"shoot": [
+				"nudge"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "38-submit-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": ".hri-a .formcard button[type=submit]",
+					"clean": ".lt-consult form button[type=submit]",
+					"wait": 900
+				}
+			],
+			"shoot": [
+				"consult"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "40-float",
+			"about": "The two contact buttons that stay on screen once the opening is passed.",
+			"do": [
+				{
+					"op": "scroll",
+					"y": 0.3,
+					"wait": 1200
+				}
+			],
+			"shoot": [
+				"float"
+			]
+		}
+	]
+}

@@ -3,12 +3,12 @@
 
     python3 scripts/clean/split_css.py
 
-A clean template has one readable source stylesheet (assets/css/src/strategy.css) in which the rules of a
-component sit next to the shared ones they build on, at every screen width. A page should only be sent the
-components it shows, so this script writes
+A family of clean templates has one readable source stylesheet (assets/css/src/<family>.css: strategy for
+the dark pages, light for the light ones) in which the rules of a component sit next to the shared ones they
+build on, at every screen width. A page should only be sent the components it shows, so this script writes
 
-    assets/css/strategy.css                 everything that is not owned by one component
-    assets/css/strategy/<component>.css     the rules of one component (base, then its media rules)
+    assets/css/<family>.css                 everything that is not owned by one component
+    assets/css/<family>/<component>.css     the rules of one component (base, then its media rules)
 
 A rule belongs to a component when its selector names that component's class (see COMPONENTS). A rule whose
 selector list names several owners is written once to each. Order is kept inside every file. The component
@@ -21,7 +21,6 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CSS = os.path.join(ROOT, 'wp-content', 'themes', 'hri-theme', 'assets', 'css')
-SOURCE = os.path.join(CSS, 'src', 'strategy.css')
 # component → the class prefixes it owns (most specific first)
 COMPONENTS = {
     'cycle': ['ts-cycle'],
@@ -54,6 +53,21 @@ COMPONENTS = {
     'preface': ['ts-preface'],
     'catalog': ['ts-catalog', 'ts-area', 'ts-tabs', 'ts-shelf', 'ts-course'],
 }
+# The light pages (In-House and, later, Home, About, Contact, Blog).
+LIGHT = {
+    'hero': ['lt-hero'],
+    'statement': ['lt-statement'],
+    'courses': ['lt-courses', 'lt-filter', 'lt-card'],
+    'nudge': ['lt-nudge'],
+    'reasons': ['lt-reasons', 'lt-reason'],
+    'clients': ['lt-clients', 'lt-logos'],
+    'faq': ['lt-faq'],
+    'consult': ['lt-consult', 'lt-float'],
+    'tagline': ['lt-tagline'],
+    'plain': ['lt-plain'],
+}
+FAMILIES = {'strategy': COMPONENTS, 'light': LIGHT}
+TITLES = {'strategy': 'Strategy pages', 'light': 'Light pages'}
 
 
 def blocks(text):
@@ -114,8 +128,10 @@ def split_rule(prelude):
     return by
 
 
-def main():
-    text = open(SOURCE, encoding='utf-8').read()
+def split(family):
+    global COMPONENTS
+    COMPONENTS = FAMILIES[family]
+    text = open(os.path.join(CSS, 'src', family + '.css'), encoding='utf-8').read()
     files = {name: [] for name in [''] + list(COMPONENTS)}
     for lead, prelude, body in blocks(text):
         if body is None:
@@ -138,15 +154,20 @@ def main():
         else:
             for owner, selectors in split_rule(prelude).items():
                 files[owner].append(lead + ',\n'.join(selectors) + ' {' + body + '}')
-    os.makedirs(os.path.join(CSS, 'strategy'), exist_ok=True)
+    os.makedirs(os.path.join(CSS, family), exist_ok=True)
     for name, rules in files.items():
-        path = os.path.join(CSS, 'strategy.css' if not name else os.path.join('strategy', name + '.css'))
-        head = '' if not name else f'/* Strategy pages: component "{name}". Written by scripts/clean/split_css.py from assets/css/src/strategy.css; edit the source. */'
+        path = os.path.join(CSS, family + '.css' if not name else os.path.join(family, name + '.css'))
+        head = '' if not name else f'/* {TITLES[family]}: component "{name}". Written by scripts/clean/split_css.py from assets/css/src/{family}.css; edit the source. */'
         out = (head + ''.join(rules)).strip() + '\n'
         if not name:
-            out = out.replace(' * Behaviour: assets/js/strategy.js', ' * Behaviour: assets/js/strategy.js\n * Written by scripts/clean/split_css.py from assets/css/src/strategy.css (edit the source); the components\n * of a page are in assets/css/strategy/<component>.css.', 1)
+            out = out.replace(f' * Behaviour: assets/js/{family}.js', f' * Behaviour: assets/js/{family}.js\n * Written by scripts/clean/split_css.py from assets/css/src/{family}.css (edit the source); the components\n * of a page are in assets/css/{family}/<component>.css.', 1)
         open(path, 'w', encoding='utf-8').write(out)
         print(f'{len(out):7d}  {os.path.relpath(path, ROOT)}')
+
+
+def main():
+    for family in FAMILIES:
+        split(family)
 
 
 if __name__ == '__main__':

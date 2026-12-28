@@ -719,6 +719,13 @@
 			]
 		},
 		{
+			"name": "page-light",
+			"title": "หน้าพื้นสว่าง เช่น In-House (block ล้วน)",
+			"postTypes": [
+				"page"
+			]
+		},
+		{
 			"name": "page-strategy",
 			"title": "หน้า Strategy ของ Transformation Solutions (block ล้วน)",
 			"postTypes": [

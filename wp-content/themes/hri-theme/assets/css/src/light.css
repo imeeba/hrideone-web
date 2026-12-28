@@ -1,0 +1,1306 @@
+/*
+ * Pages of the light design (template "page-light"), built from core blocks. The In-House page is the first.
+ * Values are the live design as of 28 Dec 2026; scripts/parity/shot.py + idiff.py (spec "light") compare
+ * every section and state with the frozen pictures.
+ *
+ * Page:      main.lt > .lt-hero (Cover), .lt-statement, .lt-courses, .lt-nudge, .lt-reasons, .lt-clients,
+ *            .lt-faq, .lt-consult (with the buttons that stay on screen, .lt-float), .lt-tagline;
+ *            or main.lt > .lt-plain for a page that is only words
+ * Shared:    .lt-kicker, .lt-lead, .lt-serif (an English heading in the serif face), buttons
+ * Behaviour: assets/js/light.js
+ */
+
+/* ---------- Page and tokens ---------- */
+.lt {
+	--ink: #0b2427;
+	--text: #33474a;
+	--mute: #5b6f73;
+	--teal: #13b4bc;
+	--teal-deep: #0b6e73;
+	--teal-ink: #0a5c60;
+	--teal-light: #e4f5f6;
+	--soft: #f2f8f8;
+	--line: rgba(11, 36, 39, 0.1);
+	--serif: "Fraunces Live", "IBM Plex Sans Thai", serif;
+	--ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+	--shadow: 0 1px 2px rgba(11, 29, 38, 0.06), 0 4px 14px -6px rgba(11, 29, 38, 0.12);
+	--shadow-high: 0 2px 4px rgba(11, 29, 38, 0.05), 0 22px 44px -18px rgba(11, 29, 38, 0.28);
+	--gut: clamp(20px, 4vw, 40px);
+	/* Live's sections keep 10px at each side and centre a 1200px column inside; the text starts one gutter in. */
+	--edge: max(calc(10px + var(--gut)), calc(50% - 600px + var(--gut)));
+	--arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M12 5l7 7-7 7'/%3E%3C/svg%3E");
+
+	background: #fff;
+	color: var(--text);
+	font-family: "IBM Plex Sans Thai", sans-serif;
+	font-size: 17px;
+	font-weight: 300;
+	line-height: 1.65;
+	overflow: clip;
+	overflow-wrap: normal;
+}
+
+.lt *,
+.lt ::before,
+.lt ::after {
+	box-sizing: border-box;
+}
+
+/* Core gives every block in a flow layout a top margin and a width; the sections place their own children. */
+.lt > .wp-block-post-content > *,
+.lt .wp-block-group > *,
+.lt .wp-block-cover__inner-container > *,
+.lt .wp-block-details > *,
+.lt .hri-step > * {
+	margin-block: 0;
+	max-width: none;
+}
+
+.lt .wp-block-group {
+	padding: 0;
+}
+
+.lt :is(h1, h2, h3, p, ul, li, figure) {
+	color: inherit;
+	margin: 0;
+}
+
+.lt :is(h1, h2, h3) {
+	color: var(--ink);
+	font-weight: 600;
+	letter-spacing: -0.005em;
+	line-height: 1.2;
+	text-wrap: balance;
+}
+
+.lt p {
+	font-weight: 400;
+}
+
+/* A section: 10px at each side as on live, the column inside it, and the same space over and under. */
+.lt > .wp-block-post-content > .wp-block-group {
+	padding: clamp(48px, 5vw, 72px) var(--edge);
+}
+
+/* ---------- Shared: small line over a heading, heading, sentence under it, buttons ---------- */
+.lt .lt-kicker {
+	align-items: center;
+	color: var(--teal-deep);
+	display: flex;
+	font-size: 16px;
+	font-weight: 500;
+	gap: 10px;
+	letter-spacing: 0.01em;
+	line-height: 1.65;
+	padding-top: 2.82px;
+}
+
+.lt .lt-kicker::before {
+	background: var(--teal);
+	border-radius: 2px;
+	content: "";
+	height: 2px;
+	width: 28px;
+}
+
+.lt h2 {
+	font-size: clamp(30px, 3.6vw, 44px);
+}
+
+/* Live sets an English heading in the serif face only where it is 34px or larger: from 945px of width for a heading. */
+@media (min-width: 945px) {
+	.lt .lt-serif {
+		font-family: var(--serif);
+		font-weight: 500;
+		letter-spacing: -0.01em;
+	}
+}
+
+.lt .wp-block-buttons {
+	gap: 0;
+}
+
+.lt .wp-block-button {
+	margin: 0;
+}
+
+.lt .wp-block-button__link {
+	align-content: normal;
+	align-items: center;
+	background: #fff;
+	border: 1px solid rgba(11, 110, 115, 0.45);
+	border-radius: 999px;
+	box-shadow: none;
+	color: var(--teal-ink);
+	display: inline-flex;
+	filter: none;
+	font-family: inherit;
+	font-size: 16px;
+	font-weight: 500;
+	gap: 0;
+	justify-content: center;
+	line-height: 1.2;
+	min-height: 48px;
+	outline: 0;
+	overflow-wrap: normal;
+	padding: 12px 24px;
+	text-decoration: none;
+	text-rendering: auto;
+	transform: none;
+	transition: transform 0.25s var(--ease), box-shadow 0.25s, filter 0.25s, background-color 0.25s, border-color 0.25s, color 0.25s;
+	width: auto;
+	word-break: normal;
+}
+
+.lt .wp-block-button__link:focus-visible {
+	outline: 2px solid var(--teal);
+	outline-offset: 2px;
+}
+
+.lt .wp-block-button__link:active {
+	transform: scale(0.97);
+}
+
+/* A button that leads somewhere ends with an arrow; the one the theme adds for other templates is not used. */
+.lt .is-style-arrow .wp-block-button__link > span {
+	display: none;
+}
+
+.lt .is-style-arrow .wp-block-button__link::after {
+	-webkit-mask: var(--arrow) center / contain no-repeat;
+	background: currentcolor;
+	content: "";
+	flex: none;
+	height: 16px;
+	margin-left: 4px;
+	mask: var(--arrow) center / contain no-repeat;
+	transition: transform 280ms var(--ease);
+	width: 16px;
+}
+
+@media (hover: hover) {
+	.lt .wp-block-button__link:hover {
+		background: var(--teal-light);
+		border-color: var(--teal-deep);
+		box-shadow: none;
+		filter: none;
+		transform: none;
+	}
+
+	/* A button that leads somewhere lifts a little and glows. */
+	.lt a.wp-block-button__link:hover {
+		box-shadow: 0 12px 26px -10px rgba(19, 180, 188, 0.65);
+		filter: brightness(1.07) saturate(1.05);
+		transform: translateY(-2px);
+	}
+
+	.lt .is-style-arrow .wp-block-button__link:hover::after {
+		transform: translateX(5px);
+	}
+}
+
+/* What comes into view rises into place once (the page script marks it; without the script it is simply there). */
+.lt.is-live .lt-rise {
+	opacity: 0;
+	transform: translateY(18px);
+	transition: opacity 0.8s var(--ease), transform 0.9s var(--ease);
+}
+
+.lt.is-live .lt-rise.is-in {
+	opacity: 1;
+	transform: none;
+}
+
+/* ---------- Opening ---------- */
+.lt .lt-hero {
+	align-items: flex-start;
+	isolation: isolate;
+	justify-content: flex-start;
+	min-height: 0;
+	overflow: hidden;
+	padding: clamp(88px, 9vw, 132px) max(var(--gut), calc(50% - 600px + var(--gut))) clamp(72px, 8vw, 110px);
+}
+
+.lt .lt-hero > .wp-block-cover__background.has-background-dim {
+	background: linear-gradient(100deg, rgba(10, 92, 96, 0.92), rgba(11, 110, 115, 0.62) 55%, rgba(19, 180, 188, 0.12));
+	opacity: 1;
+}
+
+.lt .lt-hero > .wp-block-cover__inner-container {
+	color: #fff;
+	max-width: 760px;
+	width: 100%;
+}
+
+.lt .lt-hero h1 {
+	color: #fff;
+	font-family: var(--serif);
+	font-size: clamp(40px, 6vw, 72px);
+	font-weight: 500;
+	letter-spacing: -0.01em;
+	line-height: 1.05;
+}
+
+.lt .lt-hero .lt-lead {
+	color: rgba(255, 255, 255, 0.88);
+	font-size: clamp(17px, 1.3vw, 19px);
+	margin-top: 14px;
+}
+
+.lt .lt-hero .wp-block-buttons {
+	margin-top: 36px;
+}
+
+.lt .lt-hero .wp-block-button__link {
+	border-color: rgba(0, 131, 141, 0.45);
+	color: var(--ink);
+}
+
+/* ---------- Statement ---------- */
+.lt .lt-statement {
+	--edge: max(calc(10px + var(--gut)), calc(50% - 430px + var(--gut)));
+}
+
+.lt .lt-statement p {
+	color: var(--ink);
+	font-size: clamp(20px, 2.1vw, 27px);
+	font-weight: 300;
+	line-height: 1.6;
+	text-align: center;
+}
+
+.lt .lt-statement strong {
+	color: var(--teal-ink);
+	font-weight: 500;
+}
+
+/* ---------- Courses: the list of kinds (made into a filter by the page script) and every course ---------- */
+.lt .lt-courses {
+	background: var(--soft);
+	column-gap: 32px;
+	display: grid;
+	grid-template-columns: 264px minmax(0, 1fr);
+}
+
+.lt .lt-courses > .lt-kicker,
+.lt .lt-courses > h2,
+.lt .lt-courses > .lt-lead {
+	grid-column: 1 / -1;
+}
+
+.lt .lt-courses > .lt-lead {
+	margin-bottom: 32px;
+}
+
+.lt .lt-courses__kinds,
+.lt .lt-filter {
+	align-self: start;
+	background: #fff;
+	border-radius: 16px;
+	box-shadow: var(--shadow);
+	grid-column: 1;
+	padding: 20px;
+	position: sticky;
+	top: calc(var(--wp-admin--admin-bar--height, 0px) + 100px);
+}
+
+/* Before the script runs (and in the editor) the kinds are a plain list in the place of the filter. */
+.lt .lt-courses__kinds,
+.lt .lt-courses__kinds ul {
+	font-size: 15px;
+	list-style: none;
+	padding-left: 0;
+}
+
+.lt .lt-courses__kinds {
+	padding-left: 20px;
+}
+
+.lt .lt-courses__kinds > li {
+	color: var(--mute);
+	font-size: 12px;
+	font-weight: 500;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+
+.lt .lt-courses__kinds > li + li {
+	margin-top: 18px;
+}
+
+.lt .lt-courses__kinds ul li {
+	color: var(--ink);
+	font-weight: 400;
+	letter-spacing: 0;
+	padding: 7px 8px;
+	text-transform: none;
+}
+
+.lt .lt-courses.is-live > .lt-courses__kinds {
+	display: none;
+}
+
+.lt .lt-filter__search {
+	position: relative;
+}
+
+.lt .lt-filter__search::before {
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m21 21-4.34-4.34'/%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3C/svg%3E") center / contain no-repeat;
+	background: var(--mute);
+	content: "";
+	height: 18px;
+	left: 16px;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m21 21-4.34-4.34'/%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3C/svg%3E") center / contain no-repeat;
+	pointer-events: none;
+	position: absolute;
+	top: 14px;
+	width: 18px;
+}
+
+.lt .lt-filter__search input {
+	-webkit-appearance: none;
+	appearance: none;
+	background: #fff;
+	border: 1.5px solid var(--line);
+	border-radius: 999px;
+	box-shadow: none;
+	color: var(--ink);
+	display: block;
+	font: inherit;
+	font-size: 15px;
+	height: 46px;
+	margin: 0;
+	outline: 0;
+	padding: 0 16px 0 42px;
+	transition: border-color 0.2s, box-shadow 0.2s;
+	width: 100%;
+}
+
+.lt .lt-filter__search input::placeholder {
+	color: var(--mute);
+	opacity: 1;
+}
+
+.lt .lt-filter__search input::-webkit-search-cancel-button {
+	-webkit-appearance: none;
+}
+
+.lt .lt-filter__search input:focus {
+	border-color: var(--teal);
+	box-shadow: 0 0 0 4px rgba(19, 180, 188, 0.16);
+}
+
+.lt .lt-filter summary {
+	display: none;
+}
+
+.lt .lt-filter__set {
+	margin-top: 18px;
+}
+
+.lt .lt-filter__set > p {
+	color: var(--mute);
+	font-size: 12px;
+	font-weight: 500;
+	letter-spacing: 0.1em;
+	margin-bottom: 6px;
+	text-transform: uppercase;
+}
+
+.lt .lt-filter__option {
+	align-items: center;
+	background: none;
+	border: 0;
+	border-radius: 8px;
+	color: var(--ink);
+	cursor: pointer;
+	display: flex;
+	font: inherit;
+	font-size: 15px;
+	font-weight: 400;
+	gap: 10px;
+	line-height: 1.35;
+	padding: 7px 8px;
+	text-align: left;
+	transition: background 0.15s, color 0.15s;
+	width: 100%;
+}
+
+.lt .lt-filter__option:focus-visible {
+	outline: 2px solid var(--teal);
+	outline-offset: 1px;
+}
+
+.lt .lt-filter__option > span {
+	border: 1.5px solid rgba(11, 36, 39, 0.25);
+	border-radius: 5px;
+	flex: none;
+	height: 18px;
+	transition: background 0.15s, border-color 0.15s;
+	width: 18px;
+}
+
+.lt .lt-filter__option > i {
+	color: var(--mute);
+	font-size: 13px;
+	font-style: normal;
+	margin-left: auto;
+}
+
+.lt .lt-filter__option[aria-pressed="true"] {
+	background: var(--teal-light);
+	color: var(--teal-ink);
+	font-weight: 500;
+}
+
+.lt .lt-filter__option[aria-pressed="true"] > span {
+	background: var(--teal-deep);
+	border-color: var(--teal-deep);
+	box-shadow: inset 0 0 0 3px #fff;
+}
+
+.lt .lt-courses__grid {
+	align-content: start;
+	display: grid;
+	gap: 20px;
+	grid-column: 2;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	min-width: 0;
+}
+
+.lt .lt-courses__bar {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	grid-column: 1 / -1;
+	justify-content: space-between;
+	margin-bottom: -4px;
+	min-height: 40px;
+}
+
+.lt .lt-courses__count {
+	align-items: center;
+	color: var(--mute);
+	display: flex;
+	flex-wrap: wrap;
+	font-size: 15px;
+	gap: 8px;
+}
+
+.lt .lt-courses__count b {
+	color: var(--ink);
+	font-weight: 500;
+}
+
+.lt .lt-courses__chip {
+	align-items: center;
+	background: var(--teal-light);
+	border: 0;
+	border-radius: 999px;
+	color: var(--teal-ink);
+	cursor: pointer;
+	display: inline-flex;
+	font: inherit;
+	font-size: 14px;
+	font-weight: 500;
+	gap: 6px;
+	line-height: 1.65;
+	padding: 5px 12px;
+}
+
+.lt .lt-courses__clear {
+	background: none;
+	border: 0;
+	color: var(--teal-deep);
+	cursor: pointer;
+	font: inherit;
+	font-size: 14.5px;
+	padding: 0;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.lt .lt-courses__clear[hidden],
+.lt .lt-card[hidden] {
+	display: none;
+}
+
+.lt .lt-card {
+	background: #fff;
+	border-radius: 14px;
+	box-shadow: var(--shadow);
+	cursor: pointer;
+	display: block;
+	overflow: hidden;
+	position: relative;
+	transition: transform 280ms var(--ease), box-shadow 280ms;
+}
+
+.lt .lt-card > a {
+	display: block;
+}
+
+.lt .lt-card img {
+	aspect-ratio: 500 / 656;
+	border-radius: 0;
+	display: block;
+	height: auto;
+	object-fit: cover;
+	transition: transform 1.1s var(--ease);
+	width: 100%;
+}
+
+/* Live leaves the room of a text line's descenders under the picture (9.05px) before the 14px of the label. */
+.lt .lt-card figcaption {
+	color: var(--ink);
+	display: block;
+	font-size: 15.5px;
+	font-weight: 500;
+	letter-spacing: -0.005em;
+	line-height: 1.35;
+	margin: 0;
+	padding: 23.05px 14px 16px;
+	text-align: left;
+	text-wrap: balance;
+}
+
+.lt .lt-card figcaption em {
+	color: var(--teal-ink);
+	display: block;
+	font-size: 11.5px;
+	font-style: normal;
+	letter-spacing: 0.06em;
+	line-height: 1.65;
+	margin-bottom: 4px;
+	text-transform: uppercase;
+}
+
+.lt .lt-card figcaption a {
+	color: inherit;
+	text-decoration: none;
+}
+
+/* ---------- A question with one button ---------- */
+.lt .lt-nudge {
+	align-items: center;
+	background: var(--teal-light);
+	display: flex;
+	flex-wrap: wrap;
+	gap: 24px;
+	justify-content: center;
+}
+
+.lt .lt-nudge h3 {
+	font-size: clamp(21px, 2vw, 24px);
+	font-weight: 500;
+}
+
+.lt .lt-nudge .wp-block-button__link,
+.lt .lt-consult form button[type="submit"] {
+	background: var(--ink);
+	border-color: var(--ink);
+	color: #fff;
+}
+
+/* ---------- Reasons ---------- */
+.lt .lt-reasons {
+	display: grid;
+	gap: 0 clamp(16px, 2.2vw, 28px);
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.lt .lt-reasons > .lt-kicker,
+.lt .lt-reasons > h2,
+.lt .lt-reasons > .lt-lead,
+.lt .lt-clients > .lt-kicker,
+.lt .lt-clients > h2,
+.lt .lt-faq > .lt-kicker,
+.lt .lt-faq > h2 {
+	grid-column: 1 / -1;
+	justify-content: center;
+	text-align: center;
+}
+
+.lt .lt-reasons > .lt-lead,
+.lt .lt-clients > h2,
+.lt .lt-faq > h2 {
+	margin-bottom: clamp(32px, 4vw, 52px);
+}
+
+.lt .lt-reason {
+	background: #fff;
+	border-radius: 16px;
+	box-shadow: var(--shadow);
+	padding: 91px 24px 28px;
+	position: relative;
+	transition: transform 280ms var(--ease), box-shadow 280ms;
+}
+
+/* The mark of every reason: a star on a soft tile. */
+.lt .lt-reason::before {
+	background: var(--teal-light) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b6e73' stroke-width='1.57' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z'/%3E%3C/svg%3E") center / 23px no-repeat;
+	border-radius: 12px;
+	content: "";
+	height: 48px;
+	left: 24px;
+	position: absolute;
+	top: 28px;
+	width: 48px;
+}
+
+/* A soft light follows the pointer over a reason. */
+.lt .lt-reason::after {
+	background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(58, 210, 221, 0.16), transparent 45%);
+	border-radius: inherit;
+	content: "";
+	inset: 0;
+	opacity: 0;
+	pointer-events: none;
+	position: absolute;
+	transition: opacity 280ms;
+	z-index: 2;
+}
+
+.lt .lt-reason h3 {
+	font-size: 18px;
+	font-weight: 500;
+	line-height: 1.4;
+	margin-bottom: 8px;
+}
+
+.lt .lt-reason p {
+	color: var(--mute);
+	font-size: 15px;
+}
+
+.lt.is-live .lt-reasons .lt-reason {
+	opacity: 0;
+	transform: translateY(16px);
+	transition: opacity 0.7s var(--ease), transform 0.8s var(--ease), box-shadow 280ms;
+	transition-delay: calc(var(--i, 0) * 70ms);
+}
+
+.lt.is-live .lt-reasons.is-in .lt-reason {
+	opacity: 1;
+	transform: none;
+}
+
+/* ---------- Clients ---------- */
+.lt .lt-clients > .lt-kicker {
+	margin-top: 28px;
+}
+
+.lt .lt-logos.wp-block-gallery {
+	--wp--style--unstable-gallery-gap: 12px;
+
+	display: grid;
+	gap: 12px;
+	grid-template-columns: repeat(8, minmax(0, 1fr));
+}
+
+/* Core sizes a gallery's pictures with a selector as heavy as an id; the same weight is needed to place them in the grid. */
+.lt .lt-logos.wp-block-gallery figure.wp-block-image:not(#individual-image) {
+	aspect-ratio: 1 / 1;
+	background: #fff;
+	border: 1px solid var(--line);
+	border-radius: 12px;
+	display: grid;
+	flex: none;
+	margin: 0;
+	min-width: 0;
+	padding: 10px;
+	place-items: center;
+	transition: box-shadow 280ms, border-color 280ms;
+	width: auto;
+}
+
+.lt .lt-logos.wp-block-gallery .wp-block-image img {
+	border-radius: 0;
+	filter: grayscale(1);
+	flex: none;
+	height: auto;
+	max-height: 100%;
+	max-width: 100%;
+	object-fit: contain;
+	opacity: 0.75;
+	transition: filter 280ms, opacity 280ms;
+	width: auto;
+}
+
+/* Sixteen clients show; the button under them brings the rest (the page script hides it when there are no more). */
+.lt .lt-clients.is-live .lt-logos:not(.is-all) figure.wp-block-image:not(#individual-image):nth-child(n + 17) {
+	display: none;
+}
+
+.lt .lt-logos.is-all .wp-block-image:nth-child(n + 17) {
+	animation: lt-logos-pop 0.5s var(--ease) both;
+	animation-delay: calc(var(--i) * 40ms);
+}
+
+@keyframes lt-logos-pop {
+	from {
+		opacity: 0;
+		transform: translateY(10px) scale(0.96);
+	}
+}
+
+.lt .lt-clients .wp-block-buttons {
+	justify-content: center;
+	margin-top: 28px;
+}
+
+.lt .lt-clients .wp-block-button__link {
+	cursor: pointer;
+	transition: all 0.3s;
+}
+
+.lt .lt-clients .wp-block-button__link:focus {
+	background: var(--teal-light);
+	border-color: var(--teal-deep);
+}
+
+/* ---------- Questions ---------- */
+.lt .lt-faq {
+	--edge: max(calc(10px + var(--gut)), calc(50% - 430px + var(--gut)));
+}
+
+.lt .lt-faq details {
+	border-bottom: 1px solid var(--line);
+	padding: 0;
+}
+
+.lt .lt-faq h2 + details {
+	border-top: 1px solid var(--line);
+}
+
+.lt .lt-faq summary {
+	align-items: center;
+	color: var(--ink);
+	cursor: pointer;
+	display: flex;
+	font-size: 17.5px;
+	font-weight: 500;
+	gap: 16px;
+	justify-content: space-between;
+	line-height: 1.45;
+	list-style: none;
+	padding: 20px 4px;
+}
+
+.lt .lt-faq summary::-webkit-details-marker {
+	display: none;
+}
+
+.lt .lt-faq summary::after {
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b2427' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / 18px no-repeat;
+	border: 1.5px solid var(--line);
+	border-radius: 50%;
+	content: "";
+	flex: none;
+	height: 32px;
+	width: 32px;
+}
+
+.lt .lt-faq details[open] summary {
+	color: var(--teal-ink);
+}
+
+.lt .lt-faq details[open] summary::after {
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b2427' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m18 15-6-6-6 6'/%3E%3C/svg%3E");
+}
+
+.lt .lt-faq details p {
+	font-size: 16px;
+	line-height: 1.75;
+	margin: 0;
+	padding: 0 52px 0 4px;
+}
+
+.lt .lt-faq details p:last-child {
+	padding-bottom: 22px;
+}
+
+/* ---------- Consult: a word, a picture and two ways to reach us beside the form ---------- */
+.lt .lt-consult {
+	align-items: start;
+	background: var(--soft);
+	display: grid;
+	gap: clamp(28px, 4vw, 56px);
+	grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.25fr);
+}
+
+.lt .lt-consult__side {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 16px;
+}
+
+.lt .lt-consult__side > h2,
+.lt .lt-consult__side > .wp-block-image {
+	flex: 0 0 100%;
+}
+
+.lt .lt-consult__side > .wp-block-image img {
+	aspect-ratio: 4 / 3;
+	border-radius: 16px;
+	display: block;
+	height: auto;
+	margin: 18px 0 20px;
+	max-height: 340px;
+	object-fit: cover;
+	width: 100%;
+}
+
+.lt .lt-consult__side > p {
+	color: var(--mute);
+	font-size: 16px;
+}
+
+.lt .lt-consult__side > p a {
+	color: var(--teal-ink);
+	font-weight: 500;
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 3px;
+}
+
+.lt .lt-line .wp-block-button__link {
+	background: #06c755;
+	border-color: #06c755;
+	color: #fff;
+}
+
+.lt .lt-consult .hri-lead {
+	background: #fff;
+	border: 1px solid var(--line);
+	border-radius: 20px;
+	box-shadow: var(--shadow-high);
+	padding: clamp(22px, 3vw, 36px);
+}
+
+.lt .lt-consult form {
+	margin: 0;
+}
+
+.lt .lt-consult .hri-lead__hp {
+	height: 0;
+	left: -9999px;
+	overflow: hidden;
+	position: absolute;
+	width: 0;
+}
+
+.lt .lt-consult .hri-f-form-fields-wrapper {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 20px 13px;
+}
+
+.lt .lt-consult .hri-f-field-group {
+	display: flex;
+	flex: 0 0 100%;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.lt .lt-consult .hri-f-col-50 {
+	flex: 0 0 calc(50% - 6.5px);
+}
+
+.lt .lt-consult .hri-f-field-label {
+	color: var(--ink);
+	font-size: 14.5px;
+	font-weight: 500;
+	line-height: 1;
+	margin-bottom: 6px;
+	padding-bottom: 5px;
+}
+
+.lt .lt-consult .hri-f-mark-required .hri-f-field-label::after {
+	color: #e30a0a;
+	content: "*";
+	padding-left: 0.2em;
+}
+
+.lt .lt-consult .hri-f-field {
+	-webkit-appearance: none;
+	appearance: none;
+	background: #fff;
+	border: 1.5px solid var(--line);
+	border-radius: 10px;
+	box-shadow: none;
+	color: #1f2124;
+	font: inherit;
+	font-size: 15.5px;
+	font-weight: 400;
+	line-height: 1.4;
+	margin: 0;
+	min-height: 48px;
+	outline: 0;
+	padding: 10px 14px;
+	transition: border-color 0.2s, box-shadow 0.2s;
+	width: 100%;
+}
+
+.lt .lt-consult .hri-f-field:focus {
+	border-color: var(--teal);
+	box-shadow: 0 0 0 4px rgba(19, 180, 188, 0.16);
+}
+
+.lt .lt-consult form button[type="submit"] {
+	cursor: pointer;
+	font-size: 16px;
+	line-height: 1;
+	min-height: 52px;
+	padding: 14px 33px 14px 30px;
+	transition: background 0.2s;
+	width: 100%;
+}
+
+.lt .lt-consult .hri-lead__status:empty {
+	display: none;
+}
+
+/* The two buttons that stay at the corner of the screen once the opening is passed. */
+.lt .lt-float {
+	align-items: flex-end;
+	bottom: 24px;
+	flex-direction: column;
+	gap: 10px;
+	opacity: 0;
+	pointer-events: none;
+	position: fixed;
+	right: 24px;
+	transform: translateY(12px);
+	transition: opacity 0.3s, transform 0.3s;
+	z-index: 40;
+}
+
+.lt .lt-float.is-on {
+	opacity: 1;
+	pointer-events: auto;
+	transform: none;
+}
+
+.lt .lt-float .wp-block-button__link {
+	border: 1px solid #0b5a6b;
+	box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+	color: #0b5a6b;
+	font-size: 15px;
+	font-weight: 600;
+	gap: 8px;
+	line-height: 1.65;
+	min-height: 0;
+	padding: 12px 20px;
+}
+
+.lt .lt-float .lt-line .wp-block-button__link {
+	border: 0;
+	color: #fff;
+}
+
+.lt .lt-float .lt-line .wp-block-button__link::before {
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.087' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719'/%3E%3C/svg%3E") center / contain no-repeat;
+	background: currentcolor;
+	content: "";
+	flex: none;
+	height: 17.25px;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.087' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719'/%3E%3C/svg%3E") center / contain no-repeat;
+	width: 17.25px;
+}
+
+/* ---------- Closing line ---------- */
+.lt .lt-tagline {
+	background: var(--soft);
+	text-align: center;
+}
+
+.lt .lt-tagline__wave {
+	display: block;
+	height: 34px;
+	margin: 0 auto 18px;
+	overflow: visible;
+	width: min(220px, 50%);
+}
+
+.lt .lt-tagline__wave path {
+	fill: none;
+	stroke: #0e7b76;
+	stroke-linecap: round;
+	stroke-width: 2.2;
+}
+
+.lt .lt-tagline__wave path:nth-child(2) {
+	stroke: #13b4bc;
+}
+
+.lt .lt-tagline__wave path:nth-child(3) {
+	stroke: #0b6e73;
+}
+
+.lt.is-live .lt-tagline__wave path {
+	stroke-dasharray: 700;
+	stroke-dashoffset: 700;
+	transition: stroke-dashoffset 1.6s var(--ease);
+}
+
+.lt.is-live .lt-tagline__wave path:nth-child(2) {
+	transition-delay: 0.15s;
+}
+
+.lt.is-live .lt-tagline__wave path:nth-child(3) {
+	transition-delay: 0.3s;
+}
+
+.lt.is-live .lt-tagline.is-in .lt-tagline__wave path {
+	stroke-dashoffset: 0;
+}
+
+.lt .lt-tagline p {
+	color: var(--ink);
+	font-size: clamp(24px, 3vw, 36px);
+	font-weight: 500;
+	line-height: 1.3;
+}
+
+/* The same rule of 34px for the closing line: serif from 1134px of width. */
+@media (min-width: 1134px) {
+	.lt .lt-tagline p {
+		font-family: var(--serif);
+		letter-spacing: -0.01em;
+	}
+}
+
+/* ---------- A page that is only words (live's plain page: a title, then whatever is written under it) ---------- */
+.lt > .wp-block-post-content > .lt-plain {
+	color: #333;
+	margin-inline: auto;
+	padding: 0 10px;
+}
+
+.lt .lt-plain h1 {
+	color: #333;
+	font-size: 40px;
+	font-weight: 500;
+	letter-spacing: 0;
+	margin: 8px 0 16px;
+	text-wrap: wrap;
+}
+
+@media (min-width: 576px) {
+	.lt > .wp-block-post-content > .lt-plain {
+		max-width: 500px;
+		padding: 0;
+	}
+}
+
+@media (min-width: 768px) {
+	.lt > .wp-block-post-content > .lt-plain {
+		max-width: 600px;
+	}
+}
+
+@media (min-width: 992px) {
+	.lt > .wp-block-post-content > .lt-plain {
+		max-width: 800px;
+	}
+}
+
+@media (min-width: 1200px) {
+	.lt > .wp-block-post-content > .lt-plain {
+		max-width: 1140px;
+	}
+}
+
+/* ---------- Hover ---------- */
+@media (hover: hover) {
+	.lt .lt-filter__option:hover {
+		background: var(--soft);
+	}
+
+	.lt .lt-filter__option[aria-pressed="true"]:hover {
+		background: var(--teal-light);
+	}
+
+	.lt .lt-courses__chip:hover {
+		background: #d3eef0;
+	}
+
+	.lt .lt-card:hover {
+		box-shadow: var(--shadow-high);
+		transform: translateY(-5px);
+	}
+
+	.lt .lt-hero .wp-block-button__link:hover {
+		border-color: var(--teal-deep);
+	}
+
+	.lt .lt-card:hover img {
+		transform: scale(1.04);
+	}
+
+	.lt .lt-nudge .wp-block-button__link:hover,
+	.lt .lt-consult form button[type="submit"]:hover {
+		background: var(--teal-deep);
+		border-color: var(--teal-deep);
+	}
+
+	.lt .lt-reason:hover,
+	.lt.is-live .lt-reasons.is-in .lt-reason:hover {
+		box-shadow: var(--shadow-high);
+		transform: translateY(-6px);
+		transition-delay: 0s;
+	}
+
+	.lt .lt-reason:hover::after {
+		opacity: 1;
+	}
+
+	.lt .lt-logos.wp-block-gallery .wp-block-image:hover {
+		border-color: transparent;
+		box-shadow: var(--shadow);
+	}
+
+	.lt .lt-logos.wp-block-gallery .wp-block-image:hover img {
+		filter: none;
+		opacity: 1;
+	}
+
+	.lt .lt-faq summary:hover {
+		color: var(--teal-ink);
+	}
+
+	.lt .lt-line .wp-block-button__link:hover {
+		background: #06c755;
+		border-color: #06c755;
+	}
+}
+
+/* ---------- Narrower screens ---------- */
+@media (max-width: 1000px) {
+	.lt .lt-reasons {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	/* The reasons are the only plain boxes of the section, so the third onward is every row after the first. */
+	.lt .lt-reason:nth-of-type(n + 3) {
+		margin-top: clamp(16px, 2.2vw, 28px);
+	}
+}
+
+@media (max-width: 900px) {
+	.lt .lt-courses {
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: 16px;
+	}
+
+	.lt .lt-courses > .lt-kicker,
+	.lt .lt-courses > h2 {
+		margin-bottom: -16px;
+	}
+
+	.lt .lt-courses > .lt-lead {
+		margin-bottom: 16px;
+	}
+
+	.lt .lt-courses__kinds,
+	.lt .lt-filter {
+		padding: 14px;
+		position: relative;
+		top: auto;
+	}
+
+	.lt .lt-filter summary {
+		align-items: center;
+		color: var(--ink);
+		cursor: pointer;
+		display: flex;
+		font-weight: 500;
+		justify-content: space-between;
+		list-style: none;
+		margin-top: 10px;
+		min-height: 44px;
+		padding: 0 6px;
+	}
+
+	.lt .lt-filter summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.lt .lt-filter summary::after {
+		border-bottom: 1.5px solid currentcolor;
+		border-right: 1.5px solid currentcolor;
+		content: "";
+		height: 9px;
+		transform: rotate(45deg);
+		transition: transform 0.25s;
+		width: 9px;
+	}
+
+	.lt .lt-filter details[open] summary::after {
+		transform: rotate(225deg);
+	}
+
+	.lt .lt-courses__grid {
+		gap: 12px;
+		grid-column: 1;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.lt .lt-courses__bar {
+		margin-bottom: 4px;
+	}
+
+	.lt .lt-consult {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@media (max-width: 860px) {
+	.lt .lt-logos.wp-block-gallery {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 767px) {
+	.lt .lt-consult .hri-f-col-50 {
+		flex-basis: 100%;
+	}
+}
+
+@media (max-width: 600px) {
+	.lt .lt-reasons {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.lt .lt-reason:nth-of-type(n + 2) {
+		margin-top: clamp(16px, 2.2vw, 28px);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.lt.is-live .lt-rise,
+	.lt.is-live .lt-reasons .lt-reason {
+		opacity: 1;
+		transform: none;
+		transition: none;
+	}
+
+	.lt.is-live .lt-tagline__wave path {
+		stroke-dashoffset: 0;
+		transition: none;
+	}
+
+	.lt .lt-card,
+	.lt .lt-card img,
+	.lt .lt-reason,
+	.lt .lt-float {
+		transition: none;
+	}
+
+	.lt .lt-logos.is-all .wp-block-image:nth-child(n + 17) {
+		animation: none;
+	}
+}

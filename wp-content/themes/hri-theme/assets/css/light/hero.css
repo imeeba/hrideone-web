@@ -1,0 +1,53 @@
+/* Light pages: component "hero". Written by scripts/clean/split_css.py from assets/css/src/light.css; edit the source. */
+
+/* ---------- Opening ---------- */
+.lt .lt-hero {
+	align-items: flex-start;
+	isolation: isolate;
+	justify-content: flex-start;
+	min-height: 0;
+	overflow: hidden;
+	padding: clamp(88px, 9vw, 132px) max(var(--gut), calc(50% - 600px + var(--gut))) clamp(72px, 8vw, 110px);
+}
+
+.lt .lt-hero > .wp-block-cover__background.has-background-dim {
+	background: linear-gradient(100deg, rgba(10, 92, 96, 0.92), rgba(11, 110, 115, 0.62) 55%, rgba(19, 180, 188, 0.12));
+	opacity: 1;
+}
+
+.lt .lt-hero > .wp-block-cover__inner-container {
+	color: #fff;
+	max-width: 760px;
+	width: 100%;
+}
+
+.lt .lt-hero h1 {
+	color: #fff;
+	font-family: var(--serif);
+	font-size: clamp(40px, 6vw, 72px);
+	font-weight: 500;
+	letter-spacing: -0.01em;
+	line-height: 1.05;
+}
+
+.lt .lt-hero .lt-lead {
+	color: rgba(255, 255, 255, 0.88);
+	font-size: clamp(17px, 1.3vw, 19px);
+	margin-top: 14px;
+}
+
+.lt .lt-hero .wp-block-buttons {
+	margin-top: 36px;
+}
+
+.lt .lt-hero .wp-block-button__link {
+	border-color: rgba(0, 131, 141, 0.45);
+	color: var(--ink);
+}
+
+/* ---------- Hover ---------- */
+@media (hover: hover) {
+	.lt .lt-hero .wp-block-button__link:hover {
+		border-color: var(--teal-deep);
+	}
+}

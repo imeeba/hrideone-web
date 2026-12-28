@@ -1,0 +1,403 @@
+/* Light pages: component "courses". Written by scripts/clean/split_css.py from assets/css/src/light.css; edit the source. */
+
+/* ---------- Courses: the list of kinds (made into a filter by the page script) and every course ---------- */
+.lt .lt-courses {
+	background: var(--soft);
+	column-gap: 32px;
+	display: grid;
+	grid-template-columns: 264px minmax(0, 1fr);
+}
+
+.lt .lt-courses > .lt-kicker,
+.lt .lt-courses > h2,
+.lt .lt-courses > .lt-lead {
+	grid-column: 1 / -1;
+}
+
+.lt .lt-courses > .lt-lead {
+	margin-bottom: 32px;
+}
+
+.lt .lt-courses__kinds,
+.lt .lt-filter {
+	align-self: start;
+	background: #fff;
+	border-radius: 16px;
+	box-shadow: var(--shadow);
+	grid-column: 1;
+	padding: 20px;
+	position: sticky;
+	top: calc(var(--wp-admin--admin-bar--height, 0px) + 100px);
+}
+
+/* Before the script runs (and in the editor) the kinds are a plain list in the place of the filter. */
+.lt .lt-courses__kinds,
+.lt .lt-courses__kinds ul {
+	font-size: 15px;
+	list-style: none;
+	padding-left: 0;
+}
+
+.lt .lt-courses__kinds {
+	padding-left: 20px;
+}
+
+.lt .lt-courses__kinds > li {
+	color: var(--mute);
+	font-size: 12px;
+	font-weight: 500;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+
+.lt .lt-courses__kinds > li + li {
+	margin-top: 18px;
+}
+
+.lt .lt-courses__kinds ul li {
+	color: var(--ink);
+	font-weight: 400;
+	letter-spacing: 0;
+	padding: 7px 8px;
+	text-transform: none;
+}
+
+.lt .lt-courses.is-live > .lt-courses__kinds {
+	display: none;
+}
+
+.lt .lt-filter__search {
+	position: relative;
+}
+
+.lt .lt-filter__search::before {
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m21 21-4.34-4.34'/%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3C/svg%3E") center / contain no-repeat;
+	background: var(--mute);
+	content: "";
+	height: 18px;
+	left: 16px;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m21 21-4.34-4.34'/%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3C/svg%3E") center / contain no-repeat;
+	pointer-events: none;
+	position: absolute;
+	top: 14px;
+	width: 18px;
+}
+
+.lt .lt-filter__search input {
+	-webkit-appearance: none;
+	appearance: none;
+	background: #fff;
+	border: 1.5px solid var(--line);
+	border-radius: 999px;
+	box-shadow: none;
+	color: var(--ink);
+	display: block;
+	font: inherit;
+	font-size: 15px;
+	height: 46px;
+	margin: 0;
+	outline: 0;
+	padding: 0 16px 0 42px;
+	transition: border-color 0.2s, box-shadow 0.2s;
+	width: 100%;
+}
+
+.lt .lt-filter__search input::placeholder {
+	color: var(--mute);
+	opacity: 1;
+}
+
+.lt .lt-filter__search input::-webkit-search-cancel-button {
+	-webkit-appearance: none;
+}
+
+.lt .lt-filter__search input:focus {
+	border-color: var(--teal);
+	box-shadow: 0 0 0 4px rgba(19, 180, 188, 0.16);
+}
+
+.lt .lt-filter summary {
+	display: none;
+}
+
+.lt .lt-filter__set {
+	margin-top: 18px;
+}
+
+.lt .lt-filter__set > p {
+	color: var(--mute);
+	font-size: 12px;
+	font-weight: 500;
+	letter-spacing: 0.1em;
+	margin-bottom: 6px;
+	text-transform: uppercase;
+}
+
+.lt .lt-filter__option {
+	align-items: center;
+	background: none;
+	border: 0;
+	border-radius: 8px;
+	color: var(--ink);
+	cursor: pointer;
+	display: flex;
+	font: inherit;
+	font-size: 15px;
+	font-weight: 400;
+	gap: 10px;
+	line-height: 1.35;
+	padding: 7px 8px;
+	text-align: left;
+	transition: background 0.15s, color 0.15s;
+	width: 100%;
+}
+
+.lt .lt-filter__option:focus-visible {
+	outline: 2px solid var(--teal);
+	outline-offset: 1px;
+}
+
+.lt .lt-filter__option > span {
+	border: 1.5px solid rgba(11, 36, 39, 0.25);
+	border-radius: 5px;
+	flex: none;
+	height: 18px;
+	transition: background 0.15s, border-color 0.15s;
+	width: 18px;
+}
+
+.lt .lt-filter__option > i {
+	color: var(--mute);
+	font-size: 13px;
+	font-style: normal;
+	margin-left: auto;
+}
+
+.lt .lt-filter__option[aria-pressed="true"] {
+	background: var(--teal-light);
+	color: var(--teal-ink);
+	font-weight: 500;
+}
+
+.lt .lt-filter__option[aria-pressed="true"] > span {
+	background: var(--teal-deep);
+	border-color: var(--teal-deep);
+	box-shadow: inset 0 0 0 3px #fff;
+}
+
+.lt .lt-courses__grid {
+	align-content: start;
+	display: grid;
+	gap: 20px;
+	grid-column: 2;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	min-width: 0;
+}
+
+.lt .lt-courses__bar {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	grid-column: 1 / -1;
+	justify-content: space-between;
+	margin-bottom: -4px;
+	min-height: 40px;
+}
+
+.lt .lt-courses__count {
+	align-items: center;
+	color: var(--mute);
+	display: flex;
+	flex-wrap: wrap;
+	font-size: 15px;
+	gap: 8px;
+}
+
+.lt .lt-courses__count b {
+	color: var(--ink);
+	font-weight: 500;
+}
+
+.lt .lt-courses__chip {
+	align-items: center;
+	background: var(--teal-light);
+	border: 0;
+	border-radius: 999px;
+	color: var(--teal-ink);
+	cursor: pointer;
+	display: inline-flex;
+	font: inherit;
+	font-size: 14px;
+	font-weight: 500;
+	gap: 6px;
+	line-height: 1.65;
+	padding: 5px 12px;
+}
+
+.lt .lt-courses__clear {
+	background: none;
+	border: 0;
+	color: var(--teal-deep);
+	cursor: pointer;
+	font: inherit;
+	font-size: 14.5px;
+	padding: 0;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.lt .lt-courses__clear[hidden],
+.lt .lt-card[hidden] {
+	display: none;
+}
+
+.lt .lt-card {
+	background: #fff;
+	border-radius: 14px;
+	box-shadow: var(--shadow);
+	cursor: pointer;
+	display: block;
+	overflow: hidden;
+	position: relative;
+	transition: transform 280ms var(--ease), box-shadow 280ms;
+}
+
+.lt .lt-card > a {
+	display: block;
+}
+
+.lt .lt-card img {
+	aspect-ratio: 500 / 656;
+	border-radius: 0;
+	display: block;
+	height: auto;
+	object-fit: cover;
+	transition: transform 1.1s var(--ease);
+	width: 100%;
+}
+
+/* Live leaves the room of a text line's descenders under the picture (9.05px) before the 14px of the label. */
+.lt .lt-card figcaption {
+	color: var(--ink);
+	display: block;
+	font-size: 15.5px;
+	font-weight: 500;
+	letter-spacing: -0.005em;
+	line-height: 1.35;
+	margin: 0;
+	padding: 23.05px 14px 16px;
+	text-align: left;
+	text-wrap: balance;
+}
+
+.lt .lt-card figcaption em {
+	color: var(--teal-ink);
+	display: block;
+	font-size: 11.5px;
+	font-style: normal;
+	letter-spacing: 0.06em;
+	line-height: 1.65;
+	margin-bottom: 4px;
+	text-transform: uppercase;
+}
+
+.lt .lt-card figcaption a {
+	color: inherit;
+	text-decoration: none;
+}
+
+/* ---------- Hover ---------- */
+@media (hover: hover) {
+	.lt .lt-filter__option:hover {
+		background: var(--soft);
+	}
+
+	.lt .lt-filter__option[aria-pressed="true"]:hover {
+		background: var(--teal-light);
+	}
+
+	.lt .lt-courses__chip:hover {
+		background: #d3eef0;
+	}
+
+	.lt .lt-card:hover {
+		box-shadow: var(--shadow-high);
+		transform: translateY(-5px);
+	}
+
+	.lt .lt-card:hover img {
+		transform: scale(1.04);
+	}
+}
+
+@media (max-width: 900px) {
+	.lt .lt-courses {
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: 16px;
+	}
+
+	.lt .lt-courses > .lt-kicker,
+	.lt .lt-courses > h2 {
+		margin-bottom: -16px;
+	}
+
+	.lt .lt-courses > .lt-lead {
+		margin-bottom: 16px;
+	}
+
+	.lt .lt-courses__kinds,
+	.lt .lt-filter {
+		padding: 14px;
+		position: relative;
+		top: auto;
+	}
+
+	.lt .lt-filter summary {
+		align-items: center;
+		color: var(--ink);
+		cursor: pointer;
+		display: flex;
+		font-weight: 500;
+		justify-content: space-between;
+		list-style: none;
+		margin-top: 10px;
+		min-height: 44px;
+		padding: 0 6px;
+	}
+
+	.lt .lt-filter summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.lt .lt-filter summary::after {
+		border-bottom: 1.5px solid currentcolor;
+		border-right: 1.5px solid currentcolor;
+		content: "";
+		height: 9px;
+		transform: rotate(45deg);
+		transition: transform 0.25s;
+		width: 9px;
+	}
+
+	.lt .lt-filter details[open] summary::after {
+		transform: rotate(225deg);
+	}
+
+	.lt .lt-courses__grid {
+		gap: 12px;
+		grid-column: 1;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.lt .lt-courses__bar {
+		margin-bottom: 4px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.lt .lt-card,
+	.lt .lt-card img {
+		transition: none;
+	}
+}
