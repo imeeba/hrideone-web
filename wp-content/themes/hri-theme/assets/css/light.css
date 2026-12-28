@@ -385,3 +385,31 @@
 .lt .hri-keep {
 	white-space: nowrap;
 }
+
+/* ==========================================================================
+   Lean Transformation in 7 Weeks (component "ln"): a course page with a look of its own. Warm grey, red
+   and dark red; Latin display words in Archivo italic.
+   Page: .lt-ln-menu (stays on screen under the site header), .lt-ln-hero (.lt-ln-fact), .lt-ln-quote,
+   .lt-ln-pain (.lt-ln-jobs holds one .lt-ln-job per business; the script turns them into
+   .lt-ln-pain__tabs and the picture .lt-ln-view, and fills the .lt-ln-waste cards), .lt-ln-clients,
+   .lt-ln-framework (.lt-ln-terms, .lt-ln-house), .lt-ln-journey (.lt-ln-phase, .lt-ln-days in a Details
+   block), .lt-ln-reviews (.lt-ln-clips becomes a moving row, .lt-ln-review quotes), .lt-ln-who
+   (.lt-ln-seat), .lt-ln-coach (.lt-ln-trainer, .lt-ln-guest), .lt-ln-gallery (moving row), .lt-ln-price
+   (seat counter added by the script), .lt-ln-faq (Details), .lt-ln-band, .lt-ln-fabs (floating buttons),
+   .lt-ln-form (the enquiry dialog). The script ln.js also lets the parts rise into view (.lt-ln-rise, .is-in).
+   ========================================================================== */
+@font-face {
+	font-display: swap;
+	font-family: Archivo;
+	font-style: italic;
+	font-weight: 700;
+	src: url("../fonts/archivo/archivo-italic-700-latin.woff2") format("woff2");
+}
+
+.lt > .wp-block-post-content > section[class*="lt-ln-"] {
+	margin: 0;
+	max-width: none;
+	padding: var(--ln-top, var(--ln-sp)) var(--ln-edge) var(--ln-end, var(--ln-sp));
+	position: relative;
+	scroll-margin-top: calc(var(--hri-top, 0px) + var(--ln-head, 65px) + 56px);
+}

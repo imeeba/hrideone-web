@@ -808,6 +808,58 @@ Lessons:
      Details for something else resets `padding`, `border`, the `::after` sign in both states and the answer's
      margin, each with a selector at least as strong as the base one.
 
+## Round 6, Lean Transformation in 7 Weeks (1.8.19)
+
+`/public-training/lean-transformation-in-7-weeks/` on `page-light`, component `ln`: generator
+`scripts/clean/ln.py`, spec `specs/ln.json`, frozen baseline
+`/mnt/project-files/parity-baseline/light-ln-2026-12-29/` (84 pictures).
+
+- Parts: `lt-ln-menu`, `lt-ln-hero` (words, the drawing `hri/svg`, a strip of facts), `lt-ln-quote` (core
+  Quote), `lt-ln-pain` (five `hri/step` jobs as plain lists + four waste cards), `lt-ln-clients` (core
+  Gallery), `lt-ln-framework` (terms list + the "house"), `lt-ln-journey` (three `hri/step` phases, a core
+  Details with the daily table as a list), `lt-ln-reviews` (core Gallery of clip covers + three core Quotes),
+  `lt-ln-who`, `lt-ln-coach` (four trainers + the guest card), `lt-ln-gallery` (core Gallery), `lt-ln-price`
+  (plain text + the class dates block), `lt-ln-faq` (Details), `lt-ln-band`, `lt-ln-fabs`, `lt-ln-form` (the
+  enquiry form `hri/lead-form`). 376 blocks, 33 groups (9%), 0 invalid.
+- Script `assets/js/light/ln.js`: the "one job" picture (tabs per business, three phases on a timer, a pause
+  button) is drawn from the five plain lists; the clip row and the photo row move by buttons (the photo row
+  also by itself); the seat counter works out the price from the numbers in the rule paragraph; parts rise
+  into view; every link to `#ln-ask` opens the form as a dialog; the page menu is told the height of the
+  site header. Without the script the page shows the five jobs as lists and every photo.
+- New font: Archivo italic 700 (OFL) in `assets/fonts/archivo/`.
+- `h1` is only the English title; live's claim line inside its `h1` is a paragraph here.
+- Local against frozen live, 84 pictures: every size equal except the form (exception 1: 10 px, 8 px on a
+  phone); 12 identical, 57 within live's own repeat noise. What stays above it: photographs under
+  exception 7 (clip covers, the photo row), corner pixels of the three phase photos, text edges of a few
+  hundred pixels in the "one job" picture and the tablet facts strip.
+- Styles: 6.7 KB shared + 36.5 KB for the component, against 59.0 KB before. Not halved: the page has
+  fourteen parts that share little.
+- The phone baseline was taken twice. The first set had live's bottom bar on every picture because the
+  page's own `display: flex !important` beat the harness's hide rule; the spec now hides it with a stronger
+  selector (`html body #lean .mbar`).
+- Harness: `shot.py` no longer treats hand-numbered photos (`trainer-1.webp` … `trainer-4.webp`) as sizes of
+  one photo when it serves live's pictures to the clean page.
+
+Lessons:
+
+141. A page drawn by its own template script can differ from the theme's defaults in the basics: here
+     `box-sizing: border-box` everywhere, 20px / 300 body text, and `b`/`strong` as `bolder` (400 inside 300
+     text, 700 inside 500). Read the computed basics of three elements before writing the first rule.
+142. An inline `svg` inside a card sits on a text line and adds the line's descent under it. Keep it inline
+     when live does; `display: block` changes the card's height by a few pixels.
+143. A part that is moved off its own box with `transform` (a row of photos) never counts as "in view" for an
+     observer on the part itself, and a rise class on it removes the transform. Leave moving rows and decor
+     drawings out of the rise.
+144. Core Gallery draws a blurred strip under every caption (`figure:has(figcaption)::before`). A gallery
+     that shows captions elsewhere switches that strip off.
+145. A row gap on a grid that also holds the heading and the intro adds the gap to them too. Put the gap on
+     the cards (margin) when live's grid holds the cards only.
+146. A grid child with an explicit `grid-column: 2` makes a second column again after the phone rule has set
+     one column. Reset the child's column in the same media rule.
+147. Before freezing a baseline, look at one phone picture for overlays. A hide rule in the harness loses to
+     a page rule with `!important` and the same weight that comes later in the document.
+148. The editor check types into the page and saves. Import the page again before the next capture.
+
 ## Round 1 result (In-House courses, 15 pages, 28 Dec 2026)
 
 Staging `/courses/<slug>/` against the frozen live captures, 805 pictures: 570 identical; 134 on the exception

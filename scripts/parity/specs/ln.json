@@ -1,0 +1,618 @@
+{
+	"about": "Lean Transformation in 7 Weeks (live root #lean, a page drawn from a template by its own script). live = hrideone.com as of 28 Dec 2026; clean = template page-light, component \"ln\". Before every picture the page's timers are stopped, the \"one job\" picture is held on a named business and step, and the photo row is put on a named photo; the floating buttons are hidden on both sides.",
+	"optional": true,
+	"wake": 3000,
+	"sides": {
+		"live": {
+			"key": "live",
+			"base": "https://hrideone.com",
+			"path": "/public-training/lean-transformation-in-7-weeks/",
+			"slow": true
+		},
+		"loc": {
+			"key": "clean",
+			"base": "http://127.0.0.1:8899/wp",
+			"path": "/public-training/lean-transformation-in-7-weeks/"
+		},
+		"stg": {
+			"key": "clean",
+			"base": "https://new.hrideone.com",
+			"path": "/public-training/lean-transformation-in-7-weeks/",
+			"slow": true
+		}
+	},
+	"hide": [
+		"#wpadminbar",
+		"[data-elementor-type=header]",
+		"header.wp-block-template-part",
+		"[class*=cookieadmin]",
+		".grecaptcha-badge",
+		"#lean .fab",
+		"html body #lean .mbar",
+		".lt-ln-fabs"
+	],
+	"unstick": [
+		"#lean > div > :nth-child(1)",
+		".lt-ln-menu"
+	],
+	"sections": {
+		"menu": {
+			"live": "#lean > div > :nth-child(1)",
+			"clean": ".lt-ln-menu"
+		},
+		"hero": {
+			"live": "#lean > div > :nth-child(2)",
+			"clean": ".lt-ln-hero"
+		},
+		"quote": {
+			"live": "#lean > div > :nth-child(3)",
+			"clean": ".lt-ln-quote"
+		},
+		"pain": {
+			"live": "#lean > div > :nth-child(4)",
+			"clean": ".lt-ln-pain"
+		},
+		"clients": {
+			"live": "#lean > div > :nth-child(5)",
+			"clean": ".lt-ln-clients"
+		},
+		"framework": {
+			"live": "#lean > div > :nth-child(6)",
+			"clean": ".lt-ln-framework"
+		},
+		"journey": {
+			"live": "#lean > div > :nth-child(7)",
+			"clean": ".lt-ln-journey"
+		},
+		"reviews": {
+			"live": "#lean > div > :nth-child(8)",
+			"clean": ".lt-ln-reviews"
+		},
+		"who": {
+			"live": "#lean > div > :nth-child(9)",
+			"clean": ".lt-ln-who"
+		},
+		"coach": {
+			"live": "#lean > div > :nth-child(10)",
+			"clean": ".lt-ln-coach"
+		},
+		"gallery": {
+			"live": "#lean > div > :nth-child(11)",
+			"clean": ".lt-ln-gallery"
+		},
+		"price": {
+			"live": "#lean > div > :nth-child(12)",
+			"clean": ".lt-ln-price"
+		},
+		"faq": {
+			"live": "#lean > div > :nth-child(13)",
+			"clean": ".lt-ln-faq"
+		},
+		"band": {
+			"live": "#lean > div > :nth-child(14)",
+			"clean": ".lt-ln-band"
+		},
+		"form": {
+			"live": "#lean [role=dialog]",
+			"clean": ".lt-ln-form__box"
+		}
+	},
+	"states": [
+		{
+			"name": "00-rest",
+			"about": "Timers stopped; first business, step 1, held; first photo.",
+			"do": [
+				{
+					"op": "js",
+					"live": "(async()=>{const r=document.querySelector('#lean');const z=(ms)=>new Promise(f=>setTimeout(f,ms));\nif(!window.__lnStill){for(let i=1;i<60000;i++){clearInterval(i)}window.__lnStill=1}\nconst play=()=>[...r.querySelectorAll('#pain button')].find(b=>/ภาพ$/.test(b.textContent.trim()));\nconst tab=(i)=>r.querySelectorAll('#pain .tabs button')[i];\nif(play().textContent.trim()==='เล่นภาพ'){play().click();await z(60)}\ntab(0).click();await z(0);play().click();await z(60);\nconst first=()=>r.querySelectorAll('.gtrack figure')[0].querySelector('img').src;\nfor(let k=0;k<12;k++){const on=[...r.querySelectorAll('.gtrack figure')].find(f=>f.style.transform==='scale(1)');if(on&&on.querySelector('img').src===first())break;r.querySelector('[aria-label=\"รูปถัดไป\"]').click();await z(80)}\n})()",
+					"clean": "(async()=>{const z=(ms)=>new Promise(f=>setTimeout(f,ms));const q=(s)=>document.querySelector(s);\nif(!window.__lnStill){for(let i=1;i<60000;i++){clearInterval(i)}window.__lnStill=1}\nconst play=q('.lt-ln-pain__play');if(play.getAttribute('aria-pressed')==='true'){play.click();await z(60)}\ndocument.querySelectorAll('.lt-ln-pain__tabs button')[0].click();await z(0);play.click();await z(60);\nconst shots=[...document.querySelectorAll('.lt-ln-gallery figure.wp-block-image:not([aria-hidden])')];const want=shots[0].querySelector('img').getAttribute('src');\nfor(let k=0;k<12;k++){const on=q('.lt-ln-gallery figure.is-on img');if(on&&on.getAttribute('src')===want)break;q('.lt-ln-gallery__next').click();await z(80)}\n})()",
+					"wait": 2600
+				},
+				{
+					"op": "away"
+				}
+			],
+			"shoot": [
+				"menu",
+				"hero",
+				"quote",
+				"pain",
+				"clients",
+				"framework",
+				"journey",
+				"reviews",
+				"who",
+				"coach",
+				"gallery",
+				"price",
+				"faq",
+				"band"
+			]
+		},
+		{
+			"name": "10-menu-link-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": "#lean > div > :nth-child(1) a >> nth=1",
+					"clean": ".lt-ln-menu li a >> nth=1",
+					"wait": 900
+				}
+			],
+			"shoot": [
+				"menu"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "12-menu-button-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": "#lean > div > :nth-child(1) a.btn",
+					"clean": ".lt-ln-menu .wp-block-button__link",
+					"wait": 900
+				}
+			],
+			"shoot": [
+				"menu"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "20-hero-button-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": "#lean > div > :nth-child(2) a.btn >> nth=0",
+					"clean": ".lt-ln-hero .wp-block-button__link >> nth=0",
+					"wait": 900
+				}
+			],
+			"shoot": [
+				"hero"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "22-hero-outline-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": "#lean > div > :nth-child(2) a.btn >> nth=1",
+					"clean": ".lt-ln-hero .wp-block-button__link >> nth=1",
+					"wait": 900
+				}
+			],
+			"shoot": [
+				"hero"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "30-pain-marked",
+			"about": "First business, step 2: the steps that are not needed are marked.",
+			"do": [
+				{
+					"op": "js",
+					"live": "(async()=>{const r=document.querySelector('#lean');const z=(ms)=>new Promise(f=>setTimeout(f,ms));\nif(!window.__lnStill){for(let i=1;i<60000;i++){clearInterval(i)}window.__lnStill=1}\nconst play=()=>[...r.querySelectorAll('#pain button')].find(b=>/ภาพ$/.test(b.textContent.trim()));\nconst tab=(i)=>r.querySelectorAll('#pain .tabs button')[i];\nif(play().textContent.trim()==='เล่นภาพ'){play().click();await z(60)}\ntab(0).click();await z(2100);play().click();await z(60);\nconst first=()=>r.querySelectorAll('.gtrack figure')[0].querySelector('img').src;\nfor(let k=0;k<12;k++){const on=[...r.querySelectorAll('.gtrack figure')].find(f=>f.style.transform==='scale(1)');if(on&&on.querySelector('img').src===first())break;r.querySelector('[aria-label=\"รูปถัดไป\"]').click();await z(80)}\n})()",
+					"clean": "(async()=>{const z=(ms)=>new Promise(f=>setTimeout(f,ms));const q=(s)=>document.querySelector(s);\nif(!window.__lnStill){for(let i=1;i<60000;i++){clearInterval(i)}window.__lnStill=1}\nconst play=q('.lt-ln-pain__play');if(play.getAttribute('aria-pressed')==='true'){play.click();await z(60)}\ndocument.querySelectorAll('.lt-ln-pain__tabs button')[0].click();await z(2100);play.click();await z(60);\nconst shots=[...document.querySelectorAll('.lt-ln-gallery figure.wp-block-image:not([aria-hidden])')];const want=shots[0].querySelector('img').getAttribute('src');\nfor(let k=0;k<12;k++){const on=q('.lt-ln-gallery figure.is-on img');if(on&&on.getAttribute('src')===want)break;q('.lt-ln-gallery__next').click();await z(80)}\n})()",
+					"wait": 2600
+				},
+				{
+					"op": "away"
+				}
+			],
+			"shoot": [
+				"pain"
+			]
+		},
+		{
+			"name": "32-pain-cut",
+			"about": "First business, step 3: they are cut out.",
+			"do": [
+				{
+					"op": "js",
+					"live": "(async()=>{const r=document.querySelector('#lean');const z=(ms)=>new Promise(f=>setTimeout(f,ms));\nif(!window.__lnStill){for(let i=1;i<60000;i++){clearInterval(i)}window.__lnStill=1}\nconst play=()=>[...r.querySelectorAll('#pain button')].find(b=>/ภาพ$/.test(b.textContent.trim()));\nconst tab=(i)=>r.querySelectorAll('#pain .tabs button')[i];\nif(play().textContent.trim()==='เล่นภาพ'){play().click();await z(60)}\ntab(0).click();await z(4300);play().click();await z(60);\nconst first=()=>r.querySelectorAll('.gtrack figure')[0].querySelector('img').src;\nfor(let k=0;k<12;k++){const on=[...r.querySelectorAll('.gtrack figure')].find(f=>f.style.transform==='scale(1)');if(on&&on.querySelector('img').src===first())break;r.querySelector('[aria-label=\"รูปถัดไป\"]').click();await z(80)}\n})()",
+					"clean": "(async()=>{const z=(ms)=>new Promise(f=>setTimeout(f,ms));const q=(s)=>document.querySelector(s);\nif(!window.__lnStill){for(let i=1;i<60000;i++){clearInterval(i)}window.__lnStill=1}\nconst play=q('.lt-ln-pain__play');if(play.getAttribute('aria-pressed')==='true'){play.click();await z(60)}\ndocument.querySelectorAll('.lt-ln-pain__tabs button')[0].click();await z(4300);play.click();await z(60);\nconst shots=[...document.querySelectorAll('.lt-ln-gallery figure.wp-block-image:not([aria-hidden])')];const want=shots[0].querySelector('img').getAttribute('src');\nfor(let k=0;k<12;k++){const on=q('.lt-ln-gallery figure.is-on img');if(on&&on.getAttribute('src')===want)break;q('.lt-ln-gallery__next').click();await z(80)}\n})()",
+					"wait": 3000
+				},
+				{
+					"op": "away"
+				}
+			],
+			"shoot": [
+				"pain"
+			]
+		},
+		{
+			"name": "34-pain-hospital",
+			"about": "Second business, step 1.",
+			"do": [
+				{
+					"op": "js",
+					"live": "(async()=>{const r=document.querySelector('#lean');const z=(ms)=>new Promise(f=>setTimeout(f,ms));\nif(!window.__lnStill){for(let i=1;i<60000;i++){clearInterval(i)}window.__lnStill=1}\nconst play=()=>[...r.querySelectorAll('#pain button')].find(b=>/ภาพ$/.test(b.textContent.trim()));\nconst tab=(i)=>r.querySelectorAll('#pain .tabs button')[i];\nif(play().textContent.trim()==='เล่นภาพ'){play().click();await z(60)}\ntab(1).click();await z(0);play().click();await z(60);\nconst first=()=>r.querySelectorAll('.gtrack figure')[0].querySelector('img').src;\nfor(let k=0;k<12;k++){const on=[...r.querySelectorAll('.gtrack figure')].find(f=>f.style.transform==='scale(1)');if(on&&on.querySelector('img').src===first())break;r.querySelector('[aria-label=\"รูปถัดไป\"]').click();await z(80)}\n})()",
+					"clean": "(async()=>{const z=(ms)=>new Promise(f=>setTimeout(f,ms));const q=(s)=>document.querySelector(s);\nif(!window.__lnStill){for(let i=1;i<60000;i++){clearInterval(i)}window.__lnStill=1}\nconst play=q('.lt-ln-pain__play');if(play.getAttribute('aria-pressed')==='true'){play.click();await z(60)}\ndocument.querySelectorAll('.lt-ln-pain__tabs button')[1].click();await z(0);play.click();await z(60);\nconst shots=[...document.querySelectorAll('.lt-ln-gallery figure.wp-block-image:not([aria-hidden])')];const want=shots[0].querySelector('img').getAttribute('src');\nfor(let k=0;k<12;k++){const on=q('.lt-ln-gallery figure.is-on img');if(on&&on.getAttribute('src')===want)break;q('.lt-ln-gallery__next').click();await z(80)}\n})()",
+					"wait": 2600
+				},
+				{
+					"op": "away"
+				}
+			],
+			"shoot": [
+				"pain"
+			]
+		},
+		{
+			"name": "36-pain-factory-cut",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "js",
+					"live": "(async()=>{const r=document.querySelector('#lean');const z=(ms)=>new Promise(f=>setTimeout(f,ms));\nif(!window.__lnStill){for(let i=1;i<60000;i++){clearInterval(i)}window.__lnStill=1}\nconst play=()=>[...r.querySelectorAll('#pain button')].find(b=>/ภาพ$/.test(b.textContent.trim()));\nconst tab=(i)=>r.querySelectorAll('#pain .tabs button')[i];\nif(play().textContent.trim()==='เล่นภาพ'){play().click();await z(60)}\ntab(4).click();await z(4300);play().click();await z(60);\nconst first=()=>r.querySelectorAll('.gtrack figure')[0].querySelector('img').src;\nfor(let k=0;k<12;k++){const on=[...r.querySelectorAll('.gtrack figure')].find(f=>f.style.transform==='scale(1)');if(on&&on.querySelector('img').src===first())break;r.querySelector('[aria-label=\"รูปถัดไป\"]').click();await z(80)}\n})()",
+					"clean": "(async()=>{const z=(ms)=>new Promise(f=>setTimeout(f,ms));const q=(s)=>document.querySelector(s);\nif(!window.__lnStill){for(let i=1;i<60000;i++){clearInterval(i)}window.__lnStill=1}\nconst play=q('.lt-ln-pain__play');if(play.getAttribute('aria-pressed')==='true'){play.click();await z(60)}\ndocument.querySelectorAll('.lt-ln-pain__tabs button')[4].click();await z(4300);play.click();await z(60);\nconst shots=[...document.querySelectorAll('.lt-ln-gallery figure.wp-block-image:not([aria-hidden])')];const want=shots[0].querySelector('img').getAttribute('src');\nfor(let k=0;k<12;k++){const on=q('.lt-ln-gallery figure.is-on img');if(on&&on.getAttribute('src')===want)break;q('.lt-ln-gallery__next').click();await z(80)}\n})()",
+					"wait": 3000
+				},
+				{
+					"op": "away"
+				}
+			],
+			"shoot": [
+				"pain"
+			],
+			"undo": [
+				{
+					"op": "js",
+					"live": "(async()=>{const r=document.querySelector('#lean');const z=(ms)=>new Promise(f=>setTimeout(f,ms));\nif(!window.__lnStill){for(let i=1;i<60000;i++){clearInterval(i)}window.__lnStill=1}\nconst play=()=>[...r.querySelectorAll('#pain button')].find(b=>/ภาพ$/.test(b.textContent.trim()));\nconst tab=(i)=>r.querySelectorAll('#pain .tabs button')[i];\nif(play().textContent.trim()==='เล่นภาพ'){play().click();await z(60)}\ntab(0).click();await z(0);play().click();await z(60);\nconst first=()=>r.querySelectorAll('.gtrack figure')[0].querySelector('img').src;\nfor(let k=0;k<12;k++){const on=[...r.querySelectorAll('.gtrack figure')].find(f=>f.style.transform==='scale(1)');if(on&&on.querySelector('img').src===first())break;r.querySelector('[aria-label=\"รูปถัดไป\"]').click();await z(80)}\n})()",
+					"clean": "(async()=>{const z=(ms)=>new Promise(f=>setTimeout(f,ms));const q=(s)=>document.querySelector(s);\nif(!window.__lnStill){for(let i=1;i<60000;i++){clearInterval(i)}window.__lnStill=1}\nconst play=q('.lt-ln-pain__play');if(play.getAttribute('aria-pressed')==='true'){play.click();await z(60)}\ndocument.querySelectorAll('.lt-ln-pain__tabs button')[0].click();await z(0);play.click();await z(60);\nconst shots=[...document.querySelectorAll('.lt-ln-gallery figure.wp-block-image:not([aria-hidden])')];const want=shots[0].querySelector('img').getAttribute('src');\nfor(let k=0;k<12;k++){const on=q('.lt-ln-gallery figure.is-on img');if(on&&on.getAttribute('src')===want)break;q('.lt-ln-gallery__next').click();await z(80)}\n})()",
+					"wait": 2600
+				},
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "38-pain-tab-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": "#pain .tabs button >> nth=2",
+					"clean": ".lt-ln-pain__tabs button >> nth=2",
+					"wait": 900
+				}
+			],
+			"shoot": [
+				"pain"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "50-journey-open",
+			"do": [
+				{
+					"op": "click",
+					"live": "#journey summary",
+					"clean": ".lt-ln-journey summary",
+					"wait": 1200
+				},
+				{
+					"op": "away"
+				}
+			],
+			"shoot": [
+				"journey"
+			],
+			"undo": [
+				{
+					"op": "click",
+					"live": "#journey summary",
+					"clean": ".lt-ln-journey summary",
+					"wait": 1200
+				},
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "52-journey-button-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": "#journey a.btn",
+					"clean": ".lt-ln-journey .wp-block-button__link",
+					"wait": 900
+				}
+			],
+			"shoot": [
+				"journey"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "60-reviews-next",
+			"do": [
+				{
+					"op": "click",
+					"live": "#reviews [aria-label=\"คลิปถัดไป\"]",
+					"clean": ".lt-ln-reviews__next",
+					"wait": 1200
+				},
+				{
+					"op": "away"
+				}
+			],
+			"shoot": [
+				"reviews"
+			]
+		},
+		{
+			"name": "62-reviews-back",
+			"do": [
+				{
+					"op": "click",
+					"live": "#reviews [aria-label=\"คลิปก่อนหน้า\"]",
+					"clean": ".lt-ln-reviews__prev",
+					"wait": 1200
+				},
+				{
+					"op": "away"
+				}
+			],
+			"shoot": [
+				"reviews"
+			]
+		},
+		{
+			"name": "64-reviews-arrow-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": "#reviews [aria-label=\"คลิปถัดไป\"]",
+					"clean": ".lt-ln-reviews__next",
+					"wait": 900
+				}
+			],
+			"shoot": [
+				"reviews"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "70-gallery-third",
+			"do": [
+				{
+					"op": "js",
+					"live": "(async()=>{const r=document.querySelector('#lean');const z=(ms)=>new Promise(f=>setTimeout(f,ms));\nif(!window.__lnStill){for(let i=1;i<60000;i++){clearInterval(i)}window.__lnStill=1}\nconst play=()=>[...r.querySelectorAll('#pain button')].find(b=>/ภาพ$/.test(b.textContent.trim()));\nconst tab=(i)=>r.querySelectorAll('#pain .tabs button')[i];\nif(play().textContent.trim()==='เล่นภาพ'){play().click();await z(60)}\ntab(0).click();await z(0);play().click();await z(60);\nconst first=()=>r.querySelectorAll('.gtrack figure')[2].querySelector('img').src;\nfor(let k=0;k<12;k++){const on=[...r.querySelectorAll('.gtrack figure')].find(f=>f.style.transform==='scale(1)');if(on&&on.querySelector('img').src===first())break;r.querySelector('[aria-label=\"รูปถัดไป\"]').click();await z(80)}\n})()",
+					"clean": "(async()=>{const z=(ms)=>new Promise(f=>setTimeout(f,ms));const q=(s)=>document.querySelector(s);\nif(!window.__lnStill){for(let i=1;i<60000;i++){clearInterval(i)}window.__lnStill=1}\nconst play=q('.lt-ln-pain__play');if(play.getAttribute('aria-pressed')==='true'){play.click();await z(60)}\ndocument.querySelectorAll('.lt-ln-pain__tabs button')[0].click();await z(0);play.click();await z(60);\nconst shots=[...document.querySelectorAll('.lt-ln-gallery figure.wp-block-image:not([aria-hidden])')];const want=shots[2].querySelector('img').getAttribute('src');\nfor(let k=0;k<12;k++){const on=q('.lt-ln-gallery figure.is-on img');if(on&&on.getAttribute('src')===want)break;q('.lt-ln-gallery__next').click();await z(80)}\n})()",
+					"wait": 2600
+				},
+				{
+					"op": "away"
+				}
+			],
+			"shoot": [
+				"gallery"
+			],
+			"undo": [
+				{
+					"op": "js",
+					"live": "(async()=>{const r=document.querySelector('#lean');const z=(ms)=>new Promise(f=>setTimeout(f,ms));\nif(!window.__lnStill){for(let i=1;i<60000;i++){clearInterval(i)}window.__lnStill=1}\nconst play=()=>[...r.querySelectorAll('#pain button')].find(b=>/ภาพ$/.test(b.textContent.trim()));\nconst tab=(i)=>r.querySelectorAll('#pain .tabs button')[i];\nif(play().textContent.trim()==='เล่นภาพ'){play().click();await z(60)}\ntab(0).click();await z(0);play().click();await z(60);\nconst first=()=>r.querySelectorAll('.gtrack figure')[0].querySelector('img').src;\nfor(let k=0;k<12;k++){const on=[...r.querySelectorAll('.gtrack figure')].find(f=>f.style.transform==='scale(1)');if(on&&on.querySelector('img').src===first())break;r.querySelector('[aria-label=\"รูปถัดไป\"]').click();await z(80)}\n})()",
+					"clean": "(async()=>{const z=(ms)=>new Promise(f=>setTimeout(f,ms));const q=(s)=>document.querySelector(s);\nif(!window.__lnStill){for(let i=1;i<60000;i++){clearInterval(i)}window.__lnStill=1}\nconst play=q('.lt-ln-pain__play');if(play.getAttribute('aria-pressed')==='true'){play.click();await z(60)}\ndocument.querySelectorAll('.lt-ln-pain__tabs button')[0].click();await z(0);play.click();await z(60);\nconst shots=[...document.querySelectorAll('.lt-ln-gallery figure.wp-block-image:not([aria-hidden])')];const want=shots[0].querySelector('img').getAttribute('src');\nfor(let k=0;k<12;k++){const on=q('.lt-ln-gallery figure.is-on img');if(on&&on.getAttribute('src')===want)break;q('.lt-ln-gallery__next').click();await z(80)}\n})()",
+					"wait": 2600
+				},
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "80-price-more-seats",
+			"do": [
+				{
+					"op": "click",
+					"live": "#price [aria-label=\"เพิ่มจำนวนผู้เรียน\"]",
+					"clean": ".lt-ln-price__more",
+					"wait": 700
+				},
+				{
+					"op": "away"
+				}
+			],
+			"shoot": [
+				"price"
+			]
+		},
+		{
+			"name": "82-price-seats-back",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "click",
+					"live": "#price [aria-label=\"ลดจำนวนผู้เรียน\"]",
+					"clean": ".lt-ln-price__less",
+					"wait": 700
+				},
+				{
+					"op": "away"
+				}
+			],
+			"shoot": [
+				"price"
+			]
+		},
+		{
+			"name": "84-price-button-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": "#price a.btn",
+					"clean": ".lt-ln-price .wp-block-button__link >> nth=0",
+					"wait": 900
+				}
+			],
+			"shoot": [
+				"price"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "86-faq-second",
+			"do": [
+				{
+					"op": "click",
+					"live": "#faq summary >> nth=1",
+					"clean": ".lt-ln-faq summary >> nth=1",
+					"wait": 1200
+				},
+				{
+					"op": "away"
+				}
+			],
+			"shoot": [
+				"faq"
+			],
+			"undo": [
+				{
+					"op": "click",
+					"live": "#faq summary >> nth=1",
+					"clean": ".lt-ln-faq summary >> nth=1",
+					"wait": 1200
+				},
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "90-band-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": "#lean > div > :nth-child(14) .btn >> nth=0",
+					"clean": ".lt-ln-band .wp-block-button__link >> nth=0",
+					"wait": 900
+				}
+			],
+			"shoot": [
+				"band"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "92-band-line-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": "#lean > div > :nth-child(14) .btn >> nth=1",
+					"clean": ".lt-ln-band .wp-block-button__link >> nth=1",
+					"wait": 900
+				}
+			],
+			"shoot": [
+				"band"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "96-form-open",
+			"do": [
+				{
+					"op": "click",
+					"live": "#lean > div > :nth-child(14) .btn >> nth=0",
+					"clean": ".lt-ln-band .wp-block-button__link >> nth=0",
+					"wait": 1200
+				},
+				{
+					"op": "away"
+				}
+			],
+			"shoot": [
+				"form"
+			],
+			"undo": [
+				{
+					"op": "js",
+					"live": "document.querySelector('#lean [role=dialog] button[aria-label]').click()",
+					"clean": "document.querySelector('.lt-ln-form__close').click()",
+					"wait": 800
+				}
+			]
+		}
+	]
+}
