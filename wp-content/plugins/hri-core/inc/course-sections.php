@@ -84,7 +84,7 @@ add_action(
 		wp_register_script(
 			'hri-editor',
 			plugins_url( 'assets/js/editor.js', HRI_CORE_DIR . 'hri-core.php' ),
-			array( 'wp-blocks', 'wp-block-editor', 'wp-components', 'wp-data', 'wp-date', 'wp-element', 'wp-i18n' ),
+			array( 'wp-blocks', 'wp-block-editor', 'wp-components', 'wp-data', 'wp-date', 'wp-element', 'wp-i18n', 'wp-rich-text' ),
 			HRI_CORE_VERSION,
 			array( 'in_footer' => true )
 		);
