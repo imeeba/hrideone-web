@@ -894,6 +894,17 @@
 	margin-left: calc(200% / 3);
 }
 
+/* Two in one row (Technology): a half each. */
+@media (min-width: 1025px) {
+	.ts .ts-intro:not(:has(.ts-intro__item + .ts-intro__item + .ts-intro__item)) .ts-intro__item {
+		width: 50%;
+	}
+
+	.ts .ts-intro:not(:has(.ts-intro__item + .ts-intro__item + .ts-intro__item)) .ts-intro__item + .ts-intro__item {
+		margin-left: 50%;
+	}
+}
+
 .ts .ts-intro__item em {
 	color: var(--teal-bright);
 	font: italic 400 42px/1.5 var(--italic);
@@ -1287,6 +1298,358 @@
 	line-height: 1.6;
 }
 
+/* ---------- Figure: flow (Technology) ---------- */
+.ts .ts-flow {
+	--p: 0;
+	background: radial-gradient(1200px 500px at 80% 0%, rgba(19, 180, 188, 0.16), transparent 60%), #0b1a20;
+	padding-top: 130px;
+}
+
+.ts .ts-flow > .ts-figure__head {
+	align-items: end;
+	column-gap: 40px;
+	display: grid;
+	grid-template-columns: 1.1fr 1fr;
+	grid-template-rows: 1fr auto;
+	margin-bottom: 90px;
+}
+
+.ts .ts-flow > .ts-figure__head > :is(.ts-kicker, h2) {
+	grid-column: 1;
+}
+
+.ts .ts-flow .ts-figure__sub {
+	grid-column: 2;
+	grid-row: 1 / 3;
+}
+
+.ts .ts-flow > .ts-figure__head h2 {
+	font-size: clamp(34px, 4.4vw, 60px);
+	letter-spacing: -0.01em;
+	text-wrap: balance;
+}
+
+.ts .ts-flow__groups {
+	display: grid;
+	grid-template-columns: 3fr 3fr 1.2fr;
+}
+
+.ts .ts-flow__group {
+	border-left: 1px solid rgba(255, 255, 255, 0.15);
+	color: rgba(255, 255, 255, 0.55);
+	font: 500 13px "IBM Plex Sans Thai", sans-serif;
+	padding-left: 4px;
+}
+
+.ts .ts-flow__group strong {
+	color: #fff;
+	display: block;
+	font: italic 500 22px var(--italic);
+}
+
+.ts .ts-flow__group:nth-child(2) strong {
+	color: #8fe3e6;
+}
+
+.ts .ts-flow__group:nth-child(3) strong {
+	color: var(--gold);
+}
+
+.ts .ts-flow__rail {
+	counter-reset: ts-step;
+	display: grid;
+	gap: 20px;
+	grid-template-columns: repeat(6, 1fr) 1.2fr;
+	padding-bottom: 6px;
+	position: relative;
+}
+
+.ts .ts-flow__rail::before,
+.ts .ts-flow__line,
+.ts .ts-flow__line i {
+	border-radius: 2px;
+	height: 2px;
+	left: 0;
+	position: absolute;
+	right: 0;
+	top: 27px;
+}
+
+.ts .ts-flow__rail::before {
+	background: rgba(255, 255, 255, 0.1);
+	content: "";
+}
+
+.ts .ts-flow__line i {
+	background: linear-gradient(90deg, #9aa9ad 0%, #13b4bc 45%, #8fe3e6 75%, #e8c268 100%);
+	box-shadow: 0 0 18px rgba(19, 180, 188, 0.7);
+	right: auto;
+	top: 0;
+	width: calc(var(--p) * 100%);
+}
+
+.ts .ts-flow__spark {
+	animation: ts-flow-run 4.5s linear infinite;
+	background: #8fe3e6;
+	border-radius: 50%;
+	box-shadow: 0 0 12px #13b4bc;
+	height: 8px;
+	opacity: 0;
+	position: absolute;
+	top: -3px;
+	width: 8px;
+}
+
+@keyframes ts-flow-run {
+	0% {
+		left: 0;
+		opacity: 0;
+	}
+
+	8% {
+		opacity: 1;
+	}
+
+	85% {
+		opacity: 1;
+	}
+
+	100% {
+		left: calc(var(--p) * 100%);
+		opacity: 0;
+	}
+}
+
+.ts .ts-flow__waste {
+	animation: ts-flow-waste 3.2s ease-in infinite;
+	background: #6b7a7f;
+	border-radius: 1px;
+	height: 7px;
+	opacity: 0;
+	position: absolute;
+	top: 3px;
+	width: 7px;
+}
+
+@keyframes ts-flow-waste {
+	0% {
+		opacity: 0;
+		transform: translateY(0) rotate(0);
+	}
+
+	15% {
+		opacity: 0.9;
+	}
+
+	100% {
+		opacity: 0;
+		transform: translateY(90px) rotate(160deg);
+	}
+}
+
+.ts .ts-flow__node {
+	counter-increment: ts-step;
+	padding-right: 14px;
+	position: relative;
+}
+
+.ts .ts-flow__mark {
+	background: #0b1a20;
+	border: 1.5px solid rgba(255, 255, 255, 0.18);
+	border-radius: 50%;
+	color: rgba(255, 255, 255, 0.45);
+	display: grid;
+	font: italic 500 18px var(--italic);
+	height: 56px;
+	place-items: center;
+	position: relative;
+	transition: 0.6s;
+	width: 56px;
+	z-index: 2;
+}
+
+.ts .ts-flow__mark:empty::before {
+	content: counter(ts-step, decimal-leading-zero);
+}
+
+.ts .ts-flow__node h3 {
+	color: rgba(255, 255, 255, 0.45);
+	font: 600 17px/1.4 "IBM Plex Sans Thai", sans-serif;
+	letter-spacing: -0.005em;
+	margin: 18px 0 6px;
+	text-wrap: wrap;
+	transition: 0.6s;
+}
+
+.ts .ts-flow__node p {
+	color: rgba(255, 255, 255, 0.35);
+	font-size: 14px;
+	line-height: 1.6;
+	transition: 0.6s;
+}
+
+.ts .ts-flow__node.is-on .ts-flow__mark,
+.ts .ts-flow:not(.is-live) .ts-flow__mark {
+	background: radial-gradient(circle, #13b4bc 0%, #0f6d73 100%);
+	border-color: #13b4bc;
+	box-shadow: 0 0 0 8px rgba(19, 180, 188, 0.12), 0 0 30px rgba(19, 180, 188, 0.55);
+	color: #fff;
+}
+
+.ts .ts-flow__node.is-on h3,
+.ts .ts-flow:not(.is-live) .ts-flow__node h3 {
+	color: #fff;
+}
+
+.ts .ts-flow__node.is-on p,
+.ts .ts-flow:not(.is-live) .ts-flow__node p {
+	color: rgba(255, 255, 255, 0.7);
+}
+
+.ts .ts-flow__node.is-ai.is-on .ts-flow__mark,
+.ts .ts-flow:not(.is-live) .ts-flow__node.is-ai .ts-flow__mark {
+	background: radial-gradient(circle, #8fe3e6 0%, #13b4bc 100%);
+	color: #0b1a20;
+}
+
+.ts .ts-flow__node.is-goal .ts-flow__mark {
+	font: 500 22px "IBM Plex Sans Thai", sans-serif;
+	height: 64px;
+	width: 64px;
+}
+
+.ts .ts-flow__node.is-goal.is-on .ts-flow__mark,
+.ts .ts-flow:not(.is-live) .ts-flow__node.is-goal .ts-flow__mark {
+	background: radial-gradient(circle, #ffe7a6, #e8c268 60%, #b08a33);
+	box-shadow: 0 0 0 10px rgba(232, 194, 104, 0.14), 0 0 44px rgba(232, 194, 104, 0.6);
+	color: #0b1a20;
+}
+
+.ts .ts-flow__node.is-goal.is-on h3,
+.ts .ts-flow:not(.is-live) .ts-flow__node.is-goal h3 {
+	color: var(--gold);
+	font-size: 20px;
+}
+
+/* ---------- Part: chapter (Technology) ---------- */
+.ts .ts-chapter {
+	align-items: center;
+	background: #07141b;
+	color: #fff;
+	display: flex;
+	min-height: 820px;
+	overflow: hidden;
+	padding: 0;
+	position: relative;
+}
+
+.ts .ts-chapter > .wp-block-cover__image-background {
+	background-position: center;
+	background-repeat: no-repeat;
+	background-size: cover;
+	height: auto;
+	inset: 0 auto 0 42%;
+	position: absolute;
+	width: 100%;
+}
+
+/* Live's picture box is as wide as the section and starts 42% in; flipped, it covers the whole section. */
+.ts .ts-chapter.is-flipped > .wp-block-cover__image-background {
+	inset: 0;
+}
+
+.ts .ts-chapter > .wp-block-cover__image-background::after {
+	background: linear-gradient(90deg, #07141b 0%, rgba(7, 20, 27, 0.85) 18%, rgba(7, 20, 27, 0.15) 60%, rgba(7, 20, 27, 0.35));
+	content: "";
+	inset: 0;
+	position: absolute;
+}
+
+.ts .ts-chapter.is-flipped > .wp-block-cover__image-background::after {
+	background: linear-gradient(270deg, #07141b 0%, rgba(7, 20, 27, 0.85) 18%, rgba(7, 20, 27, 0.15) 60%, rgba(7, 20, 27, 0.35));
+}
+
+/* The text keeps to a column of 600px at the near side of the page's 1200px measure. */
+.ts .ts-chapter > .wp-block-cover__inner-container {
+	display: grid;
+	grid-template-columns: minmax(0, 600px);
+	margin: 0 auto;
+	max-width: 1200px;
+	padding: 110px var(--pad);
+	position: relative;
+	width: 100%;
+}
+
+.ts .ts-chapter.is-flipped > .wp-block-cover__inner-container {
+	justify-content: end;
+}
+
+.ts .ts-chapter .ts-kicker {
+	color: #3ad2dd;
+}
+
+.ts .ts-chapter h2 {
+	color: #fff;
+	font-family: var(--serif);
+	font-size: 76px;
+	font-weight: 400;
+	line-height: 1.02;
+	margin: 22px 0 18px;
+}
+
+.ts .ts-chapter h2 em {
+	font-weight: 500;
+}
+
+.ts .ts-chapter__tag {
+	font-size: 22px;
+	font-weight: 600;
+	opacity: 0.95;
+}
+
+.ts .ts-chapter__quote {
+	border-left: 2px solid #3ad2dd;
+	color: rgba(255, 255, 255, 0.82);
+	font-size: 22px;
+	line-height: 1.75;
+	margin-top: 38px;
+	padding-left: 24px;
+}
+
+.ts .ts-chapter__quote strong {
+	color: #fff;
+	font-weight: 600;
+}
+
+.ts .ts-chapter__key {
+	color: #3ad2dd;
+	font-size: 17px;
+	font-weight: 600;
+	margin-top: 34px;
+}
+
+.ts .ts-chapter__key + p {
+	color: rgba(255, 255, 255, 0.7);
+	font-size: 17px;
+	line-height: 1.9;
+	margin-top: 12px;
+}
+
+.ts .ts-chapter__note {
+	-webkit-backdrop-filter: blur(6px);
+	backdrop-filter: blur(6px);
+	align-items: center;
+	border: 1px solid rgba(255, 255, 255, 0.3);
+	border-radius: 999px;
+	display: flex;
+	font-size: 15px;
+	gap: 12px;
+	justify-self: start;
+	letter-spacing: 0.04em;
+	margin-top: 34px;
+	padding: 14px 22px;
+}
+
 /* ---------- Sibling scopes ---------- */
 .ts .ts-siblings {
 	background: #f4f9fa;
@@ -1512,9 +1875,8 @@
 		padding-block: 84px;
 	}
 
-	.ts .ts-intro__item,
-	.ts .ts-intro__item + .ts-intro__item,
-	.ts .ts-intro__item + .ts-intro__item + .ts-intro__item {
+	.ts .ts-intro .ts-intro__item.ts-intro__item,
+	.ts .ts-intro .ts-intro__item.ts-intro__item + .ts-intro__item {
 		border-bottom: 1px solid rgba(11, 29, 38, 0.1);
 		border-top: 0;
 		grid-row: auto;
@@ -1597,6 +1959,35 @@
 
 	.ts .ts-sibling:nth-of-type(n + 4) {
 		margin-top: 18px;
+	}
+
+	.ts .ts-chapter {
+		display: block;
+		min-height: 0;
+		padding: 0;
+	}
+
+	.ts .ts-chapter > .wp-block-cover__image-background,
+	.ts .ts-chapter.is-flipped > .wp-block-cover__image-background {
+		display: block;
+		height: 380px;
+		inset: auto;
+		position: relative;
+	}
+
+	.ts .ts-chapter > .wp-block-cover__image-background::after,
+	.ts .ts-chapter.is-flipped > .wp-block-cover__image-background::after {
+		background: linear-gradient(0deg, #07141b 2%, rgba(7, 20, 27, 0.05) 60%);
+	}
+
+	.ts .ts-chapter > .wp-block-cover__inner-container {
+		grid-template-columns: minmax(0, 1fr);
+		padding-bottom: 84px;
+		padding-top: 30px;
+	}
+
+	.ts .ts-chapter h2 {
+		font-size: 56px;
 	}
 }
 
@@ -1884,6 +2275,76 @@
 
 	body:has(.ts-bar) {
 		padding-bottom: 72px;
+	}
+
+	.ts .ts-flow > .ts-figure__head {
+		display: block;
+	}
+
+	.ts .ts-flow {
+		padding: 130px 40px 80px;
+	}
+
+	.ts .ts-flow .ts-figure__sub {
+		margin-top: 14px;
+	}
+
+	.ts .ts-flow > .ts-figure__foot {
+		align-items: flex-start;
+		flex-direction: column;
+	}
+
+	.ts .ts-flow__groups,
+	.ts .ts-flow__spark,
+	.ts .ts-flow__waste {
+		display: none;
+	}
+
+	.ts .ts-flow__rail {
+		gap: 26px;
+		grid-template-columns: 1fr;
+		padding-left: 76px;
+	}
+
+	.ts .ts-flow__rail::before,
+	.ts .ts-flow__line {
+		bottom: 0;
+		height: auto;
+		left: 27px;
+		right: auto;
+		top: 0;
+		width: 2px;
+	}
+
+	.ts .ts-flow__line i {
+		height: calc(var(--p) * 100%);
+		left: 0;
+		width: 100%;
+	}
+
+	.ts .ts-flow__mark {
+		left: -76px;
+		position: absolute;
+		top: -6px;
+	}
+
+	.ts .ts-chapter h2 {
+		font-size: 42px;
+	}
+
+	.ts .ts-chapter > .wp-block-cover__image-background,
+	.ts .ts-chapter.is-flipped > .wp-block-cover__image-background {
+		height: 280px;
+	}
+
+	.ts .ts-chapter__quote,
+	.ts .ts-chapter__tag {
+		font-size: 19px;
+	}
+
+	.ts .ts-chapter__note {
+		font-size: 14px;
+		line-height: 1.5;
 	}
 }
 

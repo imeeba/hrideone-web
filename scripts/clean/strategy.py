@@ -201,14 +201,46 @@ class Strategy(Page):
                 self.p(s.select_one('.big span'), 'ts-solution__number'), self.p(s.select_one('p.gl'), 'ts-solution__quote')]],
         ] + points, 'section', templateLock='contentOnly')
 
+    def flow(self, s):
+        """Technology: seven stops on a line, from Lean through AI to the result; the line fills with the scroll."""
+        head = s.select_one('.hd')
+        kicker = head.select_one('.k')
+        for arrow in kicker.find_all('svg'):
+            arrow.replace_with(' → ')
+        groups = [self.p(g, 'ts-flow__group') for g in s.select('.grp > div')]
+        nodes = []
+        for nd in s.select('.rail .nd'):
+            classes = nd.get('class', [])
+            kind = ' is-ai' if 'ai' in classes else ' is-goal' if 'gl' in classes else ''
+            inner = [self.h(nd.select_one('h4'), 3)]
+            if nd.p and nd.p.get_text(strip=True):
+                inner.append(self.p(nd.p))
+            nodes.append(self.step('ts-flow__node' + kind, inner))
+        return self.group('ts-figure ts-flow', [
+            self.group('ts-figure__head', [self.p(kicker, 'ts-kicker ts-kicker--arrows'), self.h(head.find('h2'), 2), self.p(head.select_one('.sub'), 'ts-figure__sub')]),
+            self.group('ts-flow__groups', groups),
+            self.group('ts-flow__rail', nodes),
+            self.figure_foot(s),
+        ], 'section', templateLock='contentOnly')
+
+    def chapter(self, s):
+        """Technology: a solution told beside its picture (the picture fills the other side of the section)."""
+        url = UPLOADS + PICTURES[self.slug]['chapter'][self.seen('chapter')]
+        cls = 'ts-part ts-chapter' + (' is-flipped' if 'r' in s.get('class', []) else '')
+        return ['core/cover', {'url': url, 'id': self.image_id(url), 'dimRatio': 0, 'isDark': True, 'isRepeated': True, 'tagName': 'section',
+                               'className': cls, 'templateLock': 'contentOnly', 'layout': {'type': 'default'}}, [
+            self.p(s.select_one('.kk'), 'ts-kicker'), self.h(s.select_one('h2'), 2), self.p(s.select_one('.mtg'), 'ts-chapter__tag'),
+            self.p(s.select_one('p.q'), 'ts-chapter__quote'), self.p(s.select_one('p.k'), 'ts-chapter__key'), self.p(s.select_one('p.p')),
+            self.p(s.select_one('.e'), 'ts-chapter__note')]]
+
     def seen(self, kind):
         """How many sections of this kind came before on the page (their pictures are listed in order)."""
         self.counts = getattr(self, 'counts', {})
         self.counts[kind] = self.counts.get(kind, 0) + 1
         return self.counts[kind] - 1
 
-    FIGURES = {'ccyc': 'cycle', 'bpath': 'path'}
-    PARTS = {'fw': 'framework', 'st': 'solution'}
+    FIGURES = {'ccyc': 'cycle', 'bpath': 'path', 'tflow': 'flow'}
+    PARTS = {'fw': 'framework', 'st': 'solution', 'ch': 'chapter'}
 
     def tree(self):
         root = self.soup

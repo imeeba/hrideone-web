@@ -253,4 +253,28 @@
 		addEventListener( 'resize', draw );
 		draw();
 	}
+
+	/* Technology: the line through the seven stops fills with the scroll; sparks run along it and waste falls off. */
+	const flow = $( '.ts-flow' );
+	if ( flow ) {
+		const rail = $( '.ts-flow__rail', flow );
+		const stops = $$( '.ts-flow__node', flow );
+		const line = make( 'div', 'ts-flow__line', '<i></i>' );
+		line.setAttribute( 'aria-hidden', 'true' );
+		[ 0, 1.1, 2.2, 3.3 ].forEach( ( delay ) => {
+			line.appendChild( make( 'span', 'ts-flow__spark' ) ).style.animationDelay = delay + 's';
+		} );
+		[ 8, 14, 21, 27, 33, 39 ].forEach( ( left, index ) => {
+			const waste = line.appendChild( make( 'span', 'ts-flow__waste' ) );
+			waste.style.left = left + '%';
+			waste.style.animationDelay = index * 0.5 + 's';
+		} );
+		rail.insertBefore( line, rail.firstChild );
+		flow.classList.add( 'is-live' );
+		onScroll( () => {
+			const q = progress( rail );
+			flow.style.setProperty( '--p', q );
+			stops.forEach( ( stop, index ) => stop.classList.toggle( 'is-on', q >= index / 6.2 ) );
+		} );
+	}
 } )();

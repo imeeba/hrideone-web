@@ -403,6 +403,25 @@ add_filter(
 	2
 );
 
+const HRI_SPARK = '<svg class="ts-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path></svg>';
+
+/**
+ * Strategy pages: every stop of the Technology line opens with a round mark, its number or, at the goal, a spark.
+ */
+add_filter(
+	'render_block_hri/step',
+	static function ( string $html, array $block ): string {
+		$class = (string) ( $block['attrs']['className'] ?? '' );
+		if ( ! str_contains( $class, 'ts-flow__node' ) ) {
+			return $html;
+		}
+		$mark = '<span class="ts-flow__mark" aria-hidden="true">' . ( str_contains( $class, 'is-goal' ) ? HRI_SPARK : '' ) . '</span>';
+		return (string) preg_replace( '#^(\s*<div[^>]*>)#', '$1' . $mark, $html, 1 );
+	},
+	10,
+	2
+);
+
 /**
  * Strategy pages: a few lines of text carry a small drawn mark (the arrow after "SCROLL", the spark before a
  * figure's closing note, the arrows between the words of a figure's label). Drawn here, so the editor only ever holds the words.
@@ -416,6 +435,9 @@ add_filter(
 		}
 		if ( str_contains( $class, 'ts-kicker--arrows' ) ) {
 			return str_replace( ' → ', '<svg class="ts-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg> ', $html );
+		}
+		if ( str_contains( $class, 'ts-chapter__note' ) ) {
+			return (string) preg_replace( '#^(\s*<p[^>]*>)#', '$1' . HRI_SPARK, $html, 1 );
 		}
 		if ( str_contains( $class, 'ts-figure__note' ) ) {
 			return (string) preg_replace( '#^(\s*<p[^>]*>)#', '$1<svg class="ts-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path></svg>', $html, 1 );
