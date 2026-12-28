@@ -345,3 +345,43 @@
 		padding-block: 84px;
 	}
 }
+
+/* ==========================================================================
+   The Round Table (component "rt"): a course page with a look of its own. Pale blue, teal and violet.
+   Page: .lt-rt-menu (stays on screen), .lt-rt-hero (.lt-rt-board is the sample result board, .lt-rt-bars a
+   list whose bars the styles draw), .lt-rt-pain (.lt-rt-trap cards), .lt-rt-mission (.lt-rt-quest panel,
+   .lt-rt-cast characters), .lt-rt-how (.lt-rt-stage), .lt-rt-turn (.lt-rt-sum), .lt-rt-measure
+   (.lt-rt-answer), .lt-rt-framework (.lt-rt-way, .lt-rt-wheel, .lt-rt-habits in a Details block),
+   .lt-rt-results (a table), .lt-rt-who (.lt-rt-seat), .lt-rt-coach, .lt-rt-gallery, .lt-rt-price,
+   .lt-rt-faq (Details), .lt-rt-band, .lt-rt-fabs (floating buttons), .lt-rt-form (the enquiry dialog).
+   The script rt.js moves the gallery, opens the dialog and lets the parts rise into view (.lt-rt-rise, .is-in).
+   Sizes follow the live page, which measures every box without its padding (content-box).
+   ========================================================================== */
+@font-face {
+	font-display: swap;
+	font-family: Outfit;
+	font-style: normal;
+	font-weight: 500 700;
+	src: url("../fonts/outfit/outfit-latin.woff2") format("woff2");
+}
+
+.lt > .wp-block-post-content > section[class*="lt-rt-"] {
+	margin: 0 0 var(--rt-gap, 0);
+	max-width: none;
+	padding: var(--rt-top, 0) var(--rt-edge) var(--rt-end, var(--rt-sp));
+	position: relative;
+}
+
+/* The price figure: the cut that changes shape with size, as live loads it. */
+@font-face {
+	font-display: swap;
+	font-family: "Bricolage Grotesque Optical";
+	font-style: normal;
+	font-weight: 800;
+	src: url("../fonts/bricolage-grotesque/bricolage-grotesque-optical-800-latin.woff2") format("woff2");
+}
+
+/* Words that must stay on one line (a format of the editor's toolbar). */
+.lt .hri-keep {
+	white-space: nowrap;
+}

@@ -1,0 +1,576 @@
+{
+	"about": "The Round Table course page (live root #rt). live = hrideone.com as of 28 Dec 2026; clean = template page-light, component \"rt\". The photo row is stopped and set on a named photo before every picture; the floating buttons are hidden on both sides.",
+	"optional": true,
+	"wake": 3000,
+	"sides": {
+		"live": {
+			"key": "live",
+			"base": "https://hrideone.com",
+			"path": "/public-training/the-round-table/",
+			"slow": true
+		},
+		"loc": {
+			"key": "clean",
+			"base": "http://127.0.0.1:8899/wp",
+			"path": "/public-training/the-round-table/"
+		},
+		"stg": {
+			"key": "clean",
+			"base": "https://new.hrideone.com",
+			"path": "/public-training/the-round-table/",
+			"slow": true
+		}
+	},
+	"hide": [
+		"#wpadminbar",
+		"[data-elementor-type=header]",
+		"header.wp-block-template-part",
+		"[class*=cookieadmin]",
+		".grecaptcha-badge",
+		"#rt [data-rt=fabs]",
+		".lt-rt-fabs"
+	],
+	"unstick": [
+		"#rt > :nth-child(1)",
+		".lt-rt-menu"
+	],
+	"sections": {
+		"menu": {
+			"live": "#rt > :nth-child(1)",
+			"clean": ".lt-rt-menu"
+		},
+		"hero": {
+			"live": "#rt > :nth-child(2)",
+			"clean": ".lt-rt-hero"
+		},
+		"pain": {
+			"live": "#rt > :nth-child(3)",
+			"clean": ".lt-rt-pain"
+		},
+		"mission": {
+			"live": "#rt > :nth-child(4)",
+			"clean": ".lt-rt-mission"
+		},
+		"how": {
+			"live": "#rt > :nth-child(5)",
+			"clean": ".lt-rt-how"
+		},
+		"turn": {
+			"live": "#rt > :nth-child(6)",
+			"clean": ".lt-rt-turn"
+		},
+		"measure": {
+			"live": "#rt > :nth-child(7)",
+			"clean": ".lt-rt-measure"
+		},
+		"framework": {
+			"live": "#rt > :nth-child(8)",
+			"clean": ".lt-rt-framework"
+		},
+		"results": {
+			"live": "#rt > :nth-child(9)",
+			"clean": ".lt-rt-results"
+		},
+		"who": {
+			"live": "#rt > :nth-child(10)",
+			"clean": ".lt-rt-who"
+		},
+		"coach": {
+			"live": "#rt > :nth-child(11)",
+			"clean": ".lt-rt-coach"
+		},
+		"gallery": {
+			"live": "#rt > :nth-child(12)",
+			"clean": ".lt-rt-gallery"
+		},
+		"price": {
+			"live": "#rt > :nth-child(13)",
+			"clean": ".lt-rt-price"
+		},
+		"faq": {
+			"live": "#rt > :nth-child(14)",
+			"clean": ".lt-rt-faq"
+		},
+		"band": {
+			"live": "#rt > :nth-child(15)",
+			"clean": ".lt-rt-band"
+		},
+		"form": {
+			"live": "#rt [data-rt=pop] > div",
+			"clean": ".lt-rt-form__box"
+		}
+	},
+	"states": [
+		{
+			"name": "00-rest",
+			"about": "Photo row stopped on the first photo.",
+			"do": [
+				{
+					"op": "js",
+					"live": "(()=>{try{Object.defineProperty(document,'hidden',{get:()=>true,configurable:true})}catch(e){}const r=document.getElementById('rt'),d=[...r.querySelector('[data-rt=dots]').children],n=r.querySelector('[data-rt=next]');for(let k=0;k<d.length;k++){if(d[0].style.width==='22px')break;n.click()}})()",
+					"clean": "(()=>{try{Object.defineProperty(document,'hidden',{get:()=>true,configurable:true})}catch(e){}const d=[...document.querySelectorAll('.lt-rt-gallery__dots > *')],n=document.querySelector('.lt-rt-gallery__next');for(let k=0;k<d.length;k++){if(d[0].classList.contains('is-on'))break;n.click()}})()",
+					"wait": 2500
+				},
+				{
+					"op": "away"
+				}
+			],
+			"shoot": [
+				"menu",
+				"hero",
+				"pain",
+				"mission",
+				"how",
+				"turn",
+				"measure",
+				"framework",
+				"results",
+				"who",
+				"coach",
+				"gallery",
+				"price",
+				"faq",
+				"band"
+			]
+		},
+		{
+			"name": "10-menu-link-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": "#rt > :nth-child(1) a >> nth=1",
+					"clean": ".lt-rt-menu li a >> nth=1",
+					"wait": 900
+				}
+			],
+			"shoot": [
+				"menu"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "12-menu-button-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": "#rt > :nth-child(1) a.btn",
+					"clean": ".lt-rt-menu .wp-block-button__link",
+					"wait": 900
+				}
+			],
+			"shoot": [
+				"menu"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "20-hero-button-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": "#rt > :nth-child(2) a >> nth=0",
+					"clean": ".lt-rt-hero .wp-block-button__link >> nth=0",
+					"wait": 900
+				}
+			],
+			"shoot": [
+				"hero"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "22-hero-outline-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": "#rt > :nth-child(2) a >> nth=1",
+					"clean": ".lt-rt-hero .wp-block-button__link >> nth=1",
+					"wait": 900
+				}
+			],
+			"shoot": [
+				"hero"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "30-pain-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": "#rt > :nth-child(3) .card >> nth=1",
+					"clean": ".lt-rt-trap >> nth=1",
+					"wait": 900
+				}
+			],
+			"shoot": [
+				"pain"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "40-measure-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": "#rt > :nth-child(7) .card >> nth=1",
+					"clean": ".lt-rt-answer >> nth=1",
+					"wait": 900
+				}
+			],
+			"shoot": [
+				"measure"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "50-framework-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": "#rt > :nth-child(8) .card >> nth=0",
+					"clean": ".lt-rt-way >> nth=0",
+					"wait": 900
+				}
+			],
+			"shoot": [
+				"framework"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "52-framework-open",
+			"do": [
+				{
+					"op": "click",
+					"live": "#rt > :nth-child(8) summary",
+					"clean": ".lt-rt-framework summary",
+					"wait": 1200
+				},
+				{
+					"op": "away"
+				}
+			],
+			"shoot": [
+				"framework"
+			],
+			"undo": [
+				{
+					"op": "click",
+					"live": "#rt > :nth-child(8) summary",
+					"clean": ".lt-rt-framework summary",
+					"wait": 1200
+				},
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "60-who-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": "#rt > :nth-child(10) .card >> nth=2",
+					"clean": ".lt-rt-seat >> nth=2",
+					"wait": 900
+				}
+			],
+			"shoot": [
+				"who"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "70-gallery-third",
+			"do": [
+				{
+					"op": "js",
+					"live": "(()=>{try{Object.defineProperty(document,'hidden',{get:()=>true,configurable:true})}catch(e){}const r=document.getElementById('rt'),d=[...r.querySelector('[data-rt=dots]').children],n=r.querySelector('[data-rt=next]');for(let k=0;k<d.length;k++){if(d[2].style.width==='22px')break;n.click()}})()",
+					"clean": "(()=>{try{Object.defineProperty(document,'hidden',{get:()=>true,configurable:true})}catch(e){}const d=[...document.querySelectorAll('.lt-rt-gallery__dots > *')],n=document.querySelector('.lt-rt-gallery__next');for(let k=0;k<d.length;k++){if(d[2].classList.contains('is-on'))break;n.click()}})()",
+					"wait": 2500
+				},
+				{
+					"op": "away"
+				}
+			],
+			"shoot": [
+				"gallery"
+			],
+			"undo": [
+				{
+					"op": "js",
+					"live": "(()=>{try{Object.defineProperty(document,'hidden',{get:()=>true,configurable:true})}catch(e){}const r=document.getElementById('rt'),d=[...r.querySelector('[data-rt=dots]').children],n=r.querySelector('[data-rt=next]');for(let k=0;k<d.length;k++){if(d[0].style.width==='22px')break;n.click()}})()",
+					"clean": "(()=>{try{Object.defineProperty(document,'hidden',{get:()=>true,configurable:true})}catch(e){}const d=[...document.querySelectorAll('.lt-rt-gallery__dots > *')],n=document.querySelector('.lt-rt-gallery__next');for(let k=0;k<d.length;k++){if(d[0].classList.contains('is-on'))break;n.click()}})()",
+					"wait": 2500
+				},
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "72-gallery-arrow-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": "#rt > :nth-child(12) [data-rt=next]",
+					"clean": ".lt-rt-gallery__next",
+					"wait": 900
+				}
+			],
+			"shoot": [
+				"gallery"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "80-price-button-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": "#rt > :nth-child(13) a.btn",
+					"clean": ".lt-rt-price .wp-block-button__link >> nth=0",
+					"wait": 900
+				}
+			],
+			"shoot": [
+				"price"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "82-price-outline-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": "#rt > :nth-child(13) button",
+					"clean": ".lt-rt-price .wp-block-button__link >> nth=1",
+					"wait": 900
+				}
+			],
+			"shoot": [
+				"price"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "84-faq-second",
+			"do": [
+				{
+					"op": "click",
+					"live": "#rt > :nth-child(14) summary >> nth=1",
+					"clean": ".lt-rt-faq summary >> nth=1",
+					"wait": 1200
+				},
+				{
+					"op": "away"
+				}
+			],
+			"shoot": [
+				"faq"
+			],
+			"undo": [
+				{
+					"op": "click",
+					"live": "#rt > :nth-child(14) summary >> nth=1",
+					"clean": ".lt-rt-faq summary >> nth=1",
+					"wait": 1200
+				},
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "86-faq-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": "#rt > :nth-child(14) summary >> nth=2",
+					"clean": ".lt-rt-faq summary >> nth=2",
+					"wait": 900
+				}
+			],
+			"shoot": [
+				"faq"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "90-band-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": "#rt > :nth-child(15) .btn >> nth=0",
+					"clean": ".lt-rt-band .wp-block-button__link >> nth=0",
+					"wait": 900
+				}
+			],
+			"shoot": [
+				"band"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "92-band-line-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": "#rt > :nth-child(15) .btn >> nth=1",
+					"clean": ".lt-rt-band .wp-block-button__link >> nth=1",
+					"wait": 900
+				}
+			],
+			"shoot": [
+				"band"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "94-band-phone-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": "#rt > :nth-child(15) .btn >> nth=2",
+					"clean": ".lt-rt-band .wp-block-button__link >> nth=2",
+					"wait": 900
+				}
+			],
+			"shoot": [
+				"band"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "96-form-open",
+			"do": [
+				{
+					"op": "click",
+					"live": "#rt > :nth-child(15) .btn >> nth=0",
+					"clean": ".lt-rt-band .wp-block-button__link >> nth=0",
+					"wait": 1200
+				},
+				{
+					"op": "away"
+				}
+			],
+			"shoot": [
+				"form"
+			],
+			"undo": [
+				{
+					"op": "js",
+					"live": "document.querySelector('#rt [data-rt=close]').click()",
+					"clean": "document.querySelector('.lt-rt-form__close').click()",
+					"wait": 800
+				}
+			]
+		}
+	]
+}

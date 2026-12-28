@@ -617,4 +617,24 @@
 			return Object.fromEntries( Object.entries( bindings ).map( ( [ name, binding ] ) => [ name, values[ binding.args.key ] || '' ] ) );
 		},
 	} );
+
+	/*
+	 * "Keep on one line": a format in the text toolbar. It wraps the chosen words in span.hri-keep, which the
+	 * theme never breaks across lines (Thai has no spaces between words, so a line can break mid-phrase).
+	 */
+	if ( wp.richText && wp.richText.registerFormatType ) {
+		const KEEP = 'hri/keep';
+		wp.richText.registerFormatType( KEEP, {
+			title: __( 'ไม่ตัดบรรทัด', 'hri-core' ),
+			tagName: 'span',
+			className: 'hri-keep',
+			edit: ( { isActive, value, onChange } ) =>
+				el( wp.blockEditor.RichTextToolbarButton, {
+					icon: 'editor-insertmore',
+					title: __( 'ไม่ตัดบรรทัด', 'hri-core' ),
+					isActive,
+					onClick: () => onChange( wp.richText.toggleFormat( value, { type: KEEP } ) ),
+				} ),
+		} );
+	}
 } )( window.wp );

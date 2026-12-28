@@ -749,6 +749,65 @@ Lessons:
 129. A one-column reset under a breakpoint has to beat every placement of the wide layout: one rule with
      `!important` on `grid-column` and `grid-row` is clearer than one reset per placement.
 
+## Round 6, The Round Table (1.8.18)
+
+`/public-training/the-round-table/` on `page-light`, component `rt`: generator `scripts/clean/rt.py`, spec
+`specs/rt.json`, frozen baseline `/mnt/project-files/parity-baseline/light-rt-2026-12-28/` (72 pictures).
+
+- Parts: `lt-rt-menu`, `lt-rt-hero` (text, the board drawing `hri/svg` with a card of plain text and lists, a
+  strip of facts), `lt-rt-pain` (cover + five `hri/step` cards), `lt-rt-mission`, `lt-rt-how`, `lt-rt-turn`
+  (core Quote), `lt-rt-measure`, `lt-rt-framework` (four `hri/step` cards round a wheel `hri/svg`, a core
+  Details with the twelve behaviours as four lists), `lt-rt-results` (a core Table), `lt-rt-who`,
+  `lt-rt-coach`, `lt-rt-gallery` (core Gallery), `lt-rt-price` (plain text + the class dates block),
+  `lt-rt-faq` (Details), `lt-rt-band`, `lt-rt-fabs`, `lt-rt-form` (the enquiry form `hri/lead-form`).
+  328 blocks, 40 groups (12%), 0 invalid.
+- Script `assets/js/light/rt.js`: parts rise into view, the gallery becomes a row that moves by itself and by
+  two buttons, every link to `#rt-ask` opens the form as a dialog (focus kept inside, Escape closes).
+  Without the script the page shows everything, the gallery scrolls sideways and the form is simply hidden.
+- New fonts: Outfit (Latin headings of this page) and the optical-size cut of Bricolage Grotesque 800 (the
+  price figure), both OFL, in `assets/fonts/`.
+- New text format "ไม่ตัดบรรทัด" (`span.hri-keep`, hri-core `editor.js`): the words live kept on one line
+  with inline styles stay together, and the client can mark other words the same way.
+- Local against frozen live, 72 pictures: every size equal except the form (exception 1, the reCAPTCHA note
+  row: 52 px, 50 px on a phone); 5 identical, 16 within live's own repeat noise. What stays above it:
+  photographs (the cover of the second part, the gallery), gradients one colour level apart over whole
+  panels, and text or icon edges of a few hundred pixels (hero avatars, the faq signs, the price button).
+- Styles: 6.3 KB shared + 47.3 KB for the component, against 71.8 KB before. Not halved: a third of the
+  component is the page's icons and bar drawings as data addresses.
+- The heading of the page is now "The Round Table" alone; the claim and the lead under it are paragraphs.
+
+Lessons:
+
+130. A page whose live root is `content-box` (inline styles written without a reset) gets that box model for
+     its whole component (`.lt:has(.lt-rt-menu) *`). Converting every size to `border-box` by hand moved
+     things by a border here and a padding there; one rule did not.
+131. A shared section rule that sets `padding` or `margin` as a shorthand beats the section's own longhand
+     written earlier. The shared rule reads custom properties (`--rt-top`, `--rt-end`, `--rt-gap`,
+     `--rt-edge`) and each section only sets those.
+132. Generic text rules of a component go in `:where()`, so that any part can restyle its text with one class.
+     The few that must beat the family's resets (`h2` margins and width) are written once, at full weight.
+133. Core adds the class `wp-block-paragraph` to every paragraph (WordPress 7): `p:not([class])` never
+     matches. Name the paragraphs that do have a class and exclude those.
+134. In a grid with a tall item spanning every row, the other items need their row written out. Left to
+     auto placement, the second one takes the first free row and stretches with it.
+135. A flex line breaks on the item's size after `max-width`, not on its `flex-basis`: a centred heading
+     with `flex: 0 0 100%; max-width: 820px` lets the next item up beside it. Give it the full width and
+     centre the words with padding.
+136. Read what live shows under the pointer, not what its rules ask for. Here the cards ask for a lift, a
+     border colour and a shadow; the "risen" rule cancels the lift and the inline border wins, so only the
+     shadow shows. The clean page has the shadow only.
+137. A class that makes a part rise sets `transform`. A part that is moved by `transform` itself (the gallery
+     row) must not get that class: wrap it or leave it out.
+138. A variable font file without the optical-size axis draws wider figures at large sizes than the one live
+     loads (210 px against 195 px for "15,000" at 66 px). Check `document.fonts` and the width of one word
+     before trusting a font file with the right name.
+139. Fixes that live makes site-wide for one kind of element (the smaller price figure on phones up to
+     430 px, set in the header code) are not in the page's own sheet. When a size differs at one width only,
+     look in the page source for a rule that names the element by its inline style.
+140. The base theme styles every core Details (padding, a round sign, 18px answers). A component that uses
+     Details for something else resets `padding`, `border`, the `::after` sign in both states and the answer's
+     margin, each with a selector at least as strong as the base one.
+
 ## Round 1 result (In-House courses, 15 pages, 28 Dec 2026)
 
 Staging `/courses/<slug>/` against the frozen live captures, 805 pictures: 570 identical; 134 on the exception
