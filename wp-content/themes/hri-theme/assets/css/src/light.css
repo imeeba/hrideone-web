@@ -13839,8 +13839,11 @@ body:has(.lt-nm-menu) header.wp-block-template-part {
 	min-height: 34px;
 }
 
+/* What live really shows under the pointer: the site-wide card lift wins over the page's own coral line. */
 .lt .lt-nm-leader__letters button:hover {
-	border-color: rgba(255, 138, 101, 0.5);
+	border-color: rgba(22, 180, 188, 0.61);
+	box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.35);
+	transform: translateY(-6px);
 }
 
 .lt .lt-nm-leader__letters button.is-done b {
