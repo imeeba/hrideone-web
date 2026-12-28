@@ -811,10 +811,100 @@
 			dock.classList.toggle( 'is-in', past && ! near );
 		} );
 	}
+	/*
+	 * A catalog: every area that holds a course gets a tab, and its card among the areas chooses the same tab.
+	 * The script counts each shelf, so the letter and number over an area, the number in a tab and the tag on
+	 * every picture follow the courses that are in the page.
+	 */
+	$$( '.ts-catalog' ).forEach( ( catalog ) => {
+		const areas = $$( '.ts-area', catalog );
+		const shelves = $$( '.ts-shelf', catalog );
+		const courses = $( '.ts-catalog__courses', catalog );
+		if ( ! areas.length || ! courses ) {
+			return;
+		}
+		const letter = ( index ) => ( areas.length > 1 ? String.fromCharCode( 65 + index ) + ' · ' : '' );
+		const name = ( area ) => ( $( 'h3, h4', area ) || area ).textContent.trim();
+		const held = ( index ) => ( shelves[ index ] ? $$( '.ts-course', shelves[ index ] ) : [] );
+		const live = [];
+		areas.forEach( ( area, index ) => {
+			const cards = held( index );
+			area.dataset.count = letter( index ) + ( cards.length ? cards.length + ' ' : '' ) + 'หลักสูตร';
+			area.classList.toggle( 'is-empty', ! cards.length );
+			cards.forEach( ( card ) => {
+				const link = $( 'a', card );
+				if ( link && ! $( '.ts-course__tag', link ) ) {
+					link.appendChild( make( 'span', 'ts-course__tag', letter( index ) + name( area ) ) );
+				}
+			} );
+			if ( cards.length ) {
+				live.push( index );
+			}
+		} );
+		const bar = make( 'div', 'ts-tabs' );
+		bar.setAttribute( 'role', 'tablist' );
+		const tabs = [];
+		const choose = ( chosen ) => {
+			tabs.forEach( ( [ tab, index ] ) => tab.setAttribute( 'aria-selected', String( index === chosen ) ) );
+			catalog.classList.toggle( 'is-chosen', chosen >= 0 );
+			areas.forEach( ( area, index ) => area.classList.toggle( 'is-on', index === chosen ) );
+			shelves.forEach( ( shelf, index ) => shelf.classList.toggle( 'is-away', ( chosen >= 0 && index !== chosen ) || ! held( index ).length ) );
+		};
+		const tab = ( label, number, index ) => {
+			const button = make( 'button', '', label + ' <i>' + number + '</i>' );
+			button.type = 'button';
+			button.setAttribute( 'role', 'tab' );
+			button.addEventListener( 'click', () => choose( index ) );
+			bar.appendChild( button );
+			tabs.push( [ button, index ] );
+		};
+		if ( live.length > 1 ) {
+			tab( 'ทั้งหมด', live.reduce( ( sum, index ) => sum + held( index ).length, 0 ), -1 );
+		}
+		live.forEach( ( index ) => {
+			tab( name( areas[ index ] ), held( index ).length, index );
+			pressable( areas[ index ], 'button', () => choose( index ) );
+		} );
+		bar.appendChild( make( 'span', 'ts-tabs__tip', 'เลือกด้านที่สนใจ' ) );
+		courses.parentNode.insertBefore( bar, courses );
+		choose( live.length > 1 ? -1 : live[ 0 ] );
+
+		/* A link to an area chooses it and brings its tabs under the header; a link to an empty area is put away. */
+		const go = ( area, smooth ) => {
+			choose( areas.indexOf( area ) );
+			scrollTo( { top: bar.getBoundingClientRect().top + scrollY - 140, behavior: smooth && ! calm ? 'smooth' : 'auto' } );
+		};
+		areas.forEach( ( area ) => {
+			if ( ! area.id ) {
+				return;
+			}
+			$$( 'a[href="#' + area.id + '"]' ).forEach( ( link ) => {
+				if ( area.classList.contains( 'is-empty' ) ) {
+					( link.closest( '.wp-block-button' ) || link ).hidden = true;
+					return;
+				}
+				link.classList.add( 'ts-down' );
+				link.addEventListener( 'click', ( event ) => {
+					event.preventDefault();
+					go( area, true );
+				} );
+			} );
+		} );
+		const fromAddress = () => {
+			const area = location.hash.length > 1 && document.getElementById( location.hash.slice( 1 ) );
+			if ( area && areas.includes( area ) && ! area.classList.contains( 'is-empty' ) ) {
+				choose( areas.indexOf( area ) );
+				setTimeout( () => go( area, false ), 60 );
+			}
+		};
+		addEventListener( 'hashchange', fromAddress );
+		fromAddress();
+	} );
+
 	if ( gate ) {
 		$$( 'a[href^="#"]' ).forEach( ( link ) =>
 			link.addEventListener( 'click', ( event ) => {
-				const target = link.getAttribute( 'href' ).length > 1 && document.querySelector( link.getAttribute( 'href' ) );
+				const target = ! event.defaultPrevented && link.getAttribute( 'href' ).length > 1 && document.querySelector( link.getAttribute( 'href' ) );
 				if ( target ) {
 					event.preventDefault();
 					target.scrollIntoView( { behavior: calm ? 'auto' : 'smooth' } );

@@ -7,7 +7,13 @@
 	"icon": "editor-ol",
 	"description": "หนึ่งขั้นของลำดับขั้นตอน มีหัวข้อกับคำอธิบาย เลขลำดับใส่ให้เองและเรียงใหม่เมื่อย้ายขั้น",
 	"textdomain": "hri-core",
+	"attributes": {
+		"anchor": {
+			"type": "string"
+		}
+	},
 	"supports": {
+		"anchor": true,
 		"html": false,
 		"reusable": false
 	},

@@ -5830,3 +5830,692 @@
 		transition: none;
 	}
 }
+
+/* ==========================================================================================================
+ * COURSE CATALOG pages under /in-house/ (Business Development, Leadership Development): the opening picture
+ * with its figures (a variant of the gate), a preface, one or two catalogs (areas that can be chosen, the
+ * courses of each area on its shelf) and the closing line (a variant of apply).
+ * ========================================================================================================== */
+.ts .ts-gate--catalog {
+	align-items: flex-end;
+	min-height: 88vh;
+	padding: 180px max(24px, calc(50% - 566px)) 0;
+}
+
+.ts .ts-gate--catalog > .wp-block-cover__background {
+	background: linear-gradient(90deg, rgba(6, 18, 24, 0.94), rgba(6, 18, 24, 0.55) 55%, rgba(6, 18, 24, 0.2)), linear-gradient(0deg, rgba(6, 18, 24, 0.95), transparent 45%) !important;
+}
+
+/* The figures and the ways down stand in one row under a rule: three figures, or two with more room for the ways. */
+.ts .ts-gate--catalog > .wp-block-cover__inner-container {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.4fr);
+}
+
+.ts .ts-gate--catalog:not(:has(.ts-gate__figure ~ .ts-gate__figure ~ .ts-gate__figure)) > .wp-block-cover__inner-container {
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 2.6fr);
+}
+
+.ts .ts-gate--catalog .ts-kicker,
+.ts .ts-gate--catalog h1,
+.ts .ts-gate--catalog .ts-gate__sub {
+	grid-column: 1 / -1;
+}
+
+.ts .ts-gate--catalog .ts-kicker {
+	margin-bottom: 24px;
+}
+
+.ts .ts-gate--catalog h1 {
+	letter-spacing: -0.015em;
+	line-height: 0.95;
+}
+
+.ts .ts-gate--catalog h1 em {
+	background-image: linear-gradient(90deg, #13b4bc, #7fe3e8);
+	display: block;
+	font-family: var(--italic);
+	font-size: inherit;
+	font-style: italic;
+	letter-spacing: inherit;
+	margin-top: 0;
+}
+
+.ts .ts-gate--catalog .ts-gate__sub {
+	line-height: 1.5;
+	margin-top: 28px;
+	text-shadow: none;
+}
+
+.ts .ts-gate--catalog .ts-gate__figure,
+.ts .ts-gate--catalog .ts-gate__jump {
+	border-top: 1px solid rgba(255, 255, 255, 0.16);
+	margin-top: 72px;
+}
+
+.ts .ts-gate__figure {
+	align-items: flex-end;
+	display: flex;
+	gap: 14px;
+	padding: 28px 24px 40px 0;
+}
+
+.ts .ts-gate__figure em {
+	color: #13b4bc;
+	display: block;
+	font-family: var(--serif);
+	font-size: 60px;
+	font-style: normal;
+	font-weight: 300;
+	line-height: 1;
+}
+
+.ts .ts-gate__figure strong {
+	display: block;
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 1.5;
+	opacity: 0.75;
+	padding-bottom: 6px;
+}
+
+/* The page script puts away the link to an area that has no course yet. */
+.ts .ts-gate__jump [hidden] {
+	display: none;
+}
+
+/* A link that leads down to an area of the catalog carries an arrow (the page script marks it). */
+.ts .ts-gate__jump .ts-down::after {
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.237' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14'/%3E%3Cpath d='m19 12-7 7-7-7'/%3E%3C/svg%3E") center / contain no-repeat;
+	background: currentColor;
+	content: "";
+	flex: none;
+	height: 16.0938px;
+	margin-left: 6px;
+	margin-top: -1.5px;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.237' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14'/%3E%3Cpath d='m19 12-7 7-7-7'/%3E%3C/svg%3E") center / contain no-repeat;
+	transition: transform 0.25s;
+	width: 16.0938px;
+}
+
+.ts .ts-gate .ts-gate__jump {
+	align-items: center;
+	gap: 10px;
+	justify-content: flex-end;
+	padding: 20px 0;
+}
+
+.ts .ts-gate .ts-gate__jump .wp-block-button__link {
+	-webkit-backdrop-filter: blur(8px);
+	backdrop-filter: blur(8px);
+	background: none;
+	border: 1px solid rgba(255, 255, 255, 0.35);
+	box-shadow: none;
+	font-size: 14px;
+	gap: 10px;
+	height: 46px;
+	padding: 0 20px;
+}
+
+.ts .ts-gate__jump .wp-block-button__link em {
+	color: #7fe3e8;
+	font-family: var(--italic);
+	font-style: italic;
+}
+
+/* ---------- Preface: what the catalog holds ---------- */
+.ts .ts-preface {
+	column-gap: 72px;
+	display: grid;
+	font-weight: 300;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+	grid-template-rows: auto 1fr;
+	padding: 120px max(24px, calc(50% - 566px));
+}
+
+.ts .ts-preface > .ts-kicker {
+	color: #13b4bc;
+	font-size: 12px;
+	letter-spacing: 0.28em;
+	margin-bottom: 18px;
+}
+
+.ts .ts-preface > h2 {
+	letter-spacing: 0;
+	text-wrap: wrap;
+	font-size: 40px;
+	font-weight: 600;
+	grid-column: 1;
+	line-height: 1.3;
+}
+
+.ts .ts-preface > h2 strong {
+	color: #13b4bc;
+	font-weight: 600;
+}
+
+.ts .ts-preface > .ts-brief {
+	font-size: 16.5px;
+	grid-column: 2;
+	grid-row: 1 / span 2;
+	line-height: 1.9;
+	opacity: 0.75;
+}
+
+/* ---------- Catalog: a group of courses, its areas, and the shelf of each area ---------- */
+.ts .ts-catalog {
+	--italic: "Fraunces Upright", "IBM Plex Sans Thai", serif;
+	background: #0b1d26;
+	color: #fff;
+	column-gap: 48px;
+	display: grid;
+	font-weight: 300;
+	grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr);
+	grid-template-rows: 1fr auto;
+	padding: 120px max(24px, calc(50% - 566px));
+	scroll-margin-top: 110px;
+}
+
+.ts .ts-catalog--alt {
+	background: #0e2630;
+}
+
+.ts .ts-catalog > * {
+	grid-column: 1 / -1;
+}
+
+.ts .ts-catalog > .ts-catalog__number {
+	-webkit-text-stroke: 1px rgba(19, 180, 188, 0.6);
+	align-self: end;
+	color: transparent;
+	font-family: var(--italic);
+	font-size: 150px;
+	font-style: italic;
+	grid-column: 1;
+	grid-row: 1 / span 2;
+	line-height: 0.8;
+	margin-bottom: 56px;
+}
+
+.ts .ts-catalog > .ts-kicker {
+	align-self: end;
+	color: #13b4bc;
+	font-size: 12px;
+	grid-column: 2;
+	grid-row: 1;
+	letter-spacing: 0.28em;
+	margin-bottom: 18px;
+}
+
+.ts .ts-catalog > h2 {
+	color: inherit;
+	font-family: var(--serif);
+	font-size: 64px;
+	font-weight: 400;
+	grid-column: 2;
+	grid-row: 2;
+	letter-spacing: 0;
+	line-height: 1;
+	margin-bottom: 56px;
+	text-wrap: wrap;
+}
+
+.ts .ts-catalog > h2 em {
+	background-image: linear-gradient(90deg, #13b4bc, #7fe3e8);
+	display: block;
+}
+
+.ts .ts-catalog > .ts-brief {
+	align-self: end;
+	font-size: 15.5px;
+	grid-column: 3;
+	grid-row: 1 / span 2;
+	line-height: 1.85;
+	margin-bottom: 56px;
+	opacity: 0.72;
+}
+
+.ts .ts-catalog__areas {
+	border-top: 1px solid rgba(255, 255, 255, 0.14);
+	display: grid;
+	grid-auto-columns: minmax(0, 1fr);
+	grid-auto-flow: column;
+	margin-bottom: 56px;
+}
+
+.ts .ts-area {
+	cursor: pointer;
+	padding: 28px 28px 30px;
+	position: relative;
+	transition: opacity 0.3s, background 0.3s;
+}
+
+.ts .ts-area + .ts-area {
+	border-left: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.ts .ts-area.is-empty {
+	cursor: default;
+}
+
+/* Its letter and how many courses it holds, written by the script that counts the shelf. */
+.ts .ts-area::before {
+	color: #13b4bc;
+	content: attr(data-count);
+	display: block;
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.2em;
+	line-height: 1.5;
+	min-height: 18px;
+}
+
+.ts .ts-area h3 {
+	color: inherit;
+	font-size: 22px;
+	font-weight: 600;
+	letter-spacing: 0;
+	line-height: 1.2;
+	margin: 10px 0;
+}
+
+.ts .ts-area p {
+	font-size: 14px;
+	line-height: 1.75;
+	opacity: 0.65;
+}
+
+.ts .ts-catalog.is-chosen .ts-area {
+	opacity: 0.38;
+}
+
+.ts .ts-catalog.is-chosen .ts-area.is-on {
+	background: rgba(19, 180, 188, 0.08);
+	opacity: 1;
+}
+
+.ts .ts-area.is-on::after {
+	background: #13b4bc;
+	content: "";
+	height: 2px;
+	left: 0;
+	position: absolute;
+	right: 0;
+	top: -1px;
+}
+
+/* The tabs, made by the script from the areas that hold a course. */
+.ts .ts-tabs {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin-bottom: 26px;
+}
+
+.ts .ts-tabs button {
+	align-items: center;
+	background: rgba(255, 255, 255, 0.04);
+	border: 1px solid rgba(255, 255, 255, 0.18);
+	border-radius: 999px;
+	color: rgba(255, 255, 255, 0.72);
+	cursor: pointer;
+	display: inline-flex;
+	font: 500 15px/1 "IBM Plex Sans Thai", sans-serif;
+	gap: 8px;
+	padding: 12px 20px;
+	transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s, filter 0.25s, background-color 0.25s, border-color 0.25s, color 0.25s;
+}
+
+.ts .ts-tabs button i {
+	background: rgba(255, 255, 255, 0.12);
+	border-radius: 999px;
+	color: #fff;
+	font: normal 600 12px/1 "IBM Plex Sans Thai", sans-serif;
+	padding: 4px 8px;
+}
+
+.ts .ts-tabs button[aria-selected="true"] {
+	background: #13b4bc;
+	border-color: #13b4bc;
+	color: #06232a;
+	font-weight: 600;
+}
+
+.ts .ts-tabs button[aria-selected="true"] i {
+	background: rgba(6, 35, 42, 0.18);
+	color: #06232a;
+}
+
+.ts .ts-tabs__tip {
+	color: rgba(255, 255, 255, 0.5);
+	font-size: 14px;
+	font-weight: 400;
+	line-height: normal;
+	margin-left: auto;
+}
+
+.ts .ts-catalog__courses {
+	display: grid;
+	gap: 28px 20px;
+	grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.ts .ts-shelf {
+	display: contents;
+}
+
+.ts .ts-shelf.is-away {
+	display: none;
+}
+
+.ts .ts-course {
+	margin: 0;
+}
+
+.ts .ts-course > a {
+	aspect-ratio: 500 / 656;
+	background: #0d2630;
+	border-radius: 14px;
+	box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.7);
+	display: block;
+	overflow: hidden;
+	position: relative;
+	transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s, border-color 0.35s;
+}
+
+.ts .ts-course > a img {
+	height: 100%;
+	inset: 0;
+	object-fit: cover;
+	position: absolute;
+	transition: transform 0.8s;
+	width: 100%;
+}
+
+/* The area of a course, written on its picture by the script. */
+.ts .ts-course__tag {
+	-webkit-backdrop-filter: blur(8px);
+	backdrop-filter: blur(8px);
+	background: rgba(6, 18, 24, 0.72);
+	border-radius: 999px;
+	color: #fff;
+	font-size: 11px;
+	font-weight: 600;
+	left: 12px;
+	letter-spacing: 0.06em;
+	line-height: 1.5;
+	padding: 6px 10px;
+	position: absolute;
+	text-align: center;
+	top: 12px;
+	z-index: 2;
+}
+
+.ts .ts-course figcaption {
+	font-size: 15px;
+	line-height: 1.45;
+	margin: 14px 0 0;
+	text-align: left;
+}
+
+.ts .ts-course figcaption a {
+	color: #fff;
+	font-size: 16px;
+	font-weight: 400;
+	text-decoration: none;
+}
+
+@media (hover: hover) {
+	.ts .ts-gate .ts-gate__jump .wp-block-button__link:hover {
+		background: #13b4bc;
+		border-color: #13b4bc;
+	}
+
+	.ts .ts-gate__jump .ts-down:hover::after {
+		transform: translateY(3px);
+	}
+
+	/* A tab and a course card take the hover of the live site's buttons and cards. */
+	.ts .ts-tabs button:hover {
+		border-color: #13b4bc;
+		box-shadow: 0 12px 26px -10px rgba(19, 180, 188, 0.65);
+		color: #fff;
+		filter: brightness(1.07) saturate(1.05);
+		transform: translateY(-2px);
+	}
+
+	.ts .ts-tabs button[aria-selected="true"]:hover {
+		color: #06232a;
+	}
+
+	.ts .ts-course > a:hover {
+		box-shadow: 0 26px 50px -24px rgba(11, 29, 38, 0.45);
+		transform: translateY(-6px);
+	}
+
+	.ts .ts-course > a:hover img {
+		transform: scale(1.05);
+	}
+}
+
+/* ---------- The closing line of a catalog page ---------- */
+.ts .ts-apply--close {
+	--italic: "Fraunces Upright", "IBM Plex Sans Thai", serif;
+	background: radial-gradient(ellipse at 50% 0%, #14414d, #0b1d26 70%);
+	color: #fff;
+	padding: 120px max(24px, calc(50% - 566px));
+}
+
+.ts .ts-apply--close h2 {
+	color: inherit;
+	font-family: var(--serif);
+	font-size: 52px;
+	font-weight: 400;
+	line-height: 1.15;
+	letter-spacing: 0;
+	margin-inline: auto;
+	max-width: 860px;
+	text-wrap: wrap;
+}
+
+.ts .ts-apply--close h2 em {
+	background: none;
+	color: #13b4bc;
+}
+
+.ts .ts-apply--close .wp-block-buttons {
+	gap: 14px;
+	margin-top: 40px;
+}
+
+.ts .ts-apply--close .wp-block-button__link {
+	box-shadow: none;
+}
+
+@media (max-width: 1024px) {
+	.ts .ts-gate--catalog h1 {
+		font-size: 76px;
+	}
+
+	.ts .ts-gate--catalog > .wp-block-cover__inner-container {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	.ts .ts-gate--catalog:not(:has(.ts-gate__figure ~ .ts-gate__figure ~ .ts-gate__figure)) > .wp-block-cover__inner-container {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.ts .ts-gate--catalog .ts-gate__jump {
+		border-top: 0;
+		grid-column: 1 / -1;
+		justify-content: flex-start;
+		margin-top: 0;
+	}
+
+	.ts .ts-catalog {
+		grid-template-columns: auto minmax(0, 1fr);
+		grid-template-rows: 1fr auto auto;
+	}
+
+	.ts .ts-catalog > .ts-catalog__number,
+	.ts .ts-catalog > h2 {
+		margin-bottom: 0;
+	}
+
+	/* Live gives the head two lines of kicker and keeps the text one gap short of the edge. */
+	.ts .ts-catalog > .ts-kicker {
+		min-height: 36px;
+	}
+
+	.ts .ts-catalog > .ts-brief {
+		grid-column: 1 / -1;
+		grid-row: 3;
+		margin-right: 48px;
+		margin-top: 48px;
+	}
+
+	.ts .ts-catalog__courses {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 767px) {
+	.ts .ts-gate--catalog {
+		min-height: 0;
+		padding-top: 140px;
+	}
+
+	.ts .ts-gate--catalog h1 {
+		font-size: clamp(40px, 12vw, 56px);
+	}
+
+	.ts .ts-gate--catalog .ts-gate__sub {
+		font-size: 19px;
+	}
+
+	.ts .ts-gate--catalog .ts-gate__figure {
+		margin-top: 44px;
+	}
+
+	.ts .ts-gate__figure {
+		align-items: flex-start;
+		flex-direction: column;
+		gap: 6px;
+		padding: 20px 10px 20px 0;
+	}
+
+	.ts .ts-gate__figure em {
+		font-size: 42px;
+	}
+
+	.ts .ts-gate__figure strong {
+		font-size: 12.5px;
+	}
+
+	.ts .ts-gate__figure strong br {
+		display: none;
+	}
+
+	.ts .ts-preface,
+	.ts .ts-catalog,
+	.ts .ts-apply--close {
+		padding-block: 80px;
+	}
+
+	.ts .ts-preface {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-rows: none;
+	}
+
+	.ts .ts-preface > h2 {
+		font-size: 28px;
+	}
+
+	.ts .ts-preface > .ts-brief {
+		grid-column: 1;
+		grid-row: auto;
+		margin-top: 24px;
+	}
+
+	.ts .ts-catalog {
+		column-gap: 18px;
+	}
+
+	.ts .ts-catalog > .ts-catalog__number {
+		font-size: 84px;
+	}
+
+	.ts .ts-catalog > h2 {
+		font-size: 42px;
+	}
+
+	.ts .ts-catalog > .ts-brief {
+		margin-bottom: 8px;
+		margin-right: 18px;
+		margin-top: 18px;
+	}
+
+	.ts .ts-course figcaption a {
+		font-size: 14px;
+		line-height: 1.1;
+	}
+
+	.ts .ts-apply--close .wp-block-buttons {
+		justify-content: center;
+	}
+
+	.ts .ts-apply--close .wp-block-button {
+		flex: 0 0 auto;
+		width: auto;
+	}
+
+	.ts .ts-apply--close .wp-block-button__link {
+		width: auto;
+	}
+
+	.ts .ts-catalog__areas {
+		display: none;
+	}
+
+	.ts .ts-tabs {
+		flex-wrap: nowrap;
+		margin: 28px -20px 20px;
+		overflow-x: auto;
+		padding: 0 20px;
+		scrollbar-width: none;
+	}
+
+	.ts .ts-tabs button {
+		flex: none;
+		font-size: 14px;
+		padding: 10px 16px;
+	}
+
+	.ts .ts-tabs__tip {
+		display: none;
+	}
+
+	.ts .ts-catalog__courses {
+		gap: 22px 12px;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.ts .ts-apply--close h2 {
+		font-size: 32px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ts .ts-course > a,
+	.ts .ts-course > a img,
+	.ts .ts-tabs button,
+	.ts .ts-area {
+		transition: none;
+	}
+
+	.ts .ts-course > a:hover,
+	.ts .ts-course > a:hover img {
+		transform: none;
+	}
+}
