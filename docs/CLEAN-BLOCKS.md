@@ -702,6 +702,53 @@ Lessons:
 117. A media rule placed before the plain rule it corrects loses. Keep a component's media rules after its
      plain rules.
 
+## Round 6, The Next Director (1.8.17)
+
+`/public-training/the-next-director/` on `page-light`, component `nd`: generator `scripts/clean/nd.py`, spec
+`specs/nd.json`, frozen baseline `/mnt/project-files/parity-baseline/light-nd-2026-12-28/` (56 pictures).
+
+- Parts: `lt-nd-hero` (cover, facts as a list), `lt-nd-menu` (the page's own sticky menu), `lt-nd-shift`
+  (Manager and Director: a list of the two modes becomes buttons, the drawing is one `hri/svg`), `lt-nd-pain`
+  (four core Details beside a gallery of four pictures), `lt-nd-out` (ring `hri/svg` + four `hri/step` cards),
+  `lt-nd-quote`, `lt-nd-journey` (stairs `hri/svg`, six `hri/step` days; the bar of days is drawn by the
+  script), `lt-nd-speaker`, `lt-nd-price` (card of plain text + the class dates block), `lt-nd-faq` (Details),
+  `lt-nd-band`, `lt-nd-fab` (floating button). 204 blocks, 12 groups (6%), 0 invalid.
+- Script `assets/js/light/nd.js`: mode buttons, the chosen challenge and outcome, the bar of days with its
+  scroll spy, parts that rise into view, the floating button. On a phone it keeps live's scroll pinning (the
+  mode drawing through two steps, the challenge list through four, the outcomes under a ring that stays).
+- New font: Bricolage Grotesque (the price figures), `assets/fonts/bricolage-grotesque/`, OFL.
+- Local against frozen live, 56 pictures: sizes all equal, 19 identical, 30 within live's own repeat noise;
+  the rest are photographs (the hero's endless slow zoom, the first day's picture). Arrow icons keep about 40
+  edge pixels (a mask against live's inline drawing).
+
+Lessons:
+
+118. A page can do without the italic file of a face: this one slants the upright cut. Ask the page which
+     faces it loaded (`document.fonts`) before choosing a family; that also found a face no rule names
+     (the price's Bricolage Grotesque sits in an inline style).
+119. Text set smaller than its line's own font sits lower than the same text in a line of its own size: live's
+     15px labels in lines made for 20px text are 1px lower. Measure the text's own box (a Range), not the
+     element's.
+120. A wrapper that is as wide as its content on live (the hero's column shrinks to its facts row) must shrink
+     the same way: a fixed width moves everything by the difference.
+121. Two grids of live flattened into one: name every track by the sum it stands for, and place a part whose
+     edge is a sum of tracks by a margin instead (the sum is a hair off and the text shifts a fraction).
+122. A core Details keeps its content in `::details-content`. Give it room with padding on the Details and
+     place the number absolutely; a grid on the Details stretches its rows when the neighbour is taller.
+123. A part that spans rows next to shorter parts stretches them. End the grid with a `1fr` row and let the tall
+     part span into it.
+124. `counter()` skips a hidden element: cards shown one at a time name their own number.
+125. Live adds things by script that no style sheet shows: a dark soft shadow on every label inside a drawing,
+     the plus and minus of the questions drawn as lines. Read computed styles of the finished page.
+126. Hover states of buttons come from the site-wide rule (lift, teal glow), not from the page's own sheet:
+     read them from a really hovered element.
+127. Live's hover choices also follow a page that scrolls under a resting pointer; the tablet baseline holds
+     such a choice. Keep the same events (`mouseenter`) so both sides behave alike.
+128. A sticky part that must cover what passes under it needs the same box as live's (the ring's 10px of line
+     room belongs to the box on a phone).
+129. A one-column reset under a breakpoint has to beat every placement of the wide layout: one rule with
+     `!important` on `grid-column` and `grid-row` is clearer than one reset per placement.
+
 ## Round 1 result (In-House courses, 15 pages, 28 Dec 2026)
 
 Staging `/courses/<slug>/` against the frozen live captures, 805 pictures: 570 identical; 134 on the exception

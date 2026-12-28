@@ -1,0 +1,462 @@
+{
+	"about": "The Next Director course page (live root #ndx). live = hrideone.com as of 28 Dec 2026; clean = template page-light, component \"nd\". The floating apply button is hidden on both sides.",
+	"optional": true,
+	"wake": 3000,
+	"sides": {
+		"live": {
+			"key": "live",
+			"base": "https://hrideone.com",
+			"path": "/public-training/the-next-director/",
+			"slow": true
+		},
+		"loc": {
+			"key": "clean",
+			"base": "http://127.0.0.1:8899/wp",
+			"path": "/public-training/the-next-director/"
+		},
+		"stg": {
+			"key": "clean",
+			"base": "https://new.hrideone.com",
+			"path": "/public-training/the-next-director/",
+			"slow": true
+		}
+	},
+	"hide": [
+		"#wpadminbar",
+		"[data-elementor-type=header]",
+		"header.wp-block-template-part",
+		"[class*=cookieadmin]",
+		".grecaptcha-badge",
+		"#ndfab",
+		".lt-nd-fab"
+	],
+	"unstick": [
+		"#ndx .sn",
+		".lt-nd-menu",
+		"#ndx .stm",
+		".lt-nd-days"
+	],
+	"sections": {
+		"menu": {
+			"live": "#ndx .sn",
+			"clean": ".lt-nd-menu"
+		},
+		"hero": {
+			"live": "#ndx .hero",
+			"clean": ".lt-nd-hero"
+		},
+		"shift": {
+			"live": "#nd-shift",
+			"clean": ".lt-nd-shift"
+		},
+		"pain": {
+			"live": "#nd-pain",
+			"clean": ".lt-nd-pain"
+		},
+		"out": {
+			"live": "#nd-out",
+			"clean": ".lt-nd-out"
+		},
+		"quote": {
+			"live": "#ndx .qt",
+			"clean": ".lt-nd-quote"
+		},
+		"journey": {
+			"live": "#nd-jr",
+			"clean": ".lt-nd-journey"
+		},
+		"speaker": {
+			"live": "#nd-spk",
+			"clean": ".lt-nd-speaker"
+		},
+		"price": {
+			"live": "#nd-pr",
+			"clean": ".lt-nd-price"
+		},
+		"faq": {
+			"live": "#nd-fq",
+			"clean": ".lt-nd-faq"
+		},
+		"band": {
+			"live": "#ndx .cl",
+			"clean": ".lt-nd-band"
+		}
+	},
+	"states": [
+		{
+			"name": "00-rest",
+			"do": [
+				{
+					"op": "away"
+				}
+			],
+			"shoot": [
+				"menu",
+				"hero",
+				"shift",
+				"pain",
+				"out",
+				"quote",
+				"journey",
+				"speaker",
+				"price",
+				"faq",
+				"band"
+			]
+		},
+		{
+			"name": "10-menu-link-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": "#ndx .sn a >> nth=1",
+					"clean": ".lt-nd-menu li a >> nth=1",
+					"wait": 900
+				}
+			],
+			"shoot": [
+				"menu"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "12-menu-button-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": "#ndx .sn a.hri-btn",
+					"clean": ".lt-nd-menu .wp-block-button__link",
+					"wait": 900
+				}
+			],
+			"shoot": [
+				"menu"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "20-hero-button-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": "#ndx .hero .cta a >> nth=0",
+					"clean": ".lt-nd-hero .wp-block-button__link >> nth=0",
+					"wait": 900
+				}
+			],
+			"shoot": [
+				"hero"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "22-hero-outline-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": "#ndx .hero .cta a >> nth=1",
+					"clean": ".lt-nd-hero .wp-block-button__link >> nth=1",
+					"wait": 900
+				}
+			],
+			"shoot": [
+				"hero"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "30-shift-director",
+			"do": [
+				{
+					"op": "click",
+					"live": "#ndx .tg button >> nth=1",
+					"clean": ".lt-nd-shift__modes button >> nth=1",
+					"wait": 2200
+				},
+				{
+					"op": "away"
+				}
+			],
+			"shoot": [
+				"shift"
+			],
+			"undo": [
+				{
+					"op": "click",
+					"live": "#ndx .tg button >> nth=0",
+					"clean": ".lt-nd-shift__modes button >> nth=0",
+					"wait": 2200
+				},
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "40-pain-third",
+			"do": [
+				{
+					"op": "click",
+					"live": "#ndx .pl li >> nth=2",
+					"clean": ".lt-nd-pain summary >> nth=2",
+					"wait": 1500
+				},
+				{
+					"op": "away"
+				}
+			],
+			"shoot": [
+				"pain"
+			],
+			"undo": [
+				{
+					"op": "click",
+					"live": "#ndx .pl li >> nth=0",
+					"clean": ".lt-nd-pain summary >> nth=0",
+					"wait": 1500
+				},
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "50-out-third",
+			"do": [
+				{
+					"op": "click",
+					"live": "#ndx .ring .nd >> nth=2",
+					"clean": ".lt-nd-ring .nd >> nth=2",
+					"wait": 1500
+				},
+				{
+					"op": "away"
+				}
+			],
+			"shoot": [
+				"out"
+			],
+			"undo": [
+				{
+					"op": "click",
+					"live": "#ndx .ring .nd >> nth=0",
+					"clean": ".lt-nd-ring .nd >> nth=0",
+					"wait": 1500
+				},
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "60-day-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": "#ndx .stm button >> nth=2",
+					"clean": ".lt-nd-days button >> nth=2",
+					"wait": 900
+				}
+			],
+			"shoot": [
+				"journey"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "70-price-button-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": "#nd-pr a.hri-btn >> nth=0",
+					"clean": ".lt-nd-price .wp-block-button__link >> nth=0",
+					"wait": 900
+				}
+			],
+			"shoot": [
+				"price"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "72-price-outline-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": "#nd-pr a.hri-btn >> nth=1",
+					"clean": ".lt-nd-price .wp-block-button__link >> nth=1",
+					"wait": 900
+				}
+			],
+			"shoot": [
+				"price"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "80-faq-second",
+			"do": [
+				{
+					"op": "click",
+					"live": "#nd-fq summary >> nth=1",
+					"clean": ".lt-nd-faq summary >> nth=1",
+					"wait": 1200
+				},
+				{
+					"op": "away"
+				}
+			],
+			"shoot": [
+				"faq"
+			],
+			"undo": [
+				{
+					"op": "click",
+					"live": "#nd-fq summary >> nth=1",
+					"clean": ".lt-nd-faq summary >> nth=1",
+					"wait": 1200
+				},
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "82-faq-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": "#nd-fq summary >> nth=2",
+					"clean": ".lt-nd-faq summary >> nth=2",
+					"wait": 900
+				}
+			],
+			"shoot": [
+				"faq"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "90-band-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": "#ndx .cl a >> nth=0",
+					"clean": ".lt-nd-band .wp-block-button__link >> nth=0",
+					"wait": 900
+				}
+			],
+			"shoot": [
+				"band"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "92-band-line-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": "#ndx .cl a >> nth=1",
+					"clean": ".lt-nd-band .wp-block-button__link >> nth=1",
+					"wait": 900
+				}
+			],
+			"shoot": [
+				"band"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "94-band-phone-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": "#ndx .cl a >> nth=2",
+					"clean": ".lt-nd-band .wp-block-button__link >> nth=2",
+					"wait": 900
+				}
+			],
+			"shoot": [
+				"band"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		}
+	]
+}

@@ -308,3 +308,40 @@
 	font-weight: 500;
 	src: url("../fonts/fraunces/fraunces-italic-latin.woff2") format("woff2");
 }
+
+/* ==========================================================================
+   The Next Director (component "nd"): a course page with a look of its own. Night blue and gold.
+   Page: .lt-nd-hero (Cover, facts as a list), .lt-nd-menu (stays on screen), .lt-nd-shift (modes, the drawing
+   .lt-nd-shift__view), .lt-nd-pain (Details beside the pictures .lt-nd-pain__views), .lt-nd-out (.lt-nd-ring,
+   .lt-nd-outcome), .lt-nd-quote, .lt-nd-journey (.lt-nd-stairs, .lt-nd-days, .lt-nd-day), .lt-nd-speaker,
+   .lt-nd-price (.lt-nd-price__card), .lt-nd-faq (Details), .lt-nd-band, .lt-nd-fab (floating button).
+   The script nd.js marks what is chosen with .is-on (and .is-done, .is-director).
+   ========================================================================== */
+@font-face {
+	font-display: swap;
+	font-family: "Fraunces Leaned";
+	font-style: normal;
+	font-weight: 600;
+	src: url("../fonts/fraunces/fraunces-latin-opsz.woff2") format("woff2");
+}
+
+@font-face {
+	font-display: swap;
+	font-family: "Bricolage Grotesque";
+	font-style: normal;
+	font-weight: 200 800;
+	src: url("../fonts/bricolage-grotesque/bricolage-grotesque-latin.woff2") format("woff2");
+}
+
+.lt > .wp-block-post-content > section[class*="lt-nd-"] {
+	margin: 0;
+	max-width: none;
+	padding: 130px var(--nd-edge);
+	position: relative;
+}
+
+@media (max-width: 767px) {
+	.lt > .wp-block-post-content > section[class*="lt-nd-"] {
+		padding-block: 84px;
+	}
+}
