@@ -17,6 +17,17 @@
    "base": "https://new.hrideone.com",
    "path": "/proto/{name}/",
    "slow": true
+  },
+  "locc": {
+   "key": "clean",
+   "base": "http://127.0.0.1:8899/wp",
+   "path": "/courses/{name}/"
+  },
+  "stgc": {
+   "key": "clean",
+   "base": "https://new.hrideone.com",
+   "path": "/courses/{name}/",
+   "slow": true
   }
  },
  "hide": [
@@ -324,7 +335,7 @@
    "do": [
     {
      "op": "hover",
-     "live": "#crsx .rl .elementor-post:nth-child(1)",
+     "live": "#crsx .rl .elementor-post:nth-child(1), #crsx .rl .rlx > :nth-child(1)",
      "clean": ".crs-related figure:nth-of-type(1)"
     }
    ],

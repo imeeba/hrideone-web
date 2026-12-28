@@ -24,7 +24,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 LOCAL = os.environ.get('HRI_LOCAL', 'http://127.0.0.1:8899/wp/')
 LIVE = 'https://hrideone.com/courses/%s/'
 CACHE = '/tmp/clean-cache'
-PARENT = 'proto'
+# 'proto' writes the hidden trial pages; CLEAN_PARENT=courses writes the real course pages (content/pages/courses__*).
+PARENT = os.environ.get('CLEAN_PARENT', 'proto')
 UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36'
 GRAB = """()=>({html:document.querySelector('#crsx').outerHTML,title:document.title,
  desc:(document.querySelector('meta[name=description]')||{}).content||''})"""
@@ -137,7 +138,8 @@ class Page:
 
     def concept(self, s):
         text = self.group('crs-concept__text', [
-            self.p(s.select_one('.lead'), 'crs-lead'),
+            # Not every course opens with a lead line (Strategic Selling has none).
+            *([self.p(s.select_one('.lead'), 'crs-lead')] if s.select_one('.lead') else []),
             self.group('crs-clip', [self.p(p) for p in s.select('.tx > p') if p.get_text(strip=True)]),
         ])
         return self.group('crs-concept', [text, self.svg(s.select_one('.viz'), 'crs-viz')], 'section', templateLock='contentOnly')
@@ -214,9 +216,9 @@ class Page:
             img = link.find('img')
             if img:
                 cards.append(self.picture(img, href=link['href']))
-        # Some live pages still show these cards with the old posts widget, which draws the picture 1px off.
-        cls = 'crs-related' + (' crs-related--widget' if s.select_one('.elementor-posts-container') else '')
-        return self.group(cls, [self.h(s.select_one('h2'), 2)] + cards, 'section', templateLock='contentOnly')
+        # Ten live pages still show these cards with the old posts widget, which draws the picture 1px off.
+        # Jimmi chose one look for all 15 pages (28 Dec 2026, exception 5), so the widget is not copied.
+        return self.group('crs-related', [self.h(s.select_one('h2'), 2)] + cards, 'section', templateLock='contentOnly')
 
     def tree(self):
         parts = (('hero', self.hero), ('cp', self.concept), ('pb', self.problems), ('oc2', self.outcomes),
@@ -232,11 +234,20 @@ class Page:
 
     def header(self):
         title = re.sub(r'\s+', ' ', self.soup.select_one('.hero h1').get_text(' ', strip=True))
-        return {
+        head = {
             'title': title, 'slug': self.slug, 'seoTitle': self.data['title'], 'parent': PARENT, 'parentTitle': 'Prototype',
             'excerpt': self.data['desc'], 'featured': self.soup.select_one('.hero .po img')['src'],
             'template': 'page-course-inhouse', 'images': self.images,
         }
+        if PARENT != 'proto':
+            del head['parentTitle']
+            # The page being replaced keeps its excerpt (course lists show it).
+            old = os.path.join(ROOT, 'content', 'pages', f'{PARENT}__{self.slug}.html')
+            if os.path.exists(old):
+                was = re.match(r'<!-- hri-page (\{.*?\}) -->', open(old, encoding='utf-8').readline())
+                if was and json.loads(was.group(1)).get('excerpt'):
+                    head['excerpt'] = json.loads(was.group(1))['excerpt']
+        return head
 
 
 def count(tree, acc=None):

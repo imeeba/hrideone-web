@@ -444,6 +444,11 @@
 	font-family: Fraunces, "IBM Plex Sans Thai", serif;
 }
 
+/* Measured against live: semibold labels in a drawing take the optical-size file, medium ones do not. */
+.crs .crs-viz .f[font-weight="600"] {
+	font-family: "Fraunces Live", Fraunces, "IBM Plex Sans Thai", serif;
+}
+
 .crs .crs-viz .dr {
 	stroke-dasharray: var(--L, 1200);
 	stroke-dashoffset: var(--L, 1200);
@@ -1162,7 +1167,7 @@
 	height: 100%;
 }
 
-/* The cards as live draws them on most pages: the picture fills the card. */
+/* One look on all 15 pages (Jimmi, 28 Dec 2026): the picture fills the card. */
 .crs .crs-related figure img {
 	display: block;
 	height: 100%;
@@ -1173,32 +1178,6 @@
 
 .crs .crs-related figure:hover img {
 	transform: scale(1.05);
-}
-
-/*
- * Live pages that still use the old posts widget for these cards (class set by scripts/clean/course.py):
- * the picture is 1px wider than the card, 1px off centre and 1% enlarged. Kept so the picture does not
- * move by a pixel; drop this block once Jimmi accepts one look for all 15 pages.
- */
-.crs .crs-related--widget figure a {
-	border-radius: 16px; /* the widget clips the picture twice (card inside card); the corner pixels need both */
-	overflow: hidden;
-	position: relative;
-}
-
-.crs .crs-related--widget figure img {
-	height: auto;
-	left: calc(50% + 1px);
-	max-width: none;
-	object-fit: fill;
-	position: absolute;
-	top: calc(50% + 1px);
-	transform: scale(1.01) translate(-50%, -50%);
-	width: calc(100% + 1px);
-}
-
-.crs .crs-related--widget figure:hover img {
-	transform: scale(1.05) translate(-50%, -50%);
 }
 
 /* ---------- Floating button (template) ---------- */
@@ -1384,11 +1363,6 @@
 
 	.crs .crs-related {
 		gap: 14px;
-	}
-
-	.crs .crs-related--widget figure img {
-		height: 100%; /* on a phone the widget's picture is as tall as the card and one layout step (1/64px) narrower */
-		width: calc(100% - 0.015625px);
 	}
 
 	.crs .crs-related h2 {

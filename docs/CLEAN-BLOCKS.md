@@ -102,7 +102,44 @@ python3 scripts/parity/idiff.py <baseline> /tmp/cand b2b-selling-masterclass
     are right and the cause is page-level; page height, footer height, clipping on wrappers and text-rendering
     were ruled out. Still open.
 
+15. **Live is not pixel-repeatable.** Two captures of the same live page (28 Dec 2026, Conflict Management and
+    Growth Mindset, nothing else running) differ in up to 0.25% of a section's pixels: Fraunces text is drawn
+    a hair bolder on some page loads, per width, with equal computed styles and equal loaded font faces; drawings
+    with endless motion (radar sweep, pulsing dot) are held a frame apart. So a diff of that size on a new page
+    proves nothing either way. `idiff.py` counts such failures separately (same size, at most 0.3% of the
+    pixels). Pages where live happened to load in its usual state match to the pixel (Strategic Selling,
+    Time and Priority: every section at every width, apart from the listed exceptions).
+16. **Never run anything else during a capture, and never edit the stylesheet while a local capture runs.**
+17. **Pictures are matched by name, and WordPress renames copies.** A local upload can be called
+    `photo-1536x1024-1-1024x683.webp` or `Asset-340-1-scaled.webp`; `shot.py` strips size, "scaled" and copy
+    numbers until nothing is left, otherwise the local page keeps its own resize of the photo and a whole
+    photo differs by a few colour levels.
+18. **Motion written inside a drawing (SMIL `animateMotion`) never ends.** The sanitizer of `hri/svg` dropped
+    the tag, so three courses lost their travelling dots; it is allowed now, and `shot.py` holds SMIL at its
+    start on both sides.
+19. **A course can lack a part.** Strategic Selling has no lead line in the concept section; the generator
+    treats the lead as optional. Check every page of a template, not three.
+20. **Semibold Fraunces labels inside an infographic use the optical-size file, medium ones do not** (measured,
+    not explained).
+
 ## Exceptions (differences that are accepted; Jimmi approves this list)
 
-See the prototype report for the current list. Rule: an exception names the picture, the size of the
-difference and the reason, and nothing gets on the list to make a number look better.
+Rule: an exception names the picture, the size of the difference and the reason. A difference that is not
+on this list is a failure. Approved by Jimmi on 28 Dec 2026 ("ทำตามที่แนะนำเลย"):
+
+| # | Where | Difference | Reason |
+| --- | --- | --- | --- |
+| 1 | Enquiry dialog, all widths | Live has reCAPTCHA rows (44 px taller on desktop, 64 px on a phone); every other row is equal | Staging has no reCAPTCHA (earlier decision) |
+| 2 | Reasons ring, 1440 and 768 | About 570 edge pixels (0.04% of the picture) | Same drawing gives live's exact picture inside the live page; the cause is in the page around it and was not found after an hour |
+| 3 | Outcomes, 390 | 12 pixels, 1 colour level, at line ends | Not visible |
+| 4 | Related cards, 768 | Card corner pixels, up to 9 colour levels | Not visible |
+| 5 | Related cards, all 15 pages | One look (picture fills the card) on every page | Live mixes two looks: 10 pages still use the old posts widget, which draws the picture 1 px off; one look is easier to keep |
+
+## Whole-site plan
+
+After the prototype Jimmi said go (28 Dec 2026). Seven rounds, in this order: (1) In-House courses, 15 pages;
+(2) shared components (footer, Fraunces, form, buttons, section heading, cards, FAQ, CTA band);
+(3) Transformation Solutions + 4 Strategy pages; (4) In-House hub + sub pages, Japanese Concept, DO WA KEI;
+(5) Home, About, Contact, Blog, Privacy; (6) Public Training hub, AHEAD, Next Director, Round Table, Lean,
+New Manager; (7) Negotiation Mastery, Oxygen. Every round: freeze the live baseline first, build one
+component at a time, image diff, report numbers before and after.
