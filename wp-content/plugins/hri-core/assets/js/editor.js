@@ -243,14 +243,28 @@
 
 	/* ---------- Step (numbered sequence) ---------- */
 	registerBlockType( 'hri/step', {
-		edit() {
-			const inner = useInnerBlocksProps( useBlockProps( { className: 'hri-step' } ), {
+		edit( { attributes, setAttributes } ) {
+			const tone = /^#[0-9a-f]{3,8}$/i.test( attributes.tone || '' ) ? attributes.tone : '';
+			const inner = useInnerBlocksProps( useBlockProps( { className: 'hri-step', style: tone ? { '--tone': tone } : undefined } ), {
 				template: [
 					[ 'core/heading', { level: 4, placeholder: __( 'ชื่อขั้นตอน', 'hri-core' ) } ],
 					[ 'core/paragraph', { placeholder: __( 'คำอธิบาย', 'hri-core' ) } ],
 				],
 			} );
-			return el( 'div', inner );
+			return el(
+				Fragment,
+				null,
+				el(
+					InspectorControls,
+					null,
+					el(
+						PanelBody,
+						{ title: __( 'สีประจำรายการ', 'hri-core' ), initialOpen: false },
+						el( TextControl, { label: __( 'รหัสสี เช่น #13b4bc (เว้นว่างได้)', 'hri-core' ), value: attributes.tone || '', onChange: ( value ) => setAttributes( { tone: value.trim() } ), __nextHasNoMarginBottom: true, __next40pxDefaultSize: true } )
+					)
+				),
+				el( 'div', inner )
+			);
 		},
 		save: saveInner,
 	} );
@@ -388,7 +402,9 @@
 
 	const runCard = ( run, index, change, remove ) => {
 		const days = run.days || [];
+		const more = run.more || [];
 		const update = ( values ) => change( { ...run, ...values } );
+		const setMore = ( index, values ) => update( { more: more.map( ( item, i ) => ( i === index ? { ...item, ...values } : item ) ) } );
 		const toggle = ( value ) => {
 			const day = value.slice( 0, 10 );
 			update( { days: ( days.includes( day ) ? days.filter( ( item ) => item !== day ) : [ ...days, day ] ).sort() } );
@@ -415,6 +431,40 @@
 				)
 			),
 			control( 'note', __( 'หมายเหตุ (ถ้ามี)', 'hri-core' ) ),
+			el(
+				'div',
+				{ className: 'hri-runs-edit__row' },
+				control( 'name', __( 'ชื่อรุ่น (ถ้าต่างจากชื่อหลักสูตร)', 'hri-core' ) ),
+				control( 'label', __( 'ข้อความแทนวันที่ (ถ้ามี)', 'hri-core' ) ),
+				! days.length && control( 'month', __( 'ยังไม่ยืนยันวัน: เดือนที่คาดว่าเปิด', 'hri-core' ), { placeholder: '2027-07', style: { width: '160px' } } )
+			),
+			...more.map( ( item, m ) =>
+				el(
+					'div',
+					{ key: `more-${ m }`, className: 'hri-runs-edit__days' },
+					el( TextControl, { label: __( 'กิจกรรมเพิ่ม', 'hri-core' ), placeholder: 'Follow-up', value: item.label || '', onChange: ( label ) => setMore( m, { label } ), __nextHasNoMarginBottom: true, __next40pxDefaultSize: true } ),
+					...( item.days || [] ).map( ( day ) => el( Button, { key: day, variant: 'tertiary', size: 'small', label: sprintf( /* translators: %s: date */ __( 'ลบวันที่ %s', 'hri-core' ), thaiDate( day ) ), onClick: () => setMore( m, { days: item.days.filter( ( other ) => other !== day ) } ) }, thaiDate( day ) + ' ×' ) ),
+					datePopover(
+						__( 'เพิ่ม/ลบวัน', 'hri-core' ),
+						el( DatePicker, {
+							currentDate: ( item.days || [] ).length ? item.days[ item.days.length - 1 ] : days[ days.length - 1 ],
+							events: ( item.days || [] ).map( ( day ) => ( { date: new Date( `${ day }T00:00:00` ) } ) ),
+							onChange: ( value ) => {
+								const day = value.slice( 0, 10 );
+								const list = item.days || [];
+								setMore( m, { days: ( list.includes( day ) ? list.filter( ( other ) => other !== day ) : [ ...list, day ] ).sort() } );
+							},
+						} )
+					),
+					el( Button, { variant: 'link', isDestructive: true, onClick: () => update( { more: more.filter( ( other, i ) => i !== m ) } ) }, __( 'ลบ', 'hri-core' ) )
+				)
+			),
+			el(
+				'div',
+				{ className: 'hri-runs-edit__row' },
+				el( Button, { variant: 'tertiary', onClick: () => update( { more: [ ...more, { label: '', days: [] } ] } ) }, __( '+ กิจกรรมเพิ่มของรุ่นนี้ (Follow-up, ดูงาน, นำเสนอ)', 'hri-core' ) ),
+				el( ToggleControl, { label: __( 'รู้เฉพาะวันแรกและวันสุดท้าย', 'hri-core' ), checked: !! run.span, onChange: ( span ) => update( { span } ), __nextHasNoMarginBottom: true } )
+			),
 			el(
 				'div',
 				{ className: 'hri-runs-edit__row' },

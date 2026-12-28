@@ -1,0 +1,256 @@
+{
+	"about": "The Public Training page (live root #hdpt). live = hrideone.com as of 28 Dec 2026; clean = template page-light. The page shows days to go and a today line: both sides must hold the same class dates and be shot on the same day as the baseline.",
+	"optional": true,
+	"wake": 4000,
+	"sides": {
+		"live": {
+			"key": "live",
+			"base": "https://hrideone.com",
+			"path": "/public-training/",
+			"slow": true
+		},
+		"loc": {
+			"key": "clean",
+			"base": "http://127.0.0.1:8899/wp",
+			"path": "/public-training/"
+		},
+		"stg": {
+			"key": "clean",
+			"base": "https://new.hrideone.com",
+			"path": "/public-training/",
+			"slow": true
+		}
+	},
+	"hide": [
+		"#wpadminbar",
+		"[data-elementor-type=header]",
+		"header.wp-block-template-part",
+		"[class*=cookieadmin]",
+		".grecaptcha-badge"
+	],
+	"sections": {
+		"hero": {
+			"live": "#hdpt .hp",
+			"clean": ".lt-pubhero"
+		},
+		"why": {
+			"live": "#hdpt .why",
+			"clean": ".lt-pubwhy"
+		},
+		"courses": {
+			"live": "#hdCourses",
+			"clean": ".lt-pubcourses"
+		},
+		"year": {
+			"live": "#hdYear",
+			"clean": ".lt-pubyear"
+		},
+		"band": {
+			"live": "#hdpt .ct",
+			"clean": ".lt-pubband"
+		}
+	},
+	"states": [
+		{
+			"name": "00-rest",
+			"do": [
+				{
+					"op": "away"
+				}
+			],
+			"shoot": [
+				"hero",
+				"why",
+				"courses",
+				"year",
+				"band"
+			]
+		},
+		{
+			"name": "10-hero-button-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": "#hdpt .hp .btn.p",
+					"clean": ".lt-pubhero .wp-block-button >> nth=0",
+					"wait": 900
+				}
+			],
+			"shoot": [
+				"hero"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "12-hero-outline-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": "#hdpt .hp .btn.o",
+					"clean": ".lt-pubhero .wp-block-button >> nth=1",
+					"wait": 900
+				}
+			],
+			"shoot": [
+				"hero"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "14-next-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": "#hdNp",
+					"clean": ".lt-pubhero__next",
+					"wait": 900
+				}
+			],
+			"shoot": [
+				"hero"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "20-why-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": "#hdpt .wc >> nth=1",
+					"clean": ".lt-pubwhy .hri-step >> nth=1",
+					"wait": 900
+				}
+			],
+			"shoot": [
+				"why"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "30-kind",
+			"widths": [
+				1440,
+				390
+			],
+			"do": [
+				{
+					"op": "click",
+					"live": "#hdChips button >> nth=1",
+					"clean": ".lt-pubcourses__kinds button >> nth=1",
+					"wait": 900
+				},
+				{
+					"op": "away"
+				}
+			],
+			"shoot": [
+				"courses"
+			],
+			"undo": [
+				{
+					"op": "click",
+					"live": "#hdChips button >> nth=0",
+					"clean": ".lt-pubcourses__kinds button >> nth=0",
+					"wait": 900
+				},
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "40-row-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": "#hdGrid .rw >> nth=1",
+					"clean": ".lt-pubrow >> nth=1",
+					"wait": 900
+				}
+			],
+			"shoot": [
+				"courses"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "50-band-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": "#hdpt .ctb .btn.k",
+					"clean": ".lt-pubband .wp-block-button >> nth=0",
+					"wait": 900
+				}
+			],
+			"shoot": [
+				"band"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "52-band-white-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": "#hdpt .ctb .btn.w >> nth=0",
+					"clean": ".lt-pubband .wp-block-button >> nth=1",
+					"wait": 900
+				}
+			],
+			"shoot": [
+				"band"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		}
+	]
+}

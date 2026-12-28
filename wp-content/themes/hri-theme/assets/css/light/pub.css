@@ -1,0 +1,1005 @@
+/* Light pages: component "pub". Written by scripts/clean/split_css.py from assets/css/src/light.css; edit the source. */
+
+/* ---------- Public Training ----------
+   The page has colours and measures of its own on live (root #hdpt). The class dates are written by the page
+   script (assets/js/light/pub.js): next class in the opening and on every course row, the filter, the year chart. */
+.lt :is(.lt-pubhero, .lt-pubwhy, .lt-pubcourses, .lt-pubyear, .lt-pubband) {
+	--pub-text: #3f5560;
+	--pub-mute: #667a82;
+	--pub-soft: #f4f8f9;
+	--pub-line: rgba(11, 36, 39, 0.09);
+	color: var(--ink);
+	line-height: 1.7;
+}
+
+.lt > .wp-block-post-content > :is(.lt-pubwhy, .lt-pubcourses, .lt-pubyear, .lt-pubband) {
+	padding: clamp(40px, 5vw, 64px) max(24px, calc(50% - 566px));
+	position: relative;
+}
+
+.lt > .wp-block-post-content > :is(.lt-pubwhy, .lt-pubyear) {
+	background: var(--pub-soft);
+}
+
+.lt .lt-pubkicker {
+	align-items: center;
+	color: var(--teal-deep);
+	display: flex;
+	font-size: 15px;
+	font-weight: 500;
+	gap: 10px;
+	height: 25.5px;
+	line-height: 1.7;
+	margin-top: 4.75px;
+}
+
+.lt .lt-pubkicker::before {
+	background: var(--teal);
+	border-radius: 2px;
+	content: "";
+	height: 3px;
+	width: 22px;
+}
+
+.lt :is(.lt-pubwhy, .lt-pubcourses, .lt-pubyear, .lt-pubband) h2 {
+	font-size: clamp(26px, 2.8vw, 36px);
+	letter-spacing: -0.025em;
+	line-height: 1.25;
+	margin-top: 8px;
+}
+
+.lt :is(.lt-pubhero, .lt-pubwhy, .lt-pubcourses, .lt-pubyear, .lt-pubband) :is(h1, h2) em {
+	color: var(--teal-deep);
+	font-style: normal;
+}
+
+/* Buttons of this page: a tile with soft corners that lifts a little. */
+.lt :is(.lt-pubhero, .lt-pubband, .lt-pubrow) .wp-block-button__link {
+	background: var(--teal);
+	border: 0;
+	border-radius: 10px;
+	color: var(--ink);
+	font-size: 15px;
+	gap: 10px;
+	line-height: 1.7;
+	min-height: 46px;
+	padding: 0 22px;
+	transition: transform 0.25s, background 0.25s, border-color 0.25s;
+}
+
+@media (hover: hover) {
+	.lt :is(.lt-pubhero, .lt-pubband) a.wp-block-button__link:hover {
+		box-shadow: none;
+		filter: none;
+		transform: translateY(-2px);
+	}
+}
+
+/* What comes into view on this page rises a little further and, in a row of cards, one after the other. */
+.lt.is-live :is(.lt-pubwhy, .lt-pubcourses, .lt-pubyear, .lt-pubband) .lt-rise {
+	transform: translateY(28px);
+	transition: opacity 0.7s ease calc(var(--i, 0) * 0.1s), transform 0.8s var(--ease) calc(var(--i, 0) * 0.1s);
+}
+
+.lt.is-live :is(.lt-pubwhy, .lt-pubcourses, .lt-pubyear, .lt-pubband) .lt-rise.is-in {
+	transform: none;
+}
+
+/* Opening: the photo under a dark veil and two circles, the name in the serif face, the next class beside it. */
+.lt > .wp-block-post-content > .lt-pubhero {
+	align-items: flex-end;
+	background: #0b2427;
+	color: #fff;
+	display: flex;
+	min-height: 680px;
+	overflow: hidden;
+	padding: 0;
+}
+
+.lt .lt-pubhero .wp-block-cover__image-background {
+	animation: lt-pubhero-zoom 18s ease-out both;
+}
+
+@keyframes lt-pubhero-zoom {
+	from {
+		transform: scale(1.08);
+	}
+}
+
+.lt .lt-pubhero::before,
+.lt .lt-pubhero::after {
+	border-radius: 50%;
+	content: "";
+	pointer-events: none;
+	position: absolute;
+	z-index: 2;
+}
+
+.lt .lt-pubhero::before {
+	animation: lt-pubhero-drift 16s ease-in-out infinite alternate;
+	background: rgba(19, 180, 188, 0.26);
+	height: 620px;
+	right: -200px;
+	top: -260px;
+	width: 620px;
+}
+
+.lt .lt-pubhero::after {
+	animation: lt-pubhero-sway 20s ease-in-out infinite alternate;
+	border: 1.5px solid rgba(19, 180, 188, 0.55);
+	height: 380px;
+	right: 120px;
+	top: -150px;
+	width: 380px;
+}
+
+@keyframes lt-pubhero-drift {
+	to {
+		transform: translate(-40px, 30px) scale(1.05);
+	}
+}
+
+@keyframes lt-pubhero-sway {
+	to {
+		transform: translate(36px, 24px);
+	}
+}
+
+.lt .lt-pubhero > .wp-block-cover__inner-container {
+	column-gap: 32px;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	margin: 0 auto;
+	max-width: 1180px;
+	padding: 72px 24px 64px;
+	width: 100%;
+	z-index: 3;
+}
+
+.lt .lt-pubhero > .wp-block-cover__inner-container > * {
+	animation: lt-pubhero-up 0.9s var(--ease) 0.22s both;
+	grid-column: 1;
+}
+
+@keyframes lt-pubhero-up {
+	from {
+		opacity: 0;
+		transform: translateY(26px);
+	}
+}
+
+.lt .lt-pubhero h1 {
+	animation-delay: 0.1s;
+	color: #fff;
+	font-family: var(--serif);
+	font-size: clamp(54px, 7vw, 100px);
+	font-weight: 500;
+	letter-spacing: -0.01em;
+	line-height: 0.95;
+	text-wrap: wrap;
+}
+
+.lt .lt-pubhero h1 em {
+	color: var(--teal);
+}
+
+.lt .lt-pubhero__line {
+	color: #fff;
+	font-size: clamp(19px, 1.9vw, 24px);
+	font-weight: 500;
+	line-height: 1.45;
+	margin-top: 20px;
+}
+
+.lt .lt-pubhero__lead {
+	color: #c9d8dc;
+	margin-top: 10px;
+	max-width: 40ch;
+}
+
+.lt .lt-pubhero .wp-block-buttons {
+	animation-delay: 0.34s;
+	gap: 10px;
+	margin-top: 24px;
+}
+
+.lt .lt-pubhero .is-line .wp-block-button__link {
+	background: none;
+	border: 1.5px solid rgba(255, 255, 255, 0.4);
+	color: #fff;
+}
+
+.lt .lt-pubhero .lt-pubhero__side {
+	align-self: end;
+	animation: none;
+	display: flex;
+	flex-direction: column;
+	gap: 28px;
+	grid-column: 2;
+	grid-row: 1 / span 4;
+}
+
+@keyframes lt-pubhero-in {
+	from {
+		opacity: 0;
+		transform: translateX(40px);
+	}
+}
+
+.lt .lt-pubhero__next a {
+	-webkit-backdrop-filter: blur(12px);
+	align-items: center;
+	animation: lt-pubhero-in 0.9s var(--ease) 0.22s both;
+	backdrop-filter: blur(12px);
+	background: rgba(19, 180, 188, 0.18);
+	border: 1px solid rgba(19, 180, 188, 0.55);
+	border-radius: 10px;
+	color: #fff;
+	display: grid;
+	gap: 4px 16px;
+	grid-template-columns: minmax(0, 1fr) auto;
+	padding: 16px 18px;
+	text-decoration: none;
+	transition: transform 0.35s var(--ease), box-shadow 0.35s, border-color 0.35s;
+}
+
+.lt .lt-pubhero__next a:focus-visible {
+	outline: 2px solid var(--teal);
+	outline-offset: 3px;
+}
+
+.lt .lt-pubhero__next small {
+	color: var(--teal);
+	font-size: 12px;
+	font-weight: 600;
+	grid-column: 1 / -1;
+}
+
+.lt .lt-pubhero__next strong {
+	font-size: 21px;
+	font-weight: 600;
+	letter-spacing: -0.02em;
+	line-height: 1.25;
+}
+
+.lt .lt-pubhero__next em {
+	color: #c9d8dc;
+	display: block;
+	font-size: 14px;
+	font-style: normal;
+	font-weight: 300;
+	margin-top: 2px;
+}
+
+.lt .lt-pubhero__next em span,
+.lt .lt-pubrow__when span span,
+.lt .lt-pubrow__when b span {
+	white-space: nowrap;
+}
+
+.lt .lt-pubhero__days {
+	background: var(--teal);
+	border-radius: 8px;
+	color: var(--ink);
+	line-height: 1.1;
+	padding: 6px 12px;
+	text-align: center;
+}
+
+.lt .lt-pubhero__days b {
+	display: block;
+	font-size: 26px;
+	font-weight: 600;
+}
+
+.lt .lt-pubhero__days span {
+	font-size: 11px;
+	font-weight: 500;
+}
+
+.lt .lt-pubhero__stats {
+	animation: lt-pubhero-up 0.9s var(--ease) 0.34s both;
+	border-top: 1px solid rgba(255, 255, 255, 0.22);
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	list-style: none;
+	padding: 0;
+}
+
+.lt .lt-pubhero__stats li {
+	color: #c9d8dc;
+	font-size: 13px;
+	font-weight: 400;
+	line-height: 1.4;
+	padding: 16px 16px 0 0;
+}
+
+.lt .lt-pubhero__stats strong {
+	color: #fff;
+	display: block;
+	font-size: 40px;
+	font-weight: 600;
+	letter-spacing: -0.04em;
+	line-height: 1;
+	margin-bottom: 6px;
+}
+
+@media (hover: hover) {
+	.lt .lt-pubhero a.wp-block-button__link:hover {
+		background: #6be6ee;
+	}
+
+	.lt .lt-pubhero .is-line a.wp-block-button__link:hover {
+		background: none;
+		border-color: #fff;
+	}
+
+	.lt .lt-pubhero__next a:hover {
+		background: rgba(19, 180, 188, 0.28);
+		border-color: rgba(19, 180, 188, 0.6);
+		box-shadow: 0 26px 50px -24px rgba(11, 29, 38, 0.45);
+		transform: translateY(-6px);
+	}
+}
+
+@media (max-width: 860px) {
+	.lt > .wp-block-post-content > .lt-pubhero {
+		min-height: 0;
+	}
+
+	.lt .lt-pubhero > .wp-block-cover__inner-container {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.lt .lt-pubhero .lt-pubhero__side {
+		grid-column: 1;
+		grid-row: auto;
+		margin-top: 32px;
+	}
+}
+
+/* Why: three cards, each with a sign on a teal tile. */
+.lt > .wp-block-post-content > .lt-pubwhy {
+	display: grid;
+	gap: 12px;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+}
+
+.lt .lt-pubwhy > .lt-pubkicker,
+.lt .lt-pubwhy > h2 {
+	grid-column: 1 / -1;
+}
+
+.lt .lt-pubwhy > h2 {
+	margin: -4px 0 12px;
+}
+
+.lt .lt-pubwhy__card {
+	background: #fff;
+	border: 1px solid var(--pub-line);
+	border-radius: 10px;
+	padding: 20px;
+}
+
+.lt .lt-pubwhy__icon {
+	background: var(--teal);
+	border-radius: 8px;
+	display: block;
+	height: 42px;
+	padding: 9px;
+	width: 42px;
+}
+
+.lt .lt-pubwhy__card h3 {
+	font-size: 18px;
+	letter-spacing: 0;
+	line-height: 1.35;
+	margin-top: 14px;
+	text-wrap: wrap;
+}
+
+.lt .lt-pubwhy__card p {
+	color: var(--pub-text);
+	font-size: 15px;
+	margin-top: 8px;
+}
+
+@media (hover: hover) {
+	.lt .lt-pubwhy__card:hover {
+		box-shadow: 0 30px 60px -28px rgba(11, 110, 115, 0.35);
+		transform: translateY(-6px);
+	}
+
+	.lt.is-live .lt-pubwhy .lt-pubwhy__card.lt-rise.is-in:hover {
+		transform: translateY(-6px);
+	}
+}
+
+/* Courses: heading with the filter beside it, then one row a course. */
+.lt .lt-pubcourses__head {
+	align-items: flex-end;
+	border-bottom: 1px solid var(--pub-line);
+	display: flex;
+	flex-wrap: wrap;
+	gap: 16px;
+	justify-content: space-between;
+	padding: 33.25px 0 20px;
+	position: relative;
+}
+
+/* The small line sits over the heading, outside the row the heading shares with the filter. */
+.lt .lt-pubcourses__head > .lt-pubkicker {
+	left: 0;
+	position: absolute;
+	top: 0;
+}
+
+.lt .lt-pubcourses__head > h2 {
+	margin-top: 5px;
+}
+
+.lt .lt-pubcourses__kinds {
+	background: var(--pub-soft);
+	border: 1px solid var(--pub-line);
+	border-radius: 10px;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	padding: 4px;
+}
+
+.lt .lt-pubcourses__kinds button {
+	appearance: none;
+	background: none;
+	border: 0;
+	border-radius: 7px;
+	color: var(--pub-text);
+	cursor: pointer;
+	font: inherit;
+	font-size: 14px;
+	font-weight: 400;
+	margin: 0;
+	min-height: 40px;
+	padding: 0 14px;
+}
+
+.lt .lt-pubcourses__kinds button[aria-pressed="true"] {
+	background: var(--ink);
+	color: #fff;
+}
+
+.lt .lt-pubcourses__kinds button:focus-visible {
+	outline: 3px solid var(--ink);
+	outline-offset: 3px;
+}
+
+.lt .lt-pubrow {
+	border-bottom: 1px solid var(--pub-line);
+	column-gap: 32px;
+	display: grid;
+	grid-template-columns: 300px minmax(0, 1.25fr) minmax(0, 1fr) auto;
+	grid-template-rows: 1fr auto auto auto 1fr;
+	padding: 22px 0;
+	scroll-margin-top: 100px;
+	transition: background 0.2s;
+}
+
+.lt .lt-pubrow[hidden] {
+	display: none;
+}
+
+/* The picture of a course on a tile in its colour; a course without a picture shows the tile and a pale circle. */
+.lt .lt-pubrow::before,
+.lt .lt-pubrow > .wp-block-image {
+	align-self: center;
+	aspect-ratio: 16 / 10;
+	border-radius: 8px;
+	grid-column: 1;
+	grid-row: 1 / span 5;
+	overflow: hidden;
+	position: relative;
+}
+
+.lt .lt-pubrow::before {
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'%3E%3Ccircle cx='80' cy='80' r='80' fill='white' fill-opacity='.14'/%3E%3C/svg%3E") right -50px top -70px / 160px 160px no-repeat, var(--tone, var(--teal-deep));
+	content: "";
+}
+
+.lt .lt-pubrow > .wp-block-image img {
+	height: 100%;
+	inset: 0;
+	object-fit: cover;
+	position: absolute;
+	transition: transform 0.7s var(--ease);
+	width: 100%;
+}
+
+.lt .lt-pubrow > :is(p, h3) {
+	grid-column: 2;
+}
+
+.lt .lt-pubrow .lt-pubrow__kind {
+	align-items: center;
+	color: var(--pub-mute);
+	display: flex;
+	font-size: 12px;
+	font-weight: 500;
+	gap: 7px;
+	grid-row: 2;
+}
+
+.lt .lt-pubrow__kind::before {
+	background: var(--tone, var(--teal-deep));
+	border-radius: 2px;
+	content: "";
+	height: 8px;
+	width: 8px;
+}
+
+.lt .lt-pubrow > h3 {
+	font-size: 21px;
+	grid-row: 3;
+	letter-spacing: -0.025em;
+	line-height: 1.25;
+	margin-top: 4px;
+	text-wrap: wrap;
+}
+
+.lt .lt-pubrow > p:not(.lt-pubrow__kind) {
+	color: var(--pub-text);
+	font-size: 15px;
+	grid-row: 4;
+	line-height: 1.65;
+	margin-top: 6px;
+}
+
+.lt .lt-pubrow__next {
+	align-self: stretch;
+	border-left: 1px solid var(--pub-line);
+	display: flex;
+	flex-direction: column;
+	grid-column: 3;
+	grid-row: 1 / span 5;
+	justify-content: center;
+	padding-left: 24px;
+}
+
+.lt .lt-pubrow__when {
+	font-size: 14px;
+	line-height: 1.5;
+}
+
+.lt .lt-pubrow__when small {
+	align-items: center;
+	color: var(--teal-deep);
+	display: flex;
+	font-size: 13px;
+	font-weight: 600;
+	gap: 8px;
+}
+
+.lt .lt-pubrow__when small i {
+	background: #ffe9d6;
+	border-radius: 5px;
+	color: #9a4300;
+	font-style: normal;
+	font-weight: 500;
+	padding: 1px 8px;
+}
+
+.lt .lt-pubrow__when b {
+	display: block;
+	font-size: 22px;
+	font-weight: 600;
+	letter-spacing: -0.02em;
+	line-height: 1.35;
+	margin-top: 4px;
+}
+
+.lt .lt-pubrow__when > span {
+	color: var(--pub-mute);
+	font-size: 12px;
+}
+
+.lt .lt-pubrow__rounds {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin-top: 10px;
+}
+
+.lt .lt-pubrow__rounds span {
+	border: 1px solid var(--pub-line);
+	border-radius: 6px;
+	color: var(--pub-text);
+	font-size: 12px;
+	font-weight: 500;
+	padding: 3px 9px;
+	white-space: nowrap;
+}
+
+.lt .lt-pubrow__rounds .is-next {
+	background: var(--ink);
+	border-color: var(--ink);
+	color: #fff;
+}
+
+.lt .lt-pubrow__rounds .is-past {
+	opacity: 0.4;
+	text-decoration: line-through;
+}
+
+/* Where a row leads: a square with an arrow (the words stay for screen readers). */
+.lt .lt-pubrow > .wp-block-buttons {
+	align-self: center;
+	grid-column: 4;
+	grid-row: 1 / span 5;
+}
+
+.lt .lt-pubrow .wp-block-button__link {
+	font-size: 0;
+	gap: 0;
+	height: 48px;
+	line-height: 0;
+	min-height: 0;
+	padding: 0;
+	transition: transform 0.25s;
+	width: 48px;
+}
+
+.lt .lt-pubrow .wp-block-button__link::before {
+	-webkit-mask: var(--arrow) center / 16px auto no-repeat;
+	background: currentcolor;
+	content: "";
+	height: 16px;
+	mask: var(--arrow) center / 16px auto no-repeat;
+	width: 16px;
+}
+
+.lt .lt-pubrow .wp-block-button__link[href*="page.line.me"] {
+	background: #fff;
+	border: 1px solid var(--pub-line);
+}
+
+@media (hover: hover) {
+	.lt .lt-pubrow:hover {
+		background: linear-gradient(90deg, transparent, var(--pub-soft) 8%, var(--pub-soft) 92%, transparent);
+	}
+
+	.lt .lt-pubrow:hover > .wp-block-image img {
+		transform: scale(1.05);
+	}
+
+	.lt .lt-pubrow a.wp-block-button__link:hover {
+		box-shadow: none;
+		filter: none;
+		transform: none;
+	}
+
+	.lt .lt-pubrow:hover a.wp-block-button__link {
+		transform: translateX(4px);
+	}
+}
+
+@media (max-width: 1100px) {
+	.lt .lt-pubrow {
+		grid-template-columns: 240px minmax(0, 1fr) auto;
+	}
+
+	.lt .lt-pubrow > .wp-block-buttons {
+		grid-column: 3;
+	}
+
+	.lt .lt-pubrow__next {
+		grid-column: 2 / -1;
+		grid-row: 6;
+		margin-top: 20px;
+	}
+}
+
+@media (max-width: 900px) {
+	.lt .lt-pubrow {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-rows: none;
+	}
+
+	.lt .lt-pubrow::before,
+	.lt .lt-pubrow > .wp-block-image {
+		grid-row: 1;
+		margin-bottom: 20px;
+	}
+
+	.lt .lt-pubrow > :is(p, h3),
+	.lt .lt-pubrow__next {
+		grid-column: 1;
+	}
+
+	.lt .lt-pubrow__next {
+		border-left: 0;
+		grid-row: 5;
+		padding-left: 0;
+	}
+
+	.lt .lt-pubrow > .wp-block-buttons {
+		grid-column: 1;
+		grid-row: 6;
+		justify-self: start;
+		margin-top: 20px;
+	}
+}
+
+@media (max-width: 760px) {
+	.lt .lt-pubrow > .wp-block-buttons {
+		display: none;
+	}
+}
+
+/* The year: the schedule block's table, or the chart the script draws from it. */
+/* The year is set in the serif face where the heading is 34px or larger, as live does. */
+@media (min-width: 1215px) {
+	.lt .lt-pubyear h2 em {
+		font-family: var(--serif);
+		font-weight: 500;
+		letter-spacing: -0.01em;
+	}
+}
+
+.lt .lt-pubyear > .lt-pubkicker {
+	margin-top: 0;
+}
+
+.lt .lt-pubyear .hri-sched {
+	background: #fff;
+	border: 1px solid var(--pub-line);
+	border-radius: 10px;
+	margin-top: 20px;
+	overflow-x: auto;
+}
+
+.lt .lt-pubyear .hri-sched table {
+	border-collapse: collapse;
+	font-size: 14px;
+	width: 100%;
+}
+
+.lt .lt-pubyear .hri-sched :is(th, td) {
+	border-bottom: 1px solid var(--pub-line);
+	padding: 10px 14px;
+	text-align: left;
+	vertical-align: top;
+}
+
+.lt .lt-pubyear .hri-sched ul {
+	list-style: none;
+	padding: 0;
+}
+
+.lt .lt-pubyear .hri-sched small {
+	color: var(--pub-mute);
+	display: block;
+}
+
+.lt .lt-gantt {
+	display: grid;
+	grid-template-columns: 220px minmax(0, 1fr);
+	min-width: 920px;
+}
+
+.lt .lt-gantt__name {
+	align-items: center;
+	background: #fff;
+	border-bottom: 1px solid var(--pub-line);
+	border-right: 1px solid var(--pub-line);
+	display: flex;
+	font-size: 14px;
+	font-weight: 500;
+	gap: 8px;
+	left: 0;
+	letter-spacing: -0.01em;
+	line-height: 1.25;
+	min-height: 46px;
+	padding: 8px 14px;
+	position: sticky;
+	z-index: 2;
+}
+
+.lt .lt-gantt__name i {
+	background: var(--tone);
+	border-radius: 2px;
+	flex: none;
+	height: 8px;
+	width: 8px;
+}
+
+.lt .lt-gantt__track {
+	border-bottom: 1px solid var(--pub-line);
+	min-height: 46px;
+	position: relative;
+}
+
+.lt .lt-gantt .is-head {
+	background: var(--pub-soft);
+	color: var(--pub-mute);
+	font-size: 13px;
+	font-weight: 500;
+	min-height: 38px;
+}
+
+.lt .lt-gantt__months span {
+	border-left: 1px solid var(--pub-line);
+	bottom: 0;
+	position: absolute;
+	top: 0;
+}
+
+.lt .lt-gantt__months .is-odd {
+	background: rgba(11, 36, 39, 0.018);
+}
+
+.lt .lt-gantt__month {
+	align-items: center;
+	bottom: 0;
+	color: var(--pub-text);
+	display: flex;
+	font-size: 13px;
+	font-weight: 500;
+	justify-content: center;
+	position: absolute;
+	top: 0;
+}
+
+.lt .lt-gantt__bar {
+	align-items: center;
+	background: color-mix(in srgb, var(--tone) 16%, #fff);
+	border: 1px solid color-mix(in srgb, var(--tone) 35%, #fff);
+	border-radius: 5px;
+	color: color-mix(in srgb, var(--tone) 70%, #0b2427);
+	cursor: pointer;
+	display: flex;
+	font-size: 11px;
+	font-weight: 600;
+	height: 24px;
+	padding: 0 6px;
+	position: absolute;
+	top: 50%;
+	transform: translateY(-50%);
+	white-space: nowrap;
+}
+
+.lt .lt-gantt__bar.is-open {
+	background: transparent;
+	border-style: dashed;
+}
+
+.lt .lt-gantt__bar.is-past {
+	opacity: 0.35;
+}
+
+.lt.is-live .lt-gantt__bar {
+	transform: translateY(-50%) scaleX(0);
+	transform-origin: left center;
+	transition: transform 0.9s var(--ease) var(--delay, 0s);
+}
+
+.lt.is-live .lt-gantt.is-in .lt-gantt__bar {
+	transform: translateY(-50%) scaleX(1);
+}
+
+.lt .lt-gantt__now {
+	background: var(--teal);
+	bottom: 0;
+	position: absolute;
+	top: 0;
+	width: 2px;
+	z-index: 1;
+}
+
+.lt .lt-pubyear__key {
+	color: var(--pub-mute);
+	display: flex;
+	flex-wrap: wrap;
+	font-size: 13px;
+	font-weight: 400;
+	gap: 6px 18px;
+	list-style: none;
+	margin-top: 10px;
+	padding: 0;
+}
+
+/* The sign of a bar: a small square, drawn here so that it is the same in every font. */
+.lt .lt-pubyear__key li:first-child::before {
+	background: currentcolor;
+	content: "";
+	display: inline-block;
+	height: 9.5px;
+	margin: 6px 4.27px 0 1.2px;
+	vertical-align: top;
+	width: 9.5px;
+}
+
+.lt .lt-pubyear__key li:nth-child(3) {
+	color: var(--teal);
+}
+
+/* Closing band: teal, a paler circle in its corner, three ways to reach us. */
+.lt > .wp-block-post-content > .lt-pubband {
+	background: var(--teal);
+	overflow: hidden;
+}
+
+.lt .lt-pubband::before {
+	background: #2cc3ce;
+	border-radius: 50%;
+	content: "";
+	height: 420px;
+	left: 0;
+	position: absolute;
+	top: -180px;
+	width: 420px;
+}
+
+.lt .lt-pubband > * {
+	position: relative;
+}
+
+.lt .lt-pubband > p {
+	font-size: 16px;
+	margin-top: 8px;
+	max-width: 58ch;
+}
+
+.lt .lt-pubband > .wp-block-buttons {
+	gap: 12px;
+	justify-content: flex-end;
+	margin-top: 32px;
+}
+
+.lt .lt-pubband .wp-block-button__link {
+	background: #fff;
+}
+
+.lt .lt-pubband .is-dark .wp-block-button__link {
+	background: var(--ink);
+	color: #fff;
+}
+
+@media (min-width: 920px) {
+	.lt > .wp-block-post-content > .lt-pubband {
+		column-gap: 32px;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	}
+
+	.lt .lt-pubband > :is(h2, p) {
+		grid-column: 1;
+	}
+
+	.lt .lt-pubband > .wp-block-buttons {
+		align-self: center;
+		grid-column: 2;
+		grid-row: 1 / span 2;
+		margin-top: 0;
+	}
+}
+
+@media (max-width: 760px) {
+	.lt .lt-pubband > .wp-block-buttons {
+		justify-content: flex-start;
+	}
+
+	.lt .lt-pubband .wp-block-button {
+		flex: 1 1 100%;
+	}
+
+	.lt .lt-pubband .wp-block-button__link {
+		width: 100%;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.lt .lt-pubhero *,
+	.lt .lt-pubhero::before,
+	.lt .lt-pubhero::after {
+		animation: none !important;
+	}
+}

@@ -58,6 +58,20 @@ function hri_course_normalize( array $attributes ): array {
 		}
 		$days = array_values( array_unique( array_filter( array_map( 'hri_run_date', (array) ( $run['days'] ?? array() ) ) ) ) );
 		sort( $days );
+		// What belongs to the class besides its class days (a final presentation, a study trip, a follow-up).
+		$more = array();
+		foreach ( (array) ( $run['more'] ?? array() ) as $item ) {
+			$label = is_array( $item ) ? sanitize_text_field( (string) ( $item['label'] ?? '' ) ) : '';
+			$dates = is_array( $item ) ? array_values( array_unique( array_filter( array_map( 'hri_run_date', (array) ( $item['days'] ?? array() ) ) ) ) ) : array();
+			sort( $dates );
+			if ( '' !== $label && $dates ) {
+				$more[] = array(
+					'label' => $label,
+					'days'  => $dates,
+				);
+			}
+		}
+		$month  = (string) ( $run['month'] ?? '' );
 		$runs[] = array(
 			'batch' => sanitize_text_field( (string) ( $run['batch'] ?? '' ) ),
 			'days'  => $days,
@@ -65,9 +79,16 @@ function hri_course_normalize( array $attributes ): array {
 			'venue' => sanitize_text_field( (string) ( $run['venue'] ?? '' ) ),
 			'note'  => sanitize_text_field( (string) ( $run['note'] ?? '' ) ),
 			'full'  => ! empty( $run['full'] ),
+			// A class with a name of its own; words shown in place of the dates; the month of a class whose days
+			// are not fixed yet (YYYY-MM); and whether only the first and the last day are known.
+			'name'  => sanitize_text_field( (string) ( $run['name'] ?? '' ) ),
+			'label' => sanitize_text_field( (string) ( $run['label'] ?? '' ) ),
+			'month' => ! $days && preg_match( '/^\d{4}-(0[1-9]|1[0-2])$/', $month ) ? $month : '',
+			'span'  => ! empty( $run['span'] ),
+			'more'  => $more,
 		);
 	}
-	usort( $runs, static fn( $a, $b ) => ( $a['days'][0] ?? '9999' ) <=> ( $b['days'][0] ?? '9999' ) );
+	usort( $runs, static fn( $a, $b ) => ( $a['days'][0] ?? ( $a['month'] ? $a['month'] . '-01' : '9999' ) ) <=> ( $b['days'][0] ?? ( $b['month'] ? $b['month'] . '-01' : '9999' ) ) );
 
 	return array(
 		'price'       => max( 0, (int) ( $attributes['price'] ?? 0 ) ),

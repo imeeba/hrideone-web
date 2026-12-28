@@ -620,6 +620,49 @@ Dates read in Thai there. `/blog/2/` answers with the second twelve.
 - 82 blocks, 14 groups (17%), 0 invalid; editing text keeps every height. Styles 9.6 KB against 29.3 KB.
 - Local against frozen live, 39 pictures at three widths: 38 identical, 1 differs by one colour level.
 
+## Round 6, Public Training (1.8.16)
+
+`/public-training/` on `page-light`, component `pub`: generator `scripts/clean/public.py`, spec
+`specs/public.json`, frozen baseline `/mnt/project-files/parity-baseline/light-public-2026-12-28/`.
+
+- Parts: `lt-pubhero` (cover; the card `lt-pubhero__next` and the figures `lt-pubhero__stats` are plain text the
+  script fills), `lt-pubwhy` (three `hri/step` cards with an `hri/svg` sign), `lt-pubcourses` (head, then one
+  `hri/step` row a course: picture, kind, name, sentence, link; the course colour is the step's new `tone`),
+  `lt-pubyear` (the schedule block and the key), `lt-pubband`.
+- Script `assets/js/light/pub.js`: a component may now bring a script of its own
+  (`assets/js/<template>/<component>.js`), loaded only on pages that name the component. It reads every class
+  from the schedule block and writes the next class into the opening and the rows, sorts the rows, builds the
+  filter and draws the year chart (`lt-gantt`) in place of the block's table. Past or coming is decided in the
+  browser, so a cached page is right every day.
+- Class data: a run can now carry `more` (label + days: final presentation, study trip, follow-up), `name`,
+  `label` (words in place of the dates), `month` (YYYY-MM, days not fixed yet) and `span` (only first and last
+  day known), editable in the "รอบเรียนและราคา" block and in the schedule block. `days` are the class days only.
+- 114 blocks, 6 groups (5%), 0 invalid; editing text keeps every height. Styles 20.3 KB against 51.0 KB;
+  old `pages/public-training.css` and `.js` removed.
+- Local against frozen live, 24 pictures at three widths: 6 identical, 18 within live's own repeat noise
+  (at most 50 strong pixels: the "o" of the mail address in the closing band; the square of the chart key).
+
+Lessons:
+
+101. Live holds its page scripts back until the visitor first moves (the cache plugin's "delay JS"). A page a
+     script draws is empty in a plain capture: the spec key `wake` moves the pointer once and waits.
+102. A page that shows days to go and a today line can only be compared on the day its baseline was frozen,
+     with the same class dates on both sides.
+103. Live adds its font helper classes (`hri-fr`, `hri-w4`) to some script-drawn parts only on some loads. The
+     frozen pictures decide: the figures in the opening are the text face at 600, the date on the card is 300.
+104. Live's serif file does have figures: where figures look sans on live the helper class was simply absent.
+     The year in the schedule heading is serif only from 1215px (heading 34px or larger).
+105. `backdrop-filter` stops blurring when an ancestor carries an animation: animate the blurred element itself.
+106. A circle drawn with `radial-gradient` is dithered and differs from a `border-radius` circle by one level
+     all over: draw it as an inline SVG background.
+107. A sign that comes from a fallback font on live (the square before the chart key, from Noto Sans JP) is
+     drawn by the styles, sized from the frozen picture, so it does not depend on the visitor's fonts.
+108. A flex item with `font-size: 0` text still takes part in `gap`: an icon-only button needs `gap: 0`.
+109. Rows without a wrapper: a grid with `1fr auto auto auto 1fr` rows centres three text blocks beside a
+     picture that spans all five rows.
+110. Live overrides its own breakpoints in later rules (row arrow hidden from 760px, not 900px; band buttons
+     left-aligned only from 760px): read the widths off the pictures, not off the first rule found.
+
 ## Round 1 result (In-House courses, 15 pages, 28 Dec 2026)
 
 Staging `/courses/<slug>/` against the frozen live captures, 805 pictures: 570 identical; 134 on the exception

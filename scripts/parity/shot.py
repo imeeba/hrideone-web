@@ -9,6 +9,8 @@ Rules that make two captures comparable pixel by pixel:
 - after every step all running animations and transitions are finished (endless ones are held at their start)
 - overlays that sit on top of the sections (header, cookie bar, floating button) are hidden, see "hide" in the spec
 - "blank" in the spec lists parts that keep their room but are not drawn
+- "wake" in the spec (milliseconds): the pointer moves once after loading and the page gets that long to run
+  scripts that wait for the first move
 - the page's scroll padding is set to 0: with it a section a little lower than the screen is brought into view
   only in part, and the rest of its picture stays white
 - with --images <baseline>/<name>/images.json every picture is served from the exact file the baseline side used,
@@ -171,6 +173,12 @@ def main():
                 try:
                     pg.goto(url, wait_until='load', timeout=120000)
                     pg.wait_for_timeout(1500)
+                    if spec.get('wake'):
+                        # Live holds its page scripts back until the visitor first moves (a cache plugin does):
+                        # without this the parts a script draws stay empty.
+                        pg.mouse.move(240, 300)
+                        pg.mouse.move(260, 320)
+                        pg.wait_for_timeout(spec['wake'])
                     # scroll-margin off: a section that is also a jump target would be shot from another scroll position
                     pg.add_style_tag(content=f'{hide}{{display:none!important}} {blank}{{visibility:hidden!important}} html{{scroll-behavior:auto!important;scroll-padding:0!important}} *{{caret-color:transparent!important;scroll-margin:0!important}}')
                     if os.environ.get('SHOT_PRE'):

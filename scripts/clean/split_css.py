@@ -79,6 +79,7 @@ LIGHT = {
     'companies': ['lt-companies', 'lt-company'],
     'blog': ['lt-blog'],
     'legal': ['lt-legal', 'lt-legal-head'],
+    'pub': ['lt-pubhero', 'lt-pubwhy', 'lt-pubcourses', 'lt-pubrow', 'lt-pubyear', 'lt-pubband', 'lt-pubkicker', 'lt-gantt'],
 }
 FAMILIES = {'strategy': COMPONENTS, 'light': LIGHT}
 TITLES = {'strategy': 'Strategy pages', 'light': 'Light pages'}

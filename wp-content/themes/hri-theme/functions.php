@@ -388,14 +388,23 @@ add_action(
 		}
 		$name = hri_clean_templates()[ $slug ][0];
 		$js   = get_theme_file_path( "assets/js/{$name}.js" );
-		$last = 'hri-base';
+		$last  = 'hri-base';
+		$parts = array();
 		foreach ( hri_clean_styles( $slug, (string) get_post_field( 'post_content', get_queried_object_id() ) ) as $index => $file ) {
 			$handle = 'hri-' . $name . ( $index ? '-' . basename( basename( $file, '.css' ), '.min' ) : '' );
 			wp_enqueue_style( $handle, get_theme_file_uri( $file ), array( $last ), HRI_THEME_VERSION . '-' . filemtime( get_theme_file_path( $file ) ) );
 			wp_style_add_data( $handle, 'path', get_theme_file_path( $file ) );
 			$last = $handle;
+			// A component with a script of its own (assets/js/<template>/<component>.js) brings it along.
+			$part = get_theme_file_path( "assets/js/{$name}/" . basename( basename( $file, '.css' ), '.min' ) . '.js' );
+			if ( $index && file_exists( $part ) ) {
+				$parts[] = $part;
+			}
 		}
 		wp_enqueue_script( 'hri-' . $name, get_theme_file_uri( "assets/js/{$name}.js" ), array(), HRI_THEME_VERSION . '-' . filemtime( $js ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
+		foreach ( $parts as $part ) {
+			wp_enqueue_script( 'hri-' . $name . '-' . basename( $part, '.js' ), get_theme_file_uri( "assets/js/{$name}/" . basename( $part ) ), array( 'hri-' . $name ), HRI_THEME_VERSION . '-' . filemtime( $part ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
+		}
 	},
 	20
 );
