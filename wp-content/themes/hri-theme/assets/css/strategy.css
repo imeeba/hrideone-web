@@ -133,6 +133,7 @@
 .ts .wp-block-button__link,
 .ts-fab .wp-block-button__link,
 .ts-bar .wp-block-button__link {
+	align-content: normal; /* core centres the text of a stretched link; live leaves it at the top */
 	border: 0;
 	box-shadow: none;
 	filter: none;
@@ -1650,6 +1651,578 @@
 	padding: 14px 22px;
 }
 
+/* ---------- Introduction: problems list beside its pictures, closing statement (People) ---------- */
+.ts .ts-intro > .ts-problems,
+.ts .ts-intro > .ts-pin {
+	grid-column: 1 / -1;
+}
+
+.ts .ts-problems {
+	align-items: center;
+	display: grid;
+	gap: 56px;
+	grid-template-columns: 1.05fr 1fr;
+	margin-top: 64px;
+}
+
+.ts .ts-problems__pictures {
+	background: #0b1d26;
+	border-radius: 28px;
+	height: 460px;
+	overflow: hidden;
+	position: relative;
+}
+
+.ts .ts-problems__pictures::after {
+	background: linear-gradient(135deg, rgba(19, 180, 188, 0.22), transparent 45%), linear-gradient(0deg, rgba(11, 29, 38, 0.35), transparent 40%);
+	content: "";
+	inset: 0;
+	pointer-events: none;
+	position: absolute;
+}
+
+.ts .ts-problems__picture {
+	inset: 0;
+	min-height: 0;
+	opacity: 0;
+	padding: 0;
+	position: absolute;
+	transform: scale(1.06);
+	transition: opacity 0.7s ease, transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.ts .ts-problems__picture > .wp-block-cover__image-background {
+	background-position: center;
+	background-repeat: no-repeat;
+	background-size: cover;
+}
+
+.ts .ts-problems__picture > .wp-block-cover__background {
+	display: none;
+}
+
+.ts .ts-problems__picture.is-on,
+.ts .ts-problems:not(.is-live) .ts-problems__picture:first-child {
+	opacity: 1;
+	transform: none;
+}
+
+.ts .ts-problems__progress {
+	background: rgba(255, 255, 255, 0.3);
+	border-radius: 3px;
+	bottom: 22px;
+	height: 3px;
+	left: 24px;
+	overflow: hidden;
+	position: absolute;
+	right: 24px;
+	z-index: 2;
+}
+
+.ts .ts-problems__progress i {
+	background: #3ad2dd;
+	display: block;
+	height: 100%;
+	width: 0;
+}
+
+.ts .ts-problems__list {
+	border-top: 1px solid #d9e6e8;
+	counter-reset: ts-problem;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.ts .ts-problems__list li {
+	align-items: center;
+	border-bottom: 1px solid #d9e6e8;
+	color: #8a9ba0;
+	counter-increment: ts-problem;
+	cursor: pointer;
+	display: flex;
+	font-size: 26px;
+	font-weight: 600;
+	gap: 26px;
+	line-height: 1.3;
+	outline: 0;
+	padding: 26px 6px;
+	transition: color 0.4s, padding 0.4s;
+}
+
+.ts .ts-problems__list li::before {
+	-webkit-text-stroke: 1px #9fb3b7;
+	color: transparent;
+	content: counter(ts-problem, decimal-leading-zero);
+	flex: none;
+	font: italic 400 46px/1 var(--italic);
+	letter-spacing: -0.01em;
+	width: 70px;
+}
+
+.ts .ts-problems__list .ts-icon {
+	box-sizing: content-box;
+	color: #13b4bc;
+	flex: none;
+	font-size: 22px;
+	font-weight: 400;
+	margin-left: auto;
+	padding: 2.09375px 0 5.609375px; /* where the arrow sits in live's 33px line, to the 64th of a pixel */
+	opacity: 0;
+	transform: translateX(-10px);
+	transition: 0.4s;
+}
+
+.ts .ts-problems__list li:is(.is-on, :hover, :focus-visible) {
+	color: #0b1d26;
+	padding-left: 18px;
+}
+
+.ts .ts-problems__list li.is-on::before {
+	-webkit-background-clip: text;
+	-webkit-text-stroke: 0;
+	background-clip: text;
+	background-image: linear-gradient(90deg, #3ad2dd, #077e60);
+}
+
+.ts .ts-problems__list li:is(.is-on, :hover) .ts-icon {
+	opacity: 1;
+	transform: none;
+}
+
+.ts .ts-intro > .ts-intro__statement.ts-intro__statement {
+	align-self: auto;
+	color: var(--body);
+	font-size: 19px;
+	font-weight: 400;
+	grid-column: 1 / -1;
+	grid-row: auto;
+	line-height: 1.9;
+	margin-top: 64px;
+	max-width: 900px;
+}
+
+.ts .ts-intro__statement strong {
+	background: linear-gradient(transparent 62%, #bfeff2 62%);
+	font-weight: 600;
+}
+
+/* ---------- Figure: converge (People) ---------- */
+.ts .ts-converge {
+	--p: 1;
+	background: radial-gradient(ellipse at 50% 55%, #12333a 0%, #0b1d26 55%, #08151c 100%);
+	overflow: hidden;
+	padding: 96px max(24px, calc(50% - 576px)) 100px;
+}
+
+.ts .ts-converge > .ts-kicker {
+	color: #3ad2dd;
+	font-weight: 600;
+	letter-spacing: 0.24em;
+	line-height: 1.5;
+	text-align: center;
+}
+
+.ts .ts-converge > h2 {
+	font-family: inherit;
+	font-size: 46px;
+	font-weight: 600;
+	letter-spacing: normal;
+	line-height: 1.25;
+	margin-top: 12px;
+	max-width: none;
+	text-align: center;
+}
+
+.ts .ts-converge > h2 em {
+	background-image: linear-gradient(90deg, #3ad2dd, #00b0bd, #077e60);
+	font-family: inherit;
+	font-style: normal;
+	font-weight: 600;
+}
+
+.ts .ts-converge__stage {
+	counter-reset: ts-symptom;
+	height: 430px;
+	margin-top: 40px;
+	position: relative;
+}
+
+.ts .ts-converge__lines {
+	height: 100%;
+	inset: 0;
+	overflow: visible;
+	position: absolute;
+	width: 100%;
+}
+
+.ts .ts-converge__lines path {
+	fill: none;
+	stroke: url("#ts-converge-line");
+	stroke-width: 0.25;
+}
+
+.ts .ts-converge__symptom {
+	-webkit-backdrop-filter: blur(8px);
+	align-items: center;
+	backdrop-filter: blur(8px);
+	background: rgba(255, 255, 255, calc(0.06 - var(--p) * 0.03));
+	border: 1px solid rgba(255, 255, 255, calc(0.28 - var(--p) * 0.14));
+	border-radius: 999px;
+	color: rgba(255, 255, 255, calc(1 - var(--p) * 0.3));
+	counter-increment: ts-symptom;
+	display: flex;
+	font-size: 19px;
+	font-weight: 600;
+	gap: 12px;
+	line-height: 1.5;
+	padding: 16px 24px;
+	position: absolute;
+	transform: translate(-50%, -50%);
+	white-space: nowrap;
+}
+
+.ts .ts-converge__symptom::before {
+	color: #3ad2dd;
+	content: counter(ts-symptom, decimal-leading-zero);
+	font-family: var(--italic);
+	font-style: italic;
+	font-weight: 400;
+}
+
+.ts .ts-converge__symptom:nth-of-type(1) {
+	left: 27%;
+	top: 24%;
+}
+
+.ts .ts-converge__symptom:nth-of-type(2) {
+	left: 73%;
+	top: 24%;
+}
+
+.ts .ts-converge__symptom:nth-of-type(3) {
+	left: 27%;
+	top: 76%;
+}
+
+.ts .ts-converge__symptom:nth-of-type(4) {
+	left: 73%;
+	top: 76%;
+}
+
+.ts .ts-converge__cause {
+	align-items: center;
+	background: radial-gradient(circle, rgba(58, 210, 221, calc(var(--p) * 0.3)) 0%, rgba(0, 176, 189, calc(var(--p) * 0.12)) 55%, transparent 72%);
+	border: 1px solid rgba(58, 210, 221, calc(0.2 + var(--p) * 0.6));
+	border-radius: 50%;
+	box-shadow: 0 0 calc(var(--p) * 120px) rgba(58, 210, 221, calc(var(--p) * 0.35));
+	display: flex;
+	flex-direction: column;
+	height: 260px;
+	justify-content: center;
+	left: 50%;
+	position: absolute;
+	text-align: center;
+	top: 50%;
+	transform: translate(-50%, -50%) scale(calc(0.72 + var(--p) * 0.28));
+	width: 260px;
+}
+
+.ts .ts-converge__cause::before {
+	color: rgba(255, 255, 255, 0.35);
+	content: "?";
+	font: 400 64px/1.5 var(--serif);
+	letter-spacing: -0.01em;
+	opacity: calc(1 - var(--p) * 1.6);
+	position: absolute;
+}
+
+.ts .ts-converge__cause strong {
+	display: block;
+	font: italic 400 29px/1.15 var(--italic);
+	opacity: calc((var(--p) - 0.35) * 1.6);
+}
+
+.ts .ts-converge__cause em {
+	color: #7fe3ea;
+	display: block;
+	font-size: 14px;
+	font-style: normal;
+	font-weight: 500;
+	margin-top: 12px;
+	opacity: calc((var(--p) - 0.5) * 2);
+}
+
+.ts .ts-converge__message {
+	color: rgba(255, 255, 255, 0.85);
+	font-size: 21px;
+	line-height: 1.75;
+	margin: 34px auto 0;
+	max-width: 780px;
+	opacity: var(--p);
+	text-align: center;
+	transform: translateY(calc((1 - var(--p)) * 24px));
+}
+
+.ts .ts-converge__message strong {
+	color: #3ad2dd;
+	font-weight: 600;
+}
+
+.ts .ts-converge > .wp-block-buttons {
+	align-items: stretch;
+	display: flex;
+	gap: 14px;
+	justify-content: center;
+	margin-top: 28px;
+	opacity: var(--p);
+}
+
+.ts .ts-converge .wp-block-button__link {
+	background: linear-gradient(90deg, #3e9aa3, #55b9c0);
+	border-radius: 999px;
+	color: #fff;
+	display: block;
+	font-size: 17px;
+	font-weight: 600;
+	line-height: 1.5;
+	padding: 15px 30px;
+}
+
+.ts .ts-converge .is-style-outline .wp-block-button__link {
+	background: none;
+	border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.ts .ts-converge .wp-block-button {
+	display: flex;
+}
+
+.ts .ts-converge .wp-block-button__link .ts-icon {
+	margin-left: 0.35em;
+}
+
+/* ---------- Part: solution with a screen as its picture (People) ---------- */
+.ts .ts-solution__picture.is-screen {
+	background-color: #10303a;
+}
+
+.ts .ts-solution__picture.is-screen > .wp-block-cover__image-background {
+	background-position: 60% center !important; /* the block writes its own position on the element */
+	background-size: 62%;
+}
+
+/* ---------- Figure: index (People) ---------- */
+.ts .ts-index {
+	align-items: center;
+	background: linear-gradient(180deg, #0b1a20, #0e2128);
+	column-gap: 70px;
+	display: grid;
+	grid-template-columns: 0.9fr 1.1fr;
+	scroll-margin-top: calc(var(--hh, 0px) + 90px);
+}
+
+.ts .ts-index > .ts-figure__foot {
+	grid-column: 1 / -1;
+}
+
+.ts .ts-index__big {
+	-webkit-background-clip: text;
+	background-clip: text;
+	background-image: linear-gradient(180deg, #fff, #13b4bc);
+	color: transparent;
+	font: 500 150px/0.9 var(--serif);
+	letter-spacing: -0.01em;
+}
+
+.ts .ts-index__tag {
+	color: var(--gold);
+	font: italic 400 28px/1.3 var(--italic);
+	margin: 18px 0 16px;
+}
+
+.ts .ts-index__chart {
+	background: rgba(255, 255, 255, 0.03);
+	border: 1px solid rgba(255, 255, 255, 0.1);
+	border-radius: 26px;
+	display: grid;
+	grid-template-columns: 130px 1fr;
+	padding: 34px 36px;
+}
+
+.ts .ts-index__legend {
+	color: rgba(255, 255, 255, 0.7);
+	display: flex;
+	font-size: 14px;
+	gap: 18px;
+	grid-column: 1 / -1;
+	line-height: 1.5;
+}
+
+.ts .ts-index__legend em {
+	align-items: center;
+	display: flex;
+	font-style: normal;
+	gap: 8px;
+}
+
+.ts .ts-index__legend em::before {
+	background: #13b4bc;
+	border-radius: 50%;
+	content: "";
+	height: 12px;
+	width: 12px;
+}
+
+.ts .ts-index__legend em:nth-child(2)::before {
+	background: #e8c268;
+}
+
+.ts .ts-index__legend em:nth-child(3)::before {
+	background: #e98aa0;
+}
+
+.ts .ts-index__scale {
+	align-items: center;
+	border-top: 1px solid rgba(255, 255, 255, 0.07);
+	color: #fff;
+	display: flex;
+	font: italic 400 20px var(--italic);
+	height: 70px;
+}
+
+/* The track is a 2px line in the middle of its 70px row; the dots sit on it at their scores. */
+.ts .ts-index__track {
+	background: rgba(255, 255, 255, 0.14) content-box;
+	border-top: 1px solid rgba(255, 255, 255, 0.07);
+	box-sizing: border-box;
+	display: block;
+	height: 70px;
+	overflow: visible;
+	padding: 33.5px 0;
+	position: relative;
+	width: 100%;
+}
+
+.ts div.ts-index__track::before {
+	background: rgba(232, 194, 104, 0.5);
+	bottom: 19.5px;
+	content: "";
+	left: 50%;
+	position: absolute;
+	top: 19.5px;
+	width: 1px;
+}
+
+.ts .ts-index__dot {
+	background: currentcolor;
+	border-radius: 50%;
+	box-shadow: 0 0 14px currentcolor;
+	height: 18px;
+	position: absolute;
+	top: 50%;
+	transform: translate(-50%, -50%);
+	transition: left 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+	width: 18px;
+}
+
+/* ---------- Part: powered by (People) ---------- */
+.ts .ts-powered {
+	align-items: center;
+	background: #0b1d26;
+	color: #fff;
+	column-gap: 70px;
+	display: grid;
+	grid-template-columns: 1fr 1.25fr;
+	grid-template-rows: 1fr auto auto auto auto 1fr;
+	padding-top: 110px;
+}
+
+.ts .ts-powered > * {
+	grid-column: 1;
+}
+
+.ts .ts-powered > .ts-kicker {
+	color: #3ad2dd;
+	grid-row: 2;
+}
+
+.ts .ts-powered > h2 {
+	color: inherit;
+	grid-row: 3;
+	font-size: 60px;
+	font-weight: 400;
+	line-height: 1.05;
+	margin: 16px 0 20px;
+}
+
+.ts .ts-powered > h2 em {
+	font-weight: 500;
+}
+
+.ts .ts-powered > h2 + p {
+	color: rgba(255, 255, 255, 0.75);
+	grid-row: 4;
+	font-size: 18px;
+	line-height: 1.85;
+}
+
+/* On live this line also takes the spacing of a whole section (it shares a class name with one), kept as it looks. */
+.ts .ts-powered__stat {
+	align-items: baseline;
+	display: flex;
+	gap: 16px;
+	grid-row: 5;
+	margin-top: 34px;
+	padding: 110px 0 120px;
+}
+
+.ts .ts-powered__stat strong {
+	-webkit-background-clip: text;
+	background-clip: text;
+	background-image: linear-gradient(90deg, #3ad2dd, #00b0bd, #077e60);
+	color: transparent;
+	font: 400 96px/1 var(--serif);
+	letter-spacing: -0.01em;
+}
+
+.ts .ts-powered__stat em {
+	font-size: 16px;
+	font-style: normal;
+	font-weight: 600;
+	line-height: 1.5;
+	max-width: 200px;
+}
+
+.ts .ts-powered__screens {
+	display: grid;
+	gap: 18px;
+	grid-column: 2;
+	grid-row: 1 / -1;
+	grid-template-columns: 1fr 1fr;
+}
+
+.ts .ts-powered__screen {
+	aspect-ratio: 1 / 1;
+	background: #fff;
+	border: 1px solid rgba(11, 29, 38, 0.06);
+	border-radius: 22px;
+	box-shadow: 0 30px 60px -30px rgba(11, 29, 38, 0.35);
+	min-height: 0;
+	overflow: hidden;
+	padding: 0;
+}
+
+.ts .ts-powered__screen > .wp-block-cover__image-background {
+	background-position: center;
+	background-repeat: no-repeat;
+	background-size: contain;
+}
+
+.ts .ts-powered__screen > .wp-block-cover__background {
+	display: none;
+}
+
 /* ---------- Sibling scopes ---------- */
 .ts .ts-siblings {
 	background: #f4f9fa;
@@ -1988,6 +2561,36 @@
 
 	.ts .ts-chapter h2 {
 		font-size: 56px;
+	}
+
+	.ts .ts-problems {
+		gap: 28px;
+		grid-template-columns: 1fr;
+	}
+
+	.ts .ts-problems__pictures {
+		height: 340px;
+	}
+
+	.ts .ts-index,
+	.ts .ts-powered {
+		display: block;
+	}
+
+	.ts .ts-index__chart {
+		margin-top: 70px;
+	}
+
+	.ts .ts-powered {
+		padding-block: 110px 120px;
+	}
+
+	.ts .ts-powered__stat {
+		padding-block: 84px;
+	}
+
+	.ts .ts-powered__screens {
+		margin-top: 44px;
 	}
 }
 
@@ -2345,6 +2948,131 @@
 	.ts .ts-chapter__note {
 		font-size: 14px;
 		line-height: 1.5;
+	}
+
+	.ts .ts-problems {
+		margin-top: 40px;
+	}
+
+	.ts .ts-problems__pictures {
+		border-radius: 20px;
+		height: 240px;
+	}
+
+	.ts .ts-problems__list li {
+		font-size: 19px;
+		gap: 16px;
+		padding: 18px 4px;
+	}
+
+	.ts .ts-problems__list li::before {
+		font-size: 34px;
+		width: 48px;
+	}
+
+	.ts .ts-intro > .ts-intro__statement.ts-intro__statement {
+		font-size: 17px;
+		margin-top: 40px;
+	}
+
+	.ts .ts-converge {
+		padding-bottom: 76px;
+		padding-top: 72px;
+	}
+
+	.ts .ts-converge > h2 {
+		font-size: 32px;
+	}
+
+	.ts .ts-converge__stage {
+		height: 520px;
+		margin-top: 24px;
+	}
+
+	.ts .ts-converge__symptom {
+		border-radius: 18px;
+		font-size: 15px;
+		gap: 8px;
+		line-height: 1.35;
+		padding: 12px 16px;
+		white-space: normal;
+		width: 44%;
+	}
+
+	.ts .ts-converge__symptom:nth-of-type(1) {
+		left: 26%;
+		top: 12%;
+	}
+
+	.ts .ts-converge__symptom:nth-of-type(2) {
+		left: 74%;
+		top: 12%;
+	}
+
+	.ts .ts-converge__symptom:nth-of-type(3) {
+		left: 26%;
+		top: 88%;
+	}
+
+	.ts .ts-converge__symptom:nth-of-type(4) {
+		left: 74%;
+		top: 88%;
+	}
+
+	.ts .ts-converge__cause {
+		height: 190px;
+		width: 190px;
+	}
+
+	.ts .ts-converge__cause strong {
+		font-size: 21px;
+	}
+
+	.ts .ts-converge__cause em {
+		font-size: 12px;
+	}
+
+	.ts .ts-converge__message {
+		font-size: 17px;
+	}
+
+	.ts .ts-converge > .wp-block-buttons {
+		align-items: stretch;
+		flex-direction: column;
+	}
+
+	.ts .ts-converge .wp-block-button__link {
+		flex: 1;
+		text-align: center;
+	}
+
+	.ts .ts-index__big {
+		font-size: 110px;
+	}
+
+	.ts .ts-index__chart {
+		grid-template-columns: 104px 1fr;
+		padding: 22px 18px;
+	}
+
+	.ts .ts-index__scale {
+		font-size: 16px;
+	}
+
+	.ts .ts-powered {
+		padding-top: 72px;
+	}
+
+	.ts .ts-powered > h2 {
+		font-size: 44px;
+	}
+
+	.ts .ts-powered__stat strong {
+		font-size: 72px;
+	}
+
+	.ts .ts-powered__screens {
+		gap: 10px;
 	}
 }
 

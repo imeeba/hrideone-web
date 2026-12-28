@@ -172,7 +172,7 @@
     {
      "op": "hover",
      "live": ".plb .pit:nth-of-type(3)",
-     "clean": ".ts-phases__item:nth-of-type(3)"
+     "clean": ".ts-problems__list li:nth-of-type(3)"
     }
    ],
    "shoot": [

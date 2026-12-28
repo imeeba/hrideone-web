@@ -38,7 +38,10 @@ PICTURES = {
     'culture-strategy': {'hero': '2026/09/10002.webp'},
     'business-strategy': {'hero': '2026/09/8291.webp', 'solution': ['2026/09/31275.webp', '2026/09/582.webp', '2026/09/101994.webp']},
     'technology-strategy': {'hero': '2026/09/103088.webp', 'chapter': ['2026/09/24158.webp', '2026/09/2151966698.webp']},
-    'people-strategy': {'hero': '2026/12/people-strategy-hero-team.webp'},
+    'people-strategy': {'hero': '2026/12/people-strategy-hero-team.webp',
+                        'problems': ['2026/09/63887.webp', '2026/03/79514.webp', '2026/03/196.webp', '2026/03/26517.webp'],
+                        'solution': ['2026/09/Predictive-Index-Screenshot-6.png'],
+                        'powered': ['2026/09/Picture1-1.png', '2026/09/TOE-3x-768x793.png.webp']},
 }
 
 
@@ -107,6 +110,13 @@ class Strategy(Page):
         for ix in s.select('.idx .ix'):
             item = BeautifulSoup('<p><em>%s</em><strong>%s</strong>%s</p>' % (self.text(ix.span), self.text(ix.b), self.text(ix.small)), 'html.parser').p
             inner.append(self.p(item, 'ts-intro__item'))
+        if s.select_one('.plb'):
+            # People: the problems as a list beside their pictures; the picture follows the chosen line.
+            shots = [self.shot(UPLOADS + path, 'ts-problems__picture') for path in PICTURES[self.slug]['problems']]
+            lines = [['core/list-item', {'content': self.text(item.select_one('.t'))}, []] for item in s.select('.plb .pit')]
+            inner.append(self.group('ts-problems', [self.group('ts-problems__pictures', shots), ['core/list', {'className': 'ts-problems__list'}, lines]]))
+        if s.select_one('.stmt'):
+            inner.append(self.p(s.select_one('.stmt'), 'ts-intro__statement'))
         return self.group('ts-intro', inner, 'section', templateLock='contentOnly')
 
     def siblings(self, s):
@@ -197,7 +207,8 @@ class Strategy(Page):
         return self.group('ts-part ts-solution', [
             # The heading is as wide as the tag beside it leaves room for, so the two share a group.
             self.group('ts-solution__head', [self.p(s.select_one('.kk'), 'ts-kicker'), self.h(s.select_one('h2'), 2), self.p(s.select_one('.mtg'), 'ts-solution__tag')]),
-            ['core/cover', {'url': url, 'id': self.image_id(url), 'dimRatio': 0, 'isDark': True, 'isRepeated': True, 'className': 'ts-solution__picture', 'layout': {'type': 'default'}}, [
+            ['core/cover', {'url': url, 'id': self.image_id(url), 'dimRatio': 0, 'isDark': True, 'isRepeated': True, 'layout': {'type': 'default'},
+                            'className': 'ts-solution__picture' + (' is-screen' if 'fit' in s.select_one('.big').get('class', []) else '')}, [
                 self.p(s.select_one('.big span'), 'ts-solution__number'), self.p(s.select_one('p.gl'), 'ts-solution__quote')]],
         ] + points, 'section', templateLock='contentOnly')
 
@@ -233,14 +244,61 @@ class Strategy(Page):
             self.p(s.select_one('p.q'), 'ts-chapter__quote'), self.p(s.select_one('p.k'), 'ts-chapter__key'), self.p(s.select_one('p.p')),
             self.p(s.select_one('.e'), 'ts-chapter__note')]]
 
+    def shot(self, url, cls):
+        """A picture that fills its box the way live's does (as a background, not as an image element)."""
+        return ['core/cover', {'url': url, 'id': self.image_id(url), 'dimRatio': 0, 'isDark': False, 'isRepeated': True, 'className': cls,
+                               'layout': {'type': 'default'}}, []]
+
+    def converge(self, s):
+        """People: four symptoms drift towards the one cause in the middle as the page scrolls."""
+        chips = []
+        for chip in s.select('.cst .ch'):
+            chip.i.decompose()
+            chips.append(self.p(chip, 'ts-converge__symptom'))
+        core = s.select_one('.core > div')
+        core.small.name = 'em'
+        links = s.select('.bt a')
+        return self.group('ts-figure ts-converge', [
+            self.p(s.select_one('.k'), 'ts-kicker'), self.h(s.select_one('.h'), 2),
+            self.group('ts-converge__stage', chips + [self.p(core, 'ts-converge__cause')]),
+            self.p(s.select_one('.msg'), 'ts-converge__message'),
+            ['core/buttons', {}, [self.link(links[0]), self.link(links[1], cls='is-style-outline')]],
+        ], 'section', templateLock='contentOnly')
+
+    def index(self, s):
+        """People: three people on the four scales of the Predictive Index."""
+        text = s.select_one('.gr > div')
+        legend = BeautifulSoup('<p>%s</p>' % ' '.join('<em>%s</em>' % self.text(span) for span in s.select('.lg span')), 'html.parser').p
+        chart = [self.p(legend, 'ts-index__legend')]
+        for row in s.select('.rw'):
+            dots = ''.join('<circle cx="%s%%" cy="50%%" r="9" fill="%s"/>' % (dot['data-v'], re.search(r'background:(#\w+)', dot['style']).group(1))
+                           for dot in row.select('.dt'))
+            track = BeautifulSoup('<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true">%s</svg>' % dots, 'html.parser').svg
+            chart += [self.p(row.select_one('.nm'), 'ts-index__scale'), self.svg(track, 'ts-index__track')]
+        return self.group('ts-figure ts-index', [
+            self.group('ts-index__text', [self.p(text.select_one('.k'), 'ts-kicker'), self.p(text.select_one('.big'), 'ts-index__big'),
+                                          self.p(text.select_one('.tg'), 'ts-index__tag'), self.p(text.select_one('.sub'), 'ts-figure__sub')]),
+            self.group('ts-index__chart', chart),
+            self.figure_foot(s),
+        ], 'section', templateLock='contentOnly', anchor='ppi')
+
+    def powered(self, s):
+        """People: the tool behind the method, with two of its screens."""
+        stat = s.select_one('.st')
+        line = BeautifulSoup('<p><strong>%s</strong><em>%s</em></p>' % (self.text(stat.span), self.text(stat.small)), 'html.parser').p
+        return self.group('ts-part ts-powered', [
+            self.p(s.select_one('.kk'), 'ts-kicker'), self.h(s.select_one('h3'), 2), self.p(s.select_one('p')), self.p(line, 'ts-powered__stat'),
+            self.group('ts-powered__screens', [self.shot(UPLOADS + path, 'ts-powered__screen') for path in PICTURES[self.slug]['powered']]),
+        ], 'section', templateLock='contentOnly')
+
     def seen(self, kind):
         """How many sections of this kind came before on the page (their pictures are listed in order)."""
         self.counts = getattr(self, 'counts', {})
         self.counts[kind] = self.counts.get(kind, 0) + 1
         return self.counts[kind] - 1
 
-    FIGURES = {'ccyc': 'cycle', 'bpath': 'path', 'tflow': 'flow'}
-    PARTS = {'fw': 'framework', 'st': 'solution', 'ch': 'chapter'}
+    FIGURES = {'ccyc': 'cycle', 'bpath': 'path', 'tflow': 'flow', 'cvx': 'converge', 'ppi': 'index'}
+    PARTS = {'fw': 'framework', 'st': 'solution', 'ch': 'chapter', 'pi': 'powered'}
 
     def tree(self):
         root = self.soup

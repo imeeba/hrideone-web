@@ -166,7 +166,8 @@ def main():
                 try:
                     pg.goto(url, wait_until='load', timeout=120000)
                     pg.wait_for_timeout(1500)
-                    pg.add_style_tag(content=f'{hide}{{display:none!important}} html{{scroll-behavior:auto!important}} *{{caret-color:transparent!important}}')
+                    # scroll-margin off: a section that is also a jump target would be shot from another scroll position
+                    pg.add_style_tag(content=f'{hide}{{display:none!important}} html{{scroll-behavior:auto!important}} *{{caret-color:transparent!important;scroll-margin:0!important}}')
                     if os.environ.get('SHOT_PRE'):
                         pg.evaluate(open(os.environ['SHOT_PRE'], encoding='utf-8').read())  # an experiment: change the page first
                     pg.evaluate(SCROLL)

@@ -423,6 +423,34 @@ add_filter(
 );
 
 /**
+ * Strategy pages: every line of the problems list ends with an arrow, and a button that jumps down the page
+ * carries an arrow down. Drawn here, so the editor only ever holds the words.
+ */
+add_filter(
+	'render_block_core/list',
+	static function ( string $html, array $block ): string {
+		if ( ! str_contains( (string) ( $block['attrs']['className'] ?? '' ), 'ts-problems__list' ) ) {
+			return $html;
+		}
+		return str_replace( '</li>', '<svg class="ts-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></li>', $html );
+	},
+	10,
+	2
+);
+add_filter(
+	'render_block_core/button',
+	static function ( string $html, array $block ): string {
+		$attrs = $block['attrs'];
+		if ( ! str_contains( (string) ( $attrs['className'] ?? '' ), 'is-style-outline' ) || ! str_contains( $html, 'href="#' ) || ! is_page_template( 'page-strategy' ) ) {
+			return $html;
+		}
+		return (string) preg_replace( '#</a>#', '<svg class="ts-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg></a>', $html, 1 );
+	},
+	10,
+	2
+);
+
+/**
  * Strategy pages: a few lines of text carry a small drawn mark (the arrow after "SCROLL", the spark before a
  * figure's closing note, the arrows between the words of a figure's label). Drawn here, so the editor only ever holds the words.
  */
