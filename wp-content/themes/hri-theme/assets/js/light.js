@@ -274,8 +274,10 @@
 		const names = slides.map( ( slide, index ) => {
 			const title = slide.querySelector( 'h2' );
 			const dot = make( 'button', 'lt-slider__dot' );
+			const name = title ? title.textContent.trim() : String( index + 1 );
 			dot.type = 'button';
-			dot.append( make( 'span', '', title ? title.textContent.trim() : String( index + 1 ) ) );
+			dot.setAttribute( 'aria-label', name ); // the words are hidden on a small screen
+			dot.append( make( 'span', '', name ) );
 			dot.addEventListener( 'click', () => show( index, true ) );
 			dots.append( dot );
 			return dot;

@@ -505,6 +505,12 @@ Lessons:
     by the importer like any other. The test machine cannot reach that site, so both captures show an empty
     frame there and the local copy of the block is marked invalid; staging has the picture.
 
+Home on staging (1.8.11): the same numbers as on the test machine (49 pictures: 21 identical, 14 within live's
+noise, no strong pixel in the posts button hover). PageSpeed mobile 99 (LCP 0.5 s). Its accessibility check named
+two things, fixed with 1.8.12: the dots of the slides had no name once their words are hidden on a small screen
+(`aria-label`), and the three course pictures were links without a name (live keeps the words inside the link;
+here the picture's alt carries them).
+
 ## Round 5, About (1.8.12)
 
 `/about/` on the light template. Generator `python3 scripts/clean/about.py` (class About(Home)), spec

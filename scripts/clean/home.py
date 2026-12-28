@@ -53,7 +53,12 @@ class Home(Light):
         return self.group('lt-intro', [self.wave(s, 'lt-intro__wave'), self.p(s.select_one('.intro-t p'))], 'section', templateLock='contentOnly')
 
     def highlights(self, s):
-        cards = [self.picture(card.select_one('img'), 'lt-highlight', card['href'], self.text(card.select_one('.pcta .t'))) for card in s.select('a.poster')]
+        cards = []
+        for card in s.select('a.poster'):
+            img, words = card.select_one('img'), self.text(card.select_one('.pcta .t'))
+            if not img.get('alt'):
+                img['alt'] = words                 # on live these words are inside the link and name it
+            cards.append(self.picture(img, 'lt-highlight', card['href'], words))
         return self.group('lt-highlights', self.head(s) + cards, 'section', templateLock='contentOnly')
 
     def services(self, s):
