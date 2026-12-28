@@ -860,6 +860,47 @@ Lessons:
      a page rule with `!important` and the same weight that comes later in the document.
 148. The editor check types into the page and saves. Import the page again before the next capture.
 
+## Round 6, The New Manager (1.8.20)
+
+`/public-training/professional-brand-new-manager/` (live root `#nmx`, an Elementor page with its own rules and
+script). Generator `python3 scripts/clean/nm.py`, component `nm` (`lt-nm-*`), script `assets/js/light/nm.js`,
+spec `scripts/parity/specs/nm.json` (page name `new-manager`), baseline `light-nm-2026-12-29` (62 pictures).
+
+Result on the local site against frozen live: all 62 pictures have live's size at 1440, 768 and 390.
+246 blocks, 18 groups (7%), 0 invalid; the editor check passes. Styles 7.1 + 37.7 KB against 50.3 KB of page
+rules on live (not halved).
+
+What is left, all looked at:
+
+- Outcomes, second choice at 1440: the names in the four quarters are drawn half a pixel apart although their
+  boxes agree to 1/64 px.
+- A turned problem card at 768 and 390: the text on the back is drawn a fraction of a pixel apart; boxes and
+  text styles are identical. Both sides turn the card in 3D.
+- Hero photo, heading edges, arrow icons: a few hundred edge pixels.
+- The four video covers are blank on both sides in the container (the picture host is blocked there).
+- The enquiry card at the end is a working form here; live shows a drawing of one.
+
+Lessons:
+
+149. A page can have no italic file for its serif: live leans the upright file. Use the "Fraunces Leaned" face
+     for every serif on such a page, and read which elements live marks as Thai (`hri-th`): those are Plex 300.
+150. Live's line icons keep a 1.5 px line at any size. A mask icon needs `stroke-width = 1.5 x 24 / size`.
+151. The svg helper drops `style`. Carry what a drawing needs as attributes first (line opacity, dash lengths,
+     the step of a delay, which labels are dark and get no shadow).
+152. A card that turns must rest on `transform: none`. Any transform at rest moves its text by a fraction of
+     a pixel.
+153. `row-gap` on a grid that also holds the head rows opens gaps between the head rows. Give the second row
+     of items a margin.
+154. A script that wraps children in a new box changes `nth-of-type` for the boxes after it. Count from the
+     end, or from a class.
+155. Read a hover from the picture, not from the page's own rule: a site-wide rule can win. The day letters
+     lift 6 px with a teal line although the page asks for a coral one.
+156. A state that waits for a drawing to finish needs a wait as long as the drawing (3.4 s here). The
+     baseline picture of that state was frozen again with the longer wait.
+157. Phone-only behaviour that live builds by script (a pinned drawing, cards that turn at 60% of the screen,
+     a small sticky square over a list of all outcomes) is built the same way, below 768 px only.
+158. Borders between cells that wrap differ per width: check which rows carry the top line at each width.
+
 ## Round 1 result (In-House courses, 15 pages, 28 Dec 2026)
 
 Staging `/courses/<slug>/` against the frozen live captures, 805 pictures: 570 identical; 134 on the exception

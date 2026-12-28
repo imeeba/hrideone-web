@@ -413,3 +413,34 @@
 	position: relative;
 	scroll-margin-top: calc(var(--hri-top, 0px) + var(--ln-head, 65px) + 56px);
 }
+
+/* ==========================================================================
+   The New Manager (component "nm"): a course page with a look of its own. Deep teal and coral.
+   Page: .lt-nm-hero (Cover, the rolling word, facts as a list), .lt-nm-menu (stays on screen), .lt-nm-shift
+   (modes, the drawing .lt-nm-shift__view), .lt-nm-pain (.lt-nm-card turns over), .lt-nm-out (.lt-nm-out__picks
+   round .lt-nm-out__hub, .lt-nm-outcome), .lt-nm-quote, .lt-nm-leader (.lt-nm-leader__letters,
+   .lt-nm-leader__days, .lt-nm-day), .lt-nm-speakers (.lt-nm-speaker, .lt-nm-speakers__bio), .lt-nm-voices,
+   .lt-nm-price (.lt-nm-price__card), .lt-nm-faq (Details, .lt-nm-ask), .lt-nm-closing, .lt-nm-fab.
+   The script nm.js marks what is chosen with .is-on (and .is-done, .is-multiplier).
+   ========================================================================== */
+@font-face {
+	font-display: swap;
+	font-family: "Fraunces Leaned";
+	font-style: normal;
+	font-weight: 400 600;
+	src: url("../fonts/fraunces/fraunces-latin-opsz.woff2") format("woff2");
+}
+
+.lt > .wp-block-post-content > section[class*="lt-nm-"] {
+	margin: 0;
+	max-width: none;
+	padding: 130px var(--nm-edge);
+	position: relative;
+}
+
+@media (max-width: 767px) {
+	.lt > .wp-block-post-content > section[class*="lt-nm-"] {
+		padding-bottom: 84px;
+		padding-top: 84px;
+	}
+}

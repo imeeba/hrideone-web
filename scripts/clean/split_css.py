@@ -84,6 +84,7 @@ LIGHT = {
     'nd': ['lt-nd'],
     'rt': ['lt-rt'],
     'ln': ['lt-ln'],
+    'nm': ['lt-nm'],
 }
 FAMILIES = {'strategy': COMPONENTS, 'light': LIGHT}
 TITLES = {'strategy': 'Strategy pages', 'light': 'Light pages'}
