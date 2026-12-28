@@ -80,6 +80,13 @@ def stem(url):
         name = short
 
 
+def whole(url, sized=True):
+    """Name of an upload as it stands, without its extension; with sized=False also without a size at its end.
+    Photos numbered by hand (trainer-1, trainer-2) are different photos, so this name is tried first."""
+    name = re.sub(r'\.(webp|jpe?g|png|avif|gif|svg)$', '', url.split('?')[0].rsplit('/', 1)[-1], flags=re.I).lower()
+    return name if sized else re.sub(r'-\d+x\d+$', '', name)
+
+
 def exact(url):
     """Name of an upload with its size kept: only the extension, "-scaled" and a copy number are dropped."""
     name = re.sub(r'\.(webp|jpe?g|png|avif|gif|svg)$', '', url.split('?')[0].rsplit('/', 1)[-1], flags=re.I)
@@ -145,7 +152,7 @@ def main():
             url = conf['base'] + conf['path'].replace('{name}', name)
             for w in widths:
                 # The baseline's own picture files at this width (a narrow screen gets a smaller file from srcset).
-                swap, same = {}, {}
+                swap, same, named = {}, {}, {}
                 if base_dir:
                     listed = os.path.join(base_dir, name, f'images-{w}.json')
                     if not os.path.exists(listed):
@@ -154,6 +161,7 @@ def main():
                         # Live can show two sizes of one photo (photo.webp and photo-768x512.webp). A request for
                         # exactly one of them gets that one; any other size of the photo gets the plain file.
                         same[exact(u)] = u
+                        named[whole(u)] = u
                         if stem(u) not in swap or len(u) < len(swap[stem(u)]):
                             swap[stem(u)] = u
                 ctx = b.new_context(viewport={'width': w, 'height': SIZES[w]}, user_agent=UA, device_scale_factor=1)
@@ -161,7 +169,8 @@ def main():
                 pg.route('**/*', lambda r: r.abort() if r.request.method != 'GET' else r.fallback())
                 if swap:
                     def serve(route):
-                        u = same.get(exact(route.request.url)) or swap.get(stem(route.request.url))
+                        asked = route.request.url
+                        u = named.get(whole(asked)) or named.get(whole(asked, False)) or same.get(exact(asked)) or swap.get(stem(asked))
                         if u and route.request.resource_type == 'image':
                             try:
                                 return route.fulfill(path=cached(u))

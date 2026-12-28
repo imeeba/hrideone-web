@@ -708,7 +708,8 @@ body:has(.lt-rt-menu) header.wp-block-template-part {
 	padding: 24px;
 }
 
-.lt .lt-rt-pain__view .wp-block-cover__background {
+/* Live's own shade over the photo; core would thin it once more with the opacity of its "dim" class. */
+.lt .lt-rt-pain__view .wp-block-cover__background.has-background-dim.has-background-dim-60 {
 	background: rgba(8, 20, 32, 0.62) !important;
 	opacity: 1;
 }
@@ -1730,7 +1731,9 @@ body:has(.lt-rt-menu) header.wp-block-template-part {
 	scrollbar-width: none;
 }
 
+/* The row is cut at its own top and bottom, as live's frame cuts the shadow of the photo in the middle. */
 .lt .lt-rt-gallery .wp-block-gallery.is-moving {
+	clip-path: inset(0 -9999px);
 	overflow: visible;
 	transform: translateX(calc(50% - (var(--rt-shot) + 20px) * var(--rt-at, 0) - var(--rt-shot) / 2));
 	transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
