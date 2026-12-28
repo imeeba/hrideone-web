@@ -132,3 +132,60 @@
 		width: 100%;
 	}
 }
+
+/* ---------- The closing line of a catalog page ---------- */
+.ts .ts-apply--close {
+	--italic: "Fraunces Upright", "IBM Plex Sans Thai", serif;
+	background: radial-gradient(ellipse at 50% 0%, #14414d, #0b1d26 70%);
+	color: #fff;
+	padding: 120px max(24px, calc(50% - 566px));
+}
+
+.ts .ts-apply--close h2 {
+	color: inherit;
+	font-family: var(--serif);
+	font-size: 52px;
+	font-weight: 400;
+	line-height: 1.15;
+	letter-spacing: 0;
+	margin-inline: auto;
+	max-width: 860px;
+	text-wrap: wrap;
+}
+
+.ts .ts-apply--close h2 em {
+	background: none;
+	color: #13b4bc;
+}
+
+.ts .ts-apply--close .wp-block-buttons {
+	gap: 14px;
+	margin-top: 40px;
+}
+
+.ts .ts-apply--close .wp-block-button__link {
+	box-shadow: none;
+}
+
+@media (max-width: 767px) {
+	.ts .ts-apply--close {
+		padding-block: 80px;
+	}
+
+	.ts .ts-apply--close .wp-block-buttons {
+		justify-content: center;
+	}
+
+	.ts .ts-apply--close .wp-block-button {
+		flex: 0 0 auto;
+		width: auto;
+	}
+
+	.ts .ts-apply--close .wp-block-button__link {
+		width: auto;
+	}
+
+	.ts .ts-apply--close h2 {
+		font-size: 32px;
+	}
+}

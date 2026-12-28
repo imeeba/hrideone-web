@@ -51,6 +51,8 @@ COMPONENTS = {
     'journey': ['ts-journey', 'ts-leg'],
     'apply': ['ts-apply'],
     'dock': ['ts-dock'],
+    'preface': ['ts-preface'],
+    'catalog': ['ts-catalog', 'ts-area', 'ts-tabs', 'ts-shelf', 'ts-course'],
 }
 
 

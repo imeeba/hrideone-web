@@ -185,7 +185,7 @@ on this list is a failure. Approved by Jimmi on 28 Dec 2026 ("ทำตามท
 | 4 | Related cards, 768 | Card corner pixels, up to 9 colour levels | Not visible |
 | 5 | Related cards, all 15 pages | One look (picture fills the card) on every page | Live mixes two looks: 10 pages still use the old posts widget, which draws the picture 1 px off; one look is easier to keep |
 
-Proposed in round 3, waiting for Jimmi:
+Proposed in round 3, approved by Jimmi on 28 Dec 2026 (decision card, "รับทั้ง 2 ข้อ"):
 
 | # | Where | Difference | Reason |
 | --- | --- | --- | --- |
@@ -339,6 +339,46 @@ mostly behaviour (turning cards, bowl, drawings), so there was little to drop. R
     rounded buttons as cards only when they are tall (the dimensions with two rows of text on a tablet: 137px
     yes, 106px no), and never on a phone. The same test runs here (`is-card`, 120px). Check a hover on every
     width before writing it down as a rule of the page.
+
+## Round 4, In-House catalog pages: Business Development, Leadership Development (1.8.9)
+
+Both pages use live's "mk" system and are built by `python3 scripts/clean/catalog.py business-development
+leadership-development` (run in `scripts/clean`; template `page-grand`). Spec `specs/catalog.json`. Components:
+`gate` (variant `ts-gate--catalog`: figures and links down the page), `preface`, `catalog` (areas, tabs,
+courses), `apply` (variant `ts-apply--close`). A course is a core image with its title as the caption; an area
+and the courses under it are `hri/step` blocks, so the client adds a course by adding a picture to an area.
+The page script counts the courses of each area, writes the count and the tag on each picture, builds the tabs
+and puts away an area without a course (and the link to it).
+
+Frozen live baseline: `/mnt/project-files/parity-baseline/catalog-2026-12-28/` (60 pictures).
+
+Local build against it, 60 pictures: 10 identical, 23 no larger than live's own repeat noise, 27 above it. Of
+the 27, 11 are the section head of Leadership Development on a tablet and a phone (proposed exception 8,
+below); the rest have no strong pixel: the opening photo (exception 7), the closing band's gradient (1 to 3
+levels over the whole band, up to 23 at button corners), the down arrow in a link (171 pixels, up to 18 levels)
+and text edges of 1 to 3 levels.
+
+Editor: Business Development 48 blocks, 5 groups (10%); Leadership Development 65 blocks, 8 groups (12%); no
+invalid block; a text edit saved from the editor leaves every section's height as it was.
+
+Styles: old 58.1 KB and 60.8 KB (shared v2 10.2 + the page's own sheet), new 34.9 KB (shared 18.3 + four
+components 16.6). That is 40% less, not half. Reported to Jimmi with round 4.
+
+Proposed exception 8 (waiting for Jimmi): **Leadership Development, head of each course group, 768 and 390.**
+Live is broken at these widths: the large number takes the whole row, so the group's name ("Lead Self") starts
+at the right edge of the screen and is cut off. The clean page shows the number with the name beside it. The
+head keeps live's height, so everything under it is in the same place.
+
+63. **A dynamic block needs `supports.anchor` to keep an anchor.** Without it the generator's check dropped
+    the attribute silently and links to the areas found nothing.
+64. `hidden` on a block's wrapper loses against the block's own `display`; a control the script puts away
+    needs a `[hidden]` rule in the component.
+65. Live's line icons are drawn with a 1.5px stroke that does not scale with the drawing; as a mask at 16px
+    the stroke is 2.237 in a 24 box.
+66. Adjacent margins collapse on live (a head's 36px under it and the tabs' 28px over them give 36px) but not
+    between grid rows; the grid gets the difference only.
+67. When live is broken at a width, keep the broken part's height (here a second line of kicker and a text
+    column one gap short), so the rest of the section still compares pixel by pixel.
 
 ## Round 1 result (In-House courses, 15 pages, 28 Dec 2026)
 

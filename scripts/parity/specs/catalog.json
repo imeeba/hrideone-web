@@ -1,0 +1,248 @@
+{
+	"about": "Course catalog pages under /in-house/ (Business Development, Leadership Development). live = hrideone.com as of 28 Dec 2026; clean = template page-grand with the components gate, preface, catalog and apply. A page has one or two groups of courses, so a missing second group is skipped (optional).",
+	"optional": true,
+	"sides": {
+		"live": {
+			"key": "live",
+			"base": "https://hrideone.com",
+			"path": "/{name}/",
+			"slow": true
+		},
+		"loc": {
+			"key": "clean",
+			"base": "http://127.0.0.1:8899/wp",
+			"path": "/{name}/"
+		},
+		"stg": {
+			"key": "clean",
+			"base": "https://new.hrideone.com",
+			"path": "/{name}/",
+			"slow": true
+		}
+	},
+	"hide": [
+		"#wpadminbar",
+		"[data-elementor-type=header]",
+		"header.wp-block-template-part",
+		"[class*=cookieadmin]",
+		".grecaptcha-badge"
+	],
+	"sections": {
+		"gate": {
+			"live": "#mk section.hero",
+			"clean": ".ts-gate"
+		},
+		"preface": {
+			"live": "#mk section.intro",
+			"clean": ".ts-preface"
+		},
+		"catalog1": {
+			"live": "#mk section.grp >> nth=0",
+			"clean": ".ts-catalog >> nth=0"
+		},
+		"catalog2": {
+			"live": "#mk section.grp >> nth=1",
+			"clean": ".ts-catalog >> nth=1"
+		},
+		"apply": {
+			"live": "#mk section.close",
+			"clean": ".ts-apply"
+		}
+	},
+	"states": [
+		{
+			"name": "00-rest",
+			"shoot": [
+				"gate",
+				"preface",
+				"catalog1",
+				"catalog2",
+				"apply"
+			]
+		},
+		{
+			"name": "10-tab-second",
+			"about": "The second tab of the first group: only that area's courses show, its area is lit.",
+			"do": [
+				{
+					"op": "click",
+					"live": "#mk .grp .tbar button:nth-of-type(2)",
+					"clean": ".ts-catalog .ts-tabs button:nth-of-type(2)",
+					"wait": 900
+				},
+				{
+					"op": "away"
+				}
+			],
+			"shoot": [
+				"catalog1"
+			]
+		},
+		{
+			"name": "12-tab-last",
+			"do": [
+				{
+					"op": "click",
+					"live": "#mk .grp .tbar button:last-of-type",
+					"clean": ".ts-catalog .ts-tabs button:last-of-type",
+					"wait": 900
+				},
+				{
+					"op": "away"
+				}
+			],
+			"shoot": [
+				"catalog1"
+			]
+		},
+		{
+			"name": "14-area-click",
+			"widths": [
+				1440,
+				768
+			],
+			"about": "An area chosen by its own card (the areas are hidden on a phone).",
+			"do": [
+				{
+					"op": "click",
+					"live": "#mk .grp .pil .pc:nth-of-type(1)",
+					"clean": ".ts-catalog .ts-area:nth-of-type(1)",
+					"wait": 900
+				},
+				{
+					"op": "away"
+				}
+			],
+			"shoot": [
+				"catalog1"
+			]
+		},
+		{
+			"name": "16-all-again",
+			"do": [
+				{
+					"op": "click",
+					"live": "#mk .grp .tbar button:nth-of-type(1)",
+					"clean": ".ts-catalog .ts-tabs button:nth-of-type(1)",
+					"wait": 900
+				},
+				{
+					"op": "away"
+				}
+			],
+			"shoot": [
+				"catalog1"
+			]
+		},
+		{
+			"name": "20-tab-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": "#mk .grp .tbar button:nth-of-type(3)",
+					"clean": ".ts-catalog .ts-tabs button:nth-of-type(3)",
+					"wait": 700
+				}
+			],
+			"shoot": [
+				"catalog1"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "22-course-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": "#mk .grp .row article a:has(img)",
+					"clean": ".ts-catalog .ts-course a:has(img)",
+					"wait": 1100
+				}
+			],
+			"shoot": [
+				"catalog1"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "24-jump-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": "#mk .jump a",
+					"clean": ".ts-gate__jump .wp-block-button__link",
+					"wait": 700
+				}
+			],
+			"shoot": [
+				"gate"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "30-apply-hover",
+			"widths": [
+				1440
+			],
+			"do": [
+				{
+					"op": "hover",
+					"live": "#mk .close .btns a.b3",
+					"clean": ".ts-apply .wp-block-button:nth-child(3) .wp-block-button__link",
+					"wait": 700
+				}
+			],
+			"shoot": [
+				"apply"
+			],
+			"undo": [
+				{
+					"op": "away"
+				}
+			]
+		},
+		{
+			"name": "40-jump-click",
+			"widths": [
+				1440
+			],
+			"about": "A way down from the opening picture. Where it names an area, the area is chosen as the page moves to its group.",
+			"do": [
+				{
+					"op": "click",
+					"live": "#mk .jump a:nth-of-type(2)",
+					"clean": ".ts-gate__jump .wp-block-button:nth-child(2) .wp-block-button__link",
+					"wait": 1800
+				},
+				{
+					"op": "away"
+				}
+			],
+			"shoot": [
+				"catalog1",
+				"catalog2"
+			]
+		}
+	]
+}
