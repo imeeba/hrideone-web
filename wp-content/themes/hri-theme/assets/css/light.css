@@ -274,3 +274,37 @@
 	font-weight: 400;
 	src: url("../fonts/fraunces/fraunces-latin-opsz.woff2") format("woff2");
 }
+
+/* ==========================================================================
+   AHEAD: Cambridge (component "ah"): a course page with a look of its own. Navy, red and a serif italic.
+   Page: .lt-ah-menu (stays on screen), .lt-ah-hero (Cover, facts as a list), .lt-ah-stats, .lt-ah-pain,
+   .lt-ah-keys, .lt-ah-strip (Gallery), .lt-ah-agenda (Details), .lt-ah-speakers (.lt-ah-speaker),
+   .lt-ah-price (.lt-ah-plan, .is-pick, .is-dark), .lt-ah-band (Cover).
+   ========================================================================== */
+
+/* Live loads Fraunces for this page as: upright 400 to 600 with the optical size axis, italic at 500 only. So
+   every italic is drawn at 500 and a light upright at 400. Google's italic file has no optical size axis: it is
+   the cut for 14px at every size (--ah-cut). */
+@font-face {
+	font-display: swap;
+	font-family: "Fraunces Ahead";
+	font-style: normal;
+	font-weight: 400;
+	src: url("../fonts/fraunces/fraunces-latin-opsz.woff2") format("woff2");
+}
+
+@font-face {
+	font-display: swap;
+	font-family: "Fraunces Ahead";
+	font-style: normal;
+	font-weight: 500;
+	src: url("../fonts/fraunces/fraunces-latin-opsz.woff2") format("woff2");
+}
+
+@font-face {
+	font-display: swap;
+	font-family: "Fraunces Ahead";
+	font-style: italic;
+	font-weight: 500;
+	src: url("../fonts/fraunces/fraunces-italic-latin.woff2") format("woff2");
+}

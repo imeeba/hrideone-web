@@ -369,6 +369,10 @@ Live is broken at these widths: the large number takes the whole row, so the gro
 at the right edge of the screen and is cut off. The clean page shows the number with the name beside it. The
 head keeps live's height, so everything under it is in the same place.
 
+Exception 9 (accepted by Jimmi, 28 Dec 2026): **Article thumbnails are sharper than live.** Live stretches a
+small thumbnail file over the card; the block site serves a file of the right size. Same picture, same box,
+finer detail, so every card with an article thumbnail (Blog, Home) differs from the frozen picture.
+
 63. **A dynamic block needs `supports.anchor` to keep an anchor.** Without it the generator's check dropped
     the attribute silently and links to the areas found nothing.
 64. `hidden` on a block's wrapper loses against the block's own `display`; a control the script puts away
@@ -662,6 +666,41 @@ Lessons:
      picture that spans all five rows.
 110. Live overrides its own breakpoints in later rules (row arrow hidden from 760px, not 900px; band buttons
      left-aligned only from 760px): read the widths off the pictures, not off the first rule found.
+
+## Round 6, AHEAD: Cambridge (1.8.16)
+
+`/public-training/ahead/` on `page-light`, component `ah`: generator `scripts/clean/ahead.py`, spec
+`specs/ahead.json`, frozen baseline `/mnt/project-files/parity-baseline/light-ahead-2026-12-28/` (46 pictures).
+
+- Parts: `lt-ah-menu` (the page's own sticky menu; the site header is not sticky on this page), `lt-ah-hero`
+  (cover, facts as a list), `lt-ah-stats` (list), `lt-ah-pain` (ordered list, numbers by counter),
+  `lt-ah-keys`, `lt-ah-strip` (core gallery), `lt-ah-agenda` (core details, numerals by counter),
+  `lt-ah-speakers` and `lt-ah-price` (`hri/step` cards), `lt-ah-band` (cover).
+- Script `assets/js/light/ah.js`: on a phone each agenda item opens the first time it scrolls into view, as on
+  live. Nothing else on the page needs a script.
+- 138 blocks, 6 groups (4%), 0 invalid; editing text keeps every height. Component styles 18.5 KB against the
+  old page sheet of 64.7 KB; old `pages/public-training__ahead.css` and `.js` removed.
+- Local against frozen live, 46 pictures at three widths: every size equal, 5 identical, 27 within live's own
+  repeat noise. The rest differ only in photographs (hero, closing band, the strip) and in the gradient of the
+  large italic headings by a few levels.
+- As on the earlier block page, "apply" buttons go to the application form's address; live opens the same form
+  in a layer over the page.
+
+Lessons:
+
+111. A sticky page menu is drawn over every section the harness scrolls to. Spec key `unstick` names the
+     elements to hold in the flow while pictures are taken.
+112. Live loads italic Fraunces without the optical-size axis: the italic is the cut for 14px at every size.
+     The upright file has the axis. Text widths gave it away; pin `"opsz" 14` where live uses the italic.
+113. A cover's `min-height` copied from a rule that never applied on live made the hero too tall: read the
+     computed value.
+114. Base rules of a core block (details: border, padding, the "+" sign) must be reset inside a component
+     that draws its own.
+115. A core gallery caps a figure at the screen's width: a strip that scrolls sideways needs `max-width: none`.
+116. An overlay rule that only exists under a breakpoint on live (the hero's top-to-bottom shade under 1025px)
+     is easy to miss when the wide screen is matched first: capture the narrow widths before calling a part done.
+117. A media rule placed before the plain rule it corrects loses. Keep a component's media rules after its
+     plain rules.
 
 ## Round 1 result (In-House courses, 15 pages, 28 Dec 2026)
 

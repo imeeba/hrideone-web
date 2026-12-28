@@ -9,6 +9,8 @@ Rules that make two captures comparable pixel by pixel:
 - after every step all running animations and transitions are finished (endless ones are held at their start)
 - overlays that sit on top of the sections (header, cookie bar, floating button) are hidden, see "hide" in the spec
 - "blank" in the spec lists parts that keep their room but are not drawn
+- "unstick" in the spec lists parts that stay on screen while the page scrolls (a page menu): they are left where
+  they start, so they are not drawn over the sections below
 - "wake" in the spec (milliseconds): the pointer moves once after loading and the page gets that long to run
   scripts that wait for the first move
 - the page's scroll padding is set to 0: with it a section a little lower than the screen is brought into view
@@ -136,6 +138,7 @@ def main():
     hide = ','.join(spec['hide'])
     # Parts that keep their room but are not drawn (a map from another site is never the same twice).
     blank = ','.join(spec.get('blank', [])) or '.hri-parity-none'
+    unstick = ','.join(spec.get('unstick', [])) or '.hri-parity-none'
     with sync_playwright() as pw:
         b = pw.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox', '--force-color-profile=srgb', '--font-render-hinting=none'] + os.environ.get('SHOT_ARGS', '').split())
         for name in names:
@@ -180,7 +183,7 @@ def main():
                         pg.mouse.move(260, 320)
                         pg.wait_for_timeout(spec['wake'])
                     # scroll-margin off: a section that is also a jump target would be shot from another scroll position
-                    pg.add_style_tag(content=f'{hide}{{display:none!important}} {blank}{{visibility:hidden!important}} html{{scroll-behavior:auto!important;scroll-padding:0!important}} *{{caret-color:transparent!important;scroll-margin:0!important}}')
+                    pg.add_style_tag(content=f'{hide}{{display:none!important}} {blank}{{visibility:hidden!important}} {unstick}{{position:relative!important;top:auto!important}} html{{scroll-behavior:auto!important;scroll-padding:0!important}} *{{caret-color:transparent!important;scroll-margin:0!important}}')
                     if os.environ.get('SHOT_PRE'):
                         pg.evaluate(open(os.environ['SHOT_PRE'], encoding='utf-8').read())  # an experiment: change the page first
                     pg.evaluate(SCROLL)
