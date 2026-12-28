@@ -413,6 +413,11 @@ height. Styles: 22.6 KB minified for the whole page against 82.2 KB for the old 
 `pages/in-house.css` and `pages/in-house.js` are removed. Baseline:
 `/mnt/project-files/parity-baseline/light-in-house-2026-12-28/`.
 
+Team Simulation (`/in-house/team-simulation/`) is on live a page with only its title. It is now one heading in
+a `lt-plain` section on the same template (live's plain page: a 1140 / 800 / 600 / 500 px column, title
+40px/48px weight 500, 8px over and 16px under). Title box equal to live at the three widths; the old
+`pages/in-house__team-simulation.css` is removed. `lt-plain` is the component for any page that is only words.
+
 Lessons:
 
 68. Layout rounds every length down to 1/64 px. A box built from "2.81px + a 26.39px line" came out 1/64 px

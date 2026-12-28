@@ -4,7 +4,8 @@
  * every section and state with the frozen pictures.
  *
  * Page:      main.lt > .lt-hero (Cover), .lt-statement, .lt-courses, .lt-nudge, .lt-reasons, .lt-clients,
- *            .lt-faq, .lt-consult (with the buttons that stay on screen, .lt-float), .lt-tagline
+ *            .lt-faq, .lt-consult (with the buttons that stay on screen, .lt-float), .lt-tagline;
+ *            or main.lt > .lt-plain for a page that is only words
  * Shared:    .lt-kicker, .lt-lead, .lt-serif (an English heading in the serif face), buttons
  * Behaviour: assets/js/light.js
  * Written by scripts/clean/split_css.py from assets/css/src/light.css (edit the source); the components

@@ -64,6 +64,7 @@ LIGHT = {
     'faq': ['lt-faq'],
     'consult': ['lt-consult', 'lt-float'],
     'tagline': ['lt-tagline'],
+    'plain': ['lt-plain'],
 }
 FAMILIES = {'strategy': COMPONENTS, 'light': LIGHT}
 TITLES = {'strategy': 'Strategy pages', 'light': 'Light pages'}
