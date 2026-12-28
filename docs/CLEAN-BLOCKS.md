@@ -205,6 +205,40 @@ Per page: Culture 88 blocks, 12 groups (14%); Business 113, 18 (16%); Technology
 18 (18%); 0 invalid, 0 Elementor classes. Styles sent per page (minified): Culture 22.0 KB, Business 24.5,
 Technology 24.0, People 31.3; the converted pages sent 61.7, 64.4, 65.0 and 77.7 KB.
 
+## Round 3 result on staging (1.8.4) and the Transformation Solutions page (1.8.5)
+
+Strategy pages on staging against the frozen live captures, 139 pictures: 60 identical, 42 no larger than
+live's own repeat noise, 37 above it (the same list as the local build; the scope menu differs by one colour
+level on staging). PageSpeed mobile on staging: People 95, Business 91. Editor: 0 invalid blocks; a changed
+paragraph and heading saved without any section changing height.
+
+The page above them, /transformation-solutions/ (template `page-grand`, generator `scripts/clean/grand.py`,
+spec `scripts/parity/specs/grand.json`, frozen live captures in the project files under
+`parity-baseline/grand-2026-12-28/`): 65 blocks, 7 groups (11%), 0 invalid, 0 live classes. It reuses the
+Strategy opening picture and closing line and adds five components to the same style source: stats, quote,
+diagram, pillars, partners. Styles sent: 28.8 KB minified (the converted page's own file alone was 44.5 KB).
+Local build, 24 pictures: 12 identical, 12 differ by 1 to 5 colour levels with no strong pixel: the opening
+photo (as on the Strategy pages), the four scope links' corners (2 levels), the picture cards' text (the
+same pixels differ between two live captures on a phone), the phone figures' lines (1 level).
+
+Lessons from this page:
+34. A drawing that changes on a timer (the four circles light in turn) has no picture "at rest". The spec
+    gives it a state of its own that lights one circle and stops the turn-taking on both sides.
+35. Live's faded text (`opacity` on a wrapper) only matches with `opacity` on the block, not with a
+    see-through colour. A block that fades must not carry a border; draw the border from a neighbour.
+36. A rule that lets pieces rise into place sets `opacity` and `transform`; a faded piece keeps its fade
+    through a variable (`--fade`), and a hover that moves the piece must be stronger than the rise rule.
+    On live the rise rule also cancels a fade set on the same element (the diagram's paragraph is plain white).
+37. Component files load in alphabetical order after the shared file. A rule shared by several components
+    is written to each file, so a later file can undo a narrower rule of an earlier one: give the narrower
+    rule one more step of weight (`p.ts-kicker`).
+38. Live's kicker is an inline box in a 30px line: 9.453125px above it, 0.953125px below. Rounded values
+    move the text by a fraction of a pixel and every letter differs.
+39. The theme sets `text-rendering: optimizeLegibility`; live's drawings use `auto` and the body weight 300.
+    Small Latin labels inside a drawing come out wider without both.
+40. Live's cards (`hri-card`) lift 6px with a shadow on hover, set with `!important` in a site-wide rule
+    that is not in the page's own styles. Read hover rules from the running page, not from the page's files.
+
 ## Round 1 result (In-House courses, 15 pages, 28 Dec 2026)
 
 Staging `/courses/<slug>/` against the frozen live captures, 805 pictures: 570 identical; 134 on the exception

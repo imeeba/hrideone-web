@@ -3096,3 +3096,652 @@
 		transform: none;
 	}
 }
+
+/* =====================================================================================================
+ * Transformation Solutions (template "page-grand"): the page above the four Strategy pages.
+ * It opens and closes like them (.ts-hero, .ts-close); between sit five sections of its own.
+ * Their side space is live's: 24px, or what is left around 1200px.
+ * ===================================================================================================== */
+
+/* ---------- Grand: the opening picture's line runs the full width here ---------- */
+.ts--grand .ts-hero .ts-hero__sub {
+	max-width: none;
+}
+
+/* ---------- Grand: kicker of these sections ---------- */
+.ts :is(.ts-quote, .ts-diagram, .ts-partners) > .ts-kicker {
+	color: #03606a;
+	font-size: 14px;
+	font-weight: 500;
+	letter-spacing: 0.08em;
+	line-height: 1.4;
+	padding: 9.453125px 0 0.953125px;
+	text-transform: none;
+}
+
+.ts :is(.ts-quote, .ts-diagram, .ts-partners) > .ts-kicker::before {
+	background: #13b4bc;
+	height: 1.5px;
+	width: 28px;
+}
+
+.ts :is(.ts-diagram, .ts-partners) > p.ts-kicker {
+	color: #7fdde2;
+}
+
+.ts :is(.ts-diagram, .ts-partners) > h2 {
+	color: #fff;
+	font-family: var(--serif);
+	font-weight: 500;
+}
+
+.ts :is(.ts-diagram, .ts-partners) > h2 em {
+	background-image: linear-gradient(90deg, #7fdde2, #13b4bc 60%, #a6ecef);
+	font-weight: 500;
+	padding-right: 0.08em;
+}
+
+/* Sections come in as they are reached (only once the script runs, so the editor shows everything). */
+.ts.is-live :is(.ts-stats, .ts-quote, .ts-diagram, .ts-pillars, .ts-partners) .ts-rise {
+	opacity: 0;
+	transform: translateY(28px);
+	transition: opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+	transition-delay: calc(var(--d, 0) * 90ms);
+}
+
+.ts.is-live :is(.ts-stats, .ts-quote, .ts-diagram, .ts-pillars, .ts-partners) .ts-rise.is-in {
+	opacity: var(--fade, 1);
+	transform: none;
+}
+
+/* ---------- Grand: figures in a row ---------- */
+.ts .ts-stats {
+	background: #0b2427;
+	color: #fff;
+	display: grid;
+	overflow: hidden;
+	grid-auto-flow: column;
+	grid-template-columns: 1px repeat(3, 1fr);
+	grid-template-rows: auto auto;
+	padding: 0 max(24px, calc(50% - 600px));
+}
+
+.ts .ts-stats::before {
+	background: rgba(255, 255, 255, 0.1);
+	content: "";
+	grid-row: 1 / span 2;
+}
+
+/* The lines between the figures: each figure draws one down its right side, as far as the section goes
+   (the line under a figure is faded as a whole, so a border of its own would fade with it). */
+.ts .ts-stat,
+.ts .ts-stat__line {
+	border-right: 1px solid transparent;
+}
+
+.ts .ts-stat {
+	position: relative;
+}
+
+.ts .ts-stat::after {
+	background: rgba(255, 255, 255, 0.1);
+	content: "";
+	height: 2000px;
+	position: absolute;
+	right: -1px;
+	top: 0;
+	width: 1px;
+}
+
+.ts .ts-stat {
+	color: #7fdde2;
+	font-family: var(--serif);
+	font-size: 76px;
+	font-weight: 500;
+	letter-spacing: -0.01em;
+	line-height: 1;
+	padding: 56px 32px 0;
+}
+
+.ts .ts-stat em {
+	color: #fff;
+	font: 500 18px/1 "IBM Plex Sans Thai", sans-serif;
+	letter-spacing: 0;
+	margin-left: 8px;
+}
+
+.ts .ts-stat__line {
+	--fade: 0.7;
+
+	font-size: 15px;
+	opacity: var(--fade);
+	line-height: 1.6;
+	padding: 16px 32px 56px;
+}
+
+@media (max-width: 767px) {
+	.ts .ts-stats {
+		grid-auto-flow: row;
+		grid-template-columns: 1px 1fr;
+		grid-template-rows: none;
+	}
+
+	.ts .ts-stats::before {
+		grid-row: 1 / span 6;
+	}
+
+	.ts .ts-stat,
+	.ts .ts-stat__line {
+		grid-column: 2;
+	}
+
+	.ts .ts-stat:not(:first-child)::after {
+		content: none;
+	}
+
+	.ts .ts-stat {
+		font-size: 44px;
+		padding: 30px 18px 0;
+	}
+
+	.ts .ts-stat__line {
+		padding: 16px 18px 30px;
+	}
+}
+
+/* ---------- Grand: the statement beside its reasons, four scope links under it ---------- */
+.ts .ts-quote {
+	column-gap: 80px;
+	display: grid;
+	grid-template-columns: 5fr 7fr;
+	grid-template-rows: auto auto 1fr;
+	padding: 130px max(24px, calc(50% - 600px));
+}
+
+.ts .ts-quote > .ts-kicker {
+	grid-column: 1;
+}
+
+.ts .ts-quote > p:not(.ts-kicker) {
+	color: #3d4a4e;
+	font-size: 19px;
+	grid-column: 1;
+	line-height: 1.85;
+	margin-top: 28px;
+}
+
+.ts .ts-quote > p.ts-quote__note {
+	align-self: start;
+	border-top: 1px solid #d9e3e3;
+	color: #6b787b;
+	font-size: 16px;
+	margin-top: 32px;
+	padding-top: 32px;
+}
+
+.ts .ts-quote > h2 {
+	align-self: start;
+	color: #12232a;
+	font-size: 44px;
+	font-weight: 500;
+	grid-column: 2;
+	grid-row: 1 / span 3;
+	letter-spacing: normal;
+	line-height: 1.5;
+}
+
+.ts .ts-quote > h2::before {
+	color: #13b4bc;
+	content: "“";
+	display: block;
+	font: italic 400 150px/0.7 var(--serif);
+	height: 70px;
+}
+
+.ts .ts-quote > h2 strong {
+	color: #13b4bc;
+	font-weight: 700;
+}
+
+.ts .ts-chips {
+	display: grid;
+	gap: 16px;
+	grid-column: 1 / -1;
+	grid-template-columns: repeat(4, 1fr);
+	margin-top: 72px;
+}
+
+.ts .ts-chip a {
+	border: 1px solid #d9e3e3;
+	border-radius: 16px;
+	color: inherit;
+	display: block;
+	line-height: 1.2;
+	padding: 24px 22px;
+	text-decoration: none;
+	transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s, border-color 0.35s;
+}
+
+@media (hover: hover) {
+	.ts .ts-chip a:hover {
+		border-color: rgba(19, 180, 188, 0.6);
+		box-shadow: 0 26px 50px -24px rgba(11, 29, 38, 0.45);
+		transform: translateY(-6px);
+	}
+}
+
+.ts .ts-chip :is(em, mark, strong) {
+	display: block;
+}
+
+.ts .ts-chip em {
+	color: #13b4bc;
+	font-family: var(--serif);
+	font-size: 32px;
+	font-style: italic;
+	font-weight: 400;
+	line-height: 1;
+}
+
+.ts .ts-chip mark {
+	color: #6b787b;
+	font-size: 13px;
+	font-weight: 600;
+	letter-spacing: 0.14em;
+	margin-top: 16px;
+}
+
+.ts .ts-chip strong {
+	color: #12232a;
+	font-size: 22px;
+	font-weight: 600;
+	margin-top: 2px;
+}
+
+@media (max-width: 1024px) {
+	.ts .ts-quote {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.ts .ts-quote > h2 {
+		order: 1;
+	}
+
+	.ts .ts-quote > p.ts-quote__note {
+		align-self: stretch;
+		order: 2;
+	}
+
+	.ts .ts-chips {
+		grid-template-columns: 1fr 1fr;
+		order: 3;
+	}
+}
+
+@media (max-width: 767px) {
+	.ts .ts-quote {
+		padding-block: 80px;
+	}
+
+	.ts .ts-quote > p:not(.ts-kicker) {
+		font-size: 17px;
+	}
+
+	.ts .ts-quote > p.ts-quote__note {
+		font-size: 16px;
+	}
+
+	.ts .ts-quote > h2 {
+		font-size: 28px;
+	}
+
+	.ts .ts-quote > h2::before {
+		font-size: 110px;
+		height: 52px;
+	}
+
+	.ts .ts-chips {
+		gap: 12px;
+		margin-top: 44px;
+	}
+
+	.ts .ts-chip a {
+		padding: 18px 16px;
+	}
+
+	.ts .ts-chip strong {
+		font-size: 19px;
+	}
+}
+
+/* ---------- Grand: the four scopes around one goal (drawing) ---------- */
+.ts .ts-diagram {
+	background: #0b2427;
+	color: #fff;
+	column-gap: 60px;
+	display: grid;
+	grid-template-columns: 1fr 600px;
+	grid-template-rows: 1fr auto auto auto 1fr;
+	padding: 120px max(24px, calc(50% - 600px));
+}
+
+.ts .ts-diagram > .ts-kicker {
+	grid-area: 2 / 1;
+}
+
+.ts .ts-diagram > h2 {
+	font-size: 72px;
+	grid-area: 3 / 1;
+	line-height: 1.02;
+	margin: 22px 0 28px;
+}
+
+.ts .ts-diagram > p:not(.ts-kicker) {
+	font-size: 16px;
+	grid-area: 4 / 1;
+	line-height: 1.7;
+}
+
+.ts .ts-diagram__drawing {
+	display: block;
+	font-weight: 300;
+	text-rendering: auto;
+	grid-area: 1 / 2 / -1 / 3;
+	font-family: "IBM Plex Sans Thai", sans-serif;
+	height: auto;
+	width: 100%;
+}
+
+.ts .ts-diagram__node circle {
+	fill: #0f3337;
+	stroke: rgba(255, 255, 255, 0.18);
+	transition: fill 0.6s, stroke 0.6s;
+}
+
+.ts .ts-diagram__number {
+	fill: #fff;
+	font-family: var(--serif);
+}
+
+.ts .ts-diagram__name {
+	fill: #fff;
+	opacity: 0.45;
+	transition: opacity 0.6s;
+}
+
+.ts .ts-diagram__sub {
+	fill: rgba(255, 255, 255, 0.6);
+	opacity: 0.45;
+	transition: opacity 0.6s;
+}
+
+.ts .ts-diagram__node.is-on circle {
+	fill: #13b4bc;
+	stroke: #13b4bc;
+}
+
+.ts .ts-diagram__node.is-on :is(.ts-diagram__name, .ts-diagram__sub) {
+	opacity: 1;
+}
+
+.ts .ts-diagram__ring {
+	animation: ts-diagram-turn 60s linear infinite;
+	transform-box: fill-box;
+	transform-origin: center;
+}
+
+@keyframes ts-diagram-turn {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+@media (max-width: 1024px) {
+	.ts .ts-diagram {
+		display: block;
+	}
+
+	.ts .ts-diagram__drawing {
+		margin-top: 60px;
+	}
+}
+
+@media (max-width: 767px) {
+	.ts .ts-diagram {
+		padding-block: 80px;
+	}
+
+	.ts .ts-diagram > h2 {
+		font-size: 42px;
+	}
+}
+
+/* ---------- Grand: four picture cards, one per scope ---------- */
+.ts .ts-pillars {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	height: 620px;
+}
+
+.ts .ts-pillar {
+	align-items: flex-end;
+	color: #fff;
+	isolation: isolate;
+	justify-content: flex-start;
+	min-height: 0;
+	overflow: hidden;
+	padding: 34px 30px;
+}
+
+.ts .ts-pillar > .wp-block-cover__image-background {
+	background-position: center;
+	background-repeat: no-repeat;
+	background-size: cover;
+	transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+	z-index: -2;
+}
+
+.ts .ts-pillar > .wp-block-cover__background {
+	background: linear-gradient(180deg, rgba(6, 22, 24, 0.2), rgba(6, 22, 24, 0.92)) !important;
+	opacity: 1 !important;
+	z-index: -1;
+}
+
+.ts .ts-pillar {
+	transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s;
+}
+
+.ts .ts-pillar:hover > .wp-block-cover__image-background {
+	transform: scale(1.06);
+}
+
+/* Stronger than the rule that lets a card rise into place, which also sets its transform. */
+@media (hover: hover) {
+	.ts .ts-pillar:hover {
+		box-shadow: 0 26px 50px -24px rgba(11, 29, 38, 0.45);
+		transform: translateY(-6px) !important;
+		transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s !important;
+	}
+}
+
+.ts .ts-pillar > .wp-block-cover__inner-container {
+	position: static;
+	width: 100%;
+}
+
+.ts .ts-pillar__number {
+	color: #7fdde2;
+	font-family: var(--serif);
+	font-size: 64px;
+	font-weight: 500;
+	letter-spacing: -0.01em;
+	line-height: 1;
+}
+
+.ts .ts-pillar h3 {
+	color: #fff;
+	font-family: var(--serif);
+	font-size: 30px;
+	font-weight: 400;
+	line-height: 1.2;
+	margin: 14px 0 8px;
+}
+
+.ts .ts-pillar h3 a {
+	color: inherit;
+	text-decoration: none;
+}
+
+/* The whole card is the link. */
+.ts .ts-pillar h3 a::after {
+	content: "";
+	inset: 0;
+	position: absolute;
+}
+
+.ts .ts-pillar p:not(.ts-pillar__number, .ts-pillar__more) {
+	font-size: 15px;
+	line-height: 1.6;
+	opacity: 0.78;
+}
+
+.ts .ts-pillar .ts-pillar__more {
+	border-bottom: 1px solid #13b4bc;
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 1.2;
+	margin: 16px 0 4.2px;
+	width: fit-content;
+}
+
+.ts .ts-pillar__more .ts-icon {
+	margin-left: 0.35em;
+}
+
+@media (max-width: 1024px) {
+	.ts .ts-pillars {
+		grid-template-columns: 1fr 1fr;
+		height: auto;
+	}
+
+	.ts .ts-pillar {
+		min-height: 420px;
+	}
+}
+
+@media (max-width: 767px) {
+	.ts .ts-pillars {
+		grid-template-columns: 1fr;
+	}
+
+	.ts .ts-pillar {
+		min-height: 340px;
+	}
+}
+
+/* ---------- Grand: partner logos passing by ---------- */
+.ts .ts-partners {
+	background: #0b2427;
+	color: #fff;
+	padding-top: 110px;
+	text-align: center;
+}
+
+.ts .ts-partners > .ts-kicker {
+	justify-content: center;
+}
+
+.ts .ts-partners > h2 {
+	font-size: 72px;
+	line-height: 1.05;
+	margin-top: 16px;
+}
+
+.ts .ts-logos.wp-block-gallery {
+	border-block: 1px solid rgba(255, 255, 255, 0.08);
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px 0;
+	justify-content: center;
+	margin: 48px 0 0;
+	max-width: none;
+	overflow: hidden;
+	padding: 40px 0;
+}
+
+.ts .ts-logos.is-live {
+	display: block;
+}
+
+.ts .ts-logos__track {
+	animation: ts-logos-pass 120s linear infinite;
+	display: flex;
+	width: max-content;
+}
+
+.ts .ts-logos:hover .ts-logos__track {
+	animation-play-state: paused;
+}
+
+@keyframes ts-logos-pass {
+	to {
+		transform: translateX(-50%);
+	}
+}
+
+.ts .ts-logos.wp-block-gallery figure.wp-block-image {
+	flex: none;
+	margin: 0 28px 0 0 !important;
+	width: auto !important;
+}
+
+.ts .ts-logos.wp-block-gallery figure.wp-block-image img {
+	background: #fff;
+	border-radius: 16px;
+	display: block;
+	flex: none;
+	height: 92px;
+	max-width: none !important;
+	object-fit: fill;
+	padding: 6px 18px;
+	width: auto;
+}
+
+@media (max-width: 767px) {
+	.ts .ts-partners > h2 {
+		font-size: 42px;
+	}
+
+	.ts .ts-logos__track {
+		animation-duration: 80s;
+	}
+
+	.ts .ts-logos.wp-block-gallery figure.wp-block-image {
+		margin-right: 16px !important;
+	}
+
+	.ts .ts-logos.wp-block-gallery figure.wp-block-image img {
+		height: 64px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ts .ts-diagram__ring,
+	.ts .ts-logos__track {
+		animation: none;
+	}
+
+	.ts .ts-pillar,
+	.ts .ts-pillar > .wp-block-cover__image-background,
+	.ts .ts-chip a,
+	.ts .ts-diagram__drawing * {
+		transition: none;
+	}
+
+	.ts.is-live :is(.ts-stats, .ts-quote, .ts-diagram, .ts-pillars, .ts-partners) .ts-rise {
+		opacity: var(--fade, 1);
+		transform: none;
+		transition: none;
+	}
+}

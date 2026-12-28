@@ -34,6 +34,11 @@ COMPONENTS = {
     'converge': ['ts-converge'],
     'index': ['ts-index'],
     'powered': ['ts-powered'],
+    'stats': ['ts-stats', 'ts-stat'],
+    'quote': ['ts-quote', 'ts-chip'],
+    'diagram': ['ts-diagram'],
+    'pillars': ['ts-pillar'],
+    'partners': ['ts-partners', 'ts-logos'],
 }
 
 
