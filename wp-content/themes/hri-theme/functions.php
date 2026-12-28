@@ -310,6 +310,7 @@ function hri_clean_templates(): array {
 	return array(
 		'page-course-inhouse' => array( 'course-inhouse', 'crs' ),
 		'page-strategy'       => array( 'strategy', 'ts' ),
+		'page-grand'          => array( 'strategy', 'ts' ),
 	);
 }
 
@@ -500,6 +501,9 @@ add_filter(
 	'render_block_core/paragraph',
 	static function ( string $html, array $block ): string {
 		$class = (string) ( $block['attrs']['className'] ?? '' );
+		if ( str_contains( $class, 'ts-pillar__more' ) ) {
+			return (string) preg_replace( '#</p>\s*$#', '<svg class="ts-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></p>', $html, 1 );
+		}
 		if ( str_contains( $class, 'ts-hero__cue' ) ) {
 			return (string) preg_replace( '#</p>\s*$#', '<svg class="ts-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg></p>', $html, 1 );
 		}

@@ -1,0 +1,151 @@
+{
+ "about": "Pages built on the \"grand\" system: Transformation Solutions (the page above the four Strategy pages) and, later, Japanese Concept. live = hrideone.com as of 28 Dec 2026; clean = template page-grand. A section a page does not have is skipped (optional).",
+ "optional": true,
+ "sides": {
+  "live": {
+   "key": "live",
+   "base": "https://hrideone.com",
+   "path": "/{name}/",
+   "slow": true
+  },
+  "loc": {
+   "key": "clean",
+   "base": "http://127.0.0.1:8899/wp",
+   "path": "/{name}/"
+  },
+  "stg": {
+   "key": "clean",
+   "base": "https://new.hrideone.com",
+   "path": "/{name}/",
+   "slow": true
+  }
+ },
+ "hide": [
+  "#wpadminbar",
+  "[data-elementor-type=header]",
+  "header.wp-block-template-part",
+  "[class*=cookieadmin]",
+  ".grecaptcha-badge"
+ ],
+ "sections": {
+  "hero": {
+   "live": ".ga-hero",
+   "clean": ".ts-hero"
+  },
+  "stats": {
+   "live": ".ga-stats",
+   "clean": ".ts-stats"
+  },
+  "quote": {
+   "live": ".ga-quote",
+   "clean": ".ts-quote"
+  },
+  "diagram": {
+   "live": ".ga-diasec",
+   "clean": ".ts-diagram"
+  },
+  "pillars": {
+   "live": ".ga-pil",
+   "clean": ".ts-pillars"
+  },
+  "partners": {
+   "live": ".ga-partner",
+   "clean": ".ts-partners"
+  },
+  "close": {
+   "live": ".ga-close",
+   "clean": ".ts-close"
+  }
+ },
+ "states": [
+  {
+   "name": "00-rest",
+   "shoot": [
+    "hero",
+    "stats",
+    "quote",
+    "pillars",
+    "partners",
+    "close"
+   ]
+  },
+  {
+   "name": "05-diagram-second-lit",
+   "about": "The drawing lights its four circles in turn on a timer, so a picture at rest is a matter of luck. This state lights the second circle and stops the turn-taking.",
+   "do": [
+    {
+     "op": "js",
+     "live": "()=>{const n=[...document.querySelectorAll('.ga-dia .ga-node')];n.forEach((x,j)=>{x.classList.toggle('on',j===1);x.classList.toggle=()=>false})}",
+     "clean": "()=>{const n=[...document.querySelectorAll('.ts-diagram__node')];n.forEach((x,j)=>{x.classList.toggle('is-on',j===1);x.classList.toggle=()=>false})}",
+     "wait": 1200
+    }
+   ],
+   "shoot": [
+    "diagram"
+   ]
+  },
+  {
+   "name": "10-chip-hover",
+   "widths": [
+    1440
+   ],
+   "do": [
+    {
+     "op": "hover",
+     "live": ".ga-qch a.ga-qc:nth-of-type(2)",
+     "clean": ".ts-chip:nth-of-type(2) a"
+    }
+   ],
+   "shoot": [
+    "quote"
+   ],
+   "undo": [
+    {
+     "op": "away"
+    }
+   ]
+  },
+  {
+   "name": "20-pillar-hover",
+   "widths": [
+    1440
+   ],
+   "do": [
+    {
+     "op": "hover",
+     "live": ".ga-pil a.ga-pc:nth-of-type(2)",
+     "clean": ".ts-pillars .ts-pillar:nth-of-type(2)"
+    }
+   ],
+   "shoot": [
+    "pillars"
+   ],
+   "undo": [
+    {
+     "op": "away"
+    }
+   ]
+  },
+  {
+   "name": "40-close-button-hover",
+   "widths": [
+    1440
+   ],
+   "do": [
+    {
+     "op": "hover",
+     "live": ".ga-close a",
+     "clean": ".ts-close .wp-block-button__link"
+    }
+   ],
+   "shoot": [
+    "close"
+   ],
+   "undo": [
+    {
+     "op": "away"
+    }
+   ]
+  }
+ ]
+}

@@ -712,6 +712,13 @@
 			]
 		},
 		{
+			"name": "page-grand",
+			"title": "หน้า Transformation Solutions (block ล้วน)",
+			"postTypes": [
+				"page"
+			]
+		},
+		{
 			"name": "page-strategy",
 			"title": "หน้า Strategy ของ Transformation Solutions (block ล้วน)",
 			"postTypes": [

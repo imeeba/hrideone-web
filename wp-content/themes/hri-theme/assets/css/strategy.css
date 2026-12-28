@@ -1083,3 +1083,56 @@
 		transform: none;
 	}
 }
+
+/* =====================================================================================================
+ * Transformation Solutions (template "page-grand"): the page above the four Strategy pages.
+ * It opens and closes like them (.ts-hero, .ts-close); between sit five sections of its own.
+ * Their side space is live's: 24px, or what is left around 1200px.
+ * ===================================================================================================== */
+
+/* ---------- Grand: the opening picture's line runs the full width here ---------- */
+.ts--grand .ts-hero .ts-hero__sub {
+	max-width: none;
+}
+
+.ts .ts-chips {
+	display: grid;
+	gap: 16px;
+	grid-column: 1 / -1;
+	grid-template-columns: repeat(4, 1fr);
+	margin-top: 72px;
+}
+
+@media (max-width: 1024px) {
+	.ts .ts-chips {
+		grid-template-columns: 1fr 1fr;
+		order: 3;
+	}
+}
+
+@media (max-width: 767px) {
+	.ts .ts-chips {
+		gap: 12px;
+		margin-top: 44px;
+	}
+}
+
+/* ---------- Grand: four picture cards, one per scope ---------- */
+.ts .ts-pillars {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	height: 620px;
+}
+
+@media (max-width: 1024px) {
+	.ts .ts-pillars {
+		grid-template-columns: 1fr 1fr;
+		height: auto;
+	}
+}
+
+@media (max-width: 767px) {
+	.ts .ts-pillars {
+		grid-template-columns: 1fr;
+	}
+}

@@ -429,4 +429,104 @@
 		);
 		watch.observe( index );
 	}
+
+	/* ----- Transformation Solutions (template "page-grand") ----- */
+
+	/* Pieces of its sections rise into place when they are reached, one after the other. */
+	const rising = $$(
+		'.ts-stats > *, .ts-quote > :not(.ts-chips), .ts-diagram > *, .ts-pillar, .ts-partners > .ts-kicker, .ts-partners > h2'
+	);
+	rising.forEach( ( node ) => {
+		node.classList.add( 'ts-rise' );
+		node.style.setProperty( '--d', Math.min( Array.from( node.parentElement.children ).indexOf( node ), 6 ) );
+	} );
+
+	/* A figure counts up to its number the first time it is seen. */
+	const countUp = ( node ) => {
+		const text = node.firstChild;
+		const parts = text && text.nodeType === 3 && text.nodeValue.match( /^(\D*)(\d+)(.*)$/ );
+		if ( ! parts || calm ) {
+			return;
+		}
+		const to = Number( parts[ 2 ] );
+		const from = to > 1000 ? to - 60 : 0;
+		let start = 0;
+		const frame = ( now ) => {
+			start = start || now;
+			const done = Math.min( 1, ( now - start ) / 1600 );
+			text.nodeValue = parts[ 1 ] + Math.round( from + ( to - from ) * ( 1 - Math.pow( 1 - done, 3 ) ) ) + parts[ 3 ];
+			if ( done < 1 ) {
+				requestAnimationFrame( frame );
+			}
+		};
+		text.nodeValue = parts[ 1 ] + from + parts[ 3 ];
+		requestAnimationFrame( frame );
+	};
+
+	/* The drawing lights its four scopes in turn: quickly once, then slowly for as long as the page is open. */
+	const lightUp = ( drawing ) => {
+		const nodes = $$( '.ts-diagram__node', drawing );
+		if ( calm ) {
+			nodes.forEach( ( node ) => node.classList.add( 'is-on' ) );
+			return;
+		}
+		let turn = 0;
+		const step = () => {
+			nodes.forEach( ( node, index ) => node.classList.toggle( 'is-on', index === turn % nodes.length ) );
+			turn++;
+			setTimeout( step, turn < nodes.length ? 700 : 2400 );
+		};
+		step();
+	};
+
+	const reached = new IntersectionObserver(
+		( entries ) =>
+			entries.forEach( ( entry ) => {
+				if ( ! entry.isIntersecting ) {
+					return;
+				}
+				const node = entry.target;
+				node.classList.add( 'is-in' );
+				if ( node.classList.contains( 'ts-stat' ) ) {
+					countUp( node );
+				}
+				if ( node.classList.contains( 'ts-diagram__drawing' ) ) {
+					lightUp( node );
+				}
+				reached.unobserve( node );
+			} ),
+		{ threshold: 0.18, rootMargin: '0px 0px -6% 0px' }
+	);
+	rising.forEach( ( node ) => reached.observe( node ) );
+
+	/* Partner logos pass by in one endless row: the row is repeated until it is long enough to loop. */
+	$$( '.ts-logos' ).forEach( ( gallery ) => {
+		const logos = $$( 'figure', gallery );
+		if ( ! logos.length ) {
+			return;
+		}
+		const track = make( 'div', 'ts-logos__track' );
+		let copies = Math.max( 2, Math.ceil( 48 / logos.length ) );
+		copies += copies % 2;
+		for ( let copy = 0; copy < copies; copy++ ) {
+			logos.forEach( ( logo ) => {
+				const node = copy ? logo.cloneNode( true ) : logo;
+				const picture = $( 'img', node );
+				if ( picture ) {
+					picture.loading = 'eager';
+					picture.removeAttribute( 'srcset' );
+					picture.removeAttribute( 'sizes' );
+					if ( copy ) {
+						picture.alt = '';
+					}
+				}
+				if ( copy ) {
+					node.setAttribute( 'aria-hidden', 'true' );
+				}
+				track.appendChild( node );
+			} );
+		}
+		gallery.appendChild( track );
+		gallery.classList.add( 'is-live' );
+	} );
 } )();
