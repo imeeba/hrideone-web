@@ -205,7 +205,7 @@ add_action(
 			return;
 		}
 		$shared = ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) || ! file_exists( get_theme_file_path( 'assets/css/v2.min.css' ) ) ? 'assets/css/v2.css' : 'assets/css/v2.min.css';
-		// A page's own CSS, or the one its group shares (all course pages use courses.css).
+		// A page's own CSS, or the one its group shares (first part of the name).
 		$own = "assets/css/pages/{$name}.css";
 		if ( ! file_exists( get_theme_file_path( $own ) ) ) {
 			$own = 'assets/css/pages/' . strtok( $name, '_' ) . '.css';
