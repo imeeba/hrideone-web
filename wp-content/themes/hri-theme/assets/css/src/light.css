@@ -15168,7 +15168,7 @@ body:has(.lt-ng-menu) header.wp-block-template-part {
 .lt .lt-ng-hero::before {
 	background: #fce6c2;
 	height: 640px;
-	left: 960px;
+	right: -160px;
 	top: -80px;
 	width: 640px;
 }
@@ -15545,8 +15545,13 @@ body:has(.lt-ng-menu) header.wp-block-template-part {
 }
 
 .lt .lt-ng-hero__facts li + li {
-	border-left: 1px solid rgba(11, 36, 39, 0.1);
 	margin-left: 0;
+}
+
+/* The dividing line belongs to the fact before it, so it stays put when the strip wraps. */
+.lt .lt-ng-hero__facts li:not(:last-child) {
+	background: linear-gradient(rgba(11, 36, 39, 0.1), rgba(11, 36, 39, 0.1)) right 12px / 1px calc(100% - 24px) no-repeat;
+	padding-right: 23px;
 }
 
 .lt .lt-ng-hero__facts li::before {
@@ -16646,14 +16651,16 @@ body:has(.lt-ng-menu) header.wp-block-template-part {
 }
 
 .lt .lt-ng-after > .lt-ng-card {
-	display: grid;
-	grid-template-columns: auto auto minmax(0, 1fr);
-	justify-items: start;
+	align-content: flex-start;
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
 	margin-top: 36px;
+	row-gap: 8px;
 }
 
 .lt .lt-ng-after .lt-ng-card > :is(.lt-ng-card__tag, h3, p:not([class*="lt-ng-"])) {
-	grid-column: 1 / -1;
+	flex: 0 0 100%;
 }
 
 .lt .lt-ng-after .lt-ng-card__tag {
@@ -16673,27 +16680,37 @@ body:has(.lt-ng-menu) header.wp-block-template-part {
 	font-size: 14px;
 	font-weight: 500;
 	line-height: 1.5;
-	margin-top: 12px;
 	padding: 6px 12px;
+}
+
+.lt .lt-ng-after .lt-ng-card :is(.lt-ng-card__from, .lt-ng-card__to) {
+	margin-top: 0;
+}
+
+.lt .lt-ng-after .lt-ng-card .lt-ng-card__tag {
+	margin-bottom: 4px;
+}
+
+.lt .lt-ng-card__from.lt-ng-card__from {
+	margin-right: 34px;
+	position: relative;
 }
 
 .lt .lt-ng-card__to.lt-ng-card__to {
 	background: #e1f3f0;
 	color: var(--ng-teal);
-	margin-left: 34px;
-	position: relative;
 }
 
-.lt .lt-ng-card__to::before {
+.lt .lt-ng-card__from::after {
 	--sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M12 5l7 7-7 7'/%3E%3C/svg%3E");
 
 	-webkit-mask: var(--sign) center / contain no-repeat;
 	background: var(--ng-brown);
 	content: "";
 	height: 18px;
-	left: -26px;
 	mask: var(--sign) center / contain no-repeat;
 	position: absolute;
+	right: -26px;
 	top: 7.5px;
 	width: 18px;
 }
@@ -16701,11 +16718,12 @@ body:has(.lt-ng-menu) header.wp-block-template-part {
 .lt .lt-ng-after .lt-ng-card h3 {
 	font-size: 19px;
 	line-height: 1.2;
-	margin-top: 16px;
+	margin-top: 8px;
 }
 
 .lt .lt-ng-after .lt-ng-card > p:not([class*="lt-ng-"]) {
 	line-height: 1.65;
+	margin-top: 0;
 }
 
 .lt .lt-ng-after .lt-ng-card:nth-of-type(3) .lt-ng-card__tag {
@@ -17576,6 +17594,174 @@ body:has(.lt-ng-menu) header.wp-block-template-part {
 
 .lt .lt-ng-form .hri-lead__status:empty {
 	display: none;
+}
+
+/* ---------- Tablet and below ---------- */
+@media (max-width: 1024px) {
+	.lt:has(.lt-ng-menu) h2,
+	.lt :is(.lt-ng-method, .lt-ng-after, .lt-ng-who, .lt-ng-voices, .lt-ng-faq) > h2 {
+		font-size: 30px;
+	}
+
+	.lt .lt-ng-pain > h2 {
+		font-size: 32px;
+	}
+
+	.lt :is(.lt-ng-quiz, .lt-ng-skills) > h2 {
+		font-size: 26px;
+	}
+
+	.lt :is(.lt-ng-cake, .lt-ng-after, .lt-ng-coach, .lt-ng-price) > h2 {
+		font-size: 28px;
+	}
+
+	.lt .lt-ng-stop h2 {
+		font-size: 20px;
+	}
+
+	.lt .lt-ng-stop__line.lt-ng-stop__line {
+		font-size: clamp(30px, 4.2vw, 56px);
+		line-height: calc(1.1em + 0.985px);
+		top: 0;
+	}
+
+	.lt .lt-ng-hero h1 {
+		font-size: 8vw;
+	}
+
+	.lt .lt-ng-hero__sub.lt-ng-hero__sub {
+		font-size: 22px;
+	}
+
+	/* One column: words, then the deal sheet, then the facts. */
+	.lt > .wp-block-post-content > section.lt-ng-hero,
+	.lt > .wp-block-post-content > section.lt-ng-coach {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-rows: none;
+	}
+
+	.lt .lt-ng-hero > *,
+	.lt .lt-ng-coach > * {
+		grid-column: 1;
+	}
+
+	.lt .lt-ng-deal.lt-ng-deal {
+		grid-column: 1;
+		grid-row: 7;
+		margin-top: 40px;
+	}
+
+	.lt .lt-ng-deal::after,
+	.lt .lt-ng-deal__name.lt-ng-deal__name,
+	.lt .lt-ng-deal__rows.lt-ng-deal__rows,
+	.lt .lt-ng-deal__bars.lt-ng-deal__bars {
+		left: calc(50% - 210px);
+	}
+
+	.lt .lt-ng-deal__stamp.lt-ng-deal__stamp {
+		left: calc(50% + 131px);
+	}
+
+	.lt .lt-ng-hero__facts.lt-ng-hero__facts {
+		flex-wrap: wrap;
+		grid-column: 1;
+		justify-self: stretch;
+	}
+
+	.lt > .wp-block-post-content > section.lt-ng-pain {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		grid-template-rows: none;
+	}
+
+	.lt .lt-ng-pain > :is(.lt-ng-kicker, h2, p),
+	.lt .lt-ng-pain > figure {
+		grid-column: 1 / -1;
+		margin-right: 0;
+	}
+
+	.lt .lt-ng-pain > figure {
+		grid-row: 5;
+		margin: 48px 0 0;
+	}
+
+	.lt .lt-ng-pain > .lt-ng-card:nth-of-type(n + 3) {
+		grid-row: 7;
+		margin-top: 16px;
+	}
+
+	.lt > .wp-block-post-content > section.lt-ng-quiz {
+		grid-template-columns: minmax(0, 1fr);
+		padding: 4vw calc(var(--ng-edge) + 4vw) calc(96px + 4vw);
+	}
+
+	.lt .lt-ng-quiz__empty.lt-ng-quiz__empty,
+	.lt .lt-ng-result.lt-ng-result {
+		grid-column: 1;
+		grid-row: auto;
+		margin-top: 36px;
+	}
+
+	.lt > .wp-block-post-content > section.lt-ng-cake {
+		padding: calc(4vw + 1px) calc(var(--ng-edge) + 4vw + 1px) calc(97px + 4vw);
+	}
+
+	.lt > .wp-block-post-content > section.lt-ng-cake {
+		grid-template-columns: minmax(0, 1fr) auto;
+	}
+
+	.lt .lt-ng-cake > .lt-ng-case:nth-of-type(n) {
+		grid-column: 1 / -1;
+		margin-top: 12px;
+	}
+
+	.lt .lt-ng-cake > .lt-ng-case:nth-of-type(1) {
+		margin-top: 32px;
+	}
+
+	.lt :is(.lt-ng-method, .lt-ng-after, .lt-ng-who) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.lt :is(.lt-ng-method, .lt-ng-after, .lt-ng-who) > .lt-ng-card:nth-of-type(3) {
+		margin-top: 16px;
+	}
+
+	.lt .lt-ng-coach > figure {
+		grid-row: 1;
+		justify-self: center;
+		width: 340px;
+	}
+
+	.lt .lt-ng-coach__badge.lt-ng-coach__badge {
+		grid-row: 1;
+		margin-left: calc(50% - 186px);
+	}
+
+	.lt .lt-ng-coach > .lt-ng-kicker {
+		margin-top: 48px;
+	}
+
+	.lt > .wp-block-post-content > section:is(.lt-ng-price, .lt-ng-faq) {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.lt .lt-ng-price__card.lt-ng-price__card {
+		margin-top: 24px;
+	}
+
+	.lt .lt-ng-faq details:nth-of-type(2) {
+		margin-top: 8px;
+	}
+
+	.lt > .wp-block-post-content > section.lt-ng-closing {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.lt .lt-ng-closing > .wp-block-buttons {
+		grid-column: 1;
+		grid-row: auto;
+		margin-top: 18px;
+	}
 }
 
 /* ---------- Movement ---------- */
