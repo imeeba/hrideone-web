@@ -192,6 +192,12 @@ Proposed in round 3, approved by Jimmi on 28 Dec 2026 (decision card, "รับ
 | 6 | Culture Strategy, "steps" section, 768 | Clean page shows a readable one-column list (1794 px tall); live is 3612 px | Live is broken at this width: its two-column grid squeezes each step's text to zero width, words stack one per line and run into the next heading |
 | 7 | People Strategy hero, all widths | Up to 36 colour levels along edges of the photo (35% of the picture, not visible side by side) | Live serves the 2400 px original; the block site caps uploads at 1600 px (site-wide speed rule in hri-core `images.php`) |
 
+Proposed at the end of round 6, approved by Jimmi on 29 Dec 2026 (decision card, "รับข้อ 10"):
+
+| # | Where | Difference | Reason |
+| --- | --- | --- | --- |
+| 10 | Next Director, Round Table, Lean, New Manager | Page styles are smaller than live's but not halved: 33 vs 60 KB, 54 vs 72, 43 vs 59, 45 vs 50 | These pages carry many drawings and behaviours of their own; PageSpeed mobile is 91 to 98 on all four, so cutting further would cost detail for little gain |
+
 ## Round 3 result, Strategy pages (local build, 28 Dec 2026)
 
 Local build against the frozen live captures, 139 pictures: 68 identical; 34 no larger than live's own repeat
@@ -900,6 +906,44 @@ Lessons:
 157. Phone-only behaviour that live builds by script (a pinned drawing, cards that turn at 60% of the screen,
      a small sticky square over a list of all outcomes) is built the same way, below 768 px only.
 158. Borders between cells that wrap differ per width: check which rows carry the top line at each width.
+
+## Round 7, Negotiation Mastery (1.8.21)
+
+`/public-training/negotiation-mastery/` (live root `#nm4`, an Elementor page with its own rules and script).
+Generator `python3 scripts/clean/ng.py`, component `ng` (`lt-ng-*`), script `assets/js/light/ng.js`, spec
+`scripts/parity/specs/ng.json` (page name `negotiation`), baseline `light-ng-2026-12-29` (75 pictures).
+
+Result on the local site against frozen live: every picture has live's size at 1440, 768 and 390 except the
+form (no reCAPTCHA note row, exception 1). 313 blocks, 21 groups (7%), 0 invalid; the editor check passes.
+Styles 10.3 + 55.1 KB against about 60 KB of page rules on live: larger, not halved (report).
+
+What is left, all looked at:
+
+- Hovered teal buttons: on live the label turns teal too and vanishes. Not copied, the label stays white.
+- The coach photo (Thai file name) and the video covers do not load on the local site: judge on staging.
+- The form puts the cursor in the first field, so its ring shows; the early-bird line is hidden because the
+  date has passed, as on live.
+- Drawn icons, the turned stamp and the moving dots of the ninth skill: a few hundred edge pixels.
+- `h1` is only the English title, the Thai line under it is a paragraph. Live's hidden gallery is left out.
+
+Lessons:
+
+159. Live links can be `display: contents`: they have no box, so hover the text or the button around them.
+160. A button with an endless glow never counts as stable: the harness scrolls to it by script.
+161. `p:not([class])` never matches, blocks carry their own class. Use `p:not([class*="lt-ng-"])`, and keep
+     the component prefix out of classes a script adds (`is-rise`, not `lt-ng-rise`).
+162. A regex for `<b>` also matches `<br>`. Ask for a space or `>` after the letter.
+163. The base theme draws its own marker on every Details summary: override it in the component.
+164. Live's shared icon variables have their own line widths (2, arrow 2.2): read them, do not assume 1.5.
+165. A row that is hidden when the page loads never meets the screen, so its entrance never starts. Mark it as
+     arrived when it is shown.
+166. A rule shared by two icon kinds took a `position: relative` meant for one, and the other icon vanished in
+     all widths. The picture diff showed it as 14 x 14 clusters: look at small clusters too.
+167. Gradient words over two lines need `box-decoration-break: clone`, headings `text-wrap: balance`.
+168. Heights off by a few hundredths move every later section across a pixel edge. Compare section offsets to
+     two decimals before chasing one-pixel text shifts.
+169. Hide rules in a spec must beat live's `!important` ones: live's bottom bar sat on every phone picture
+     until the selector was made stronger. The phone baseline was frozen again.
 
 ## Round 1 result (In-House courses, 15 pages, 28 Dec 2026)
 
