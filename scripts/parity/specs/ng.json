@@ -28,7 +28,7 @@
   "[class*=cookieadmin]",
   ".grecaptcha-badge",
   "html body #nmFab",
-  "html body #nmBar",
+  "html body #nm4 #nmBar.nm-mbar.nm-mbar",
   ".lt-ng-fabs"
  ],
  "unstick": [

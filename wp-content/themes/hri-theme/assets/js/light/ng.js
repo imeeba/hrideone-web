@@ -106,6 +106,10 @@
 		var way = function ( index ) {
 			press( ways, ways[ index ] );
 			cake.classList.toggle( 'is-split', 0 === index );
+			// The row that was hidden until now never met the screen: show it as arrived.
+			all( '.lt-ng-cake__end', cake ).forEach( function ( row ) {
+				row.classList.add( 'is-in' );
+			} );
 		};
 		ways.forEach( function ( made, index ) {
 			made.addEventListener( 'click', function () {
