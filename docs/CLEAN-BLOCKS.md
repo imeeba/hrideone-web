@@ -198,6 +198,12 @@ Proposed at the end of round 6, approved by Jimmi on 29 Dec 2026 (decision card,
 | --- | --- | --- | --- |
 | 10 | Next Director, Round Table, Lean, New Manager | Page styles are smaller than live's but not halved: 33 vs 60 KB, 54 vs 72, 43 vs 59, 45 vs 50 | These pages carry many drawings and behaviours of their own; PageSpeed mobile is 91 to 98 on all four, so cutting further would cost detail for little gain |
 
+Proposed at the end of round 7, approved by Jimmi on 29 Dec 2026 (decision card, "รับข้อ 11"):
+
+| # | Where | Difference | Reason |
+| --- | --- | --- | --- |
+| 11 | Negotiation Mastery, Oxygen Leadership | Page styles are not halved: 65 KB against about 60 KB on live, and 64 against about 68 | What is left is the look of these two pages alone; PageSpeed mobile is 91 and 90 |
+
 ## Round 3 result, Strategy pages (local build, 28 Dec 2026)
 
 Local build against the frozen live captures, 139 pictures: 68 identical; 34 no larger than live's own repeat
@@ -915,7 +921,7 @@ Generator `python3 scripts/clean/ng.py`, component `ng` (`lt-ng-*`), script `ass
 
 Result on the local site against frozen live: every picture has live's size at 1440, 768 and 390 except the
 form (no reCAPTCHA note row, exception 1). 313 blocks, 21 groups (7%), 0 invalid; the editor check passes.
-Styles 10.3 + 55.1 KB against about 60 KB of page rules on live: larger, not halved (report).
+Styles 10.3 + 55.1 KB against about 60 KB of page rules on live: larger, not halved (exception 11).
 
 What is left, all looked at:
 
@@ -953,7 +959,7 @@ Generator `python3 scripts/clean/ox.py`, component `ox` (`lt-ox-*`), script `ass
 
 Result on the local site against frozen live: every picture has live's size at 1440, 768 and 390 except the
 form (no reCAPTCHA note row, exception 1). 388 blocks, 25 groups (6%), 0 invalid; the editor check passes.
-Styles 7.3 + 57 KB against about 68 KB of page rules on live: not halved (report).
+Styles 7.3 + 57 KB against about 68 KB of page rules on live: not halved (exception 11).
 
 `split_css.py` now also gives a component the rules that name it as `[class*="lt-ox-"]`; they used to land in the
 shared `light.css`, which every light page loads. Shared file: 13.8 → 7.3 KB minified.
