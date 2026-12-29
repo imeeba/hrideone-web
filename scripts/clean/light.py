@@ -173,6 +173,15 @@ def load(slug, live):
     return data
 
 
+# Words the client changed on live after the frozen copies were taken: a rebuilt page keeps them.
+LIVE_EDITS = [
+    # 29 Dec 2026, the office moved.
+    ('118 อาคารบล็อก 28X ห้องเลขที่ X406 ชั้นที่ 4 ซอย จุฬา 5 แขวงวังใหม่ เขตปทุมวัน กรุงเทพมหานคร 10330',
+     '952 อาคารรามาแลนด์ ชั้น 13 ถนนพระราม 4 แขวงสุริยวงศ์ เขตบางรัก กรุงเทพมหานคร 10500'),
+    ('เลขทะเบียนนิติบุคคล : 0105548058192', 'เลขประจำตัวผู้เสียภาษี 0105548058192'),
+]
+
+
 def main(slugs, builder=None):
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
@@ -195,6 +204,8 @@ def main(slugs, builder=None):
             page.form = json.loads(form.group(1)) if form else None
             tree = page.tree()
             markup, bad = editor.evaluate(course.SERIALIZE, tree)
+            for before, after in LIVE_EDITS:
+                markup = markup.replace(before, after)
             for line in bad:
                 print('  INVALID', line)
             leftovers = sorted(set(re.findall(r'\b(?:elementor|e-con|el-|hri-a|fx-)[\w-]*', markup)))
