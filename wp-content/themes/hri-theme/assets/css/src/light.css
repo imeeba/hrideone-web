@@ -14933,3 +14933,2877 @@ body:has(.lt-nm-menu) header.wp-block-template-part {
 		stroke-dashoffset: 0;
 	}
 }
+
+/* ==========================================================================
+   Negotiation Mastery (component "ng"): a course page with a look of its own. Warm paper, deep teal, amber.
+   Page: .lt-ng-menu (stays on screen), .lt-ng-hero (.lt-ng-deal: the deal sheet), .lt-ng-pain (.lt-ng-card
+   with a Details block), .lt-ng-quiz (.lt-ng-quiz__options, .lt-ng-result), .lt-ng-stop, .lt-ng-cake
+   (.lt-ng-cake__modes, .lt-ng-case, .lt-ng-cake__end), .lt-ng-method, .lt-ng-skills (.lt-ng-skill),
+   .lt-ng-after, .lt-ng-who, .lt-ng-coach, .lt-ng-voices, .lt-ng-price (.lt-ng-price__card), .lt-ng-faq,
+   .lt-ng-closing, .lt-ng-fabs, .lt-ng-form (a dialog).
+   The script ng.js marks what is chosen with .is-on and the way of negotiating with .is-split.
+   ========================================================================== */
+@font-face {
+	font-display: swap;
+	font-family: "Bricolage Grotesque Optical";
+	font-style: normal;
+	font-weight: 800;
+	src: url("../fonts/bricolage-grotesque/bricolage-grotesque-optical-800-latin.woff2") format("woff2");
+}
+
+.lt:has(.lt-ng-menu) {
+	--ng-ink: #0b2427;
+	--ng-paper: #f7f6f2;
+	--ng-teal: #0b6e73;
+	--ng-teal2: #0e7b76;
+	--ng-amber: #f2a93b;
+	--ng-brown: #c27a12;
+	--ng-dark: #9a5b00;
+	--ng-soft: #4a5d6b;
+	--ng-rule: rgba(11, 36, 39, 0.08);
+	--ng-blend: linear-gradient(100deg, #0b6e73 0%, #0e7b76 55%, #c27a12 100%);
+	--ng-edge: max(24px, calc(50% - 590px));
+
+	background: var(--ng-paper);
+	color: var(--ng-ink);
+	font-size: 20px;
+	line-height: 1.5;
+	overflow: clip;
+}
+
+body:has(.lt-ng-menu) header.wp-block-template-part {
+	inset-block-start: auto;
+	position: relative;
+}
+
+.lt > .wp-block-post-content > section[class*="lt-ng-"] {
+	margin: 0;
+	max-width: none;
+	padding: 72px var(--ng-edge);
+	position: relative;
+}
+
+.lt:has(.lt-ng-menu) p,
+.lt:has(.lt-ng-menu) li {
+	font-weight: 400;
+	margin: 0;
+}
+
+.lt:has(.lt-ng-menu) :is(h1, h2, h3, h4, summary) {
+	text-wrap: wrap;
+}
+
+.lt:has(.lt-ng-menu) ul {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+/* The coloured words of a heading */
+.lt :is(.lt-ng-hero, .lt-ng-pain, .lt-ng-stop, .lt-ng-method, .lt-ng-skills, .lt-ng-after, .lt-ng-price) :is(h1, h2) em {
+	-webkit-background-clip: text;
+	background: var(--ng-blend);
+	background-clip: text;
+	color: transparent;
+	font-style: normal;
+}
+
+/* ---------- Buttons of this page ---------- */
+.lt [class*="lt-ng-"] .wp-block-button__link,
+.lt .lt-ng-form button[type="submit"] {
+	--ng-fill: linear-gradient(100deg, #0e7b76, #0b6e73);
+	--ng-line: transparent;
+
+	background: var(--ng-fill);
+	border: 0 solid var(--ng-line);
+	border-radius: 999px;
+	box-shadow: none;
+	color: #fff;
+	font-size: 17px;
+	font-weight: 600;
+	gap: 10px;
+	line-height: 1.5;
+	min-height: 0;
+	padding: 17px 30px;
+	transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.lt [class*="lt-ng-"] .is-line .wp-block-button__link {
+	--ng-fill: #fff;
+	--ng-line: #e7c38a;
+
+	border-width: 1px;
+	color: var(--ng-ink);
+	font-weight: 400;
+	padding: 16px 26px;
+}
+
+.lt [class*="lt-ng-"] a.wp-block-button__link:hover,
+.lt .lt-ng-form button[type="submit"]:hover {
+	background: var(--ng-fill);
+	border-color: var(--ng-line);
+	box-shadow: 0 16px 34px -10px rgba(11, 110, 115, 0.55);
+	filter: none;
+	transform: translateY(-2px);
+}
+
+.lt [class*="lt-ng-"] .is-style-arrow .wp-block-button__link::after {
+	--arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M12 5l7 7-7 7'/%3E%3C/svg%3E");
+
+	height: 18px;
+	margin: 0;
+	transition: none;
+	width: 18px;
+}
+
+.lt [class*="lt-ng-"] .is-style-arrow .wp-block-button__link:hover::after {
+	transform: none;
+}
+
+.lt [class*="lt-ng-"] :is(.is-ask, .is-chat, .is-call) .wp-block-button__link::before {
+	--sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z'/%3E%3Ccircle cx='7.5' cy='7.5' r='.5' fill='black'/%3E%3C/svg%3E");
+
+	-webkit-mask: var(--sign) center / contain no-repeat;
+	background: currentColor;
+	content: "";
+	flex: none;
+	height: 18px;
+	mask: var(--sign) center / contain no-repeat;
+	width: 18px;
+}
+
+.lt [class*="lt-ng-"] .is-chat .wp-block-button__link::before {
+	--sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719'/%3E%3C/svg%3E");
+}
+
+.lt [class*="lt-ng-"] .is-call .wp-block-button__link::before {
+	--sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384'/%3E%3C/svg%3E");
+
+	height: 16px;
+	width: 16px;
+}
+
+/* ---------- Page menu ---------- */
+.lt .lt-ng-menu.lt-ng-menu {
+	-webkit-backdrop-filter: blur(14px);
+	align-items: center;
+	backdrop-filter: blur(14px);
+	background: rgba(247, 246, 242, 0.92);
+	border-bottom: 1px solid var(--ng-rule);
+	display: flex;
+	height: 61px;
+	inset-block-start: var(--hri-top, 0px);
+	justify-content: space-between;
+	margin: 0;
+	max-width: none;
+	padding: 0 var(--ng-edge);
+	position: sticky;
+	z-index: 40;
+}
+
+.lt .lt-ng-menu__name.lt-ng-menu__name {
+	color: var(--ng-ink);
+	font-size: 18px;
+	font-weight: 600;
+	letter-spacing: -0.3px;
+	line-height: 1.5;
+}
+
+.lt .lt-ng-menu__name em {
+	color: var(--ng-brown);
+	font-style: normal;
+}
+
+.lt .lt-ng-menu > ul {
+	display: flex;
+	gap: 26px;
+}
+
+.lt .lt-ng-menu li {
+	font-size: 14px;
+	line-height: 1.5;
+}
+
+.lt .lt-ng-menu li a {
+	color: #34485a;
+	text-decoration: none;
+	transition: color 0.28s;
+}
+
+.lt .lt-ng-menu li a:hover {
+	color: var(--ng-teal);
+}
+
+.lt .lt-ng-menu .wp-block-buttons {
+	margin: 0;
+}
+
+.lt .lt-ng-menu .wp-block-button__link {
+	--ng-fill: var(--ng-teal);
+
+	font-size: 14px;
+	padding: 11.5px 20px;
+}
+
+/* ---------- Hero ---------- */
+.lt > .wp-block-post-content > section.lt-ng-hero {
+	column-gap: 40px;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	grid-template-rows: 1fr auto auto auto auto auto 1fr auto;
+	padding-bottom: 56px;
+	padding-top: 64px;
+}
+
+.lt .lt-ng-hero::before,
+.lt .lt-ng-hero::after {
+	border-radius: 50%;
+	content: "";
+	filter: blur(90px);
+	opacity: 0.8;
+	position: absolute;
+	z-index: 0;
+}
+
+.lt .lt-ng-hero::before {
+	background: #fce6c2;
+	height: 640px;
+	left: 960px;
+	top: -80px;
+	width: 640px;
+}
+
+.lt .lt-ng-hero::after {
+	background: #c7e9e6;
+	height: 520px;
+	left: -200px;
+	top: 300px;
+	width: 520px;
+}
+
+.lt .lt-ng-hero > * {
+	grid-column: 1;
+	margin-block-start: 0;
+	position: relative;
+	z-index: 1;
+}
+
+.lt .lt-ng-hero__badge.lt-ng-hero__badge {
+	background: var(--ng-ink);
+	border-radius: 999px;
+	color: #fff;
+	font-size: 14px;
+	grid-row: 2;
+	justify-self: start;
+	line-height: 1.5;
+	padding: 8px 16px;
+}
+
+.lt .lt-ng-hero__badge strong {
+	color: var(--ng-amber);
+	font-weight: 600;
+}
+
+.lt .lt-ng-hero h1 {
+	color: var(--ng-ink);
+	font-family: "Bricolage Grotesque Optical", "IBM Plex Sans Thai", sans-serif;
+	font-size: 112px;
+	font-weight: 800;
+	grid-row: 3;
+	letter-spacing: -3px;
+	line-height: 0.9;
+	margin: 24px 0 0;
+}
+
+.lt .lt-ng-hero h1 em {
+	padding: 0.08em 0 0.14em;
+}
+
+.lt .lt-ng-hero__sub.lt-ng-hero__sub {
+	color: var(--ng-ink);
+	font-size: 30px;
+	font-weight: 600;
+	grid-row: 4;
+	line-height: 1.4;
+	margin-top: 24px;
+}
+
+.lt .lt-ng-hero__sub em {
+	color: var(--ng-teal2);
+	font-style: normal;
+}
+
+.lt .lt-ng-hero__lead.lt-ng-hero__lead {
+	color: var(--ng-soft);
+	font-size: 18px;
+	grid-row: 5;
+	line-height: 1.65;
+	margin-top: 18px;
+	max-width: 540px;
+}
+
+.lt .lt-ng-hero__lead strong {
+	color: var(--ng-ink);
+	font-weight: 400;
+}
+
+.lt .lt-ng-hero > .wp-block-buttons {
+	gap: 12px;
+	grid-row: 6;
+	margin: 30px 0 0;
+}
+
+/* The deal sheet beside the words */
+.lt .lt-ng-deal.lt-ng-deal {
+	align-self: start;
+	grid-column: 2;
+	grid-row: 1 / 8;
+	height: 620px;
+	margin: 0;
+	position: relative;
+}
+
+.lt .lt-ng-deal::before {
+	background: repeating-linear-gradient(135deg, rgba(11, 36, 39, 0.04) 0, rgba(11, 36, 39, 0.04) 2px, transparent 2px, transparent 14px);
+	border-radius: 28px;
+	content: "";
+	inset: 40px 30px;
+	position: absolute;
+}
+
+.lt .lt-ng-deal::after {
+	border-radius: 20px;
+	box-shadow: 0 40px 80px -40px rgba(11, 36, 39, 0.55);
+	content: "";
+	height: 422px;
+	left: 75px;
+	position: absolute;
+	top: 129px;
+	width: 420px;
+}
+
+.lt .lt-ng-deal > * {
+	position: absolute;
+	z-index: 1;
+}
+
+.lt .lt-ng-deal__ask.lt-ng-deal__ask,
+.lt .lt-ng-deal__reply.lt-ng-deal__reply {
+	border-radius: 18px 18px 18px 4px;
+	color: #fff;
+	font-size: 16px;
+	font-weight: 500;
+	line-height: 1.5;
+	padding: 12px 16px;
+	z-index: 2;
+}
+
+.lt .lt-ng-deal__ask.lt-ng-deal__ask {
+	background: var(--ng-ink);
+	box-shadow: 0 16px 30px -16px rgba(11, 36, 39, 0.6);
+	left: 0;
+	max-width: 250px;
+	top: 44px;
+}
+
+.lt .lt-ng-deal__reply.lt-ng-deal__reply {
+	background: var(--ng-teal);
+	border-radius: 18px 18px 4px;
+	box-shadow: 0 16px 30px -16px rgba(11, 110, 115, 0.7);
+	font-size: 15px;
+	max-width: 260px;
+	right: 0;
+	top: 569px;
+}
+
+.lt :is(.lt-ng-deal__ask, .lt-ng-deal__reply) strong {
+	color: var(--ng-soft);
+	font-size: 12px;
+	font-weight: 500;
+	left: 6px;
+	line-height: 1.5;
+	position: absolute;
+	top: -22px;
+}
+
+.lt .lt-ng-deal__reply strong {
+	left: auto;
+	right: 6px;
+}
+
+/* The sheet itself is drawn by the name line (its top), the rows and the bars (its bottom). */
+.lt .lt-ng-deal__name.lt-ng-deal__name,
+.lt .lt-ng-deal__rows.lt-ng-deal__rows,
+.lt .lt-ng-deal__bars.lt-ng-deal__bars {
+	background: #fff;
+	border: solid var(--ng-rule);
+	border-width: 0 1px;
+	left: 75px;
+	padding: 0 26px;
+	width: 420px;
+}
+
+.lt .lt-ng-deal__name.lt-ng-deal__name {
+	align-items: center;
+	border-radius: 20px 20px 0 0;
+	border-top-width: 1px;
+	color: var(--ng-ink);
+	display: flex;
+	font-size: 15px;
+	font-weight: 600;
+	height: 65px;
+	justify-content: space-between;
+	letter-spacing: 2px;
+	line-height: 24px;
+	padding-bottom: 17px;
+	padding-top: 24px;
+	top: 129px;
+}
+
+.lt .lt-ng-deal__name em {
+	background: #f1efe8;
+	border-radius: 999px;
+	color: var(--ng-soft);
+	font-size: 12px;
+	font-style: normal;
+	font-weight: 400;
+	letter-spacing: 0;
+	line-height: 18px;
+	padding: 3px 10px;
+}
+
+.lt .lt-ng-deal__rows.lt-ng-deal__rows {
+	height: 237px;
+	top: 194px;
+}
+
+.lt .lt-ng-deal__rows li {
+	align-items: center;
+	border-bottom: 1px solid #eceae3;
+	color: var(--ng-ink);
+	display: flex;
+	font-size: 15px;
+	justify-content: space-between;
+	line-height: 1.5;
+	padding: 10px 0;
+}
+
+.lt .lt-ng-deal__rows strong {
+	align-items: center;
+	display: flex;
+	font-weight: 400;
+	gap: 8px;
+}
+
+.lt .lt-ng-deal__rows s {
+	color: #7a8590;
+	position: relative;
+	text-decoration: none;
+}
+
+.lt .lt-ng-deal__rows s::after {
+	background: #c0392b;
+	content: "";
+	height: 2px;
+	inset: 52% -2px auto;
+	position: absolute;
+}
+
+.lt .lt-ng-deal__rows em {
+	background: #fff1da;
+	border-radius: 999px;
+	color: var(--ng-dark);
+	font-size: 12px;
+	font-style: normal;
+	font-weight: 600;
+	line-height: 1.5;
+	padding: 2px 8px;
+}
+
+.lt .lt-ng-deal__rows li:nth-child(n + 3) {
+	color: var(--ng-teal);
+}
+
+.lt .lt-ng-deal__rows li:last-child {
+	align-items: baseline;
+	border: 0;
+	color: var(--ng-ink);
+	font-weight: 600;
+	padding: 14px 0 4px;
+}
+
+.lt .lt-ng-deal__rows li:last-child strong {
+	font-size: 30px;
+	font-weight: 600;
+}
+
+.lt .lt-ng-deal__bars.lt-ng-deal__bars {
+	border-bottom-width: 1px;
+	border-radius: 0 0 20px 20px;
+	display: grid;
+	gap: 10px;
+	height: 120px;
+	padding-bottom: 24px;
+	padding-top: 14px;
+	top: 431px;
+}
+
+.lt .lt-ng-deal__bars li {
+	color: var(--ng-soft);
+	display: flex;
+	flex-wrap: wrap;
+	font-size: 13px;
+	justify-content: space-between;
+	line-height: 1.5;
+}
+
+.lt .lt-ng-deal__bars strong {
+	font-weight: inherit;
+}
+
+.lt .lt-ng-deal__bars li {
+	padding-bottom: 16px;
+	position: relative;
+}
+
+.lt .lt-ng-deal__bars li::before,
+.lt .lt-ng-deal__bars li::after {
+	background: #f1efe8;
+	border-radius: 12px;
+	bottom: 0;
+	content: "";
+	height: 12px;
+	left: 0;
+	position: absolute;
+	width: 100%;
+}
+
+.lt .lt-ng-deal__bars li::after {
+	background: #9aa3ab;
+	width: 37.5%;
+}
+
+.lt .lt-ng-deal__bars li:last-child {
+	color: var(--ng-dark);
+	font-weight: 600;
+}
+
+.lt .lt-ng-deal__bars li:last-child::after {
+	background: linear-gradient(90deg, #0e7b76, #f2a93b);
+	width: 100%;
+}
+
+.lt .lt-ng-deal__stamp.lt-ng-deal__stamp {
+	background: rgba(255, 255, 255, 0.9);
+	border: 3px solid var(--ng-brown);
+	border-radius: 50%;
+	color: var(--ng-brown);
+	font-size: 10px;
+	font-weight: 600;
+	height: 96px;
+	left: 416px;
+	letter-spacing: 2px;
+	line-height: 1.5;
+	padding-top: 22.5px;
+	text-align: center;
+	top: 250px;
+	transform: rotate(-12deg);
+	width: 96px;
+}
+
+.lt .lt-ng-deal__stamp::first-line {
+	font-size: 22px;
+	letter-spacing: 1px;
+	line-height: 30px;
+}
+
+/* Three facts under both columns */
+.lt .lt-ng-hero__facts.lt-ng-hero__facts {
+	align-items: center;
+	background: #fff;
+	border: 1px solid var(--ng-rule);
+	border-radius: 16px;
+	box-shadow: 0 24px 50px -28px rgba(11, 36, 39, 0.4);
+	display: flex;
+	grid-column: 1 / -1;
+	grid-row: 8;
+	justify-self: center;
+	margin-top: 36px;
+	padding: 6px;
+}
+
+.lt .lt-ng-hero__facts li {
+	color: var(--ng-ink);
+	display: grid;
+	font-size: 16px;
+	font-weight: 600;
+	grid-template-columns: 40px auto;
+	column-gap: 12px;
+	line-height: 1.5;
+	padding: 14px 22px;
+	position: relative;
+}
+
+.lt .lt-ng-hero__facts li + li {
+	border-left: 1px solid rgba(11, 36, 39, 0.1);
+	margin-left: 0;
+}
+
+.lt .lt-ng-hero__facts li::before {
+	background: #e3f2f1;
+	border-radius: 12px;
+	content: "";
+	grid-row: 1 / 3;
+	height: 40px;
+	width: 40px;
+}
+
+.lt .lt-ng-hero__facts li::after {
+	--sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M8 2v3M16 2v3M3 9h18'/%3E%3Crect width='18' height='18' x='3' y='3' rx='2'/%3E%3C/svg%3E");
+
+	-webkit-mask: var(--sign) center / 20px 20px no-repeat;
+	background: var(--ng-teal);
+	content: "";
+	height: 40px;
+	left: 22px;
+	mask: var(--sign) center / 20px 20px no-repeat;
+	position: absolute;
+	top: 15px;
+	width: 40px;
+}
+
+.lt .lt-ng-hero__facts li:nth-child(2)::after {
+	--sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0'/%3E%3Ccircle cx='12' cy='10' r='3'/%3E%3C/svg%3E");
+}
+
+.lt .lt-ng-hero__facts li:nth-child(3) {
+	color: var(--ng-dark);
+}
+
+.lt .lt-ng-hero__facts li:nth-child(3)::before {
+	background: #fff1da;
+}
+
+.lt .lt-ng-hero__facts li:nth-child(3)::after {
+	--sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z'/%3E%3Ccircle cx='7.5' cy='7.5' r='.5'/%3E%3C/svg%3E");
+
+	background: var(--ng-dark);
+}
+
+.lt .lt-ng-hero__facts em {
+	color: var(--ng-soft);
+	font-size: 12px;
+	font-style: normal;
+	font-weight: 400;
+	grid-column: 2;
+}
+
+/* ---------- Shared small parts ---------- */
+.lt .lt-ng-kicker.lt-ng-kicker {
+	color: var(--ng-teal2);
+	font-size: 16px;
+	font-weight: 600;
+	letter-spacing: 2px;
+	line-height: 1.5;
+}
+
+.lt:has(.lt-ng-menu) h2 {
+	color: var(--ng-ink);
+	font-size: 50px;
+	font-weight: 600;
+	letter-spacing: 0;
+	line-height: 1.25;
+	margin: 12px 0 0;
+}
+
+.lt:has(.lt-ng-menu) h2 em {
+	padding: 0.08em 0 0.14em;
+}
+
+.lt:has(.lt-ng-menu) h3 {
+	color: var(--ng-ink);
+	font-size: 20px;
+	font-weight: 600;
+	letter-spacing: 0;
+	line-height: 1.35;
+	margin: 0;
+}
+
+/* A white card that lifts under the pointer */
+.lt .lt-ng-card.lt-ng-card {
+	background: #fff;
+	border: 1px solid var(--ng-rule);
+	border-radius: 16px;
+	margin: 0;
+	padding: 26px;
+	transition: transform 0.35s, box-shadow 0.35s, border-color 0.35s;
+}
+
+.lt .lt-ng-card:hover {
+	border-color: rgba(242, 169, 59, 0.6);
+	box-shadow: 0 30px 60px -24px rgba(11, 36, 39, 0.3);
+	transform: translateY(-6px);
+}
+
+.lt .lt-ng-card__tag.lt-ng-card__tag {
+	background: #e3f2f1;
+	border-radius: 999px;
+	color: var(--ng-teal);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 1px;
+	line-height: 1.5;
+	margin-top: 4px;
+	padding: 4px 12px;
+	width: fit-content;
+}
+
+.lt .lt-ng-card > p {
+	color: var(--ng-soft);
+	font-size: 15px;
+	line-height: 1.6;
+	margin-top: 8px;
+}
+
+/* ---------- Pain ---------- */
+.lt > .wp-block-post-content > section.lt-ng-pain {
+	column-gap: 16px;
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	grid-template-rows: 1fr auto auto auto 1fr auto;
+	padding-bottom: 96px;
+	padding-top: 40px;
+}
+
+.lt .lt-ng-pain > * {
+	margin-block-start: 0;
+}
+
+.lt .lt-ng-pain > :is(.lt-ng-kicker, h2, p) {
+	grid-column: 1 / 3;
+	margin-right: 16px;
+}
+
+.lt .lt-ng-pain > .lt-ng-kicker {
+	grid-row: 2;
+}
+
+.lt .lt-ng-pain > h2 {
+	grid-row: 3;
+}
+
+.lt .lt-ng-pain > p:not(.lt-ng-kicker) {
+	color: var(--ng-soft);
+	font-size: 18px;
+	grid-row: 4;
+	line-height: 1.65;
+	margin-top: 18px;
+}
+
+.lt .lt-ng-pain > p strong {
+	color: var(--ng-ink);
+	font-weight: 400;
+}
+
+.lt .lt-ng-pain > figure {
+	border-radius: 16px;
+	grid-column: 3 / 5;
+	grid-row: 1 / 6;
+	height: 360px;
+	margin: 0 0 0 16px;
+	overflow: hidden;
+	position: relative;
+}
+
+.lt .lt-ng-pain > figure img {
+	height: 100%;
+	object-fit: cover;
+	width: 100%;
+}
+
+.lt .lt-ng-pain > figure figcaption {
+	background: rgba(11, 36, 39, 0.85);
+	bottom: 0;
+	color: #fff;
+	font-size: 14px;
+	font-weight: 400;
+	left: 0;
+	line-height: 1.5;
+	margin: 0;
+	padding: 10px 16px;
+	position: absolute;
+	text-align: left;
+}
+
+.lt .lt-ng-pain > .lt-ng-card {
+	grid-row: 6;
+	margin-top: 40px;
+}
+
+.lt .lt-ng-pain .lt-ng-card:nth-of-type(1) .lt-ng-card__tag {
+	background: #fff1da;
+	color: var(--ng-dark);
+}
+
+.lt .lt-ng-card__say.lt-ng-card__say {
+	color: var(--ng-teal);
+	font-weight: 500;
+	line-height: 1.5;
+	margin-top: 16px;
+}
+
+.lt .lt-ng-pain .lt-ng-card h3 {
+	margin-top: 6px;
+}
+
+.lt .lt-ng-card details {
+	border: 0;
+	margin: 12px 0 0;
+	padding: 0;
+}
+
+.lt .lt-ng-card summary {
+	align-items: center;
+	color: var(--ng-teal);
+	cursor: pointer;
+	display: flex;
+	font-size: 14px;
+	font-weight: 500;
+	gap: 0;
+	justify-content: flex-start;
+	line-height: normal;
+	list-style: none;
+	min-height: 32px;
+	padding: 0;
+}
+
+.lt .lt-ng-card summary::-webkit-details-marker {
+	display: none;
+}
+
+.lt .lt-ng-card summary::after {
+	background: none;
+	block-size: auto;
+	border: 0;
+	color: inherit;
+	content: "+";
+	display: block;
+	font-weight: 500;
+	inline-size: auto;
+	margin-left: 6px;
+}
+
+.lt .lt-ng-card details[open] summary::after {
+	background: none;
+	color: inherit;
+	content: "–";
+}
+
+.lt .lt-ng-card details p {
+	color: var(--ng-soft);
+	font-size: 14px;
+	line-height: 1.65;
+	margin-top: 6px;
+}
+
+/* ---------- Quiz: three answers, one result ---------- */
+.lt > .wp-block-post-content > section.lt-ng-quiz {
+	align-items: start;
+	column-gap: 36px;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	padding: 48px calc(var(--ng-edge) + 48px) 144px;
+}
+
+.lt .lt-ng-quiz::before {
+	background: var(--ng-ink);
+	border-radius: 16px;
+	content: "";
+	inset: 0 var(--ng-edge) 96px;
+	position: absolute;
+}
+
+.lt .lt-ng-quiz > * {
+	grid-column: 1;
+	margin-block-start: 0;
+	position: relative;
+}
+
+.lt .lt-ng-quiz > .lt-ng-kicker {
+	color: var(--ng-amber);
+}
+
+.lt .lt-ng-quiz > h2 {
+	color: #fff;
+	font-size: 38px;
+	line-height: 1.3;
+	margin-top: 10px;
+}
+
+.lt .lt-ng-quiz__who.lt-ng-quiz__who,
+.lt .lt-ng-quiz__prompt.lt-ng-quiz__prompt {
+	color: #afc2cc;
+	font-size: 13px;
+	font-weight: 500;
+	line-height: 1.5;
+	margin-top: 22px;
+}
+
+.lt .lt-ng-quiz__prompt.lt-ng-quiz__prompt {
+	margin-top: 20px;
+}
+
+.lt .lt-ng-quiz__ask.lt-ng-quiz__ask {
+	background: #fff;
+	border-radius: 18px 18px 18px 4px;
+	color: var(--ng-ink);
+	font-size: 17px;
+	font-weight: 500;
+	line-height: 1.5;
+	margin-top: 6px;
+	max-width: 460px;
+	padding: 14px 18px;
+}
+
+.lt .lt-ng-quiz__options.lt-ng-quiz__options {
+	counter-reset: answer;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	margin-top: 8px;
+}
+
+.lt .lt-ng-quiz__options button {
+	align-items: flex-start;
+	background: none;
+	border: 1.5px solid rgba(255, 255, 255, 0.22);
+	border-radius: 14px;
+	color: #e4ecf0;
+	counter-increment: answer;
+	cursor: pointer;
+	display: flex;
+	font: inherit;
+	font-size: 15px;
+	gap: 14px;
+	line-height: 1.5;
+	padding: 14px 16px;
+	text-align: left;
+	width: 100%;
+}
+
+.lt .lt-ng-quiz__options button::before {
+	align-items: center;
+	border: 1.5px solid rgba(255, 255, 255, 0.4);
+	border-radius: 50%;
+	content: counter(answer, upper-alpha);
+	display: flex;
+	flex-shrink: 0;
+	font-weight: 600;
+	height: 28px;
+	justify-content: center;
+	width: 28px;
+}
+
+.lt .lt-ng-quiz__options button:hover {
+	background: rgba(255, 255, 255, 0.05);
+	color: #fff;
+}
+
+.lt .lt-ng-quiz__options button[aria-pressed="true"] {
+	background: rgba(242, 169, 59, 0.14);
+	border: 2px solid var(--ng-amber);
+	color: #fff;
+}
+
+.lt .lt-ng-quiz__options button[aria-pressed="true"]::before {
+	background: var(--ng-amber);
+	border-color: var(--ng-amber);
+	color: var(--ng-ink);
+}
+
+/* The panel on the right: a hint first, then the result of the chosen answer */
+.lt .lt-ng-quiz__empty.lt-ng-quiz__empty,
+.lt .lt-ng-result.lt-ng-result {
+	background: rgba(255, 255, 255, 0.06);
+	border: 1px solid rgba(255, 255, 255, 0.14);
+	border-radius: 16px;
+	grid-column: 2;
+	grid-row: 1 / span 8;
+	margin: 0;
+	padding: 28px;
+}
+
+.lt .lt-ng-quiz__empty.lt-ng-quiz__empty {
+	align-items: center;
+	color: #c9d4dc;
+	display: flex;
+	flex-direction: column;
+	font-size: 17px;
+	gap: 12px;
+	justify-content: center;
+	line-height: 1.6;
+	min-height: 360px;
+	padding-inline: calc(50% - 89px);
+	text-align: center;
+}
+
+.lt .lt-ng-quiz__empty::before {
+	--sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.08' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 4.1 12 6M5.1 8l-2.9-.8M6 12l-1.9 2M7.2 2.2 8 5.1M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z'/%3E%3C/svg%3E");
+
+	-webkit-mask: var(--sign) center / contain no-repeat;
+	background: var(--ng-amber);
+	content: "";
+	flex: none;
+	height: 40px;
+	mask: var(--sign) center / contain no-repeat;
+	width: 40px;
+}
+
+.lt .lt-ng-quiz .lt-ng-result[hidden],
+.lt .lt-ng-quiz.is-answered .lt-ng-quiz__empty,
+.lt .lt-ng-quiz:not(.is-ready) .lt-ng-quiz__empty {
+	display: none;
+}
+
+.lt .lt-ng-quiz:not(.is-ready) .lt-ng-result {
+	grid-row: auto;
+	margin-bottom: 16px;
+}
+
+.lt .lt-ng-result__tag.lt-ng-result__tag {
+	background: #c9d4dc;
+	border-radius: 999px;
+	color: var(--ng-ink);
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 1.5;
+	margin-top: 3px;
+	padding: 4px 12px;
+	width: fit-content;
+}
+
+.lt .lt-ng-result:has(.is-best) .lt-ng-result__tag {
+	background: var(--ng-amber);
+}
+
+.lt .lt-ng-result__title.lt-ng-result__title {
+	color: #fff;
+	font-size: 22px;
+	font-weight: 600;
+	line-height: 1.4;
+	margin-top: 12px;
+}
+
+.lt .lt-ng-result__meters.lt-ng-result__meters {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	margin-top: 20px;
+}
+
+.lt .lt-ng-result__meters li {
+	color: #c9d4dc;
+	display: flex;
+	font-size: 14px;
+	justify-content: space-between;
+	line-height: 1.5;
+	padding-bottom: 16px;
+	position: relative;
+}
+
+.lt .lt-ng-result__meters strong {
+	color: #fff;
+	font-weight: 400;
+}
+
+.lt .lt-ng-result__meters li::before,
+.lt .lt-ng-result__meters li::after {
+	background: rgba(255, 255, 255, 0.1);
+	border-radius: 10px;
+	bottom: 0;
+	content: "";
+	height: 10px;
+	left: 0;
+	position: absolute;
+	width: 100%;
+}
+
+.lt .lt-ng-result__meters li::after {
+	background: #13b4bc;
+	transition: width 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+	width: var(--ng-fill, 0%);
+}
+
+.lt .lt-ng-result__meters .is-bad::after {
+	background: #e5484d;
+}
+
+.lt .lt-ng-result__meters .is-best::after {
+	background: var(--ng-amber);
+}
+
+.lt .lt-ng-result.is-on .is-w30,
+.lt .lt-ng-quiz:not(.is-ready) .is-w30 {
+	--ng-fill: 30%;
+}
+
+.lt .lt-ng-result.is-on .is-w35,
+.lt .lt-ng-quiz:not(.is-ready) .is-w35 {
+	--ng-fill: 35%;
+}
+
+.lt .lt-ng-result.is-on .is-w75,
+.lt .lt-ng-quiz:not(.is-ready) .is-w75 {
+	--ng-fill: 75%;
+}
+
+.lt .lt-ng-result.is-on .is-w85,
+.lt .lt-ng-quiz:not(.is-ready) .is-w85 {
+	--ng-fill: 85%;
+}
+
+.lt .lt-ng-result.is-on .is-w90,
+.lt .lt-ng-quiz:not(.is-ready) .is-w90 {
+	--ng-fill: 90%;
+}
+
+.lt .lt-ng-result > p:not([class*="lt-ng-"]) {
+	color: #e4ecf0;
+	font-size: 15px;
+	line-height: 1.65;
+	margin-top: 20px;
+}
+
+.lt .lt-ng-result__next.lt-ng-result__next {
+	font-size: 15px;
+	font-weight: 600;
+	line-height: 1.5;
+	margin-top: 14px;
+}
+
+.lt .lt-ng-result__next a {
+	align-items: center;
+	color: #f2c27a;
+	display: inline-flex;
+	text-decoration: none;
+}
+
+.lt .lt-ng-result__next a::after {
+	--sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M12 5l7 7-7 7'/%3E%3C/svg%3E");
+
+	-webkit-mask: var(--sign) center / contain no-repeat;
+	background: currentColor;
+	content: "";
+	height: 1.15em;
+	margin-left: 0.35em;
+	mask: var(--sign) center / contain no-repeat;
+	width: 1.15em;
+}
+
+/* ---------- Stop: one big line ---------- */
+.lt > .wp-block-post-content > section.lt-ng-stop {
+	padding-bottom: 96px;
+	padding-top: 0;
+	text-align: center;
+}
+
+.lt .lt-ng-stop__line.lt-ng-stop__line {
+	color: var(--ng-ink);
+	font-family: "Bricolage Grotesque Optical", "IBM Plex Sans Thai", sans-serif;
+	font-size: 56px;
+	font-weight: 800;
+	letter-spacing: -1px;
+	line-height: 1.1;
+	margin: 0 auto;
+	max-width: 900px;
+	text-wrap: balance;
+}
+
+.lt .lt-ng-stop__line em {
+	color: var(--ng-brown);
+	display: inline-block;
+	font-style: normal;
+}
+
+.lt .lt-ng-stop h2 {
+	color: #34485a;
+	font-size: 26px;
+	line-height: 1.45;
+	margin: 22px auto 0;
+	max-width: 980px;
+}
+
+/* ---------- Split the cake or grow it ---------- */
+.lt > .wp-block-post-content > section.lt-ng-cake {
+	column-gap: 12px;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	padding: 49px calc(var(--ng-edge) + 49px) 145px;
+}
+
+.lt .lt-ng-cake::before {
+	background: #fff;
+	border: 1px solid var(--ng-rule);
+	border-radius: 16px;
+	box-shadow: 0 40px 80px -50px rgba(11, 36, 39, 0.35);
+	content: "";
+	inset: 0 var(--ng-edge) 96px;
+	position: absolute;
+}
+
+.lt .lt-ng-cake > * {
+	margin-block-start: 0;
+	position: relative;
+}
+
+.lt .lt-ng-cake > .lt-ng-kicker,
+.lt .lt-ng-cake > h2 {
+	grid-column: 1;
+}
+
+.lt .lt-ng-cake > h2 {
+	font-size: 42px;
+	margin-top: 10px;
+}
+
+.lt .lt-ng-cake__modes.lt-ng-cake__modes {
+	align-self: end;
+	background: #f1efe8;
+	border-radius: 999px;
+	display: flex;
+	grid-column: 2;
+	grid-row: 2;
+	justify-self: end;
+	padding: 6px;
+}
+
+.lt .lt-ng-cake__modes button {
+	background: none;
+	border: 0;
+	border-radius: 999px;
+	color: var(--ng-soft);
+	cursor: pointer;
+	font: inherit;
+	font-size: 15px;
+	font-weight: 600;
+	line-height: 1.3;
+	min-height: 44px;
+	padding: 13px 22px;
+}
+
+.lt .lt-ng-cake__modes button[aria-pressed="true"] {
+	background: var(--ng-teal);
+	color: #fff;
+}
+
+.lt .lt-ng-cake__modes li:first-child button[aria-pressed="true"] {
+	background: #4a4f55;
+}
+
+.lt .lt-ng-case.lt-ng-case {
+	background: #fff;
+	border: 1px solid rgba(14, 123, 118, 0.3);
+	border-radius: 16px;
+	box-shadow: 0 10px 24px -18px rgba(11, 110, 115, 0.6);
+	margin: 12px 0 0;
+	padding: 18px 20px 18px 62px;
+}
+
+.lt .lt-ng-cake > .lt-ng-case:nth-of-type(-n + 2) {
+	margin-top: 32px;
+}
+
+.lt .lt-ng-case::before,
+.lt .lt-ng-case::after {
+	border-radius: 50%;
+	content: "";
+	height: 28px;
+	left: 20px;
+	position: absolute;
+	top: 18px;
+	width: 28px;
+}
+
+.lt .lt-ng-case::before {
+	background: var(--ng-teal2);
+}
+
+.lt .lt-ng-case::after,
+.lt .lt-ng-cake__end li + li::before {
+	--sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.57' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+
+	-webkit-mask: var(--sign) center / 14px 14px no-repeat;
+	background: #fff;
+	mask: var(--sign) center / 14px 14px no-repeat;
+}
+
+.lt .lt-ng-cake.is-split .lt-ng-case::after,
+.lt .lt-ng-cake__end .is-lost::before {
+	--sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6 6 18'/%3E%3C/svg%3E");
+
+	-webkit-mask-size: 12px 12px;
+	mask-size: 12px 12px;
+}
+
+.lt .lt-ng-case__when.lt-ng-case__when {
+	color: var(--ng-teal);
+	font-size: 13px;
+	font-weight: 500;
+	line-height: 1.5;
+}
+
+.lt .lt-ng-case > p:not(.lt-ng-case__when) {
+	color: var(--ng-ink);
+	font-size: 17px;
+	font-weight: 600;
+	line-height: 1.5;
+	margin-top: 2px;
+}
+
+.lt .lt-ng-cake:not(.is-split) .is-split,
+.lt .lt-ng-cake.is-split .is-grow {
+	display: none;
+}
+
+.lt .lt-ng-cake.is-split .lt-ng-case {
+	background: #f3f3f2;
+	border-color: #e1e1de;
+	box-shadow: none;
+}
+
+.lt .lt-ng-cake.is-split .lt-ng-case::before {
+	background: #4a4f55;
+}
+
+.lt .lt-ng-cake.is-split .lt-ng-case__when {
+	color: #5c6168;
+}
+
+.lt .lt-ng-cake.is-split .lt-ng-case > p:not(.lt-ng-case__when) {
+	color: #3e4348;
+}
+
+.lt .lt-ng-cake__end.lt-ng-cake__end {
+	align-items: center;
+	background: #e6f4f1;
+	border-radius: 16px;
+	color: var(--ng-ink);
+	display: flex;
+	flex-wrap: wrap;
+	font-size: 16px;
+	gap: 8px 24px;
+	grid-column: 1 / -1;
+	line-height: 1.5;
+	margin-top: 16px;
+	padding: 16px 20px;
+}
+
+.lt .lt-ng-cake__end li {
+	align-items: center;
+	display: flex;
+}
+
+.lt .lt-ng-cake__end li:first-child {
+	color: var(--ng-teal);
+}
+
+.lt .lt-ng-cake__end li + li::before {
+	-webkit-mask-size: contain;
+	background: currentColor;
+	content: "";
+	height: 1.15em;
+	margin-right: 0.4em;
+	mask-size: contain;
+	width: 1.15em;
+}
+
+.lt .lt-ng-cake__end li + li::before {
+	--sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+}
+
+.lt .lt-ng-cake__end .is-lost.is-lost::before {
+	--sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E");
+
+	-webkit-mask-size: contain;
+	mask-size: contain;
+}
+
+.lt .lt-ng-cake__end .is-plain::before {
+	display: none;
+}
+
+.lt .lt-ng-cake__end.is-split {
+	background: #eeedea;
+	color: #3e4348;
+}
+
+.lt .lt-ng-cake__end.is-split li:first-child {
+	color: inherit;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.lt .lt-ng-cake.is-split :is(.lt-ng-case, .lt-ng-cake__end) {
+		animation: lt-ng-up 0.6s ease both;
+	}
+}
+
+/* ---------- Method: three cards ---------- */
+.lt > .wp-block-post-content > section:is(.lt-ng-method, .lt-ng-skills, .lt-ng-after, .lt-ng-who) {
+	padding-bottom: 96px;
+	padding-top: 0;
+}
+
+.lt :is(.lt-ng-method, .lt-ng-after, .lt-ng-who) {
+	column-gap: 16px;
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.lt :is(.lt-ng-method, .lt-ng-after, .lt-ng-who) > * {
+	margin-block-start: 0;
+}
+
+.lt :is(.lt-ng-method, .lt-ng-after, .lt-ng-who) > :is(p, h2) {
+	grid-column: 1 / -1;
+	justify-self: center;
+	max-width: 780px;
+	text-align: center;
+}
+
+.lt :is(.lt-ng-method, .lt-ng-after, .lt-ng-who) > h2 {
+	font-size: 46px;
+	line-height: 1.3;
+}
+
+.lt :is(.lt-ng-method, .lt-ng-after, .lt-ng-who) > p:not(.lt-ng-kicker) {
+	color: var(--ng-soft);
+	font-size: 17px;
+	line-height: 1.65;
+	margin-top: 14px;
+}
+
+.lt :is(.lt-ng-method, .lt-ng-after, .lt-ng-who) > .lt-ng-card {
+	margin-top: 40px;
+	overflow: hidden;
+	padding: 28px;
+	position: relative;
+}
+
+.lt .lt-ng-card__letter.lt-ng-card__letter {
+	color: rgba(242, 169, 59, 0.16);
+	font-family: "Fraunces Leaned", serif;
+	font-size: 80px;
+	font-weight: 500;
+	letter-spacing: -0.8px;
+	line-height: 1;
+	margin: 0;
+	position: absolute;
+	right: 18px;
+	top: 4px;
+}
+
+.lt .lt-ng-card:nth-of-type(2) .lt-ng-card__letter {
+	color: rgba(19, 180, 188, 0.14);
+}
+
+.lt .lt-ng-card:nth-of-type(3) .lt-ng-card__letter {
+	color: rgba(14, 123, 118, 0.14);
+}
+
+.lt .lt-ng-card > .lt-ng-icon {
+	background: linear-gradient(140deg, #f2a93b, #c27a12);
+	border-radius: 14px;
+	box-sizing: content-box;
+	color: #fff;
+	display: block;
+	height: 24px;
+	padding: 12px;
+	stroke-width: 1.5;
+	width: 24px;
+}
+
+.lt .lt-ng-card:nth-of-type(2) > .lt-ng-icon {
+	background: linear-gradient(140deg, #13b4bc, #0b6e73);
+}
+
+.lt .lt-ng-card:nth-of-type(3) > .lt-ng-icon {
+	background: linear-gradient(140deg, #0e7b76, #0b2427);
+}
+
+.lt .lt-ng-method .lt-ng-card h3 {
+	font-size: 24px;
+	line-height: 1.2;
+	margin-top: 18px;
+}
+
+.lt .lt-ng-card__sub.lt-ng-card__sub {
+	color: var(--ng-teal);
+	font-weight: 500;
+	line-height: 1.5;
+	margin-top: 4px;
+}
+
+.lt .lt-ng-card:nth-of-type(1) .lt-ng-card__sub {
+	color: var(--ng-dark);
+}
+
+/* The word "to" between two steps is shown as an arrow. */
+.lt .lt-ng-card__sub em {
+	font-size: 0;
+}
+
+.lt .lt-ng-card__sub em::after {
+	--sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M12 5l7 7-7 7'/%3E%3C/svg%3E");
+
+	-webkit-mask: var(--sign) center / contain no-repeat;
+	background: currentColor;
+	content: "";
+	display: inline-block;
+	height: 17.25px;
+	mask: var(--sign) center / contain no-repeat;
+	vertical-align: -3px;
+	width: 17.25px;
+}
+
+.lt .lt-ng-method .lt-ng-card > p:not([class*="lt-ng-"]) {
+	font-size: 16px;
+	line-height: 1.65;
+	margin-top: 12px;
+}
+
+/* ---------- Nine skills on one line ---------- */
+.lt .lt-ng-skills {
+	column-gap: 10px;
+	counter-reset: skill;
+	display: grid;
+	grid-template-columns: repeat(9, minmax(0, 1fr));
+}
+
+.lt .lt-ng-skills > * {
+	margin-block-start: 0;
+}
+
+.lt .lt-ng-skills > :is(p, h2, ul) {
+	grid-column: 1 / -1;
+}
+
+.lt .lt-ng-skills > h2 {
+	font-size: 36px;
+	line-height: 1.3;
+	margin-top: 8px;
+}
+
+.lt .lt-ng-skills__phases.lt-ng-skills__phases {
+	display: grid;
+	gap: 10px;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	margin-top: 32px;
+	position: relative;
+}
+
+.lt .lt-ng-skills__phases li {
+	align-items: baseline;
+	color: var(--ng-ink);
+	display: flex;
+	flex-wrap: wrap;
+	font-size: 15px;
+	font-weight: 600;
+	gap: 8px;
+	justify-content: center;
+	line-height: 1.5;
+	--tone: var(--ng-teal);
+}
+
+.lt .lt-ng-skills__phases li:nth-child(2) {
+	--tone: var(--ng-teal2);
+}
+
+.lt .lt-ng-skills__phases li:nth-child(3) {
+	--tone: var(--ng-brown);
+}
+
+.lt .lt-ng-skills__phases strong {
+	color: var(--tone);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 2px;
+}
+
+.lt .lt-ng-skills__phases li::after {
+	border: 2px solid var(--tone);
+	border-bottom: 0;
+	border-radius: 6px 6px 0 0;
+	content: "";
+	height: 8px;
+	opacity: 0.5;
+	width: 100%;
+}
+
+/* The line behind the nine circles: it fills from the left once in view. */
+.lt .lt-ng-skills__phases::before,
+.lt .lt-ng-skills__phases::after {
+	background: #e2ded3;
+	content: "";
+	height: 2px;
+	inset: calc(100% + 37px) 64.9px auto;
+	position: absolute;
+}
+
+.lt .lt-ng-skills__phases::after {
+	background: linear-gradient(90deg, #0b6e73, #0e7b76 50%, #c27a12);
+}
+
+.lt .lt-ng-skill.lt-ng-skill {
+	align-items: center;
+	color: var(--ng-teal);
+	counter-increment: skill;
+	display: flex;
+	flex-direction: column;
+	margin: 14px 0 0;
+	position: relative;
+	text-align: center;
+}
+
+.lt .lt-ng-skill:nth-of-type(n + 4) {
+	color: var(--ng-teal2);
+}
+
+.lt .lt-ng-skill:nth-of-type(n + 7) {
+	color: var(--ng-brown);
+}
+
+.lt .lt-ng-skill > .lt-ng-icon,
+.lt .lt-ng-skill.is-all::after {
+	background: #fff;
+	border: 2px solid;
+	border-radius: 50%;
+	box-shadow: 0 6px 14px -8px rgba(11, 36, 39, 0.4);
+	box-sizing: content-box;
+	flex: none;
+	height: 22px;
+	padding: 11px;
+	position: relative;
+	width: 22px;
+}
+
+.lt .lt-ng-skill > .hri-ln {
+	stroke-width: 1.64;
+}
+
+.lt .lt-ng-skill.is-all::after {
+	background: radial-gradient(circle, currentColor 2px, transparent 2.4px) center / 7px 7px content-box, #fff;
+	content: "";
+	height: 21px;
+	order: -1;
+	padding: 11.5px;
+	width: 21px;
+}
+
+.lt .lt-ng-skill::before {
+	background: currentColor;
+	border-radius: 50%;
+	content: counter(skill);
+	font-size: 11px;
+	font-weight: 600;
+	height: 20px;
+	left: calc(50% + 8px);
+	line-height: 20px;
+	position: absolute;
+	top: -4px;
+	width: 20px;
+	z-index: 1;
+	-webkit-text-fill-color: #fff;
+}
+
+.lt .lt-ng-skill__name.lt-ng-skill__name {
+	color: var(--ng-ink);
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.3;
+	margin-top: 10px;
+}
+
+.lt .lt-ng-skill > p:not([class*="lt-ng-"]) {
+	color: var(--ng-soft);
+	font-size: 13px;
+	line-height: 1.5;
+	margin-top: 3px;
+}
+
+/* ---------- After two days: three changes ---------- */
+.lt .lt-ng-after > h2 {
+	font-size: 42px;
+	margin-top: 10px;
+}
+
+.lt .lt-ng-after > .lt-ng-card {
+	display: grid;
+	grid-template-columns: auto auto minmax(0, 1fr);
+	justify-items: start;
+	margin-top: 36px;
+}
+
+.lt .lt-ng-after .lt-ng-card > :is(.lt-ng-card__tag, h3, p:not([class*="lt-ng-"])) {
+	grid-column: 1 / -1;
+}
+
+.lt .lt-ng-after .lt-ng-card__tag {
+	background: none;
+	border-radius: 0;
+	font-size: 30px;
+	letter-spacing: 0;
+	margin: 0;
+	padding: 0;
+}
+
+.lt .lt-ng-card__from.lt-ng-card__from,
+.lt .lt-ng-card__to.lt-ng-card__to {
+	background: #eeedea;
+	border-radius: 999px;
+	color: #5c6168;
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 1.5;
+	margin-top: 12px;
+	padding: 6px 12px;
+}
+
+.lt .lt-ng-card__to.lt-ng-card__to {
+	background: #e1f3f0;
+	color: var(--ng-teal);
+	margin-left: 34px;
+	position: relative;
+}
+
+.lt .lt-ng-card__to::before {
+	--sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M12 5l7 7-7 7'/%3E%3C/svg%3E");
+
+	-webkit-mask: var(--sign) center / contain no-repeat;
+	background: var(--ng-brown);
+	content: "";
+	height: 18px;
+	left: -26px;
+	mask: var(--sign) center / contain no-repeat;
+	position: absolute;
+	top: 7.5px;
+	width: 18px;
+}
+
+.lt .lt-ng-after .lt-ng-card h3 {
+	font-size: 19px;
+	line-height: 1.2;
+	margin-top: 16px;
+}
+
+.lt .lt-ng-after .lt-ng-card > p:not([class*="lt-ng-"]) {
+	line-height: 1.65;
+}
+
+.lt .lt-ng-after .lt-ng-card:nth-of-type(3) .lt-ng-card__tag {
+	color: var(--ng-brown);
+}
+
+.lt .lt-ng-after .lt-ng-card:nth-of-type(3) .lt-ng-card__to {
+	background: #fff1da;
+	color: var(--ng-dark);
+}
+
+/* ---------- Who it is for ---------- */
+.lt > .wp-block-post-content > section.lt-ng-who {
+	background: #fff;
+	padding-top: 96px;
+}
+
+.lt .lt-ng-who > h2 {
+	font-size: 44px;
+	line-height: 1.2;
+	margin-top: 10px;
+}
+
+.lt .lt-ng-who > .lt-ng-card {
+	background: var(--ng-paper);
+	border-color: rgba(11, 36, 39, 0.06);
+	padding: 26px;
+}
+
+.lt .lt-ng-who .lt-ng-card > .lt-ng-icon {
+	background: linear-gradient(140deg, #13b4bc, #0b6e73);
+	height: 26px;
+	padding: 13px;
+	stroke-width: 1.38;
+	width: 26px;
+}
+
+.lt .lt-ng-who .lt-ng-card:nth-of-type(2) > .lt-ng-icon {
+	background: linear-gradient(140deg, #f2a93b, #c27a12);
+}
+
+.lt .lt-ng-who .lt-ng-card__tag {
+	background: none;
+	border-radius: 0;
+	font-size: 13px;
+	letter-spacing: 2px;
+	margin-top: 18px;
+	padding: 0;
+}
+
+.lt .lt-ng-who .lt-ng-card:nth-of-type(2) .lt-ng-card__tag {
+	color: var(--ng-dark);
+}
+
+.lt .lt-ng-who .lt-ng-card h3 {
+	line-height: 1.2;
+	margin-top: 4px;
+}
+
+/* ---------- The coach ---------- */
+.lt > .wp-block-post-content > section.lt-ng-coach {
+	column-gap: 48px;
+	display: grid;
+	grid-template-columns: 340px minmax(0, 1fr);
+	grid-template-rows: 1fr repeat(5, auto) 1fr;
+	padding-bottom: 96px;
+	padding-top: 96px;
+}
+
+.lt .lt-ng-coach > * {
+	grid-column: 2;
+	margin-block-start: 0;
+}
+
+.lt .lt-ng-coach > figure {
+	align-self: center;
+	grid-column: 1;
+	height: 425px;
+	grid-row: 1 / 8;
+	margin: 0;
+	position: relative;
+}
+
+.lt .lt-ng-coach > figure img {
+	background: var(--ng-ink);
+	display: block;
+	border-radius: 16px;
+	box-shadow: 0 30px 60px -30px rgba(11, 36, 39, 0.6);
+	height: 100%;
+	object-fit: cover;
+	width: 100%;
+}
+
+.lt .lt-ng-coach > figure::before {
+	border: 10px solid rgba(242, 169, 59, 0.45);
+	border-radius: 50%;
+	content: "";
+	height: 110px;
+	position: absolute;
+	right: -14px;
+	top: -14px;
+	width: 110px;
+}
+
+.lt .lt-ng-coach__badge.lt-ng-coach__badge {
+	align-self: end;
+	background: #fff;
+	border-radius: 12px;
+	box-shadow: 0 10px 24px -14px rgba(0, 0, 0, 0.4);
+	color: var(--ng-soft);
+	font-size: 12px;
+	grid-column: 1;
+	grid-row: 1 / 8;
+	justify-self: start;
+	line-height: 1.5;
+	margin: 0 0 24px -16px;
+	max-width: 230px;
+	padding: 10px 14px;
+	position: relative;
+}
+
+.lt .lt-ng-coach__badge strong {
+	color: var(--ng-dark);
+	display: block;
+	font-size: 15px;
+	font-weight: 600;
+}
+
+.lt .lt-ng-coach > .lt-ng-kicker {
+	grid-row: 2;
+}
+
+.lt .lt-ng-coach > h2 {
+	font-size: 42px;
+	grid-row: 3;
+	margin-top: 10px;
+}
+
+.lt .lt-ng-coach__role.lt-ng-coach__role {
+	color: var(--ng-soft);
+	font-size: 16px;
+	grid-row: 4;
+	line-height: 1.5;
+	margin-top: 4px;
+}
+
+.lt .lt-ng-coach > p:not([class*="lt-ng-"]) {
+	color: #34485a;
+	font-size: 16px;
+	grid-row: 5;
+	line-height: 1.65;
+	margin-top: 18px;
+}
+
+.lt .lt-ng-coach__points.lt-ng-coach__points {
+	display: grid;
+	gap: 12px;
+	grid-row: 6;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	margin-top: 22px;
+}
+
+.lt .lt-ng-coach__points li {
+	background: #fff;
+	border: 1px solid var(--ng-rule);
+	border-radius: 16px;
+	color: var(--ng-soft);
+	font-size: 14px;
+	line-height: 1.55;
+	padding: 18px;
+}
+
+.lt .lt-ng-coach__points strong {
+	color: var(--ng-teal);
+	display: block;
+	font-size: 22px;
+	font-weight: 600;
+	line-height: 1.5;
+	margin-bottom: 4px;
+}
+
+.lt .lt-ng-coach__points li:last-child strong {
+	color: var(--ng-brown);
+}
+
+/* ---------- Voices: one film ---------- */
+.lt > .wp-block-post-content > section.lt-ng-voices {
+	background: #fff;
+	padding-bottom: 96px;
+	padding-top: 96px;
+	text-align: center;
+}
+
+.lt .lt-ng-voices > h2 {
+	font-size: 46px;
+	line-height: 1.2;
+	margin-top: 10px;
+}
+
+.lt .lt-ng-voices > .hri-video {
+	aspect-ratio: 9 / 16;
+	background: var(--ng-ink);
+	border: 1px solid var(--ng-rule);
+	border-radius: 16px;
+	display: block;
+	margin: 36px auto 0;
+	overflow: hidden;
+	position: relative;
+	transition: transform 0.35s, box-shadow 0.35s, border-color 0.35s;
+	width: 300px;
+}
+
+.lt .lt-ng-voices > .hri-video:hover {
+	border-color: rgba(242, 169, 59, 0.6);
+	box-shadow: 0 30px 60px -24px rgba(11, 36, 39, 0.3);
+	transform: translateY(-6px);
+}
+
+.lt .lt-ng-voices .hri-video img,
+.lt .lt-ng-voices .hri-video iframe {
+	height: 100%;
+	inset: 0;
+	object-fit: cover;
+	position: absolute;
+	width: 100%;
+}
+
+.lt .lt-ng-voices .hri-video__play {
+	background: rgba(242, 169, 59, 0.95);
+	border-radius: 50%;
+	height: 72px;
+	inset: calc(50% - 36px) auto auto calc(50% - 36px);
+	position: absolute;
+	width: 72px;
+}
+
+.lt .lt-ng-voices .hri-video__play::before {
+	--sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.38' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z'/%3E%3C/svg%3E");
+
+	-webkit-mask: var(--sign) center / 26px 26px no-repeat;
+	background: var(--ng-ink);
+	border: 0;
+	content: "";
+	inset: 0;
+	mask: var(--sign) center / 26px 26px no-repeat;
+	position: absolute;
+	transform: none;
+}
+
+/* ---------- Price ---------- */
+.lt > .wp-block-post-content > section.lt-ng-price {
+	background: radial-gradient(60% 90% at 90% 0%, rgba(242, 169, 59, 0.32), transparent 60%), radial-gradient(50% 80% at 0% 100%, rgba(14, 123, 118, 0.45), transparent 60%), var(--ng-ink);
+	column-gap: 24px;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	overflow: hidden;
+	padding-bottom: 96px;
+	padding-top: 96px;
+}
+
+.lt .lt-ng-price > * {
+	margin-block-start: 0;
+}
+
+.lt .lt-ng-price > :is(.lt-ng-kicker, h2) {
+	grid-column: 1 / -1;
+	justify-self: center;
+	max-width: 900px;
+	text-align: center;
+}
+
+.lt .lt-ng-price > .lt-ng-kicker {
+	color: #f2c27a;
+}
+
+.lt .lt-ng-price > h2 {
+	color: #fff;
+	font-size: 44px;
+	line-height: 1.35;
+	margin-top: 10px;
+}
+
+.lt .lt-ng-price > h2 em {
+	-webkit-background-clip: border-box;
+	background: none;
+	background-clip: border-box;
+	color: #f2c27a;
+	padding: 0;
+}
+
+.lt .lt-ng-price__gets.lt-ng-price__gets,
+.lt .lt-ng-price__card.lt-ng-price__card {
+	border-radius: 16px;
+	margin: 44px 0 0;
+	padding: 32px;
+}
+
+.lt .lt-ng-price__gets.lt-ng-price__gets {
+	background: rgba(255, 255, 255, 0.06);
+	border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.lt .lt-ng-price__gets > * {
+	margin-block-start: 0;
+}
+
+.lt .lt-ng-price__label.lt-ng-price__label {
+	color: #fff;
+	font-size: 18px;
+	font-weight: 600;
+	line-height: 1.5;
+}
+
+.lt .lt-ng-price__gets > ul:not(.lt-ng-price__facts) {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin-top: 16px;
+}
+
+.lt .lt-ng-price__gets > ul:not(.lt-ng-price__facts) li {
+	color: #e4ecf0;
+	font-size: 16px;
+	line-height: 1.5;
+	padding-left: 30.4px;
+	position: relative;
+}
+
+.lt .lt-ng-price__gets > ul:not(.lt-ng-price__facts) li::before {
+	--sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+
+	-webkit-mask: var(--sign) center / contain no-repeat;
+	background: #f2c27a;
+	content: "";
+	height: 18.4px;
+	left: 0;
+	mask: var(--sign) center / contain no-repeat;
+	position: absolute;
+	top: 0.8px;
+	width: 18.4px;
+}
+
+.lt .lt-ng-price__facts.lt-ng-price__facts {
+	border-top: 1px solid rgba(255, 255, 255, 0.16);
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	margin-top: 22px;
+	padding-top: 18px;
+}
+
+.lt .lt-ng-price__facts li {
+	color: #fff;
+	display: flex;
+	font-size: 15px;
+	gap: 12px;
+	line-height: 1.5;
+}
+
+.lt .lt-ng-price__facts em {
+	color: #afc2cc;
+	flex: 0 0 72px;
+	font-style: normal;
+	order: -1;
+}
+
+.lt .lt-ng-price__card.lt-ng-price__card {
+	align-content: start;
+	background: #fff;
+	box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.55);
+	column-gap: 10px;
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+}
+
+.lt .lt-ng-price__card > * {
+	grid-column: 1 / -1;
+	margin-block-start: 0;
+}
+
+.lt .lt-ng-price__tag.lt-ng-price__tag {
+	background: var(--ng-amber);
+	border-radius: 999px;
+	color: var(--ng-ink);
+	font-size: 13px;
+	font-weight: 600;
+	grid-column: 1;
+	line-height: 1.5;
+	padding: 6px 14px;
+}
+
+.lt .lt-ng-price__until.lt-ng-price__until {
+	align-self: center;
+	color: var(--ng-soft);
+	font-size: 14px;
+	grid-column: 2;
+	line-height: 1.5;
+}
+
+.lt .lt-ng-price__amount.lt-ng-price__amount {
+	align-items: baseline;
+	color: #34485a;
+	display: flex;
+	flex-wrap: wrap;
+	font-size: 20px;
+	gap: 4px 10px;
+	line-height: 1.5;
+	margin-top: 18px;
+}
+
+.lt .lt-ng-price__amount strong {
+	color: var(--ng-ink);
+	font-family: "Bricolage Grotesque Optical", sans-serif;
+	font-size: 64px;
+	font-weight: 800;
+	line-height: 1;
+	margin-bottom: 3px;
+}
+
+.lt .lt-ng-price__save.lt-ng-price__save,
+.lt .lt-ng-price__left.lt-ng-price__left {
+	color: var(--ng-soft);
+	font-size: 15px;
+	line-height: 1.5;
+	margin-top: 10px;
+}
+
+.lt .lt-ng-price__save strong,
+.lt .lt-ng-price__left strong {
+	color: var(--ng-teal);
+	font-weight: 400;
+}
+
+.lt .lt-ng-price__card > .wp-block-buttons {
+	flex-direction: column;
+	gap: 10px;
+	margin-top: 22px;
+}
+
+.lt .lt-ng-price__card .wp-block-button {
+	width: 100%;
+}
+
+.lt .lt-ng-price__card .wp-block-button__link {
+	align-items: center;
+	display: flex;
+	gap: 10px;
+	height: 56px;
+	justify-content: center;
+	padding: 0 32px;
+	width: 100%;
+}
+
+.lt .lt-ng-price__card .is-line .wp-block-button__link {
+	--ng-fill: #e6f7f8;
+	--ng-line: #13b4bc;
+
+	align-items: flex-start;
+	color: var(--ng-teal);
+	font-size: 16px;
+	font-weight: 600;
+	height: 52px;
+	line-height: 1.3;
+	padding-top: 8px;
+}
+
+/* ---------- Questions ---------- */
+.lt > .wp-block-post-content > section.lt-ng-faq {
+	align-items: start;
+	column-gap: 14px;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	padding-bottom: 96px;
+	padding-top: 96px;
+}
+
+.lt .lt-ng-faq > * {
+	margin-block-start: 0;
+}
+
+.lt .lt-ng-faq > :is(.lt-ng-kicker, h2) {
+	grid-column: 1 / -1;
+	text-align: center;
+}
+
+.lt .lt-ng-faq > h2 {
+	font-size: 44px;
+	line-height: 1.2;
+	margin-top: 10px;
+}
+
+.lt .lt-ng-faq details {
+	background: #fff;
+	border: 1px solid rgba(11, 110, 115, 0.12);
+	border-radius: 12px;
+	margin: 8px 0 0;
+	overflow: hidden;
+	padding: 0;
+}
+
+.lt .lt-ng-faq details:nth-of-type(-n + 2) {
+	margin-top: 28px;
+}
+
+.lt .lt-ng-faq summary {
+	align-items: center;
+	color: var(--ng-ink);
+	cursor: pointer;
+	display: flex;
+	font-size: 15px;
+	font-weight: 400;
+	gap: 12px;
+	justify-content: space-between;
+	line-height: 1.5;
+	list-style: none;
+	min-height: 44px;
+	padding: 12px 18px;
+}
+
+.lt .lt-ng-faq summary:hover {
+	background: rgba(19, 180, 188, 0.07);
+	color: var(--ng-teal);
+}
+
+.lt .lt-ng-faq summary::after {
+	--sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M5 12h14M12 5v14'/%3E%3C/svg%3E");
+
+	-webkit-mask: var(--sign) center / contain no-repeat;
+	background: var(--ng-brown);
+	block-size: 18px;
+	border: 0;
+	border-radius: 0;
+	content: "";
+	flex: none;
+	inline-size: 18px;
+	mask: var(--sign) center / contain no-repeat;
+}
+
+.lt .lt-ng-faq details[open] summary::after {
+	--sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M5 12h14'/%3E%3C/svg%3E");
+
+	background: var(--ng-brown);
+}
+
+.lt .lt-ng-faq details > :is(p, ul) {
+	color: #4d6468;
+	font-size: 14px;
+	line-height: 1.6;
+	margin: 0;
+	padding: 0 18px 14px;
+}
+
+/* ---------- Closing band ---------- */
+.lt > .wp-block-post-content > section.lt-ng-closing {
+	align-items: center;
+	column-gap: 18px;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	padding: 25px calc(var(--ng-edge) + 29px) 121px;
+}
+
+.lt .lt-ng-closing::before {
+	background: #fff;
+	border: 1px solid rgba(11, 36, 39, 0.1);
+	border-radius: 16px;
+	content: "";
+	inset: 0 var(--ng-edge) 96px;
+	position: absolute;
+}
+
+.lt .lt-ng-closing > * {
+	margin-block-start: 0;
+	position: relative;
+}
+
+.lt .lt-ng-closing__title.lt-ng-closing__title {
+	color: var(--ng-ink);
+	font-size: 19px;
+	font-weight: 600;
+	line-height: 1.5;
+}
+
+.lt .lt-ng-closing > p:not([class*="lt-ng-"]) {
+	color: var(--ng-soft);
+	font-size: 15px;
+	grid-column: 1;
+	line-height: 1.5;
+	margin-top: 2px;
+}
+
+.lt .lt-ng-closing > .wp-block-buttons {
+	gap: 10px;
+	grid-column: 2;
+	grid-row: 1 / 3;
+	margin: 0;
+}
+
+.lt .lt-ng-closing .wp-block-button__link {
+	--ng-fill: linear-gradient(100deg, #0b6e73, #13b4bc);
+
+	align-items: center;
+	display: flex;
+	font-size: 15px;
+	gap: 8px;
+	height: 48px;
+	padding: 0 20px;
+}
+
+.lt .lt-ng-closing .is-style-arrow .wp-block-button__link::after {
+	display: none;
+}
+
+.lt .lt-ng-closing .is-style-arrow .wp-block-button__link::before {
+	-webkit-mask: var(--sign) center / contain no-repeat;
+	background: currentColor;
+	content: "";
+	flex: none;
+	height: 18px;
+	mask: var(--sign) center / contain no-repeat;
+	width: 18px;
+}
+
+.lt .lt-ng-closing .is-style-arrow .wp-block-button__link,
+.lt .lt-ng-fabs .wp-block-button__link {
+	--sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z'/%3E%3Ccircle cx='7.5' cy='7.5' r='.5' fill='black'/%3E%3C/svg%3E");
+}
+
+.lt .lt-ng-closing .is-chat .wp-block-button__link {
+	--ng-fill: #06c755;
+}
+
+.lt .lt-ng-closing .is-call .wp-block-button__link {
+	--ng-fill: transparent;
+	--ng-line: var(--ng-teal);
+
+	border-width: 1px;
+	color: var(--ng-teal);
+}
+
+/* ---------- Floating buttons ---------- */
+.lt .lt-ng-fabs.lt-ng-fabs {
+	bottom: 24px;
+	display: none;
+	margin: 0;
+	max-width: none;
+	position: fixed;
+	right: 24px;
+	z-index: 60;
+}
+
+.lt .lt-ng-fabs.is-on {
+	animation: lt-ng-fab 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+	display: flex;
+}
+
+.lt .lt-ng-fabs .wp-block-button:not(.is-ask:not(.is-short)) {
+	display: none;
+}
+
+.lt .lt-ng-fabs .wp-block-button__link {
+	--ng-fill: linear-gradient(100deg, #0b6e73, #13b4bc);
+
+	align-items: center;
+	box-shadow: 0 18px 40px -14px rgba(11, 110, 115, 0.7);
+	display: flex;
+	font-size: 16px;
+	gap: 8px;
+	height: 56px;
+	padding: 0 24px;
+}
+
+@keyframes lt-ng-fab {
+	from {
+		opacity: 0;
+		transform: translateY(30px);
+	}
+}
+
+/* ---------- Enquiry form (a dialog) ---------- */
+.lt .lt-ng-form {
+	display: none;
+}
+
+.lt .lt-ng-form.is-on {
+	-webkit-backdrop-filter: blur(4px);
+	align-items: center;
+	backdrop-filter: blur(4px);
+	background: rgba(11, 36, 39, 0.6);
+	display: flex;
+	inset: 0;
+	justify-content: center;
+	margin: 0;
+	max-width: none;
+	padding: 20px;
+	position: fixed;
+	z-index: 100000;
+}
+
+.lt .lt-ng-form *,
+.lt .lt-ng-form ::before,
+.lt .lt-ng-form ::after {
+	box-sizing: border-box;
+}
+
+.lt .lt-ng-form__box.lt-ng-form__box {
+	background: #fff;
+	border-radius: 20px;
+	box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.6);
+	margin: 0;
+	max-height: 92vh;
+	max-width: 520px;
+	overflow: auto;
+	position: relative;
+	width: 100%;
+}
+
+.lt .lt-ng-form__box > * {
+	margin-block-start: 0;
+}
+
+.lt .lt-ng-form__head.lt-ng-form__head {
+	background: linear-gradient(120deg, #0b6e73, #13b4bc);
+	color: #fff;
+	padding: 24px 28px 18px;
+}
+
+.lt .lt-ng-form__head > * {
+	margin-block-start: 0;
+}
+
+.lt .lt-ng-form__tag.lt-ng-form__tag {
+	background: rgba(255, 255, 255, 0.18);
+	border-radius: 999px;
+	color: #fff;
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 1.5px;
+	line-height: 1.5;
+	padding: 3px 10px;
+	width: fit-content;
+}
+
+.lt:has(.lt-ng-menu) .lt-ng-form__head h2 {
+	color: #fff;
+	font-size: 22px;
+	line-height: 1.5;
+	margin: 8px 0 0;
+}
+
+.lt .lt-ng-form__head h2 + p {
+	color: #fff;
+	font-size: 14px;
+	line-height: 1.5;
+	margin-top: 2px;
+	opacity: 0.9;
+}
+
+.lt .lt-ng-form__close {
+	--sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E");
+
+	background: rgba(255, 255, 255, 0.14) var(--sign) center / 18px no-repeat;
+	border: 0;
+	border-radius: 50%;
+	cursor: pointer;
+	height: 44px;
+	padding: 0;
+	position: absolute;
+	right: 12px;
+	top: 12px;
+	width: 44px;
+}
+
+.lt .lt-ng-form .hri-lead {
+	padding: 22px 28px 26px;
+}
+
+.lt .lt-ng-form .hri-f-form-fields-wrapper {
+	display: grid;
+	gap: 12px;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+}
+
+.lt .lt-ng-form .hri-f-field-group {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	min-width: 0;
+}
+
+.lt .lt-ng-form .hri-f-col-100 {
+	grid-column: 1 / -1;
+}
+
+.lt .lt-ng-form .hri-f-field-label {
+	color: var(--ng-ink);
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 1;
+}
+
+.lt .lt-ng-form .hri-f-mark-required .hri-f-field-label::after {
+	content: " *";
+}
+
+.lt .lt-ng-form .hri-f-field-textual {
+	background: #fff;
+	border: 1px solid #ccd3d8;
+	border-radius: 10px;
+	color: #000;
+	font: inherit;
+	font-size: 15px;
+	height: 46px;
+	line-height: normal;
+	min-height: 0;
+	padding: 0 14px;
+	width: 100%;
+}
+
+.lt .lt-ng-form .hri-f-field-option {
+	align-items: flex-start;
+	color: #4d6468;
+	display: flex;
+	font-size: 13px;
+	gap: 10px;
+	line-height: 1.5;
+}
+
+.lt .lt-ng-form .hri-f-acceptance-field {
+	flex: none;
+	height: 20px;
+	margin: 0;
+	width: 20px;
+}
+
+.lt .lt-ng-form .hri-f-field-option a {
+	color: var(--ng-teal);
+}
+
+.lt .lt-ng-form button[type="submit"] {
+	--ng-fill: linear-gradient(100deg, #0b6e73, #13b4bc);
+
+	cursor: pointer;
+	height: 54px;
+	justify-content: center;
+	margin-top: 4px;
+	padding: 0;
+	width: 100%;
+}
+
+.lt .lt-ng-form .hri-lead__status {
+	color: #b42318;
+	font-size: 14px;
+	line-height: 1.5;
+	margin-top: 12px;
+}
+
+.lt .lt-ng-form .hri-lead__status:empty {
+	display: none;
+}
+
+/* ---------- Movement ---------- */
+.lt .is-rise {
+	opacity: 0;
+	transform: translateY(56px);
+	transition: opacity 0.9s, transform 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.lt .is-rise.is-in {
+	opacity: 1;
+	transform: none;
+}
+
+.lt .lt-ng-card.is-rise.is-in:hover {
+	transform: translateY(-6px);
+}
+
+/* The line of the nine skills fills, the circles pop, their icons keep moving a little. */
+.lt .lt-ng-skill.is-rise {
+	transform: translateY(28px) scale(0.7);
+}
+
+.lt .lt-ng-skill.is-rise.is-in {
+	transform: none;
+}
+
+.lt .lt-ng-skills__phases.is-rise::after {
+	transform: scaleX(0);
+	transform-origin: left center;
+	transition: transform 2.2s cubic-bezier(0.4, 0, 0.2, 1) 0.2s;
+}
+
+.lt .lt-ng-skills__phases.is-rise.is-in::after {
+	transform: none;
+}
+
+@keyframes lt-ng-fork {
+	0%,
+	100% {
+		transform: scaleX(0.7);
+	}
+
+	50% {
+		transform: scaleX(1.1);
+	}
+}
+
+@keyframes lt-ng-node {
+	0%,
+	100% {
+		opacity: 0.3;
+	}
+
+	50% {
+		fill: currentColor;
+		opacity: 1;
+	}
+}
+
+@keyframes lt-ng-look {
+	0%,
+	100% {
+		transform: translateX(-3px);
+	}
+
+	50% {
+		transform: translateX(3px);
+	}
+}
+
+@keyframes lt-ng-beat {
+	0%,
+	40%,
+	100% {
+		transform: scale(1);
+	}
+
+	20% {
+		transform: scale(1.15);
+	}
+}
+
+@keyframes lt-ng-swap {
+	0%,
+	45% {
+		opacity: 1;
+	}
+
+	50%,
+	100% {
+		opacity: 0;
+	}
+}
+
+@keyframes lt-ng-tilt {
+	0%,
+	100% {
+		transform: rotate(-9deg);
+	}
+
+	50% {
+		transform: rotate(9deg);
+	}
+}
+
+@keyframes lt-ng-write {
+	0%,
+	100% {
+		stroke-dashoffset: 16;
+	}
+
+	40%,
+	80% {
+		stroke-dashoffset: 0;
+	}
+}
+
+@keyframes lt-ng-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+@keyframes lt-ng-dots {
+	0%,
+	100% {
+		opacity: 0.35;
+	}
+
+	30% {
+		opacity: 1;
+	}
+}
+
+@keyframes lt-ng-up {
+	from {
+		opacity: 0;
+		transform: translateY(28px);
+	}
+}
+
+@keyframes lt-ng-draw {
+	from {
+		transform: scaleX(0);
+	}
+}
+
+@keyframes lt-ng-stamp {
+	from {
+		opacity: 0;
+		transform: scale(2.2) rotate(-30deg);
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.lt .lt-ng-hero > *,
+	.lt .lt-ng-deal > *,
+	.lt .lt-ng-deal__rows li:nth-child(n + 2) {
+		animation: lt-ng-up 1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+	}
+
+	.lt .lt-ng-hero > h1 {
+		animation-delay: 0.1s;
+	}
+
+	.lt .lt-ng-hero > :is(.lt-ng-hero__sub, .lt-ng-hero__lead),
+	.lt .lt-ng-hero > .lt-ng-deal {
+		animation-delay: 0.22s;
+	}
+
+	.lt .lt-ng-hero > :is(.wp-block-buttons, .lt-ng-hero__facts),
+	.lt .lt-ng-deal__ask.lt-ng-deal__ask {
+		animation-delay: 0.34s;
+	}
+
+	.lt .lt-ng-deal__rows li:nth-child(2) {
+		animation-delay: 0.7s;
+	}
+
+	.lt .lt-ng-deal__rows li:nth-child(3) {
+		animation-delay: 1.1s;
+	}
+
+	.lt .lt-ng-deal__rows li:nth-child(n + 4) {
+		animation-delay: 1.5s;
+	}
+
+	.lt .lt-ng-deal__rows s::after {
+		animation: lt-ng-draw 0.5s ease-out 1s both;
+		transform-origin: left center;
+	}
+
+	.lt .lt-ng-deal__bars li::after {
+		animation: lt-ng-draw 1.1s cubic-bezier(0.6, 0, 0.2, 1) 1.7s both;
+		transform-origin: left center;
+	}
+
+	.lt .lt-ng-deal__stamp.lt-ng-deal__stamp {
+		animation: lt-ng-stamp 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) 2.3s both;
+	}
+
+	.lt .lt-ng-a-fork {
+		animation: lt-ng-fork 2.4s ease-in-out infinite;
+		transform-origin: 12px 12px;
+	}
+
+	.lt :is(.lt-ng-a-n1, .lt-ng-a-n2, .lt-ng-a-n3) {
+		animation: lt-ng-node 2.4s ease infinite;
+	}
+
+	.lt .lt-ng-a-n2 {
+		animation-delay: 0.4s;
+	}
+
+	.lt .lt-ng-a-n3 {
+		animation-delay: 0.8s;
+	}
+
+	.lt .lt-ng-a-look {
+		animation: lt-ng-look 3s ease-in-out infinite;
+	}
+
+	.lt .lt-ng-a-beat {
+		animation: lt-ng-beat 1.6s ease-in-out infinite;
+		transform-origin: 12px 13px;
+	}
+
+	.lt .lt-ng-a-x {
+		animation: lt-ng-swap 3s ease infinite;
+	}
+
+	.lt .lt-ng-a-ok {
+		animation: lt-ng-swap 3s ease 1.5s infinite;
+		opacity: 0;
+	}
+
+	.lt .lt-ng-a-tilt {
+		animation: lt-ng-tilt 3s ease-in-out infinite;
+		transform-origin: 12px 7px;
+	}
+
+	.lt .lt-ng-a-draw {
+		animation: lt-ng-write 2.4s ease-in-out infinite;
+		stroke-dasharray: 16;
+	}
+
+	.lt .lt-ng-a-spin {
+		animation: lt-ng-spin 4s linear infinite;
+		transform-origin: 12px 12px;
+	}
+}

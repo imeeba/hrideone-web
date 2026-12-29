@@ -82,6 +82,8 @@ class Negotiation(Director):
         return out
 
     def icon(self, el, cls='lt-ng-icon'):
+        for part in el.select('[class*="nm-ja-"]'):
+            part['class'] = [c.replace('nm-ja-', 'lt-ng-a-') for c in part.get('class', [])]
         return self.drawing(el, cls)
 
     def link(self, a, cls='', url=None):
@@ -133,7 +135,7 @@ class Negotiation(Director):
         facts = ['<em>%s</em>%s' % (st[n], st[n + 1]) for n in range(0, len(st) - 1, 2)]
         inner = [
             self.make(self.said(badge.parent if badge.name == 'b' else badge), 'lt-ng-hero__badge'),
-            ['core/heading', {'content': self.title(big, 1)[1]['content'].replace('<em>', '<br><em>', 1), 'level': 1}, []],
+            ['core/heading', {'content': re.sub(r'(?:<br>)*<em>', '<br><em>', self.title(big, 1)[1]['content'], 1), 'level': 1}, []],
             self.make(self.title(sub)[1]['content'], 'lt-ng-hero__sub'),
             self.make(self.said(lead), 'lt-ng-hero__lead'),
             ['core/buttons', {}, [self.link(buttons[0]), self.link(buttons[1], 'is-line')]],

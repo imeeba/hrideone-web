@@ -382,7 +382,7 @@
     {
      "op": "hover",
      "live": "#journey .nm-jnode >> nth=2",
-     "clean": ".lt-ng-skills li >> nth=2",
+     "clean": ".lt-ng-skill >> nth=2",
      "wait": 900
     }
    ],
