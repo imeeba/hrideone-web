@@ -34,6 +34,14 @@
 	box-sizing: border-box;
 }
 
+.lt > .wp-block-post-content > section[class*="lt-ln-"] {
+	margin: 0;
+	max-width: none;
+	padding: var(--ln-top, var(--ln-sp)) var(--ln-edge) var(--ln-end, var(--ln-sp));
+	position: relative;
+	scroll-margin-top: calc(var(--hri-top, 0px) + var(--ln-head, 65px) + 56px);
+}
+
 .lt:where(:has(.lt-ln-menu)) :is(h1, h2, h3) {
 	color: inherit;
 	font-weight: 700;

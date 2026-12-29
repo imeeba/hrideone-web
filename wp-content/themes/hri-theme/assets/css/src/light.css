@@ -16819,6 +16819,7 @@ body:has(.lt-ng-menu) header.wp-block-template-part {
 	grid-row: 1 / 8;
 	margin: 0;
 	position: relative;
+	isolation: isolate;
 }
 
 .lt .lt-ng-coach > figure img {
@@ -16828,6 +16829,7 @@ body:has(.lt-ng-menu) header.wp-block-template-part {
 	box-shadow: 0 30px 60px -30px rgba(11, 36, 39, 0.6);
 	height: 100%;
 	object-fit: cover;
+	object-position: center 20%;
 	width: 100%;
 }
 
@@ -16840,6 +16842,7 @@ body:has(.lt-ng-menu) header.wp-block-template-part {
 	right: -14px;
 	top: -14px;
 	width: 110px;
+	z-index: -1;
 }
 
 .lt .lt-ng-coach__badge.lt-ng-coach__badge {
@@ -18239,5 +18242,3258 @@ body:has(.lt-ng-menu) header.wp-block-template-part {
 	.lt .lt-ng-a-spin {
 		animation: lt-ng-spin 4s linear infinite;
 		transform-origin: 12px 12px;
+	}
+}
+
+/* ==========================================================================
+   Oxygen Leadership (component "ox"): a course page with a look of its own. Pale air, teal, glass and bubbles.
+   Page: .lt-ox-menu (stays on screen), .lt-ox-hero (.lt-ox-orb: the breathing ball), .lt-ox-pain (.lt-ox-card
+   with a Details block), .lt-ox-turn, .lt-ox-mode (.lt-ox-mode__ways, .lt-ox-case), .lt-ox-leads (.lt-ox-acts),
+   .lt-ox-after, .lt-ox-impact, .lt-ox-who, .lt-ox-weeks (.lt-ox-week), .lt-ox-coach, .lt-ox-result
+   (.lt-ox-voice), .lt-ox-class, .lt-ox-price (.lt-ox-price__card), .lt-ox-faq, .lt-ox-closing, .lt-ox-fabs,
+   .lt-ox-form (a dialog).
+   The script ox.js marks what is chosen with .is-on and the harmful kind of leader with .is-toxic-on.
+   ========================================================================== */
+@font-face {
+	font-display: swap;
+	font-family: "Bricolage Grotesque";
+	font-style: normal;
+	font-weight: 200 800;
+	src: url("../fonts/bricolage-grotesque/bricolage-grotesque-latin.woff2") format("woff2");
+}
+
+@font-face {
+	font-display: swap;
+	font-family: "Fraunces Oxygen";
+	font-style: normal;
+	font-weight: 500;
+	src: url("../fonts/fraunces/fraunces-latin-opsz.woff2") format("woff2");
+}
+
+@font-face {
+	font-display: swap;
+	font-family: "Fraunces Oxygen";
+	font-style: italic;
+	font-weight: 400 500;
+	src: url("../fonts/fraunces/fraunces-italic-latin.woff2") format("woff2");
+}
+
+/* The words in the drawing of the five leads are set in Kanit on live; this cut holds the capitals only. */
+@font-face {
+	font-display: swap;
+	font-family: "Kanit Capitals";
+	font-style: normal;
+	font-weight: 600;
+	src: url("../fonts/kanit/kanit-600-capitals.woff2") format("woff2");
+}
+
+.lt:has(.lt-ox-menu) {
+	--ox-ink: #0b2427;
+	--ox-paper: #f6fafa;
+	--ox-teal: #0b6e73;
+	--ox-teal2: #0e7b76;
+	--ox-bright: #13b4bc;
+	--ox-soft: #4d6468;
+	--ox-mid: #314b4f;
+	--ox-rule: rgba(11, 110, 115, 0.1);
+	--ox-blend: linear-gradient(100deg, #0b6e73 0%, #0e7b76 50%, #13b4bc 100%);
+	--ox-edge: max(24px, calc(50% - 590px));
+	--ox-serif: "Fraunces Oxygen", "IBM Plex Sans Thai", serif;
+
+	background: var(--ox-paper);
+	color: var(--ox-ink);
+	font-size: 20px;
+	line-height: normal;
+	overflow: clip;
+}
+
+body:has(.lt-ox-menu) header.wp-block-template-part {
+	inset-block-start: auto;
+	position: relative;
+}
+
+.lt > .wp-block-post-content > section[class*="lt-ox-"] {
+	margin: 0;
+	max-width: none;
+	padding: 96px var(--ox-edge);
+	position: relative;
+}
+
+.lt:has(.lt-ox-menu) section > * {
+	margin-block-start: 0;
+}
+
+.lt:has(.lt-ox-menu) p,
+.lt:has(.lt-ox-menu) li {
+	font-weight: 400;
+	line-height: normal;
+	margin: 0;
+}
+
+.lt:has(.lt-ox-menu) ul {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.lt:has(.lt-ox-menu) :is(h1, h2, h3, h4, summary) {
+	color: var(--ox-ink);
+	font-weight: 600;
+	letter-spacing: 0;
+	text-wrap: wrap;
+}
+
+.lt:has(.lt-ox-menu) h2 {
+	font-size: clamp(28px, 3.2vw, 42px);
+	line-height: 1.3;
+	margin: 10px 0 0;
+	text-wrap: balance;
+}
+
+.lt:has(.lt-ox-menu) h3 {
+	font-size: 20px;
+	line-height: normal;
+	margin: 0;
+}
+
+.lt:has(.lt-ox-menu) em {
+	font-style: normal;
+}
+
+/* The coloured words of a heading */
+.lt :is(.lt-ox-hero, .lt-ox-pain, .lt-ox-turn, .lt-ox-leads, .lt-ox-after, .lt-ox-impact, .lt-ox-weeks) :is(h1, h2, .lt-ox-turn__but) em {
+	-webkit-background-clip: text;
+	-webkit-box-decoration-break: clone;
+	background: var(--ox-blend);
+	background-clip: text;
+	box-decoration-break: clone;
+	color: transparent;
+	padding: 0.08em 0 0.14em;
+}
+
+.lt .lt-ox-kicker.lt-ox-kicker {
+	color: var(--ox-teal2);
+	font-size: 16px;
+	font-weight: 600;
+	letter-spacing: 2px;
+}
+
+/* ---------- Buttons of this page ---------- */
+.lt [class*="lt-ox-"] .wp-block-button__link,
+.lt .lt-ox-form button[type="submit"] {
+	--ox-fill: linear-gradient(100deg, #0e7b76, #0b6e73);
+	--ox-line: transparent;
+
+	align-items: center;
+	background: var(--ox-fill);
+	border: 0 solid var(--ox-line);
+	border-radius: 999px;
+	box-shadow: none;
+	color: #fff;
+	font-size: 17px;
+	font-weight: 600;
+	display: flex;
+	gap: 10px;
+	justify-content: center;
+	line-height: normal;
+	min-height: 0;
+	padding: 17px 30px;
+	transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.lt [class*="lt-ox-"] .is-line .wp-block-button__link {
+	--ox-fill: #fff;
+	--ox-line: #e7c38a;
+
+	border-width: 1px;
+	color: var(--ox-ink);
+	font-weight: 400;
+	padding: 16px 26px;
+}
+
+.lt [class*="lt-ox-"] a.wp-block-button__link:hover,
+.lt .lt-ox-form button[type="submit"]:hover {
+	background: var(--ox-fill);
+	border-color: var(--ox-line);
+	box-shadow: 0 16px 34px -10px rgba(11, 110, 115, 0.55);
+	filter: none;
+	transform: translateY(-2px);
+}
+
+.lt [class*="lt-ox-"] .is-style-arrow .wp-block-button__link::after {
+	--arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M12 5l7 7-7 7'/%3E%3C/svg%3E");
+
+	height: 18px;
+	margin: 0;
+	transition: none;
+	width: 18px;
+}
+
+.lt [class*="lt-ox-"] .is-style-arrow .wp-block-button__link:hover::after {
+	transform: none;
+}
+
+.lt [class*="lt-ox-"] :is(.is-ask, .is-chat, .is-call) .wp-block-button__link::before {
+	--sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z'/%3E%3Ccircle cx='7.5' cy='7.5' r='.5' fill='black'/%3E%3C/svg%3E");
+
+	-webkit-mask: var(--sign) center / contain no-repeat;
+	background: currentColor;
+	content: "";
+	flex: none;
+	height: 18px;
+	mask: var(--sign) center / contain no-repeat;
+	width: 18px;
+}
+
+.lt [class*="lt-ox-"] .is-chat .wp-block-button__link::before {
+	--sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719'/%3E%3C/svg%3E");
+}
+
+.lt [class*="lt-ox-"] .is-call .wp-block-button__link::before {
+	--sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384'/%3E%3C/svg%3E");
+
+	height: 16px;
+	width: 16px;
+}
+
+
+/* ---------- Page menu ---------- */
+.lt .lt-ox-menu.lt-ox-menu {
+	-webkit-backdrop-filter: blur(14px);
+	align-items: center;
+	backdrop-filter: blur(14px);
+	background: rgba(246, 250, 250, 0.9);
+	border-bottom: 1px solid var(--ox-rule);
+	display: flex;
+	gap: 12px;
+	height: 61px;
+	inset-block-start: var(--hri-top, 0);
+	justify-content: space-between;
+	margin: 0;
+	max-width: none;
+	padding: 0 max(20px, calc(50% - 570px));
+	position: sticky;
+	z-index: 40;
+}
+
+.lt .lt-ox-menu__name.lt-ox-menu__name {
+	color: var(--ox-ink);
+	font-size: 19px;
+}
+
+.lt .lt-ox-menu__name em {
+	color: var(--ox-teal2);
+	font-style: italic;
+}
+
+.lt .lt-ox-menu > ul {
+	display: flex;
+	gap: 26px;
+}
+
+.lt .lt-ox-menu li {
+	font-size: 14px;
+}
+
+.lt .lt-ox-menu li a {
+	color: var(--ox-mid);
+	text-decoration: none;
+}
+
+.lt .lt-ox-menu .wp-block-buttons {
+	margin: 0;
+}
+
+.lt .lt-ox-menu .wp-block-button__link {
+	--ox-fill: var(--ox-teal);
+
+	font-size: 14px;
+	height: 44px;
+	padding: 0 20px;
+}
+
+/* ---------- Hero ---------- */
+.lt > .wp-block-post-content > section.lt-ox-hero {
+	column-gap: 40px;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	padding-bottom: 56px;
+	padding-top: 64px;
+}
+
+.lt .lt-ox-hero::before,
+.lt .lt-ox-hero::after,
+.lt .lt-ox-turn::before {
+	background: #a8ecef;
+	border-radius: 50%;
+	content: "";
+	filter: blur(90px);
+	height: 620px;
+	opacity: 0.7;
+	pointer-events: none;
+	position: absolute;
+	right: -140px;
+	top: -60px;
+	width: 620px;
+}
+
+.lt .lt-ox-hero::after {
+	background: #bdebd9;
+	height: 520px;
+	left: -180px;
+	opacity: 0.75;
+	top: 260px;
+	width: 520px;
+}
+
+.lt .lt-ox-hero > * {
+	grid-column: 1;
+	position: relative;
+	z-index: 1;
+}
+
+/* Glass */
+.lt .lt-ox-hero__badge.lt-ox-hero__badge,
+.lt .lt-ox-hero .is-line .wp-block-button__link,
+.lt .lt-ox-orb__leads li,
+.lt .lt-ox-leads > .lt-ox-card {
+	-webkit-backdrop-filter: blur(16px);
+	backdrop-filter: blur(16px);
+	background: rgba(255, 255, 255, 0.62);
+	border: 1px solid rgba(11, 110, 115, 0.12);
+}
+
+.lt .lt-ox-hero__badge.lt-ox-hero__badge {
+	border-radius: 999px;
+	font-size: 14px;
+	justify-self: start;
+	padding: 8px 16px;
+}
+
+.lt .lt-ox-hero__badge strong {
+	color: var(--ox-teal);
+	font-weight: 600;
+}
+
+.lt .lt-ox-hero h1 {
+	font-family: var(--ox-serif);
+	font-size: clamp(64px, 8.6vw, 120px);
+	font-weight: 500;
+	letter-spacing: -0.01em;
+	line-height: 0.92;
+	margin: 24px 0 0;
+}
+
+.lt .lt-ox-hero h1 em {
+	font-style: italic;
+	font-weight: 400;
+}
+
+.lt .lt-ox-hero__sub.lt-ox-hero__sub {
+	font-size: clamp(22px, 2.3vw, 30px);
+	font-weight: 600;
+	line-height: 1.4;
+	margin-top: 26px;
+}
+
+.lt .lt-ox-hero__sub em {
+	color: var(--ox-teal2);
+}
+
+.lt .lt-ox-hero__lead.lt-ox-hero__lead {
+	color: var(--ox-soft);
+	font-size: 18px;
+	line-height: 1.65;
+	margin-top: 18px;
+	max-width: 540px;
+}
+
+.lt .lt-ox-hero__lead strong {
+	color: var(--ox-ink);
+	font-weight: 400;
+}
+
+.lt .lt-ox-hero > .wp-block-buttons {
+	gap: 12px;
+	margin: 30px 0 0;
+}
+
+.lt .lt-ox-hero .wp-block-button__link {
+	height: 64px;
+	padding: 0 30px 2px;
+}
+
+.lt .lt-ox-hero .is-line .wp-block-button__link {
+	padding: 0 28px;
+}
+
+/* The breathing ball and the five leads that travel around it */
+.lt .lt-ox-orb.lt-ox-orb {
+	align-self: center;
+	display: grid;
+	grid-column: 2;
+	grid-row: 1 / 6;
+	height: 540px;
+	margin: 0;
+	place-content: center;
+}
+
+.lt .lt-ox-orb > * {
+	grid-area: 1 / 1;
+	margin-block-start: 0;
+	place-self: center;
+}
+
+.lt .lt-ox-orb__leads.lt-ox-orb__leads {
+	border: 1px dashed rgba(11, 110, 115, 0.22);
+	border-radius: 50%;
+	box-sizing: border-box;
+	height: 480px;
+	position: relative;
+	width: 480px;
+}
+
+.lt .lt-ox-orb__leads li {
+	border-radius: 999px;
+	box-sizing: border-box;
+	color: var(--ox-teal);
+	font-size: 14px;
+	font-weight: 600;
+	left: 50%;
+	margin-left: -54px;
+	padding: 8px 0;
+	position: absolute;
+	text-align: center;
+	top: -20px;
+	width: 108px;
+}
+
+.lt .lt-ox-orb__leads li:nth-child(n + 2) {
+	left: auto;
+	margin: 0;
+	right: -40px;
+	top: 140px;
+}
+
+.lt .lt-ox-orb__leads li:nth-child(3) {
+	bottom: 26px;
+	right: 26px;
+	top: auto;
+}
+
+.lt .lt-ox-orb__leads li:nth-child(4) {
+	bottom: 26px;
+	left: 14px;
+	right: auto;
+	top: auto;
+	width: 118px;
+}
+
+.lt .lt-ox-orb__leads li:nth-child(5) {
+	left: -40px;
+	right: auto;
+}
+
+.lt .lt-ox-orb__sign.lt-ox-orb__sign {
+	background: radial-gradient(circle at 32% 28%, #fff 0%, #ddf6f7 30%, #7fd9df 70%, #13b4bc 100%);
+	border-radius: 50%;
+	box-shadow: 0 40px 90px -20px rgba(19, 180, 188, 0.55), inset -20px -30px 60px rgba(11, 110, 115, 0.25);
+	box-sizing: border-box;
+	color: #fff;
+	font-family: var(--ox-serif);
+	font-size: 116px;
+	font-weight: 500;
+	height: 320px;
+	letter-spacing: -0.01em;
+	line-height: 1;
+	padding: 85px 1.5px 0 0;
+	text-align: center;
+	width: 320px;
+}
+
+.lt .lt-ox-orb__sign sub {
+	font-size: 50px;
+	line-height: 1;
+	vertical-align: baseline;
+}
+
+.lt .lt-ox-orb__name.lt-ox-orb__name {
+	color: #fff;
+	font-size: 13px;
+	font-weight: 500;
+	height: 22px;
+	letter-spacing: 3px;
+	margin-top: 128px;
+	transform-origin: 50% -53px;
+}
+
+/* Three facts under both columns */
+.lt .lt-ox-hero__facts.lt-ox-hero__facts {
+	align-items: center;
+	background: #fff;
+	border: 1px solid var(--ox-rule);
+	border-radius: 16px;
+	box-shadow: 0 24px 50px -28px rgba(11, 110, 115, 0.45);
+	display: flex;
+	grid-column: 1 / -1;
+	justify-self: center;
+	margin-top: 40px;
+	padding: 6px;
+}
+
+.lt .lt-ox-hero__facts li {
+	column-gap: 12px;
+	display: grid;
+	font-size: 16px;
+	font-weight: 600;
+	grid-template-columns: 40px auto;
+	padding: 14px 22px;
+	position: relative;
+	white-space: nowrap;
+}
+
+/* The dividing line belongs to the fact before it, so it stays put when the strip wraps. */
+.lt .lt-ox-hero__facts li:not(:last-child) {
+	background: linear-gradient(rgba(11, 110, 115, 0.12), rgba(11, 110, 115, 0.12)) right 12px / 1px calc(100% - 24px) no-repeat;
+	padding-right: 23px;
+}
+
+.lt .lt-ox-hero__facts li::before {
+	align-self: center;
+	background: #e3f4f4;
+	border-radius: 12px;
+	content: "";
+	grid-row: 1 / 3;
+	height: 40px;
+	width: 40px;
+}
+
+.lt .lt-ox-hero__facts li::after {
+	--sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E");
+
+	-webkit-mask: var(--sign) center / 20px 20px no-repeat;
+	background: var(--ox-teal);
+	content: "";
+	height: 40px;
+	left: 22px;
+	mask: var(--sign) center / 20px 20px no-repeat;
+	position: absolute;
+	top: 17px;
+	width: 40px;
+}
+
+.lt .lt-ox-hero__facts li:nth-child(2)::after {
+	--sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0'/%3E%3Ccircle cx='12' cy='10' r='3'/%3E%3C/svg%3E");
+}
+
+.lt .lt-ox-hero__facts li:nth-child(3)::after {
+	--sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z'/%3E%3Ccircle cx='7.5' cy='7.5' r='.5' fill='black'/%3E%3C/svg%3E");
+}
+
+.lt .lt-ox-hero__facts li:nth-child(3) {
+	color: var(--ox-teal2);
+}
+
+.lt .lt-ox-hero__facts em {
+	color: var(--ox-soft);
+	font-size: 12px;
+	font-weight: 400;
+	grid-column: 2;
+}
+
+/* Bubbles that rise behind the words (the script adds them) */
+.lt .lt-ox-bubbles.lt-ox-bubbles {
+	grid-area: auto;
+	inset: 0;
+	pointer-events: none;
+	position: absolute;
+	z-index: 0;
+}
+
+.lt .lt-ox-bubbles i {
+	animation: lt-ox-rise 14s linear infinite;
+	background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.95), rgba(19, 180, 188, 0.18) 60%, rgba(19, 180, 188, 0.05));
+	border: 1px solid rgba(19, 180, 188, 0.25);
+	border-radius: 50%;
+	bottom: -60px;
+	box-sizing: border-box;
+	position: absolute;
+}
+
+.lt .lt-ox-price .lt-ox-bubbles i {
+	background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.15));
+	border-color: rgba(255, 255, 255, 0.4);
+}
+
+@keyframes lt-ox-rise {
+	0% { opacity: 0; }
+	10% { opacity: 1; }
+	90% { opacity: 0.9; }
+	100% { opacity: 0; transform: translateY(-820px) translateX(30px); }
+}
+
+/* ---------- A card that lifts under the pointer ---------- */
+.lt .lt-ox-card.lt-ox-card {
+	background: #fff;
+	border: 1px solid var(--ox-rule);
+	border-radius: 16px;
+	box-sizing: border-box;
+	margin: 0;
+	padding: 26px;
+	transition: transform 0.35s, box-shadow 0.35s, border-color 0.35s;
+}
+
+.lt .lt-ox-card.lt-ox-card:hover {
+	border-color: rgba(19, 180, 188, 0.5);
+	box-shadow: 0 30px 60px -24px rgba(11, 110, 115, 0.35);
+	transform: translateY(-6px);
+}
+
+.lt .lt-ox-card > * {
+	margin-block-start: 0;
+}
+
+.lt .lt-ox-card > p {
+	color: var(--ox-soft);
+	font-size: 15px;
+	line-height: 1.6;
+	margin-top: 8px;
+}
+
+.lt .lt-ox-card > .lt-ox-icon {
+	background: linear-gradient(140deg, #13b4bc, #0b6e73);
+	border-radius: 14px;
+	box-sizing: content-box;
+	color: #fff;
+	display: block;
+	height: 24px;
+	margin: 0;
+	padding: 12px;
+	stroke-width: 1.5;
+	width: 24px;
+}
+
+/* ---------- Pain ---------- */
+.lt > .wp-block-post-content > section.lt-ox-pain {
+	column-gap: 16px;
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	grid-template-rows: 1fr auto auto auto 1fr auto;
+	padding-top: 40px;
+}
+
+.lt .lt-ox-pain > :is(.lt-ox-kicker, h2, p) {
+	grid-column: 1 / 3;
+	margin-right: 16px;
+}
+
+.lt .lt-ox-pain > .lt-ox-kicker {
+	grid-row: 2;
+}
+
+.lt .lt-ox-pain > h2 {
+	font-size: clamp(32px, 3.8vw, 50px);
+	grid-row: 3;
+	line-height: 1.25;
+	margin-top: 12px;
+}
+
+.lt .lt-ox-pain > p:not(.lt-ox-kicker) {
+	color: var(--ox-soft);
+	font-size: 18px;
+	grid-row: 4;
+	line-height: 1.65;
+	margin-top: 18px;
+}
+
+.lt .lt-ox-pain > figure {
+	grid-column: 3 / 5;
+	grid-row: 1 / 6;
+	height: 360px;
+	margin: 0 0 0 16px;
+	overflow: hidden;
+	position: relative;
+}
+
+.lt .lt-ox-pain > figure img {
+	display: block;
+	height: 100%;
+	object-fit: cover;
+	width: 100%;
+}
+
+.lt .lt-ox-pain > figure figcaption {
+	-webkit-backdrop-filter: blur(8px);
+	backdrop-filter: blur(8px);
+	background: rgba(11, 36, 39, 0.8);
+	bottom: 0;
+	color: #fff;
+	font-size: 14px;
+	font-weight: 400;
+	left: 0;
+	line-height: normal;
+	margin: 0;
+	padding: 10px 16px;
+	position: absolute;
+	text-align: left;
+}
+
+.lt .lt-ox-pain > .lt-ox-card {
+	grid-row: 6;
+	margin-top: 40px;
+}
+
+/* How much air is left: the words, and a bar that rises and falls under them */
+.lt .lt-ox-card > .lt-ox-card__level {
+	display: flex;
+	font-size: 12px;
+	justify-content: space-between;
+	line-height: normal;
+	margin-top: 0;
+	padding-bottom: 16px;
+	position: relative;
+}
+
+.lt .lt-ox-card__level strong {
+	color: #b42318;
+	font-weight: 600;
+}
+
+.lt .lt-ox-card__level::before,
+.lt .lt-ox-card__level::after {
+	background: #eaf2f2;
+	border-radius: 8px;
+	bottom: 0;
+	content: "";
+	height: 8px;
+	left: 0;
+	position: absolute;
+	width: 100%;
+}
+
+.lt .lt-ox-card__level::after {
+	animation: lt-ox-level 3s ease-in-out infinite alternate;
+	background: linear-gradient(90deg, #e5484d, #b42318);
+}
+
+.lt .lt-ox-card:nth-of-type(2) .lt-ox-card__level::after {
+	animation-delay: 0.5s;
+}
+
+.lt .lt-ox-card:nth-of-type(3) .lt-ox-card__level::after {
+	animation-delay: 1s;
+}
+
+.lt .lt-ox-card:nth-of-type(4) .lt-ox-card__level::after {
+	animation-delay: 1.5s;
+}
+
+@keyframes lt-ox-level {
+	from { width: 14%; }
+	to { width: 26%; }
+}
+
+.lt .lt-ox-card > .lt-ox-card__say {
+	color: var(--ox-teal);
+	font-weight: 500;
+	line-height: normal;
+	margin-top: 20px;
+}
+
+.lt .lt-ox-pain .lt-ox-card h3 {
+	line-height: 1.35;
+	margin-top: 6px;
+}
+
+.lt .lt-ox-card details {
+	border: 0;
+	margin: 12px 0 0;
+	padding: 0;
+}
+
+.lt .lt-ox-card summary {
+	align-items: center;
+	color: var(--ox-teal);
+	cursor: pointer;
+	display: flex;
+	font-size: 14px;
+	font-weight: 500;
+	gap: 0;
+	justify-content: flex-start;
+	line-height: normal;
+	list-style: none;
+	min-height: 32px;
+	padding: 0;
+}
+
+.lt .lt-ox-card summary::-webkit-details-marker {
+	display: none;
+}
+
+.lt .lt-ox-card summary::after {
+	--sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M5 12h14M12 5v14'/%3E%3C/svg%3E");
+
+	-webkit-mask: var(--sign) center / contain no-repeat;
+	background: currentColor;
+	block-size: 18px;
+	border: 0;
+	border-radius: 0;
+	content: "";
+	display: block;
+	inline-size: 18px;
+	margin-left: 6px;
+	mask: var(--sign) center / contain no-repeat;
+}
+
+.lt .lt-ox-card details[open] summary::after {
+	--sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M5 12h14'/%3E%3C/svg%3E");
+
+	background: currentColor;
+}
+
+.lt .lt-ox-card details p {
+	color: var(--ox-soft);
+	font-size: 14px;
+	line-height: 1.65;
+	margin-top: 6px;
+}
+
+
+/* ---------- The turning point ---------- */
+.lt > .wp-block-post-content > section.lt-ox-turn {
+	background: linear-gradient(#f6fafa, #e6f5f5 50%, #f6fafa);
+	display: grid;
+	justify-items: center;
+	text-align: center;
+}
+
+.lt .lt-ox-turn::before {
+	background: #bfeff1;
+	height: 380px;
+	left: calc(50% - 260px);
+	top: 80px;
+	width: 520px;
+}
+
+.lt .lt-ox-turn > * {
+	max-width: 980px;
+	position: relative;
+}
+
+.lt .lt-ox-turn__not.lt-ox-turn__not {
+	color: var(--ox-soft);
+	font-size: clamp(17px, 1.6vw, 20px);
+}
+
+.lt .lt-ox-turn__but.lt-ox-turn__but {
+	font-size: clamp(30px, 4vw, 52px);
+	font-weight: 600;
+	line-height: 1.25;
+	margin-top: 8px;
+}
+
+.lt .lt-ox-turn__but em {
+	display: inline-block;
+	font-size: clamp(38px, 6.4vw, 88px);
+	line-height: 1.2;
+}
+
+.lt .lt-ox-turn__why.lt-ox-turn__why {
+	align-items: center;
+	background: #0a2a2e;
+	border-radius: 999px;
+	color: #fff;
+	display: flex;
+	font-size: 16px;
+	gap: 10px;
+	margin-top: 22px;
+	padding: 10px 22px;
+	width: fit-content;
+}
+
+.lt .lt-ox-turn__why::before {
+	background: #7fe8df;
+	border-radius: 50%;
+	content: "";
+	flex: none;
+	height: 8px;
+	width: 8px;
+}
+
+.lt .lt-ox-turn__leads.lt-ox-turn__leads {
+	display: grid;
+	gap: 6px;
+	margin-top: 32px;
+	padding-top: 80px;
+}
+
+.lt .lt-ox-turn__leads::before {
+	background: linear-gradient(#13b4bc, transparent);
+	content: "";
+	height: 48px;
+	left: 50%;
+	margin-left: -0.5px;
+	position: absolute;
+	top: 0;
+	width: 1px;
+}
+
+.lt .lt-ox-turn__leads li {
+	color: var(--ox-mid);
+	font-size: clamp(17px, 1.5vw, 19px);
+}
+
+.lt .lt-ox-turn__leads strong {
+	color: var(--ox-teal);
+	font-weight: 400;
+}
+
+.lt .lt-ox-turn__quote.lt-ox-turn__quote {
+	color: var(--ox-teal);
+	font-family: var(--ox-serif);
+	font-size: clamp(28px, 3.8vw, 52px);
+	font-style: italic;
+	font-weight: 500;
+	letter-spacing: -0.01em;
+	line-height: 1.277;
+	margin-top: 34px;
+	max-width: 760px;
+	text-wrap: balance;
+}
+
+.lt .lt-ox-turn__quote::before,
+.lt .lt-ox-turn__quote::after {
+	color: var(--ox-bright);
+	content: "“";
+}
+
+.lt .lt-ox-turn__quote::after {
+	content: "”";
+	font-kerning: none; /* keeps the mark from being pulled into the full stop */
+}
+
+.lt .lt-ox-turn > h2 {
+	color: var(--ox-mid);
+	font-size: clamp(20px, 2vw, 26px);
+	line-height: 1.4;
+	margin-top: 16px;
+}
+
+/* ---------- Two kinds of leader ---------- */
+.lt > .wp-block-post-content > section.lt-ox-mode {
+	--in: calc(clamp(24px, 4vw, 48px) + 1px);
+
+	column-gap: 20px;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	padding: calc(96px + var(--in)) calc(var(--ox-edge) + var(--in));
+}
+
+.lt .lt-ox-mode::before {
+	background: #fff;
+	border: 1px solid var(--ox-rule);
+	border-radius: 16px;
+	box-shadow: 0 40px 80px -50px rgba(11, 110, 115, 0.4);
+	box-sizing: border-box;
+	content: "";
+	inset: 96px var(--ox-edge);
+	position: absolute;
+}
+
+.lt .lt-ox-mode > * {
+	position: relative;
+}
+
+.lt .lt-ox-mode > :is(.lt-ox-kicker, h2) {
+	grid-column: 1;
+	justify-self: start;
+}
+
+.lt .lt-ox-mode > h2 {
+	line-height: 1.25;
+}
+
+.lt .lt-ox-mode__ways.lt-ox-mode__ways {
+	align-self: end;
+	background: #eef6f6;
+	border-radius: 999px;
+	display: flex;
+	grid-column: 2;
+	grid-row: 1 / 3;
+	justify-self: end;
+	padding: 6px;
+}
+
+.lt .lt-ox-mode__ways button {
+	background: none;
+	border: 0;
+	border-radius: 999px;
+	color: var(--ox-soft);
+	cursor: pointer;
+	font: inherit;
+	font-size: 15px;
+	font-weight: 600;
+	height: 51px;
+	padding: 0 24px;
+	transition: background-color 0.25s, color 0.25s;
+}
+
+.lt .lt-ox-mode__ways button[aria-pressed="true"] {
+	background: var(--ox-teal2);
+	color: #fff;
+}
+
+.lt .lt-ox-mode__ways li:first-child button[aria-pressed="true"] {
+	background: #3b3f45;
+}
+
+.lt :is(.lt-ox-mode__ways, .lt-ox-acts__tabs) button[aria-pressed="false"]:hover {
+	background-color: rgba(19, 180, 188, 0.14);
+	box-shadow: inset 0 0 0 1px rgba(19, 180, 188, 0.45);
+}
+
+.lt .lt-ox-mode > figure {
+	grid-column: 1;
+	grid-row: 3 / 7;
+	margin: 32px 0 0;
+	min-height: 320px;
+	overflow: hidden;
+}
+
+.lt .lt-ox-mode > figure img {
+	height: 100%;
+	inset: 0;
+	object-fit: cover;
+	position: absolute;
+	width: 100%;
+}
+
+.lt .lt-ox-mode > figure.is-toxic img {
+	filter: grayscale(0.4);
+}
+
+.lt .lt-ox-case.lt-ox-case {
+	--sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.57' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+
+	background: #fff;
+	border: 1px solid rgba(14, 123, 118, 0.28);
+	border-radius: 16px;
+	box-shadow: 0 10px 24px -18px rgba(11, 110, 115, 0.6);
+	grid-column: 2;
+	margin: 10px 0 0;
+	padding: 16px 18px 16px 60px;
+	position: relative;
+}
+
+.lt .lt-ox-case:nth-of-type(1) {
+	margin-top: 32px;
+}
+
+.lt .lt-ox-case::before {
+	background: var(--ox-teal2);
+	border-radius: 50%;
+	content: "";
+	height: 28px;
+	left: 18px;
+	position: absolute;
+	top: 16px;
+	width: 28px;
+}
+
+.lt .lt-ox-case::after {
+	-webkit-mask: var(--sign) center / contain no-repeat;
+	background: #fff;
+	content: "";
+	height: 14px;
+	left: 25px;
+	mask: var(--sign) center / contain no-repeat;
+	position: absolute;
+	top: 23px;
+	width: 14px;
+}
+
+.lt .lt-ox-case__when.lt-ox-case__when {
+	color: var(--ox-teal);
+	font-size: 13px;
+	font-weight: 500;
+}
+
+.lt .lt-ox-case > :is(.is-oxygen, .is-toxic) {
+	font-size: 18px;
+	font-weight: 600;
+	line-height: 1.45;
+	margin-top: 2px;
+}
+
+.lt .lt-ox-mode.is-toxic-on .lt-ox-case {
+	--sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.57' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E");
+
+	background: #f3f4f5;
+	border-color: #e1e3e6;
+	box-shadow: none;
+}
+
+.lt .lt-ox-mode.is-toxic-on .lt-ox-case::before {
+	background: #3b3f45;
+}
+
+.lt .lt-ox-mode.is-toxic-on .lt-ox-case__when.lt-ox-case__when {
+	color: #5f656d;
+}
+
+.lt .lt-ox-case > .is-toxic {
+	color: #3b3f45;
+}
+
+.lt .lt-ox-mode.is-ready:not(.is-toxic-on) .is-toxic,
+.lt .lt-ox-mode.is-toxic-on .is-oxygen {
+	display: none;
+}
+
+/* ---------- The five leads ---------- */
+.lt > .wp-block-post-content > section.lt-ox-leads {
+	column-gap: 20px;
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	grid-template-rows: auto auto auto auto repeat(6, auto) auto;
+	padding-top: 0;
+}
+
+.lt .lt-ox-leads > :is(.lt-ox-kicker, h2, p) {
+	grid-column: 1 / -1;
+	justify-self: center;
+	max-width: 760px;
+	text-align: center;
+}
+
+.lt .lt-ox-leads > h2 {
+	font-size: clamp(30px, 3.6vw, 46px);
+	margin-top: 12px;
+}
+
+.lt .lt-ox-leads > p:not(.lt-ox-kicker) {
+	color: var(--ox-soft);
+	font-size: 17px;
+	line-height: 1.65;
+	margin: 14px 0 33px;
+}
+
+/* Five cards beside the drawing: three on the right, two on the left half a card lower */
+.lt .lt-ox-leads > .lt-ox-card {
+	background: rgba(255, 255, 255, 0.62);
+	border-color: rgba(11, 110, 115, 0.12);
+	margin: 7px 0;
+	padding: 20px 22px;
+}
+
+.lt .lt-ox-leads > .lt-ox-card:nth-of-type(1) {
+	grid-column: 1;
+	grid-row: 6 / 8;
+}
+
+.lt .lt-ox-leads > .lt-ox-card:nth-of-type(2) {
+	grid-column: 1;
+	grid-row: 8 / 10;
+}
+
+.lt .lt-ox-leads > .lt-ox-card:nth-of-type(3) {
+	grid-column: 3;
+	grid-row: 5 / 7;
+}
+
+.lt .lt-ox-leads > .lt-ox-card:nth-of-type(4) {
+	grid-column: 3;
+	grid-row: 7 / 9;
+}
+
+.lt .lt-ox-leads > .lt-ox-card:nth-of-type(5) {
+	grid-column: 3;
+	grid-row: 9 / 11;
+}
+
+.lt .lt-ox-card > .lt-ox-card__tag {
+	color: var(--ox-teal);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 2px;
+	line-height: normal;
+	margin: 0;
+}
+
+.lt .lt-ox-leads > .lt-ox-card h3 {
+	color: var(--ox-teal);
+	font-size: 26px;
+	margin-top: 2px;
+}
+
+.lt .lt-ox-leads > .lt-ox-card > p:last-child {
+	line-height: 1.55;
+	margin-top: 6px;
+}
+
+.lt .lt-ox-leads__body.lt-ox-leads__body {
+	background: radial-gradient(closest-side, rgba(19, 180, 188, 0.18), transparent) 50% 0 / 90% 75% no-repeat;
+	display: block;
+	height: auto;
+	align-self: center;
+	grid-column: 2;
+	grid-row: 5 / 11;
+	justify-self: center;
+	margin: 0;
+	overflow: visible;
+	width: min(100%, 380px);
+}
+
+.lt .lt-ox-leads__body text {
+	font-family: "Kanit Capitals", "IBM Plex Sans Thai", sans-serif;
+}
+
+.lt .lt-ox-leads .pt {
+	animation: lt-ox-pulse 2.4s ease-out infinite;
+	transform-box: fill-box;
+	transform-origin: center;
+}
+
+@keyframes lt-ox-pulse {
+	from { opacity: 0.9; }
+	to { opacity: 0; transform: scale(2.6); }
+}
+
+/* Fifteen behaviours: a list for each lead, the script shows one */
+.lt .lt-ox-acts.lt-ox-acts {
+	align-items: center;
+	background: #fff;
+	border: 1px solid rgba(11, 110, 115, 0.12);
+	border-radius: 16px;
+	box-sizing: border-box;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 14px;
+	grid-column: 1 / -1;
+	grid-row: 11;
+	justify-content: space-between;
+	margin: 29px 0 0;
+	padding: 24px 28px;
+}
+
+.lt .lt-ox-acts > * {
+	margin-block-start: 0;
+}
+
+.lt .lt-ox-acts__title.lt-ox-acts__title {
+	font-size: 18px;
+	font-weight: 600;
+}
+
+.lt .lt-ox-acts__tabs.lt-ox-acts__tabs {
+	background: #f1f7f7;
+	border-radius: 999px;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	padding: 4px;
+}
+
+.lt .lt-ox-acts__tabs button {
+	background: none;
+	border: 0;
+	border-radius: 999px;
+	color: var(--ox-mid);
+	cursor: pointer;
+	font: inherit;
+	font-size: 14px;
+	font-weight: 500;
+	height: 41px;
+	padding: 0 16px;
+	transition: background-color 0.25s, color 0.25s;
+}
+
+.lt .lt-ox-acts__tabs button[aria-pressed="true"] {
+	background: var(--ox-teal);
+	color: #fff;
+	font-weight: 600;
+}
+
+.lt .lt-ox-acts__list.lt-ox-acts__list {
+	column-gap: 28px;
+	counter-reset: act;
+	display: grid;
+	flex: 0 0 100%;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+	margin-top: 2px;
+}
+
+.lt .lt-ox-acts__list:nth-of-type(3) {
+	counter-reset: act 3;
+}
+
+.lt .lt-ox-acts__list:nth-of-type(4) {
+	counter-reset: act 6;
+}
+
+.lt .lt-ox-acts__list:nth-of-type(5) {
+	counter-reset: act 9;
+}
+
+.lt .lt-ox-acts__list:nth-of-type(6) {
+	counter-reset: act 12;
+}
+
+.lt .lt-ox-acts__list[hidden] {
+	display: none;
+}
+
+.lt .lt-ox-acts__list li {
+	border-top: 1px solid #e6efef;
+	color: var(--ox-soft);
+	counter-increment: act;
+	font-size: 14px;
+	padding: 19px 0 12px 48px;
+	position: relative;
+}
+
+.lt .lt-ox-acts__list li::before {
+	color: var(--ox-bright);
+	content: counter(act, decimal-leading-zero);
+	font-size: 22px;
+	font-weight: 600;
+	left: 0;
+	position: absolute;
+	top: 12px;
+}
+
+.lt .lt-ox-acts__list strong {
+	color: var(--ox-ink);
+	display: block;
+	font-size: 16px;
+	font-weight: 600;
+	margin-bottom: 2px;
+}
+
+/* ---------- After seven weeks ---------- */
+.lt > .wp-block-post-content > section.lt-ox-after {
+	column-gap: 16px;
+	counter-reset: after;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	padding-top: 0;
+}
+
+.lt .lt-ox-after > :is(.lt-ox-kicker, h2, p),
+.lt .lt-ox-who > :is(.lt-ox-kicker, h2) {
+	grid-column: 1 / -1;
+	justify-self: center;
+	max-width: 760px;
+	text-align: center;
+}
+
+.lt .lt-ox-after > p:not(.lt-ox-kicker) {
+	color: var(--ox-soft);
+	font-size: 16px;
+	line-height: 1.65;
+	margin-top: 12px;
+}
+
+.lt .lt-ox-after > .lt-ox-card {
+	align-content: flex-start;
+	border-color: rgba(11, 110, 115, 0.12);
+	counter-increment: after;
+	display: flex;
+	flex-wrap: wrap;
+	margin-top: 16px;
+	overflow: hidden;
+	padding: 28px;
+	position: relative;
+}
+
+.lt .lt-ox-after > .lt-ox-card:nth-of-type(-n + 2) {
+	margin-top: 36px;
+}
+
+.lt .lt-ox-after > .lt-ox-card::before {
+	color: rgba(19, 180, 188, 0.1);
+	content: counter(after, decimal-leading-zero);
+	font-family: var(--ox-serif);
+	font-size: 76px;
+	font-weight: 500;
+	letter-spacing: -0.01em;
+	line-height: 1;
+	position: absolute;
+	right: 18px;
+	top: 6px;
+}
+
+.lt .lt-ox-after .lt-ox-card > .lt-ox-icon {
+	margin-right: calc(100% - 48px);
+	position: relative;
+}
+
+.lt .lt-ox-after .lt-ox-card > :is(h3, p:last-child) {
+	flex: 0 0 100%;
+	position: relative;
+}
+
+.lt .lt-ox-after .lt-ox-card h3 {
+	font-size: 22px;
+	margin-top: 18px;
+}
+
+.lt .lt-ox-after .lt-ox-card > p:last-child {
+	font-size: 16px;
+	line-height: 1.65;
+	margin-top: 14px;
+}
+
+/* From one kind of leader to another: two labels with an arrow between them */
+.lt .lt-ox-card > :is(.lt-ox-card__from, .lt-ox-card__to) {
+	background: #eef1f2;
+	border-radius: 999px;
+	color: #5f6b6e;
+	font-size: 14px;
+	font-weight: 500;
+	line-height: normal;
+	margin: 12px 34px 0 0;
+	padding: 6px 12px;
+	position: relative;
+}
+
+.lt .lt-ox-card > .lt-ox-card__from::after {
+	--sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M12 5l7 7-7 7'/%3E%3C/svg%3E");
+
+	-webkit-mask: var(--sign) center / contain no-repeat;
+	background: var(--ox-teal2);
+	content: "";
+	height: 18px;
+	mask: var(--sign) center / contain no-repeat;
+	position: absolute;
+	right: -26px;
+	top: 8.5px;
+	width: 18px;
+}
+
+.lt .lt-ox-card > .lt-ox-card__to {
+	align-self: flex-end;
+	background: #e1f5f2;
+	color: var(--ox-teal);
+	margin: 8px 0 0;
+}
+
+/* ---------- From one person to the whole organization ---------- */
+.lt > .wp-block-post-content > section.lt-ox-impact {
+	column-gap: 48px;
+	display: grid;
+	grid-template-columns: 420px minmax(0, 1fr);
+	padding-top: 0;
+}
+
+.lt .lt-ox-impact > * {
+	grid-column: 2;
+}
+
+.lt .lt-ox-impact > p:not(.lt-ox-kicker) {
+	color: var(--ox-soft);
+	font-size: 16px;
+	line-height: 1.6;
+	margin-top: 12px;
+}
+
+.lt .lt-ox-impact__rings.lt-ox-impact__rings {
+	align-self: center;
+	grid-column: 1;
+	grid-row: 1 / 7;
+	height: 420px;
+	position: relative;
+	width: 420px;
+}
+
+.lt .lt-ox-impact__rings > li,
+.lt .lt-ox-impact__rings::before {
+	background: rgba(19, 180, 188, 0.06);
+	border: 1.5px solid rgba(11, 110, 115, 0.18);
+	border-radius: 50%;
+	box-sizing: border-box;
+	color: var(--ox-teal);
+	font-size: 13px;
+	font-weight: 600;
+	height: 400px;
+	inset: 0;
+	letter-spacing: 1.5px;
+	margin: auto;
+	padding-top: 30px;
+	position: absolute;
+	text-align: center;
+	width: 400px;
+}
+
+.lt .lt-ox-impact__rings > li:nth-child(2) {
+	background: rgba(19, 180, 188, 0.12);
+	border-color: rgba(11, 110, 115, 0.25);
+	height: 270px;
+	padding-top: 26px;
+	width: 270px;
+}
+
+.lt .lt-ox-impact__rings > li:nth-child(3) {
+	background: radial-gradient(circle at 35% 30%, #fff, #7fd9df 60%, #13b4bc);
+	border: 0;
+	box-shadow: 0 20px 50px -14px rgba(19, 180, 188, 0.7);
+	color: #fff;
+	font-size: 12px;
+	height: 132px;
+	padding-top: 44px;
+	width: 132px;
+}
+
+.lt .lt-ox-impact__rings strong {
+	display: block;
+	font-size: 15px;
+	font-weight: 600;
+	letter-spacing: 0;
+}
+
+.lt .lt-ox-impact__rings::before {
+	background: none;
+	border: 2px solid rgba(19, 180, 188, 0.5);
+	content: "";
+	height: 120px;
+	width: 120px;
+}
+
+.lt .lt-ox-level.lt-ox-level {
+	background: #fff;
+	border: 1px solid var(--ox-rule);
+	margin: 12px 0 0;
+	padding: 18px 20px 18px 48px;
+	position: relative;
+}
+
+.lt .lt-ox-level:nth-of-type(1) {
+	margin-top: 24px;
+}
+
+.lt .lt-ox-level::before {
+	background: var(--ox-bright);
+	border-radius: 50%;
+	content: "";
+	height: 12px;
+	left: 20px;
+	position: absolute;
+	top: 24px;
+	width: 12px;
+}
+
+.lt .lt-ox-level:nth-of-type(2)::before {
+	background: var(--ox-teal2);
+}
+
+.lt .lt-ox-level:nth-of-type(3)::before {
+	background: var(--ox-teal);
+}
+
+.lt .lt-ox-level > p {
+	color: var(--ox-soft);
+	font-size: 15px;
+	line-height: 1.55;
+	margin-top: 2px;
+}
+
+.lt .lt-ox-level strong,
+.lt .lt-ox-who strong {
+	font-weight: 400;
+}
+
+/* ---------- Who it is for ---------- */
+.lt > .wp-block-post-content > section.lt-ox-who {
+	background: #fff;
+	display: grid;
+	gap: 0 16px;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.lt :is(.lt-ox-who, .lt-ox-faq) > h2 {
+	font-size: clamp(30px, 3.4vw, 44px);
+	line-height: normal;
+}
+
+.lt .lt-ox-who > .lt-ox-card {
+	background: var(--ox-paper);
+	border-color: rgba(11, 110, 115, 0.08);
+	margin-top: 40px;
+}
+
+.lt .lt-ox-who .lt-ox-card > .lt-ox-icon {
+	height: 26px;
+	padding: 13px;
+	stroke-width: 1.38;
+	width: 26px;
+}
+
+.lt .lt-ox-who .lt-ox-card h3 {
+	color: var(--ox-teal);
+	font-size: 21px;
+	line-height: 1.3;
+	margin-top: 18px;
+}
+
+.lt .lt-ox-who .lt-ox-card > p {
+	color: var(--ox-mid);
+	margin-top: 12px;
+}
+
+.lt .lt-ox-who .lt-ox-card > .lt-ox-card__thai {
+	color: var(--ox-ink);
+	font-size: 16px;
+	font-weight: 600;
+	line-height: normal;
+	margin-top: 4px;
+}
+
+.lt .lt-ox-who .lt-ox-card > .lt-ox-card__jobs {
+	color: var(--ox-soft);
+	font-size: 13px;
+	line-height: normal;
+	margin-top: 4px;
+}
+
+/* ---------- Seven weeks ---------- */
+.lt > .wp-block-post-content > section.lt-ox-weeks {
+	column-gap: 16px;
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.lt .lt-ox-weeks > :is(.lt-ox-kicker, h2) {
+	grid-column: 1 / 4;
+	grid-row: 1;
+}
+
+.lt .lt-ox-weeks > h2.wp-block-heading {
+	grid-row: 2;
+}
+
+.lt .lt-ox-weeks > h2 {
+	font-size: clamp(30px, 3.4vw, 44px);
+	line-height: 1.25;
+}
+
+.lt .lt-ox-weeks > p:not(.lt-ox-kicker) {
+	align-self: end;
+	color: var(--ox-soft);
+	font-size: 16px;
+	grid-column: 3 / 5;
+	grid-row: 1 / 3;
+	justify-self: end;
+	line-height: 1.6;
+	max-width: 420px;
+}
+
+.lt .lt-ox-week.lt-ox-week {
+	background: #fff;
+	border: 1px solid rgba(11, 110, 115, 0.12);
+	border-radius: 16px;
+	margin: 16px 0 0;
+	overflow: hidden;
+	padding: 0 0 20px;
+}
+
+.lt .lt-ox-week:nth-of-type(-n + 4) {
+	margin-top: 40px;
+}
+
+.lt .lt-ox-week > * {
+	margin-block-start: 0;
+}
+
+.lt .lt-ox-week__when.lt-ox-week__when {
+	align-items: center;
+	background: linear-gradient(120deg, #0b6e73, #0e7b76);
+	color: #fff;
+	display: flex;
+	font-size: 13px;
+	font-weight: 600;
+	justify-content: space-between;
+	letter-spacing: 1px;
+	padding: 14px 20px;
+}
+
+.lt .lt-ox-week__when em {
+	background: rgba(255, 255, 255, 0.18);
+	border-radius: 999px;
+	font-weight: 500;
+	letter-spacing: 0;
+	padding: 3px 10px;
+}
+
+.lt .lt-ox-week h3 {
+	font-size: 18px;
+	line-height: 1.35;
+	margin: 18px 20px 0;
+	min-height: 48px;
+}
+
+.lt .lt-ox-week ul {
+	display: grid;
+	gap: 10px;
+	margin: 12px 20px 0;
+}
+
+.lt .lt-ox-week li {
+	color: var(--ox-soft);
+	font-size: 13px;
+	line-height: 1.5;
+	padding-left: 16px;
+	position: relative;
+}
+
+.lt .lt-ox-week li::before {
+	background: var(--ox-bright);
+	border-radius: 50%;
+	content: "";
+	height: 6px;
+	left: 0;
+	position: absolute;
+	top: 8px;
+	width: 6px;
+}
+
+.lt .lt-ox-week strong {
+	color: var(--ox-ink);
+	display: block;
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.4;
+	margin-bottom: 1px;
+}
+
+/* ---------- The coach ---------- */
+.lt > .wp-block-post-content > section.lt-ox-coach {
+	column-gap: 44px;
+	display: grid;
+	grid-template-columns: 260px minmax(0, 1fr);
+	grid-template-rows: 1fr repeat(5, auto) 1fr;
+	padding-top: 0;
+}
+
+.lt .lt-ox-coach > * {
+	grid-column: 2;
+}
+
+.lt .lt-ox-coach > figure {
+	align-self: center;
+	grid-column: 1;
+	grid-row: 1 / 8;
+	height: 330px;
+	margin: 0;
+	position: relative;
+}
+
+.lt .lt-ox-coach > figure img {
+	background: #0a0f10;
+	border-radius: 16px;
+	box-shadow: 0 24px 50px -28px rgba(11, 110, 115, 0.7);
+	display: block;
+	height: 100%;
+	object-fit: cover;
+	object-position: center top;
+	width: 100%;
+}
+
+.lt .lt-ox-coach > figure::before,
+.lt .lt-ox-coach > figure::after {
+	border-radius: 50%;
+	box-sizing: border-box;
+	color: #fff;
+	content: "2";
+	font-size: 12px;
+	font-weight: 500;
+	height: 64px;
+	padding: 28px 0 0 37px;
+	position: absolute;
+	right: -22px;
+	top: 22px;
+	width: 64px;
+	z-index: 1;
+}
+
+.lt .lt-ox-coach > figure::after {
+	background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.95), rgba(127, 217, 223, 0.75) 60%, rgba(19, 180, 188, 0.85));
+	box-shadow: 0 12px 26px -10px rgba(19, 180, 188, 0.8);
+	content: "O";
+	font-size: 24px;
+	padding: 12px 0 0 19.8px;
+	z-index: 0;
+}
+
+.lt .lt-ox-coach__counts.lt-ox-coach__counts {
+	align-self: end;
+	display: grid;
+	gap: 8px;
+	grid-column: 1;
+	grid-row: 1 / 8;
+	justify-self: start;
+	margin: 0 0 22px -14px;
+	position: relative;
+}
+
+.lt .lt-ox-coach__counts li {
+	background: rgba(255, 255, 255, 0.95);
+	border-radius: 12px;
+	box-shadow: 0 10px 24px -14px rgba(0, 0, 0, 0.4);
+	color: var(--ox-soft);
+	font-size: 12px;
+	line-height: 33px;
+	padding: 9px 12px 7px;
+}
+
+.lt .lt-ox-coach__counts strong {
+	color: var(--ox-teal);
+	font-size: 17px;
+	line-height: 1;
+	margin-right: 2px;
+	font-weight: 600;
+}
+
+.lt .lt-ox-coach > .lt-ox-kicker {
+	grid-row: 2;
+}
+
+.lt .lt-ox-coach > h2 {
+	grid-row: 3;
+	line-height: 1.25;
+}
+
+.lt .lt-ox-coach__role.lt-ox-coach__role {
+	color: var(--ox-soft);
+	font-size: 16px;
+	grid-row: 4;
+	margin-top: 4px;
+}
+
+.lt .lt-ox-coach > p:not([class*="lt-ox-"]) {
+	color: var(--ox-mid);
+	font-size: 16px;
+	grid-row: 5;
+	line-height: 1.65;
+	margin-top: 18px;
+}
+
+.lt .lt-ox-coach__studies.lt-ox-coach__studies {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	grid-row: 6;
+	margin-top: 20px;
+}
+
+.lt .lt-ox-coach__studies li {
+	background: #fff;
+	border: 1px solid rgba(11, 110, 115, 0.12);
+	border-radius: 999px;
+	font-size: 14px;
+	padding: 8px 14px;
+}
+
+/* ---------- Results: three clips and the words of learners ---------- */
+.lt > .wp-block-post-content > section.lt-ox-result {
+	background: #fff;
+	text-align: center;
+}
+
+.lt .lt-ox-result > h2 {
+	font-size: clamp(30px, 3.4vw, 46px);
+	line-height: normal;
+}
+
+.lt .lt-ox-result__clips.lt-ox-result__clips {
+	display: grid;
+	gap: 16px;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 280px));
+	justify-content: center;
+	margin: 36px 0 0;
+}
+
+.lt .lt-ox-result .hri-video {
+	aspect-ratio: 9 / 16;
+	background: #0a2a2e;
+	border-radius: 16px;
+	display: block;
+	margin: 0;
+	overflow: hidden;
+	position: relative;
+	transition: transform 0.35s, box-shadow 0.35s, border-color 0.35s;
+}
+
+.lt .lt-ox-result .hri-video:hover {
+	box-shadow: 0 30px 60px -24px rgba(11, 110, 115, 0.35);
+	transform: translateY(-6px);
+}
+
+.lt .lt-ox-result .hri-video :is(img, iframe) {
+	height: 100%;
+	inset: 0;
+	object-fit: cover;
+	position: absolute;
+	width: 100%;
+}
+
+.lt .lt-ox-result .hri-video::after {
+	background: linear-gradient(rgba(10, 42, 46, 0) 55%, rgba(10, 42, 46, 0.35));
+	content: "";
+	inset: 0;
+	pointer-events: none;
+	position: absolute;
+}
+
+.lt .lt-ox-result .hri-video__play,
+.lt .lt-ox-result .hri-video:hover .hri-video__play {
+	background: rgba(255, 255, 255, 0.18);
+	border: 1px solid rgba(255, 255, 255, 0.4);
+	border-radius: 50%;
+	box-sizing: border-box;
+	height: 72px;
+	inset: calc(50% - 36px) auto auto calc(50% - 36px);
+	position: absolute;
+	transform: none;
+	width: 72px;
+	z-index: 1;
+}
+
+.lt .lt-ox-result .hri-video__play::before {
+	--sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.38' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z'/%3E%3C/svg%3E");
+
+	-webkit-mask: var(--sign) center / 26px 26px no-repeat;
+	background: #fff;
+	border: 0;
+	content: "";
+	height: 100%;
+	inset: 0;
+	mask: var(--sign) center / 26px 26px no-repeat;
+	position: absolute;
+	width: 100%;
+}
+
+.lt .lt-ox-result .hri-video__play::after {
+	display: none;
+}
+
+.lt .lt-ox-result__label.lt-ox-result__label {
+	font-size: 18px;
+	font-weight: 600;
+	margin-top: 48px;
+}
+
+.lt .lt-ox-result__voices.lt-ox-result__voices {
+	display: grid;
+	gap: 14px;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+	margin: 16px 0 0;
+	text-align: left;
+}
+
+.lt .lt-ox-voice.lt-ox-voice {
+	align-content: space-between;
+	background: var(--ox-paper);
+	border: 1px solid rgba(11, 110, 115, 0.08);
+	border-radius: 16px;
+	column-gap: 12px;
+	display: grid;
+	grid-template-columns: 40px minmax(0, 1fr);
+	margin: 0;
+	padding: 22px 24px;
+	row-gap: 16px;
+}
+
+.lt .lt-ox-result__voices.is-ready .lt-ox-voice:not(.is-on) {
+	display: none;
+}
+
+.lt .lt-ox-voice > * {
+	margin-block-start: 0;
+}
+
+.lt .lt-ox-voice__say.lt-ox-voice__say {
+	font-size: 15px;
+	grid-column: 1 / -1;
+	line-height: 1.65;
+}
+
+.lt .lt-ox-voice__say::before {
+	color: var(--ox-bright);
+	content: "“";
+	font-size: 30px;
+	line-height: 0;
+	margin-right: 4px;
+	vertical-align: -10px;
+}
+
+.lt .lt-ox-voice > figure {
+	align-self: center;
+	height: 40px;
+	margin: 0;
+	width: 40px;
+}
+
+.lt .lt-ox-voice > figure img {
+	border-radius: 10px;
+	display: block;
+	height: 40px;
+	object-fit: cover;
+	width: 40px;
+}
+
+.lt .lt-ox-voice__who.lt-ox-voice__who {
+	color: var(--ox-soft);
+	font-size: 12px;
+}
+
+.lt .lt-ox-voice__who strong {
+	color: var(--ox-ink);
+	display: block;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+/* Dots that say which one is on screen (the script adds them) */
+.lt .lt-ox-dots.lt-ox-dots {
+	display: flex;
+	gap: 6px;
+	grid-column: 1 / -1;
+	justify-content: center;
+}
+
+.lt .lt-ox-dots i {
+	background: #c5dcdc;
+	border-radius: 6px;
+	height: 6px;
+	width: 6px;
+}
+
+.lt .lt-ox-dots i.is-on {
+	background: var(--ox-teal);
+	width: 22px;
+}
+
+/* ---------- Photos of the class ---------- */
+.lt > .wp-block-post-content > section.lt-ox-class {
+	overflow: hidden;
+	padding-left: 0;
+	padding-right: 0;
+	text-align: center;
+}
+
+.lt .lt-ox-class > h2 {
+	font-size: clamp(28px, 3vw, 40px);
+	line-height: normal;
+}
+
+.lt .lt-ox-class__row.lt-ox-class__row {
+	--at: 0;
+	--sw: 380px;
+
+	align-items: center;
+	clip-path: inset(0 -9999px);
+	display: flex;
+	flex-wrap: nowrap;
+	gap: 20px;
+	margin: 36px 0 0;
+	max-width: none;
+	transform: translateX(calc(50% - (var(--sw) + 20px) * var(--at) - var(--sw) / 2));
+	transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+	width: 100%;
+}
+
+.lt .lt-ox-class__row.lt-ox-class__row > figure.wp-block-image {
+	aspect-ratio: 4 / 5;
+	background: #e3eeee;
+	border-radius: 8px;
+	flex: 0 0 var(--sw);
+	margin: 0;
+	opacity: 0.25;
+	overflow: hidden;
+	transform: scale(0.84);
+	transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.7s;
+	width: var(--sw);
+}
+
+.lt .lt-ox-class__row > figure.is-near.is-near {
+	opacity: 0.45;
+}
+
+.lt .lt-ox-class__row > figure.is-on.is-on {
+	box-shadow: 0 30px 60px -30px rgba(11, 36, 39, 0.6);
+	opacity: 1;
+	transform: none;
+}
+
+.lt .lt-ox-class__row > figure > img {
+	display: block;
+	height: 100%;
+	object-fit: cover;
+	width: 100%;
+}
+
+.lt .lt-ox-class.is-still :is(.lt-ox-class__row, .lt-ox-class__row > figure) {
+	transition: none;
+}
+
+.lt .lt-ox-class__steps.lt-ox-class__steps {
+	align-items: center;
+	display: flex;
+	gap: 14px;
+	justify-content: center;
+	margin: 22px 0 0;
+}
+
+.lt .lt-ox-class__steps button {
+	--sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m15 18-6-6 6-6'/%3E%3C/svg%3E");
+
+	background: #fff;
+	border: 1px solid rgba(11, 36, 39, 0.2);
+	border-radius: 50%;
+	color: var(--ox-ink);
+	cursor: pointer;
+	display: grid;
+	height: 44px;
+	padding: 0;
+	place-items: center;
+	width: 44px;
+}
+
+.lt .lt-ox-class__steps button::before {
+	-webkit-mask: var(--sign) center / contain no-repeat;
+	background: currentColor;
+	content: "";
+	height: 18px;
+	mask: var(--sign) center / contain no-repeat;
+	width: 18px;
+}
+
+.lt .lt-ox-class__steps button:last-child {
+	--sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E");
+
+	background: var(--ox-teal);
+	border: 0;
+	color: #fff;
+}
+
+.lt .lt-ox-class__steps i:not(.is-on) {
+	background: #c9d9da;
+}
+
+/* ---------- Price ---------- */
+.lt > .wp-block-post-content > section.lt-ox-price {
+	background: radial-gradient(60% 90% at 85% 0%, rgba(19, 180, 188, 0.45), transparent 60%), radial-gradient(50% 80% at 0% 100%, rgba(14, 123, 118, 0.45), transparent 60%), linear-gradient(120deg, #0a2a2e, #0b3d43 60%, #0b6e73);
+	column-gap: 24px;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	overflow: hidden;
+	padding-bottom: 96px;
+	padding-top: 96px;
+}
+
+.lt .lt-ox-price > * {
+	margin-block-start: 0;
+}
+
+.lt .lt-ox-price > :is(.lt-ox-kicker, h2) {
+	grid-column: 1 / -1;
+	justify-self: center;
+	max-width: 900px;
+	text-align: center;
+}
+
+.lt .lt-ox-price > .lt-ox-kicker {
+	color: #7fe8df;
+}
+
+.lt .lt-ox-price > h2 {
+	color: #fff;
+	font-size: clamp(28px, 3.2vw, 44px);
+	line-height: 1.35;
+	margin-top: 10px;
+}
+
+.lt .lt-ox-price > h2 em {
+	-webkit-background-clip: border-box;
+	background: none;
+	background-clip: border-box;
+	color: #7fe8df;
+	padding: 0;
+}
+
+.lt .lt-ox-price__gets.lt-ox-price__gets,
+.lt .lt-ox-price__card.lt-ox-price__card {
+	border-radius: 16px;
+	margin: 44px 0 0;
+	padding: 32px;
+}
+
+.lt .lt-ox-price__gets.lt-ox-price__gets {
+	background: rgba(255, 255, 255, 0.06);
+	border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.lt .lt-ox-price__gets > * {
+	margin-block-start: 0;
+}
+
+.lt .lt-ox-price__label.lt-ox-price__label {
+	color: #fff;
+	font-size: 18px;
+	font-weight: 600;
+	line-height: normal;
+}
+
+.lt .lt-ox-price__gets > ul:not(.lt-ox-price__facts) {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	margin-top: 16px;
+}
+
+.lt .lt-ox-price__gets > ul:not(.lt-ox-price__facts) li {
+	color: #e2f4f3;
+	font-size: 16px;
+	line-height: 1.5;
+	padding-left: 28px;
+	position: relative;
+}
+
+.lt .lt-ox-price__gets > ul:not(.lt-ox-price__facts) li::before {
+	--sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+
+	-webkit-mask: var(--sign) center / contain no-repeat;
+	background: #7fe8df;
+	content: "";
+	height: 16px;
+	left: 0;
+	mask: var(--sign) center / contain no-repeat;
+	position: absolute;
+	top: 4.8px;
+	width: 16px;
+}
+
+.lt .lt-ox-price__facts.lt-ox-price__facts {
+	border-top: 1px solid rgba(255, 255, 255, 0.16);
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	margin-top: 22px;
+	padding-top: 18px;
+}
+
+.lt .lt-ox-price__facts li {
+	color: #fff;
+	font-size: 15px;
+	line-height: 1.5;
+	padding-left: 84px;
+	position: relative;
+}
+
+.lt .lt-ox-price__facts strong {
+	font-weight: 400;
+}
+
+.lt .lt-ox-price__facts em {
+	color: #a9c7c9;
+	left: 0;
+	position: absolute;
+}
+
+.lt .lt-ox-price__card.lt-ox-price__card {
+	align-content: start;
+	background: #fff;
+	box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.55);
+	column-gap: 10px;
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+}
+
+.lt .lt-ox-price__card > * {
+	grid-column: 1 / -1;
+	margin-block-start: 0;
+}
+
+.lt .lt-ox-price__tag.lt-ox-price__tag {
+	background: var(--ox-teal2);
+	border-radius: 999px;
+	color: #fff;
+	font-size: 13px;
+	font-weight: 600;
+	grid-column: 1;
+	line-height: normal;
+	padding: 6px 14px;
+}
+
+.lt .lt-ox-price__until.lt-ox-price__until {
+	align-self: center;
+	color: var(--ox-soft);
+	font-size: 14px;
+	grid-column: 2;
+	line-height: normal;
+}
+
+.lt .lt-ox-price__amount.lt-ox-price__amount {
+	align-items: baseline;
+	color: var(--ox-mid);
+	display: flex;
+	flex-wrap: wrap;
+	font-size: 20px;
+	gap: 4px 10px;
+	line-height: normal;
+	margin-top: 18px;
+}
+
+.lt .lt-ox-price__amount strong {
+	color: var(--ox-ink);
+	font-family: "Bricolage Grotesque", sans-serif;
+	font-size: clamp(48px, 13vw, 60px);
+	font-weight: 800;
+	line-height: 1;
+	margin-bottom: 3px;
+}
+
+.lt .lt-ox-price__save.lt-ox-price__save {
+	color: var(--ox-soft);
+	font-size: 15px;
+	line-height: normal;
+	margin-top: 10px;
+}
+
+.lt .lt-ox-price__save strong {
+	color: var(--ox-teal2);
+	font-weight: 400;
+}
+
+/* How long the early-bird price still holds */
+.lt .lt-ox-price__left.lt-ox-price__left {
+	--sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.64' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='13' r='8'/%3E%3Cpath d='M12 9v4l2.5 2M9 2h6'/%3E%3C/svg%3E");
+
+	background: #e8f6f5;
+	border: 1px solid rgba(14, 123, 118, 0.28);
+	border-radius: 16px;
+	color: #2f5c60;
+	font-size: 13px;
+	margin-top: 20px;
+	padding: 12px 16px 12px 52px;
+	position: relative;
+}
+
+.lt .lt-ox-price__left[hidden] {
+	display: none;
+}
+
+.lt .lt-ox-price__left::before {
+	-webkit-mask: var(--sign) center / contain no-repeat;
+	background: var(--ox-teal);
+	content: "";
+	height: 22px;
+	left: 16px;
+	mask: var(--sign) center / contain no-repeat;
+	position: absolute;
+	top: calc(50% - 11px);
+	width: 22px;
+}
+
+.lt .lt-ox-price__left strong {
+	color: var(--ox-teal);
+	display: block;
+	font-size: 18px;
+	font-weight: 600;
+}
+
+.lt .lt-ox-price__card > .wp-block-buttons {
+	flex-direction: column;
+	gap: 10px;
+	margin-top: 22px;
+}
+
+.lt .lt-ox-price__card .wp-block-button {
+	width: 100%;
+}
+
+.lt .lt-ox-price__card .wp-block-button__link {
+	align-items: center;
+	display: flex;
+	gap: 10px;
+	height: 56px;
+	justify-content: center;
+	padding: 0 32px;
+	width: 100%;
+}
+
+.lt .lt-ox-price__card .is-line .wp-block-button__link {
+	--ox-fill: #e6f7f8;
+	--ox-line: #13b4bc;
+
+	color: var(--ox-teal);
+	font-size: 16px;
+	font-weight: 600;
+	height: 52px;
+	padding-bottom: 22px;
+}
+
+
+.lt > .wp-block-post-content > section.lt-ox-price {
+	margin-bottom: 96px;
+}
+
+/* ---------- Questions ---------- */
+.lt > .wp-block-post-content > section.lt-ox-faq {
+	align-items: start;
+	column-gap: 14px;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	padding-bottom: 96px;
+	padding-top: 0;
+}
+
+.lt .lt-ox-faq > * {
+	margin-block-start: 0;
+}
+
+.lt .lt-ox-faq > :is(.lt-ox-kicker, h2) {
+	grid-column: 1 / -1;
+	text-align: center;
+}
+
+.lt .lt-ox-faq details {
+	background: #fff;
+	border: 1px solid rgba(11, 110, 115, 0.12);
+	border-radius: 12px;
+	margin: 8px 0 0;
+	overflow: hidden;
+	padding: 0;
+}
+
+.lt .lt-ox-faq details:nth-of-type(-n + 2) {
+	margin-top: 28px;
+}
+
+.lt .lt-ox-faq summary {
+	align-items: center;
+	color: var(--ox-ink);
+	cursor: pointer;
+	display: flex;
+	font-size: 15px;
+	font-weight: 500;
+	gap: 12px;
+	justify-content: space-between;
+	line-height: normal;
+	list-style: none;
+	min-height: 44px;
+	padding: 12px 18px;
+}
+
+.lt .lt-ox-faq summary:hover {
+	background: rgba(19, 180, 188, 0.07);
+	color: var(--ox-teal);
+}
+
+.lt .lt-ox-faq summary::after {
+	--sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M5 12h14M12 5v14'/%3E%3C/svg%3E");
+
+	-webkit-mask: var(--sign) center / contain no-repeat;
+	background: var(--ox-teal2);
+	block-size: 18px;
+	border: 0;
+	border-radius: 0;
+	content: "";
+	flex: none;
+	inline-size: 18px;
+	mask: var(--sign) center / contain no-repeat;
+}
+
+.lt .lt-ox-faq details[open] summary::after {
+	--sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M5 12h14'/%3E%3C/svg%3E");
+
+	background: var(--ox-teal2);
+}
+
+.lt .lt-ox-faq details > :is(p, ul) {
+	color: var(--ox-soft);
+	font-size: 14px;
+	line-height: 1.6;
+	margin: 0;
+	padding: 0 18px 14px;
+}
+
+
+/* ---------- Closing band ---------- */
+.lt > .wp-block-post-content > section.lt-ox-closing {
+	align-items: center;
+	column-gap: 18px;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	padding: 25px calc(var(--ox-edge) + 29px) 121px;
+}
+
+.lt .lt-ox-closing::before {
+	background: #fff;
+	border: 1px solid rgba(11, 110, 115, 0.12);
+	border-radius: 16px;
+	content: "";
+	inset: 0 var(--ox-edge) 96px;
+	position: absolute;
+}
+
+.lt .lt-ox-closing > * {
+	margin-block-start: 0;
+	position: relative;
+}
+
+.lt .lt-ox-closing__title.lt-ox-closing__title {
+	color: var(--ox-ink);
+	font-size: 19px;
+	font-weight: 600;
+	line-height: normal;
+}
+
+.lt .lt-ox-closing > p:not([class*="lt-ox-"]) {
+	color: var(--ox-soft);
+	font-size: 15px;
+	grid-column: 1;
+	line-height: normal;
+	margin-top: 2px;
+}
+
+.lt .lt-ox-closing > .wp-block-buttons {
+	gap: 10px;
+	grid-column: 2;
+	grid-row: 1 / 3;
+	margin: 0;
+}
+
+.lt .lt-ox-closing .wp-block-button__link {
+	--ox-fill: linear-gradient(100deg, #0b6e73, #13b4bc);
+
+	align-items: center;
+	display: flex;
+	font-size: 15px;
+	gap: 8px;
+	height: 48px;
+	padding: 0 20px;
+}
+
+.lt .lt-ox-closing .is-style-arrow .wp-block-button__link::after {
+	display: none;
+}
+
+.lt .lt-ox-closing .is-style-arrow .wp-block-button__link::before {
+	-webkit-mask: var(--sign) center / contain no-repeat;
+	background: currentColor;
+	content: "";
+	flex: none;
+	height: 18px;
+	mask: var(--sign) center / contain no-repeat;
+	width: 18px;
+}
+
+.lt .lt-ox-closing .is-style-arrow .wp-block-button__link,
+.lt .lt-ox-fabs .wp-block-button__link {
+	--sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z'/%3E%3Ccircle cx='7.5' cy='7.5' r='.5' fill='black'/%3E%3C/svg%3E");
+}
+
+.lt .lt-ox-closing .is-chat .wp-block-button__link {
+	--ox-fill: #06c755;
+}
+
+.lt .lt-ox-closing .is-call .wp-block-button__link {
+	--ox-fill: transparent;
+	--ox-line: var(--ox-teal);
+
+	border-width: 1px;
+	color: var(--ox-teal);
+}
+
+/* ---------- Floating buttons ---------- */
+.lt .lt-ox-fabs.lt-ox-fabs {
+	bottom: 24px;
+	display: none;
+	margin: 0;
+	max-width: none;
+	position: fixed;
+	right: 24px;
+	z-index: 60;
+}
+
+.lt .lt-ox-fabs.is-on {
+	animation: lt-ox-fab 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+	display: flex;
+}
+
+.lt .lt-ox-fabs .wp-block-button:not(.is-ask:not(.is-short)) {
+	display: none;
+}
+
+.lt .lt-ox-fabs .wp-block-button__link {
+	--ox-fill: linear-gradient(100deg, #0b6e73, #13b4bc);
+
+	align-items: center;
+	box-shadow: 0 18px 40px -14px rgba(11, 110, 115, 0.7);
+	display: flex;
+	font-size: 16px;
+	gap: 8px;
+	height: 56px;
+	padding: 0 24px;
+}
+
+@keyframes lt-ox-fab {
+	from {
+		opacity: 0;
+		transform: translateY(30px);
+	}
+}
+
+/* ---------- Enquiry form (a dialog) ---------- */
+.lt .lt-ox-form {
+	display: none;
+}
+
+.lt .lt-ox-form.is-on {
+	-webkit-backdrop-filter: blur(4px);
+	align-items: center;
+	backdrop-filter: blur(4px);
+	background: rgba(11, 36, 39, 0.6);
+	display: flex;
+	inset: 0;
+	justify-content: center;
+	margin: 0;
+	max-width: none;
+	padding: 20px;
+	position: fixed;
+	z-index: 100000;
+}
+
+.lt .lt-ox-form *,
+.lt .lt-ox-form ::before,
+.lt .lt-ox-form ::after {
+	box-sizing: border-box;
+}
+
+.lt .lt-ox-form__box.lt-ox-form__box {
+	background: #fff;
+	border-radius: 20px;
+	box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.6);
+	margin: 0;
+	max-height: 92vh;
+	max-width: 520px;
+	overflow: auto;
+	position: relative;
+	width: 100%;
+}
+
+.lt .lt-ox-form__box > * {
+	margin-block-start: 0;
+}
+
+.lt .lt-ox-form__head.lt-ox-form__head {
+	background: linear-gradient(120deg, #0b6e73, #13b4bc);
+	color: #fff;
+	padding: 24px 28px 18px;
+}
+
+.lt .lt-ox-form__head > * {
+	margin-block-start: 0;
+}
+
+.lt .lt-ox-form__tag.lt-ox-form__tag {
+	background: rgba(255, 255, 255, 0.18);
+	border-radius: 999px;
+	color: #fff;
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 1.5px;
+	line-height: normal;
+	margin-top: 6px;
+	padding: 3px 10px;
+	width: fit-content;
+}
+
+.lt:has(.lt-ox-menu) .lt-ox-form__head h2 {
+	color: #fff;
+	font-size: 22px;
+	line-height: normal;
+	margin: 10px 0 0;
+}
+
+.lt .lt-ox-form__head h2 + p {
+	color: #fff;
+	font-size: 14px;
+	line-height: normal;
+	margin-top: 3.5px;
+}
+
+.lt .lt-ox-form__close {
+	--sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E");
+
+	background: rgba(255, 255, 255, 0.14) var(--sign) center / 18px no-repeat;
+	border: 0;
+	border-radius: 50%;
+	cursor: pointer;
+	height: 44px;
+	padding: 0;
+	position: absolute;
+	right: 12px;
+	top: 12px;
+	width: 44px;
+}
+
+.lt .lt-ox-form .hri-lead {
+	padding: 22px 28px 26px;
+}
+
+.lt .lt-ox-form .hri-f-form-fields-wrapper {
+	display: grid;
+	gap: 12px;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+}
+
+.lt .lt-ox-form .hri-f-field-group {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	min-width: 0;
+}
+
+.lt .lt-ox-form .hri-f-col-100 {
+	grid-column: 1 / -1;
+}
+
+.lt .lt-ox-form .hri-f-field-label {
+	color: var(--ox-ink);
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 1;
+}
+
+.lt .lt-ox-form .hri-f-mark-required .hri-f-field-label::after {
+	content: " *";
+}
+
+.lt .lt-ox-form .hri-f-field-textual {
+	background: #fff;
+	border: 1px solid #ccd3d8;
+	border-radius: 10px;
+	color: #000;
+	font: inherit;
+	font-size: 15px;
+	height: 46px;
+	line-height: normal;
+	min-height: 0;
+	padding: 0 14px;
+	width: 100%;
+}
+
+.lt .lt-ox-form .hri-f-field-option {
+	align-items: flex-start;
+	color: var(--ox-soft);
+	display: flex;
+	font-size: 13px;
+	font-weight: 400;
+	gap: 10px;
+	line-height: 1.5;
+}
+
+.lt .lt-ox-form .hri-f-field-option label {
+	font-weight: 400;
+}
+
+.lt .lt-ox-form .hri-f-acceptance-field {
+	flex: none;
+	height: 20px;
+	margin: 0;
+	width: 20px;
+}
+
+.lt .lt-ox-form .hri-f-field-option a {
+	color: var(--ox-teal);
+}
+
+.lt .lt-ox-form button[type="submit"] {
+	--ox-fill: linear-gradient(100deg, #0b6e73, #13b4bc);
+
+	cursor: pointer;
+	height: 54px;
+	justify-content: center;
+	margin-top: 4px;
+	padding: 0;
+	width: 100%;
+}
+
+.lt .lt-ox-form .hri-lead__status {
+	color: #b42318;
+	font-size: 14px;
+	line-height: normal;
+	margin-top: 12px;
+}
+
+.lt .lt-ox-form .hri-lead__status:empty {
+	display: none;
+}
+
+
+/* On a large screen its sign sits in a white circle. */
+.lt .lt-ox-fabs .is-ask:not(.is-short) .wp-block-button__link {
+	gap: 10px;
+	padding-left: 18px;
+}
+
+.lt .lt-ox-fabs.lt-ox-fabs .is-ask:not(.is-short) .wp-block-button__link::before {
+	-webkit-mask: none;
+	background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b6e73' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z'/%3E%3Ccircle cx='7.5' cy='7.5' r='.5' fill='%230b6e73'/%3E%3C/svg%3E") center / 16px 16px no-repeat;
+	border-radius: 50%;
+	height: 32px;
+	mask: none;
+	width: 32px;
+}
+
+/* ---------- Tablet and below ---------- */
+@media (max-width: 1087px) {
+	.lt > .wp-block-post-content > section.lt-ox-hero {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.lt .lt-ox-orb.lt-ox-orb {
+		grid-column: 1;
+		grid-row: auto;
+		margin-top: 40px;
+	}
+
+	.lt > .wp-block-post-content > section:is(.lt-ox-pain, .lt-ox-weeks) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		grid-template-rows: none;
+	}
+
+	.lt .lt-ox-pain > :is(.lt-ox-kicker, h2, p),
+	.lt .lt-ox-pain > figure,
+	.lt .lt-ox-weeks > :is(.lt-ox-kicker, h2) {
+		grid-column: 1 / -1;
+		margin-right: 0;
+	}
+
+	.lt .lt-ox-pain > figure {
+		grid-row: 5;
+		margin: 48px 0 0;
+	}
+
+	.lt .lt-ox-pain > .lt-ox-card:nth-of-type(n + 3) {
+		grid-row: 7;
+		margin-top: 16px;
+	}
+
+	.lt .lt-ox-weeks > p:not(.lt-ox-kicker) {
+		grid-column: 1 / -1;
+		grid-row: 3;
+		justify-self: start;
+		margin-top: 20px;
+	}
+
+	.lt .lt-ox-week.lt-ox-week:nth-of-type(n + 3) {
+		margin-top: 16px;
+	}
+}
+
+@media (max-width: 995px) {
+	.lt > .wp-block-post-content > section:is(.lt-ox-after, .lt-ox-impact, .lt-ox-price, .lt-ox-faq, .lt-ox-closing) {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.lt > .wp-block-post-content > section.lt-ox-mode {
+		grid-template-columns: minmax(0, 1fr) auto;
+	}
+
+	.lt .lt-ox-mode > figure,
+	.lt .lt-ox-case.lt-ox-case {
+		grid-column: 1 / -1;
+		grid-row: auto;
+	}
+
+	.lt .lt-ox-case:nth-of-type(1) {
+		margin-top: 20px;
+	}
+
+	/* Two cards beside the drawing, three across the page under it */
+	.lt > .wp-block-post-content > section.lt-ox-leads {
+		grid-template-columns: minmax(0, 1fr) 380px;
+		grid-template-rows: auto auto auto 1fr 1fr;
+	}
+
+	.lt .lt-ox-leads > p:not(.lt-ox-kicker) {
+		margin-bottom: 40px;
+	}
+
+	.lt .lt-ox-leads > .lt-ox-card:nth-of-type(n) {
+		grid-column: 1 / -1;
+		grid-row: auto;
+		margin: 14px 0 0;
+	}
+
+	.lt .lt-ox-leads > .lt-ox-card:nth-of-type(-n + 2) {
+		align-self: end;
+		grid-column: 1;
+		grid-row: 4;
+		margin: 0 0 7px;
+	}
+
+	.lt .lt-ox-leads > .lt-ox-card:nth-of-type(2) {
+		align-self: start;
+		grid-row: 5;
+		margin: 7px 0 0;
+	}
+
+	.lt .lt-ox-leads > .lt-ox-card:nth-of-type(3) {
+		margin-top: 20px;
+	}
+
+	.lt .lt-ox-leads__body.lt-ox-leads__body {
+		grid-row: 4 / 6;
+	}
+
+	.lt .lt-ox-acts.lt-ox-acts {
+		grid-row: auto;
+		margin-top: 36px;
+	}
+
+	.lt .lt-ox-after > .lt-ox-card:nth-of-type(2) {
+		margin-top: 16px;
+	}
+
+	.lt .lt-ox-impact > * {
+		grid-column: 1;
+	}
+
+	.lt .lt-ox-impact__rings.lt-ox-impact__rings {
+		grid-row: 1;
+		justify-self: center;
+		margin-bottom: 48px;
+	}
+
+	.lt > .wp-block-post-content > section.lt-ox-who {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.lt .lt-ox-who > .lt-ox-card:nth-of-type(3) {
+		margin-top: 16px;
+	}
+
+	.lt .lt-ox-price__card.lt-ox-price__card {
+		margin-top: 24px;
+	}
+
+	.lt .lt-ox-faq details:nth-of-type(2) {
+		margin-top: 8px;
+	}
+
+	.lt .lt-ox-closing > .wp-block-buttons {
+		grid-column: 1;
+		grid-row: auto;
+		margin-top: 18px;
+	}
+}
+
+/* English lines leave the serif once they are smaller than 34px, as everywhere on the site. */
+@media (max-width: 894px) {
+	.lt .lt-ox-turn__quote.lt-ox-turn__quote {
+		font-family: inherit;
+		font-weight: 400;
+		letter-spacing: 0;
+		line-height: 1.2;
+		margin-top: 36px;
+	}
+
+	.lt .lt-ox-turn > h2 {
+		margin-top: 14px;
+	}
+
+	.lt .lt-ox-turn__quote::after {
+		font-kerning: auto;
+	}
+}
+
+@media (max-width: 831px) {
+	.lt > .wp-block-post-content > section.lt-ox-coach {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-rows: none;
+	}
+
+	.lt .lt-ox-coach > * {
+		grid-column: 1;
+	}
+
+	.lt .lt-ox-coach > figure {
+		grid-row: 1;
+		justify-self: center;
+		margin-bottom: 44px;
+		width: 260px;
+	}
+
+	.lt .lt-ox-coach__counts.lt-ox-coach__counts {
+		grid-row: 1;
+		margin: 0 0 66px calc(50% - 144px);
+	}
+}
+
+/* ---------- Phone ---------- */
+@media (max-width: 760px) {
+	.lt .lt-ox-menu > ul {
+		display: none;
+	}
+
+	.lt .lt-ox-hero h1 {
+		font-size: 64px;
+	}
+
+	.lt .lt-ox-orb.lt-ox-orb {
+		margin-top: calc(40px / 0.58);
+		zoom: 0.58;
+	}
+
+	.lt .lt-ox-orb__leads li:nth-child(n) {
+		font-size: 22px;
+		padding: 10px 0;
+		width: 156px;
+	}
+
+	.lt .lt-ox-orb__leads li:nth-child(1) {
+		margin-left: -78px;
+	}
+
+	.lt .lt-ox-hero__facts.lt-ox-hero__facts {
+		align-items: stretch;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		justify-self: stretch;
+	}
+
+	.lt .lt-ox-hero__facts li {
+		padding: 12px 16px;
+	}
+
+	.lt .lt-ox-hero__facts li:not(:last-child) {
+		background: linear-gradient(rgba(11, 110, 115, 0.12), rgba(11, 110, 115, 0.12)) 16px bottom / calc(100% - 32px) 1px no-repeat;
+		padding: 12px 16px 13px;
+	}
+
+	.lt .lt-ox-hero__facts li::after {
+		left: 16px;
+		top: 15px;
+	}
+
+	.lt > .wp-block-post-content > section:is(.lt-ox-pain, .lt-ox-mode, .lt-ox-leads, .lt-ox-who, .lt-ox-weeks) {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-rows: none;
+	}
+
+	.lt .lt-ox-hero .wp-block-button:first-child .wp-block-button__link {
+		height: 62px;
+		padding-bottom: 0;
+	}
+
+	.lt .lt-ox-pain > h2 em {
+		white-space: nowrap;
+	}
+
+	.lt .lt-ox-pain > .lt-ox-card:nth-of-type(1) {
+		grid-row: 6;
+	}
+
+	.lt .lt-ox-pain > .lt-ox-card:nth-of-type(2) {
+		grid-row: 7;
+	}
+
+	.lt .lt-ox-pain > .lt-ox-card:nth-of-type(3) {
+		grid-row: 8;
+	}
+
+	.lt .lt-ox-pain > .lt-ox-card:nth-of-type(4) {
+		grid-row: 9;
+	}
+
+	.lt :is(.lt-ox-pain, .lt-ox-who) > .lt-ox-card:nth-of-type(n + 2),
+	.lt .lt-ox-week.lt-ox-week:nth-of-type(n + 2) {
+		margin-top: 16px;
+	}
+
+	.lt .lt-ox-mode__ways.lt-ox-mode__ways {
+		grid-column: 1;
+		grid-row: auto;
+		justify-self: start;
+		margin-top: 20px;
+	}
+
+	.lt .lt-ox-mode__ways button {
+		height: auto;
+		padding: 13px 24px;
+	}
+
+	.lt .lt-ox-leads > .lt-ox-card:nth-of-type(n) {
+		grid-column: 1;
+		grid-row: auto;
+		margin: 14px 0 0;
+	}
+
+	.lt .lt-ox-leads > .lt-ox-card:nth-of-type(1) {
+		margin-top: 0;
+	}
+
+	.lt .lt-ox-leads__body.lt-ox-leads__body {
+		grid-column: 1;
+		grid-row: 6;
+		margin-top: 20px;
+	}
+
+	.lt .lt-ox-leads > .lt-ox-card:nth-of-type(3) {
+		margin-top: 20px;
+	}
+
+	.lt .lt-ox-impact__rings.lt-ox-impact__rings {
+		margin-bottom: calc(48px / 0.72);
+		zoom: 0.72;
+	}
+
+	.lt .lt-ox-class__row.lt-ox-class__row {
+		--sw: 260px;
+	}
+
+	.lt .lt-ox-closing > .wp-block-buttons {
+		width: 100%;
+	}
+
+	/* The floating button gives way to a bar of two buttons along the bottom. */
+	.lt .lt-ox-fabs.lt-ox-fabs {
+		background: #fff;
+		bottom: 0;
+		box-shadow: 0 -10px 30px -12px rgba(11, 36, 39, 0.35);
+		flex-wrap: nowrap;
+		gap: 8px;
+		left: 0;
+		padding: 10px 12px;
+		right: 0;
+	}
+
+	.lt .lt-ox-fabs.lt-ox-fabs .wp-block-button:is(.lt-ox-fabs__apply, .is-short) {
+		display: block;
+		flex: 1 1 0;
+	}
+
+	.lt .lt-ox-fabs.lt-ox-fabs .wp-block-button.is-short {
+		flex-basis: 32px;
+	}
+
+	.lt .lt-ox-fabs.lt-ox-fabs .wp-block-button.is-ask:not(.is-short) {
+		display: none;
+	}
+
+	.lt .lt-ox-fabs .wp-block-button__link {
+		box-shadow: none;
+		font-size: 15px;
+		height: 48px;
+		justify-content: center;
+		padding: 0 16px;
+		width: 100%;
+	}
+
+	.lt .lt-ox-fabs.lt-ox-fabs .wp-block-button .wp-block-button__link::before {
+		content: none;
+	}
+
+	.lt .lt-ox-fabs__apply .wp-block-button__link {
+		--ox-fill: var(--ox-teal);
+	}
+
+	.lt .lt-ox-closing .wp-block-button {
+		flex: 1 1 100%;
+	}
+
+	.lt .lt-ox-closing .wp-block-button .wp-block-button__link {
+		justify-content: center;
+		width: 100%;
+	}
+}
+
+/* The price figure stays on one line on narrow phones. */
+@media (max-width: 430px) {
+	.lt .lt-ox-price__amount.lt-ox-price__amount {
+		column-gap: 8px;
+		flex-wrap: nowrap;
+		font-size: 18px;
+		white-space: nowrap;
+	}
+
+	.lt .lt-ox-price__amount strong {
+		font-size: clamp(34px, 11vw, 48px);
+		margin-bottom: 2px;
+	}
+}
+
+/* ---------- Movement (the entrance itself, .is-rise, is shared) ---------- */
+.lt .lt-ox-card.is-rise.is-in:hover {
+	transform: translateY(-6px);
+}
+
+@keyframes lt-ox-breathe {
+	0%, 100% { transform: scale(1); }
+	50% { transform: scale(1.07); }
+}
+
+@keyframes lt-ox-glow {
+	50% { background-position: 50% -13.3%; background-size: 96.3% 80.25%; }
+}
+
+@keyframes lt-ox-orbit {
+	to { transform: rotate(360deg); }
+}
+
+@keyframes lt-ox-up {
+	from { opacity: 0; transform: translateY(28px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.lt .lt-ox-card__level::after {
+		animation: none;
+		width: 14%;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.lt .lt-ox-leads__body {
+		animation: lt-ox-glow 6s ease-in-out infinite;
+	}
+
+	.lt .lt-ox-orb__sign,
+	.lt .lt-ox-orb__name,
+	.lt .lt-ox-coach > figure::before,
+	.lt .lt-ox-coach > figure::after,
+	.lt .lt-ox-impact__rings > li:nth-child(3) {
+		animation: lt-ox-breathe 6s ease-in-out infinite;
+	}
+
+	.lt .lt-ox-orb__leads {
+		animation: lt-ox-orbit 40s linear infinite;
+	}
+
+	.lt .lt-ox-orb__leads li {
+		animation: lt-ox-orbit 40s linear infinite reverse;
+	}
+
+	.lt .lt-ox-impact__rings::before {
+		animation: lt-ox-pulse 2.4s ease-out infinite;
+	}
+
+	.lt .lt-ox-hero > :not(.lt-ox-bubbles) {
+		animation: lt-ox-up 1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+	}
+
+	.lt .lt-ox-hero > h1 {
+		animation-delay: 0.1s;
+	}
+
+	.lt .lt-ox-hero > :is(.lt-ox-hero__sub, .lt-ox-hero__lead, .lt-ox-orb) {
+		animation-delay: 0.22s;
+	}
+
+	.lt .lt-ox-hero > :is(.wp-block-buttons, .lt-ox-hero__facts) {
+		animation-delay: 0.34s;
 	}
 }

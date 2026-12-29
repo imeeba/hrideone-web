@@ -24,6 +24,13 @@ body:has(.lt-nm-menu) header.wp-block-template-part {
 	position: relative;
 }
 
+.lt > .wp-block-post-content > section[class*="lt-nm-"] {
+	margin: 0;
+	max-width: none;
+	padding: 130px var(--nm-edge);
+	position: relative;
+}
+
 .lt:has(.lt-nm-menu) p {
 	color: rgba(232, 240, 240, 0.72);
 	font-weight: 300;
@@ -2156,6 +2163,11 @@ body:has(.lt-nm-menu) header.wp-block-template-part {
 
 	.lt:has(.lt-nm-menu) {
 		--nm-edge: 20px;
+	}
+
+	.lt > .wp-block-post-content > section[class*="lt-nm-"] {
+		padding-bottom: 84px;
+		padding-top: 84px;
 	}
 
 	.lt > .wp-block-post-content > section.lt-nm-hero.lt-nm-hero {

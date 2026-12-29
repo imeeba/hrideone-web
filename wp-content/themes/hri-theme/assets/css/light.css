@@ -333,19 +333,6 @@
 	src: url("../fonts/bricolage-grotesque/bricolage-grotesque-latin.woff2") format("woff2");
 }
 
-.lt > .wp-block-post-content > section[class*="lt-nd-"] {
-	margin: 0;
-	max-width: none;
-	padding: 130px var(--nd-edge);
-	position: relative;
-}
-
-@media (max-width: 767px) {
-	.lt > .wp-block-post-content > section[class*="lt-nd-"] {
-		padding-block: 84px;
-	}
-}
-
 /* ==========================================================================
    The Round Table (component "rt"): a course page with a look of its own. Pale blue, teal and violet.
    Page: .lt-rt-menu (stays on screen), .lt-rt-hero (.lt-rt-board is the sample result board, .lt-rt-bars a
@@ -363,13 +350,6 @@
 	font-style: normal;
 	font-weight: 500 700;
 	src: url("../fonts/outfit/outfit-latin.woff2") format("woff2");
-}
-
-.lt > .wp-block-post-content > section[class*="lt-rt-"] {
-	margin: 0 0 var(--rt-gap, 0);
-	max-width: none;
-	padding: var(--rt-top, 0) var(--rt-edge) var(--rt-end, var(--rt-sp));
-	position: relative;
 }
 
 /* The price figure: the cut that changes shape with size, as live loads it. */
@@ -406,14 +386,6 @@
 	src: url("../fonts/archivo/archivo-italic-700-latin.woff2") format("woff2");
 }
 
-.lt > .wp-block-post-content > section[class*="lt-ln-"] {
-	margin: 0;
-	max-width: none;
-	padding: var(--ln-top, var(--ln-sp)) var(--ln-edge) var(--ln-end, var(--ln-sp));
-	position: relative;
-	scroll-margin-top: calc(var(--hri-top, 0px) + var(--ln-head, 65px) + 56px);
-}
-
 /* ==========================================================================
    The New Manager (component "nm"): a course page with a look of its own. Deep teal and coral.
    Page: .lt-nm-hero (Cover, the rolling word, facts as a list), .lt-nm-menu (stays on screen), .lt-nm-shift
@@ -429,20 +401,6 @@
 	font-style: normal;
 	font-weight: 400 600;
 	src: url("../fonts/fraunces/fraunces-latin-opsz.woff2") format("woff2");
-}
-
-.lt > .wp-block-post-content > section[class*="lt-nm-"] {
-	margin: 0;
-	max-width: none;
-	padding: 130px var(--nm-edge);
-	position: relative;
-}
-
-@media (max-width: 767px) {
-	.lt > .wp-block-post-content > section[class*="lt-nm-"] {
-		padding-bottom: 84px;
-		padding-top: 84px;
-	}
 }
 
 /* ==========================================================================
@@ -462,86 +420,6 @@
 	src: url("../fonts/bricolage-grotesque/bricolage-grotesque-optical-800-latin.woff2") format("woff2");
 }
 
-.lt > .wp-block-post-content > section[class*="lt-ng-"] {
-	margin: 0;
-	max-width: none;
-	padding: 72px var(--ng-edge);
-	position: relative;
-}
-
-/* ---------- Buttons of this page ---------- */
-.lt [class*="lt-ng-"] .wp-block-button__link {
-	--ng-fill: linear-gradient(100deg, #0e7b76, #0b6e73);
-	--ng-line: transparent;
-
-	background: var(--ng-fill);
-	border: 0 solid var(--ng-line);
-	border-radius: 999px;
-	box-shadow: none;
-	color: #fff;
-	font-size: 17px;
-	font-weight: 600;
-	gap: 10px;
-	line-height: 1.5;
-	min-height: 0;
-	padding: 17px 30px;
-	transition: transform 0.25s, box-shadow 0.25s;
-}
-
-.lt [class*="lt-ng-"] .is-line .wp-block-button__link {
-	--ng-fill: #fff;
-	--ng-line: #e7c38a;
-
-	border-width: 1px;
-	color: var(--ng-ink);
-	font-weight: 400;
-	padding: 16px 26px;
-}
-
-.lt [class*="lt-ng-"] a.wp-block-button__link:hover {
-	background: var(--ng-fill);
-	border-color: var(--ng-line);
-	box-shadow: 0 16px 34px -10px rgba(11, 110, 115, 0.55);
-	filter: none;
-	transform: translateY(-2px);
-}
-
-.lt [class*="lt-ng-"] .is-style-arrow .wp-block-button__link::after {
-	--arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M12 5l7 7-7 7'/%3E%3C/svg%3E");
-
-	height: 18px;
-	margin: 0;
-	transition: none;
-	width: 18px;
-}
-
-.lt [class*="lt-ng-"] .is-style-arrow .wp-block-button__link:hover::after {
-	transform: none;
-}
-
-.lt [class*="lt-ng-"] :is(.is-ask, .is-chat, .is-call) .wp-block-button__link::before {
-	--sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z'/%3E%3Ccircle cx='7.5' cy='7.5' r='.5' fill='black'/%3E%3C/svg%3E");
-
-	-webkit-mask: var(--sign) center / contain no-repeat;
-	background: currentColor;
-	content: "";
-	flex: none;
-	height: 18px;
-	mask: var(--sign) center / contain no-repeat;
-	width: 18px;
-}
-
-.lt [class*="lt-ng-"] .is-chat .wp-block-button__link::before {
-	--sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719'/%3E%3C/svg%3E");
-}
-
-.lt [class*="lt-ng-"] .is-call .wp-block-button__link::before {
-	--sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384'/%3E%3C/svg%3E");
-
-	height: 16px;
-	width: 16px;
-}
-
 /* ---------- Movement ---------- */
 .lt .is-rise {
 	opacity: 0;
@@ -552,4 +430,46 @@
 .lt .is-rise.is-in {
 	opacity: 1;
 	transform: none;
+}
+
+/* ==========================================================================
+   Oxygen Leadership (component "ox"): a course page with a look of its own. Pale air, teal, glass and bubbles.
+   Page: .lt-ox-menu (stays on screen), .lt-ox-hero (.lt-ox-orb: the breathing ball), .lt-ox-pain (.lt-ox-card
+   with a Details block), .lt-ox-turn, .lt-ox-mode (.lt-ox-mode__ways, .lt-ox-case), .lt-ox-leads (.lt-ox-acts),
+   .lt-ox-after, .lt-ox-impact, .lt-ox-who, .lt-ox-weeks (.lt-ox-week), .lt-ox-coach, .lt-ox-result
+   (.lt-ox-voice), .lt-ox-class, .lt-ox-price (.lt-ox-price__card), .lt-ox-faq, .lt-ox-closing, .lt-ox-fabs,
+   .lt-ox-form (a dialog).
+   The script ox.js marks what is chosen with .is-on and the harmful kind of leader with .is-toxic-on.
+   ========================================================================== */
+@font-face {
+	font-display: swap;
+	font-family: "Bricolage Grotesque";
+	font-style: normal;
+	font-weight: 200 800;
+	src: url("../fonts/bricolage-grotesque/bricolage-grotesque-latin.woff2") format("woff2");
+}
+
+@font-face {
+	font-display: swap;
+	font-family: "Fraunces Oxygen";
+	font-style: normal;
+	font-weight: 500;
+	src: url("../fonts/fraunces/fraunces-latin-opsz.woff2") format("woff2");
+}
+
+@font-face {
+	font-display: swap;
+	font-family: "Fraunces Oxygen";
+	font-style: italic;
+	font-weight: 400 500;
+	src: url("../fonts/fraunces/fraunces-italic-latin.woff2") format("woff2");
+}
+
+/* The words in the drawing of the five leads are set in Kanit on live; this cut holds the capitals only. */
+@font-face {
+	font-display: swap;
+	font-family: "Kanit Capitals";
+	font-style: normal;
+	font-weight: 600;
+	src: url("../fonts/kanit/kanit-600-capitals.woff2") format("woff2");
 }

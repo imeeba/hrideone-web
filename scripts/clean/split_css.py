@@ -86,6 +86,7 @@ LIGHT = {
     'ln': ['lt-ln'],
     'nm': ['lt-nm'],
     'ng': ['lt-ng'],
+    'ox': ['lt-ox'],
 }
 FAMILIES = {'strategy': COMPONENTS, 'light': LIGHT}
 TITLES = {'strategy': 'Strategy pages', 'light': 'Light pages'}
@@ -120,7 +121,7 @@ def blocks(text):
 
 
 def owners(selector):
-    found = [name for name, prefixes in COMPONENTS.items() if any(re.search(r'\.' + re.escape(p) + r'(?![\w])|\.' + re.escape(p) + r'[_-]', selector) for p in prefixes)]
+    found = [name for name, prefixes in COMPONENTS.items() if any(re.search(r'\.' + re.escape(p) + r'(?![\w])|\.' + re.escape(p) + r'[_-]|\*="' + re.escape(p) + r'-"', selector) for p in prefixes)]
     return found or ['']
 
 
