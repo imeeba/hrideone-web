@@ -945,6 +945,42 @@ Lessons:
 169. Hide rules in a spec must beat live's `!important` ones: live's bottom bar sat on every phone picture
      until the selector was made stronger. The phone baseline was frozen again.
 
+## Round 7, Oxygen Leadership (1.8.22)
+
+`/public-training/oxygen-leadership/` (live root `#o2`, an Elementor page with its own rules and script).
+Generator `python3 scripts/clean/ox.py`, component `ox` (`lt-ox-*`), script `assets/js/light/ox.js`, spec
+`scripts/parity/specs/ox.json` (page name `oxygen`), baseline `light-ox-2026-12-29` (77 pictures).
+
+Result on the local site against frozen live: every picture has live's size at 1440, 768 and 390 except the
+form (no reCAPTCHA note row, exception 1). 388 blocks, 25 groups (6%), 0 invalid; the editor check passes.
+Styles 7.3 + 57 KB against about 68 KB of page rules on live: not halved (report).
+
+`split_css.py` now also gives a component the rules that name it as `[class*="lt-ox-"]`; they used to land in the
+shared `light.css`, which every light page loads. Shared file: 13.8 → 7.3 KB minified.
+
+What is left, all looked at:
+
+- The ₂ of "O₂ LEVEL" comes from another font file on live; the letter O on the coach's ball: edge pixels.
+- Video covers do not load in the container: judge on staging.
+- The early-bird clock ends as 9 January begins, as on live, although the sentence says "within 9 January".
+- The photo row and the gradients of the hero and price bands: weak differences only.
+
+The same change puts the ring behind the coach photo on Negotiation Mastery and moves that photo to live's
+crop (`object-position: center 20%`), both seen only on staging where the photo loads.
+
+Lessons:
+
+170. The thing that sticks can be a parent. Live's page menu stayed pinned on the first baseline because the
+     spec released the bar inside it. Look at one picture per width before trusting a new baseline.
+171. The entrance effect ends on `transform: none`. Leave out elements that need their own transform (the row).
+172. `p { margin: 0 }` beats `margin: auto` centring set with fewer classes. Centre with `justify-items`.
+173. Live's grids wrap by `minmax()`, so sections collapse at different widths (1087, 995, 831 px here). Read the
+     minimum of each grid instead of using one tablet width.
+174. English lines leave Fraunces under 34 px on live, on this page too: the quote is Plex italic below 895 px.
+175. A picture that fails to load locally hides mistakes around it (crop, ring behind it). Capture on staging
+     before calling such a section done.
+176. Look at the floating buttons by hand: the harness hides them, so no picture shows their inside.
+
 ## Round 1 result (In-House courses, 15 pages, 28 Dec 2026)
 
 Staging `/courses/<slug>/` against the frozen live captures, 805 pictures: 570 identical; 134 on the exception

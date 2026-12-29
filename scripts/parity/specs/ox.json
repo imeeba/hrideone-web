@@ -1,0 +1,547 @@
+{
+ "about": "Oxygen Leadership (live root #o2, an Elementor page with its own sheet and scripts). live = hrideone.com as of 29 Dec 2026; clean = template page-light, component \"ox\".",
+ "optional": true,
+ "wake": 3000,
+ "sides": {
+  "live": {
+   "key": "live",
+   "base": "https://hrideone.com",
+   "path": "/public-training/oxygen-leadership/",
+   "slow": true
+  },
+  "loc": {
+   "key": "clean",
+   "base": "http://127.0.0.1:8899/wp",
+   "path": "/public-training/oxygen-leadership/"
+  },
+  "stg": {
+   "key": "clean",
+   "base": "https://new.hrideone.com",
+   "path": "/public-training/oxygen-leadership/",
+   "slow": true
+  }
+ },
+ "hide": [
+  "#wpadminbar",
+  "[data-elementor-type=header]",
+  "header.wp-block-template-part",
+  "[class*=cookieadmin]",
+  ".grecaptcha-badge",
+  "html body #o2 .fab.fab.fab",
+  "html body #o2 .mbar.mbar.mbar",
+  ".lt-ox-fabs"
+ ],
+ "unstick": [
+  "#o2 .ox1",
+  ".lt-ox-menu"
+ ],
+ "sections": {
+  "menu": {
+   "live": "#o2 .ox1",
+   "clean": ".lt-ox-menu"
+  },
+  "hero": {
+   "live": "#o2 > section:nth-of-type(1)",
+   "clean": ".lt-ox-hero"
+  },
+  "pain": {
+   "live": "#pain",
+   "clean": ".lt-ox-pain"
+  },
+  "turn": {
+   "live": "#turn",
+   "clean": ".lt-ox-turn"
+  },
+  "mode": {
+   "live": "#o2 > section:nth-of-type(4)",
+   "clean": ".lt-ox-mode"
+  },
+  "leads": {
+   "live": "#framework",
+   "clean": ".lt-ox-leads"
+  },
+  "after": {
+   "live": "#o2 > section:nth-of-type(6)",
+   "clean": ".lt-ox-after"
+  },
+  "impact": {
+   "live": "#o2 > section:nth-of-type(7)",
+   "clean": ".lt-ox-impact"
+  },
+  "who": {
+   "live": "#o2 > section:nth-of-type(8)",
+   "clean": ".lt-ox-who"
+  },
+  "weeks": {
+   "live": "#journey",
+   "clean": ".lt-ox-weeks"
+  },
+  "coach": {
+   "live": "#coach",
+   "clean": ".lt-ox-coach"
+  },
+  "result": {
+   "live": "#result",
+   "clean": ".lt-ox-result"
+  },
+  "class": {
+   "live": "#o2 > section:nth-of-type(12)",
+   "clean": ".lt-ox-class"
+  },
+  "price": {
+   "live": "#price",
+   "clean": ".lt-ox-price"
+  },
+  "faq": {
+   "live": "#faq",
+   "clean": ".lt-ox-faq"
+  },
+  "closing": {
+   "live": "#o2 > section:nth-of-type(15)",
+   "clean": ".lt-ox-closing"
+  },
+  "form": {
+   "live": "#o2 .oxpj",
+   "clean": ".lt-ox-form__box"
+  }
+ },
+ "states": [
+  {
+   "name": "00-rest",
+   "about": "Everything has risen into view; timers stopped at their first place, endless animations held at their start.",
+   "do": [
+    {
+     "op": "js",
+     "live": "(()=>{const n=setTimeout(()=>{},0);for(let i=0;i<=n;i++){clearInterval(i)}})();window.O2S.ti=0;window.O2S.pos=8;window.O2S.anim=false;window.O2R();const v={'cd.d':'10','cd.h':'12','cd.m':'34'};document.querySelectorAll('#o2 [data-b]').forEach(e=>{e.textContent=v[e.dataset.b];e.removeAttribute('data-b')});",
+     "clean": "(()=>{const n=setTimeout(()=>{},0);for(let i=0;i<=n;i++){clearInterval(i)}})();document.querySelectorAll('.lt-ox-voice').forEach((e,i)=>e.classList.toggle('is-on',i<2));document.querySelectorAll('.lt-ox-result__dots i').forEach((e,i)=>e.classList.toggle('is-on',i===0));document.querySelector('.lt-ox-class').dispatchEvent(new CustomEvent('hold'));document.querySelector('.lt-ox-price__left strong').textContent='10 วัน 12:34 ชม.';",
+     "wait": 900
+    },
+    {
+     "op": "js",
+     "live": "(()=>{document.getAnimations().forEach(a=>{try{const t=a.effect&&a.effect.getComputedTiming();if(t&&t.iterations===Infinity){a.pause();a.currentTime=0}}catch(e){}})})()",
+     "clean": "(()=>{document.getAnimations().forEach(a=>{try{const t=a.effect&&a.effect.getComputedTiming();if(t&&t.iterations===Infinity){a.pause();a.currentTime=0}}catch(e){}})})()",
+     "wait": 600
+    },
+    {
+     "op": "away"
+    }
+   ],
+   "shoot": [
+    "menu",
+    "hero",
+    "pain",
+    "turn",
+    "mode",
+    "leads",
+    "after",
+    "impact",
+    "who",
+    "weeks",
+    "coach",
+    "result",
+    "class",
+    "price",
+    "faq",
+    "closing"
+   ]
+  },
+  {
+   "name": "10-menu-link-hover",
+   "widths": [
+    1440
+   ],
+   "do": [
+    {
+     "op": "hover",
+     "live": "#o2 .ox1 nav a span >> nth=1",
+     "clean": ".lt-ox-menu li a >> nth=1",
+     "wait": 900
+    }
+   ],
+   "shoot": [
+    "menu"
+   ],
+   "undo": [
+    {
+     "op": "away"
+    }
+   ]
+  },
+  {
+   "name": "12-menu-button-hover",
+   "widths": [
+    1440
+   ],
+   "do": [
+    {
+     "op": "hover",
+     "live": "#o2 .ox1 .btn",
+     "clean": ".lt-ox-menu .wp-block-button__link",
+     "wait": 900
+    }
+   ],
+   "shoot": [
+    "menu"
+   ],
+   "undo": [
+    {
+     "op": "away"
+    }
+   ]
+  },
+  {
+   "name": "20-hero-button-hover",
+   "widths": [
+    1440
+   ],
+   "do": [
+    {
+     "op": "hover",
+     "live": "#o2 > section:nth-of-type(1) .btn >> nth=0",
+     "clean": ".lt-ox-hero .wp-block-button__link >> nth=0",
+     "wait": 900
+    }
+   ],
+   "shoot": [
+    "hero"
+   ],
+   "undo": [
+    {
+     "op": "away"
+    }
+   ]
+  },
+  {
+   "name": "30-pain-card-hover",
+   "widths": [
+    1440
+   ],
+   "do": [
+    {
+     "op": "hover",
+     "live": "#pain .card >> nth=1",
+     "clean": ".lt-ox-pain .lt-ox-card >> nth=1",
+     "wait": 900
+    }
+   ],
+   "shoot": [
+    "pain"
+   ],
+   "undo": [
+    {
+     "op": "away"
+    }
+   ]
+  },
+  {
+   "name": "32-pain-more-open",
+   "do": [
+    {
+     "op": "click",
+     "live": "#pain .hmore .elementor-tab-title >> nth=0",
+     "clean": ".lt-ox-pain summary >> nth=0",
+     "wait": 1200
+    },
+    {
+     "op": "away"
+    }
+   ],
+   "shoot": [
+    "pain"
+   ],
+   "undo": [
+    {
+     "op": "click",
+     "live": "#pain .hmore .elementor-tab-title >> nth=0",
+     "clean": ".lt-ox-pain summary >> nth=0",
+     "wait": 1200
+    },
+    {
+     "op": "away"
+    }
+   ]
+  },
+  {
+   "name": "40-mode-toxic",
+   "do": [
+    {
+     "op": "click",
+     "live": "#o2 [data-a=\"setToxic\"]:visible",
+     "clean": ".lt-ox-mode__ways button >> nth=0",
+     "wait": 1500
+    },
+    {
+     "op": "js",
+     "live": "(()=>{document.getAnimations().forEach(a=>{try{const t=a.effect&&a.effect.getComputedTiming();if(t&&t.iterations===Infinity){a.pause();a.currentTime=0}}catch(e){}})})()",
+     "clean": "(()=>{document.getAnimations().forEach(a=>{try{const t=a.effect&&a.effect.getComputedTiming();if(t&&t.iterations===Infinity){a.pause();a.currentTime=0}}catch(e){}})})()",
+     "wait": 300
+    },
+    {
+     "op": "away"
+    }
+   ],
+   "shoot": [
+    "mode"
+   ],
+   "undo": [
+    {
+     "op": "click",
+     "live": "#o2 [data-a=\"setOxy\"]:visible",
+     "clean": ".lt-ox-mode__ways button >> nth=1",
+     "wait": 1500
+    },
+    {
+     "op": "away"
+    }
+   ]
+  },
+  {
+   "name": "51-lead-2",
+   "do": [
+    {
+     "op": "click",
+     "live": "#o2 [data-a=\"lead:1\"]:visible",
+     "clean": ".lt-ox-leads__tabs button >> nth=1",
+     "wait": 1500
+    },
+    {
+     "op": "away"
+    }
+   ],
+   "shoot": [
+    "leads"
+   ]
+  },
+  {
+   "name": "52-lead-3",
+   "widths": [
+    1440
+   ],
+   "do": [
+    {
+     "op": "click",
+     "live": "#o2 [data-a=\"lead:2\"]:visible",
+     "clean": ".lt-ox-leads__tabs button >> nth=2",
+     "wait": 1500
+    },
+    {
+     "op": "away"
+    }
+   ],
+   "shoot": [
+    "leads"
+   ]
+  },
+  {
+   "name": "53-lead-4",
+   "widths": [
+    1440
+   ],
+   "do": [
+    {
+     "op": "click",
+     "live": "#o2 [data-a=\"lead:3\"]:visible",
+     "clean": ".lt-ox-leads__tabs button >> nth=3",
+     "wait": 1500
+    },
+    {
+     "op": "away"
+    }
+   ],
+   "shoot": [
+    "leads"
+   ]
+  },
+  {
+   "name": "54-lead-5",
+   "do": [
+    {
+     "op": "click",
+     "live": "#o2 [data-a=\"lead:4\"]:visible",
+     "clean": ".lt-ox-leads__tabs button >> nth=4",
+     "wait": 1500
+    },
+    {
+     "op": "away"
+    }
+   ],
+   "shoot": [
+    "leads"
+   ],
+   "undo": [
+    {
+     "op": "click",
+     "live": "#o2 [data-a=\"lead:0\"]:visible",
+     "clean": ".lt-ox-leads__tabs button >> nth=0",
+     "wait": 1500
+    },
+    {
+     "op": "away"
+    }
+   ]
+  },
+  {
+   "name": "56-lead-card-hover",
+   "widths": [
+    1440
+   ],
+   "do": [
+    {
+     "op": "hover",
+     "live": "#framework .card >> nth=0",
+     "clean": ".lt-ox-leads .lt-ox-card >> nth=0",
+     "wait": 900
+    }
+   ],
+   "shoot": [
+    "leads"
+   ],
+   "undo": [
+    {
+     "op": "away"
+    }
+   ]
+  },
+  {
+   "name": "60-after-card-hover",
+   "widths": [
+    1440
+   ],
+   "do": [
+    {
+     "op": "hover",
+     "live": "#o2 > section:nth-of-type(6) .card >> nth=1",
+     "clean": ".lt-ox-after .lt-ox-card >> nth=1",
+     "wait": 900
+    }
+   ],
+   "shoot": [
+    "after"
+   ],
+   "undo": [
+    {
+     "op": "away"
+    }
+   ]
+  },
+  {
+   "name": "64-who-card-hover",
+   "widths": [
+    1440
+   ],
+   "do": [
+    {
+     "op": "hover",
+     "live": "#o2 > section:nth-of-type(8) .card >> nth=1",
+     "clean": ".lt-ox-who .lt-ox-card >> nth=1",
+     "wait": 900
+    }
+   ],
+   "shoot": [
+    "who"
+   ],
+   "undo": [
+    {
+     "op": "away"
+    }
+   ]
+  },
+  {
+   "name": "80-price-button-hover",
+   "widths": [
+    1440
+   ],
+   "do": [
+    {
+     "op": "hover",
+     "live": "#price .btn >> nth=0",
+     "clean": ".lt-ox-price .wp-block-button__link >> nth=0",
+     "wait": 900
+    }
+   ],
+   "shoot": [
+    "price"
+   ],
+   "undo": [
+    {
+     "op": "away"
+    }
+   ]
+  },
+  {
+   "name": "86-faq-second",
+   "do": [
+    {
+     "op": "click",
+     "live": "#faq .elementor-tab-title >> nth=1",
+     "clean": ".lt-ox-faq summary >> nth=1",
+     "wait": 1200
+    },
+    {
+     "op": "away"
+    }
+   ],
+   "shoot": [
+    "faq"
+   ],
+   "undo": [
+    {
+     "op": "click",
+     "live": "#faq .elementor-tab-title >> nth=1",
+     "clean": ".lt-ox-faq summary >> nth=1",
+     "wait": 1200
+    },
+    {
+     "op": "away"
+    }
+   ]
+  },
+  {
+   "name": "90-closing-button-hover",
+   "widths": [
+    1440
+   ],
+   "do": [
+    {
+     "op": "hover",
+     "live": "#o2 > section:nth-of-type(15) .btn >> nth=0",
+     "clean": ".lt-ox-closing .wp-block-button__link >> nth=0",
+     "wait": 900
+    }
+   ],
+   "shoot": [
+    "closing"
+   ],
+   "undo": [
+    {
+     "op": "away"
+    }
+   ]
+  },
+  {
+   "name": "96-form-open",
+   "do": [
+    {
+     "op": "click",
+     "live": "#o2 [data-a=\"openForm\"]:visible >> nth=0",
+     "clean": ".lt-ox-price [href=\"#ox-ask\"] >> nth=0",
+     "wait": 1500
+    },
+    {
+     "op": "away"
+    }
+   ],
+   "shoot": [
+    "form"
+   ],
+   "undo": [
+    {
+     "op": "js",
+     "live": "document.querySelector('#o2 [data-a=closeForm]').click()",
+     "clean": "document.querySelector('.lt-ox-form__close').click()",
+     "wait": 800
+    }
+   ]
+  }
+ ]
+}

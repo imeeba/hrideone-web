@@ -54,6 +54,13 @@ body:has(.lt-rt-menu) header.wp-block-template-part {
 	box-sizing: content-box;
 }
 
+.lt > .wp-block-post-content > section[class*="lt-rt-"] {
+	margin: 0 0 var(--rt-gap, 0);
+	max-width: none;
+	padding: var(--rt-top, 0) var(--rt-edge) var(--rt-end, var(--rt-sp));
+	position: relative;
+}
+
 .lt:where(:has(.lt-rt-menu)) :is(h1, h2, h3) {
 	color: inherit;
 	font-weight: 700;
