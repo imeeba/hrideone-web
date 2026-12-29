@@ -16090,12 +16090,12 @@ body:has(.lt-ng-menu) header.wp-block-template-part {
 	font-size: 15px;
 	font-weight: 600;
 	line-height: 1.5;
-	margin-top: 14.8px;
+	margin-top: 14px;
 }
 
-@media (max-width: 760px) {
+@media (min-width: 761px) {
 	.lt .lt-ng-result__next.lt-ng-result__next {
-		margin-top: 14px;
+		padding-bottom: 2.5px;
 	}
 }
 
@@ -16256,8 +16256,6 @@ body:has(.lt-ng-menu) header.wp-block-template-part {
 	-webkit-mask: var(--sign) center / 14px 14px no-repeat;
 	background: #fff;
 	mask: var(--sign) center / 14px 14px no-repeat;
-	position: relative;
-	top: 1px;
 }
 
 .lt .lt-ng-cake.is-split .lt-ng-case::after,
@@ -16338,10 +16336,12 @@ body:has(.lt-ng-menu) header.wp-block-template-part {
 	margin-right: 0.4em;
 	mask-size: contain;
 	width: 1.15em;
+	position: relative;
+	top: -0.8px;
 }
 
 .lt .lt-ng-cake__end li + li::before {
-	--sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+	--sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
 }
 
 .lt .lt-ng-cake__end .is-lost.is-lost::before {
@@ -17075,7 +17075,7 @@ body:has(.lt-ng-menu) header.wp-block-template-part {
 }
 
 .lt .lt-ng-price__gets > ul:not(.lt-ng-price__facts) li::before {
-	--sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+	--sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
 
 	-webkit-mask: var(--sign) center / contain no-repeat;
 	background: #f2c27a;
