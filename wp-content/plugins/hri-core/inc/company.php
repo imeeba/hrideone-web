@@ -54,7 +54,7 @@ function hri_company_defaults(): array {
 		'legal_name_en' => 'HRI DeOne Co., Ltd.',
 		'legal_name_ja' => 'HRI DeOne Co., Ltd.',
 		'tax_id'       => '0105548058192',
-		'address_th'   => "HRI DEONE CO., LTD.\n118 BLOCK 28X, 4th Floor, Unit X406,\nSoi Chula 5, Wangmai, Phathumwan, Bangkok 10330, Thailand\nTAX ID: 0105548058192",
+		'address_th'   => "HRI DEONE CO., LTD.\n952, 13th Floor, Rama IV Road,\nSuriyawongse, Bangrak, Bangkok 10500 Thailand\nTAX ID: 0105548058192",
 		'address_en'   => "HRI DEONE CO., LTD.\n118 Block 28X, 4th Floor, Unit X406, Soi Chula 5,\nWangmai, Pathumwan, Bangkok 10330, Thailand",
 		'address_ja'   => "HRI DEONE CO., LTD.\n118 Block 28X, 4th Floor, Unit X406, Soi Chula 5,\nWangmai, Pathumwan, Bangkok 10330, Thailand",
 		'tagline_th'   => 'พันธมิตรที่ไว้วางใจได้ ในการสร้างองค์กรที่เติบโตอย่างยั่งยืนจากรุ่นสู่รุ่น',

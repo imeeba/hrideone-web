@@ -987,6 +987,14 @@ Lessons:
      before calling such a section done.
 176. Look at the floating buttons by hand: the harness hides them, so no picture shows their inside.
 
+## Client edits on live after the baseline (1.8.23)
+
+The pictures and the frozen markup show live as of 27 to 29 Dec 2026. On 29 Dec 2026 the client moved the office
+address on live (footer, Contact, Privacy). The Thai address was carried over: `hri_company_defaults()` (footer and
+structured data), `contact-us.html`, `privacy-notice.html`, and `LIVE_EDITS` in `scripts/clean/light.py` so that a
+rebuild keeps it. The frozen pictures still show the old address, so those three places differ from them on purpose.
+Read the edit log in live's wp-admin again before go-live. English and Japanese texts were left alone.
+
 ## Round 1 result (In-House courses, 15 pages, 28 Dec 2026)
 
 Staging `/courses/<slug>/` against the frozen live captures, 805 pictures: 570 identical; 134 on the exception
