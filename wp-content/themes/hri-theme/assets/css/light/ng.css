@@ -630,11 +630,10 @@ body:has(.lt-ng-menu) header.wp-block-template-part {
 	border-radius: 16px;
 	margin: 0;
 	padding: 26px;
-	transition: transform 0.35s, box-shadow 0.35s, border-color 0.35s;
+	transition: transform 1s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .lt .lt-ng-card:hover {
-	border-color: rgba(242, 169, 59, 0.6);
 	box-shadow: 0 30px 60px -24px rgba(11, 36, 39, 0.3);
 	transform: translateY(-6px);
 }
@@ -776,21 +775,24 @@ body:has(.lt-ng-menu) header.wp-block-template-part {
 }
 
 .lt .lt-ng-card summary::after {
-	background: none;
-	block-size: auto;
+	--sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M5 12h14M12 5v14'/%3E%3C/svg%3E");
+
+	-webkit-mask: var(--sign) center / contain no-repeat;
+	background: currentColor;
+	block-size: 18px;
 	border: 0;
-	color: inherit;
-	content: "+";
+	border-radius: 0;
+	content: "";
 	display: block;
-	font-weight: 500;
-	inline-size: auto;
+	inline-size: 18px;
 	margin-left: 6px;
+	mask: var(--sign) center / contain no-repeat;
 }
 
 .lt .lt-ng-card details[open] summary::after {
-	background: none;
-	color: inherit;
-	content: "–";
+	--sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M5 12h14'/%3E%3C/svg%3E");
+
+	background: currentColor;
 }
 
 .lt .lt-ng-card details p {
@@ -924,6 +926,7 @@ body:has(.lt-ng-menu) header.wp-block-template-part {
 	grid-column: 2;
 	grid-row: 1 / span 8;
 	margin: 0;
+	min-height: 360px;
 	padding: 28px;
 }
 
@@ -937,12 +940,13 @@ body:has(.lt-ng-menu) header.wp-block-template-part {
 	justify-content: center;
 	line-height: 1.6;
 	min-height: 360px;
-	padding-inline: calc(50% - 89px);
+	padding-bottom: 29px;
+	padding-top: 27px;
 	text-align: center;
 }
 
 .lt .lt-ng-quiz__empty::before {
-	--sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.08' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 4.1 12 6M5.1 8l-2.9-.8M6 12l-1.9 2M7.2 2.2 8 5.1M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z'/%3E%3C/svg%3E");
+	--sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='0.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m15 18-6-6 6-6'/%3E%3C/svg%3E");
 
 	-webkit-mask: var(--sign) center / contain no-repeat;
 	background: var(--ng-amber);
@@ -1072,7 +1076,7 @@ body:has(.lt-ng-menu) header.wp-block-template-part {
 	font-size: 15px;
 	font-weight: 600;
 	line-height: 1.5;
-	margin-top: 14px;
+	margin-top: 14.8px;
 }
 
 .lt .lt-ng-result__next a {
@@ -1107,8 +1111,10 @@ body:has(.lt-ng-menu) header.wp-block-template-part {
 	font-size: 56px;
 	font-weight: 800;
 	letter-spacing: -1px;
-	line-height: 1.1;
+	line-height: 64.6px; /* live's lines of 61.6px stand on a taller line of the Thai face around them */
 	margin: 0 auto;
+	position: relative;
+	top: -1px;
 	max-width: 900px;
 	text-wrap: balance;
 }
@@ -1229,6 +1235,8 @@ body:has(.lt-ng-menu) header.wp-block-template-part {
 	-webkit-mask: var(--sign) center / 14px 14px no-repeat;
 	background: #fff;
 	mask: var(--sign) center / 14px 14px no-repeat;
+	position: relative;
+	top: 1px;
 }
 
 .lt .lt-ng-cake.is-split .lt-ng-case::after,
@@ -1316,7 +1324,7 @@ body:has(.lt-ng-menu) header.wp-block-template-part {
 }
 
 .lt .lt-ng-cake__end .is-lost.is-lost::before {
-	--sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E");
+	--sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E");
 
 	-webkit-mask-size: contain;
 	mask-size: contain;
@@ -1447,12 +1455,13 @@ body:has(.lt-ng-menu) header.wp-block-template-part {
 }
 
 .lt .lt-ng-card__sub em::after {
-	--sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M12 5l7 7-7 7'/%3E%3C/svg%3E");
+	--sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E");
 
 	-webkit-mask: var(--sign) center / contain no-repeat;
 	background: currentColor;
 	content: "";
 	display: inline-block;
+	margin: 0 -0.4px 0 2.2px;
 	height: 17.25px;
 	mask: var(--sign) center / contain no-repeat;
 	vertical-align: -3px;
@@ -1732,6 +1741,10 @@ body:has(.lt-ng-menu) header.wp-block-template-part {
 	background: linear-gradient(140deg, #f2a93b, #c27a12);
 }
 
+.lt .lt-ng-who .lt-ng-card:nth-of-type(3) > .lt-ng-icon {
+	background: linear-gradient(140deg, #0e7b76, #0b2427);
+}
+
 .lt .lt-ng-who .lt-ng-card__tag {
 	background: none;
 	border-radius: 0;
@@ -1893,7 +1906,6 @@ body:has(.lt-ng-menu) header.wp-block-template-part {
 .lt .lt-ng-voices > .hri-video {
 	aspect-ratio: 9 / 16;
 	background: var(--ng-ink);
-	border: 1px solid var(--ng-rule);
 	border-radius: 16px;
 	display: block;
 	margin: 36px auto 0;
@@ -1940,9 +1952,18 @@ body:has(.lt-ng-menu) header.wp-block-template-part {
 	transform: none;
 }
 
+.lt .lt-ng-voices .hri-video__play::after {
+	display: none;
+}
+
+.lt .lt-ng-voices .hri-video:hover .hri-video__play {
+	background: rgba(242, 169, 59, 0.95);
+	transform: none;
+}
+
 /* ---------- Price ---------- */
 .lt > .wp-block-post-content > section.lt-ng-price {
-	background: radial-gradient(60% 90% at 90% 0%, rgba(242, 169, 59, 0.32), transparent 60%), radial-gradient(50% 80% at 0% 100%, rgba(14, 123, 118, 0.45), transparent 60%), var(--ng-ink);
+	background: radial-gradient(60% 90% at 90% 0%, rgba(242, 169, 59, 0.32), transparent 60%), radial-gradient(50% 80% at 0% 100%, rgba(14, 123, 118, 0.45), transparent 60%), linear-gradient(120deg, #0b2427, #0b3540 60%, #0b6e73);
 	column-gap: 24px;
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -2020,7 +2041,7 @@ body:has(.lt-ng-menu) header.wp-block-template-part {
 }
 
 .lt .lt-ng-price__gets > ul:not(.lt-ng-price__facts) li::before {
-	--sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+	--sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
 
 	-webkit-mask: var(--sign) center / contain no-repeat;
 	background: #f2c27a;
@@ -2029,7 +2050,7 @@ body:has(.lt-ng-menu) header.wp-block-template-part {
 	left: 0;
 	mask: var(--sign) center / contain no-repeat;
 	position: absolute;
-	top: 0.8px;
+	top: 1.8px;
 	width: 18.4px;
 }
 
@@ -2184,7 +2205,7 @@ body:has(.lt-ng-menu) header.wp-block-template-part {
 
 .lt .lt-ng-faq details {
 	background: #fff;
-	border: 1px solid rgba(11, 110, 115, 0.12);
+	border: 1px solid rgba(11, 36, 39, 0.1);
 	border-radius: 12px;
 	margin: 8px 0 0;
 	overflow: hidden;
@@ -2216,7 +2237,7 @@ body:has(.lt-ng-menu) header.wp-block-template-part {
 }
 
 .lt .lt-ng-faq summary::after {
-	--sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M5 12h14M12 5v14'/%3E%3C/svg%3E");
+	--sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M5 12h14M12 5v14'/%3E%3C/svg%3E");
 
 	-webkit-mask: var(--sign) center / contain no-repeat;
 	background: var(--ng-brown);
@@ -2230,7 +2251,7 @@ body:has(.lt-ng-menu) header.wp-block-template-part {
 }
 
 .lt .lt-ng-faq details[open] summary::after {
-	--sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M5 12h14'/%3E%3C/svg%3E");
+	--sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M5 12h14'/%3E%3C/svg%3E");
 
 	background: var(--ng-brown);
 }
@@ -2315,7 +2336,7 @@ body:has(.lt-ng-menu) header.wp-block-template-part {
 
 .lt .lt-ng-closing .is-style-arrow .wp-block-button__link,
 .lt .lt-ng-fabs .wp-block-button__link {
-	--sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z'/%3E%3Ccircle cx='7.5' cy='7.5' r='.5' fill='black'/%3E%3C/svg%3E");
+	--sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z'/%3E%3Ccircle cx='7.5' cy='7.5' r='.5' fill='black'/%3E%3C/svg%3E");
 }
 
 .lt .lt-ng-closing .is-chat .wp-block-button__link {
@@ -2429,6 +2450,7 @@ body:has(.lt-ng-menu) header.wp-block-template-part {
 	font-weight: 600;
 	letter-spacing: 1.5px;
 	line-height: 1.5;
+	margin-top: 5px;
 	padding: 3px 10px;
 	width: fit-content;
 }
@@ -2444,8 +2466,7 @@ body:has(.lt-ng-menu) header.wp-block-template-part {
 	color: #fff;
 	font-size: 14px;
 	line-height: 1.5;
-	margin-top: 2px;
-	opacity: 0.9;
+	margin-top: 5.5px;
 }
 
 .lt .lt-ng-form__close {

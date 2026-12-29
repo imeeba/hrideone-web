@@ -51,7 +51,7 @@ class Negotiation(Director):
         html = el.decode_contents() if hasattr(el, 'decode_contents') else str(el)
         html = re.sub(r'<svg.*?</svg>', '', html, flags=re.S)
         html = re.sub(r'<span[^>]*class="[^"]*nm-gt[^"]*"[^>]*>(.*?)</span>', r'<em>\1</em>', html, flags=re.S)
-        html = re.sub(r'<b[^>]*>', '<strong>', html).replace('</b>', '</strong>')
+        html = re.sub(r'<b(?:\s[^>]*)?>', '<strong>', html).replace('</b>', '</strong>')
         html = re.sub(r'<br\s*/?>', '<br>', html)
         html = re.sub(r'</?(?:span|div|p)[^>]*>', '', html)
         return re.sub(r'\s+', ' ', html).strip()
@@ -183,7 +183,7 @@ class Negotiation(Director):
                 inner.append(self.make('<a href="%s">%s</a>' % (res.find('a')['href'], self.text(res.find('a'))), 'lt-ng-result__next'))
             results.append(['hri/step', {'className': 'lt-ng-result'}, inner])
         inner = [self.kicker(first[0]), self.title(s.find('h2')), self.make(self.text(first[2]), 'lt-ng-quiz__who'), self.make(self.text(first[3]), 'lt-ng-quiz__ask'),
-                 self.make(self.text(first[4]), 'lt-ng-quiz__prompt'), self.items(options, 'lt-ng-quiz__options'), self.make(self.text(first[5]), 'lt-ng-quiz__empty')] + results
+                 self.make(self.text(first[4]), 'lt-ng-quiz__prompt'), self.items(options, 'lt-ng-quiz__options'), self.make(self.said(first[5]), 'lt-ng-quiz__empty')] + results
         return self.section('quiz', inner, 'calc')
 
     def stop(self, s):
