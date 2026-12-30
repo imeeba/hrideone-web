@@ -24,7 +24,7 @@ final class HRI_Draft_Mode {
 	const HOURS   = 12;
 	const THEMES  = array( 'one7ai', 'tenx' );
 	const PLUGIN  = 'hri-blocks/hri-blocks.php';
-	const OFF     = '~^(elementor|elementor-pro|wp-rocket|speedycache|speedycache-pro)/~';
+	const OFF     = '~^(elementor|elementor-pro|hello-plus|wp-rocket|speedycache|speedycache-pro)/~';
 	const GUARDED = array( 'active_plugins', 'stylesheet', 'template', 'current_theme', 'theme_switched', 'rewrite_rules', 'page_on_front', 'show_on_front', 'sidebars_widgets' );
 	const TYPES   = array( 'page', 'post', 'gallery' );
 
