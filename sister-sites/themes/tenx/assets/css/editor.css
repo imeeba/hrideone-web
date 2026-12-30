@@ -6,3 +6,4 @@
 .editor-styles-wrapper{padding:0;font:400 17px/1.75 "IBM Plex Sans Thai",sans-serif}
 .is-root-container :where(p,h1,h2,h3,h4,ul,ol,figure,.wp-block){margin-block:0;max-width:none}
 .dk-js .dk-rise,.dk-rise{opacity:1;translate:0}
+.is-root-container>.wp-block.wp-block{max-width:none!important;margin:0!important} /* the editor centres top blocks at the text width with !important */
