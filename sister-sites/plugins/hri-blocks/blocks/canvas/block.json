@@ -1,0 +1,17 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "hri/canvas",
+	"title": "ภาพเคลื่อนไหว",
+	"category": "media",
+	"icon": "chart-line",
+	"description": "ภาพเคลื่อนไหวประจำเว็บ วาดด้วยสคริปต์ของธีม",
+	"textdomain": "hri-blocks",
+	"attributes": {
+		"scene": { "type": "string", "default": "" },
+		"label": { "type": "string", "default": "", "role": "content" }
+	},
+	"supports": { "html": false, "reusable": false },
+	"editorScript": "hri-blocks-editor",
+	"render": "file:./render.php"
+}

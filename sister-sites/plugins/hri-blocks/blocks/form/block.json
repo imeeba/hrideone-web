@@ -1,0 +1,23 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "hri/form",
+	"title": "ฟอร์มติดต่อ",
+	"category": "widgets",
+	"icon": "email",
+	"description": "ฟอร์มที่บันทึกไว้ในเมนู ผู้ติดต่อ และส่งอีเมลถึงผู้รับที่ตั้งไว้ในแถบขวา หน้าที่ยังเป็นฉบับร่างจะบันทึกอย่างเดียว ไม่ส่งอีเมล",
+	"textdomain": "hri-blocks",
+	"usesContext": [ "postId" ],
+	"attributes": {
+		"name": { "type": "string", "default": "ติดต่อ" },
+		"fields": { "type": "array", "default": [] },
+		"button": { "type": "string", "default": "ส่งข้อมูล", "role": "content" },
+		"done": { "type": "string", "default": "ได้รับข้อมูลแล้ว ทีมงานจะติดต่อกลับ" },
+		"to": { "type": "string", "default": "" },
+		"next": { "type": "string", "default": "" }
+	},
+	"supports": { "html": false, "reusable": false, "multiple": false },
+	"editorScript": "hri-blocks-editor",
+	"viewScript": "file:./view.js",
+	"render": "file:./render.php"
+}

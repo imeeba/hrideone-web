@@ -1,0 +1,16 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "hri/option",
+	"title": "รายการเลือก",
+	"category": "design",
+	"icon": "list-view",
+	"description": "หนึ่งแถวที่กดเลือกได้ ภาพข้าง ๆ เปลี่ยนตามแถวที่เลือก แถวแบบพับได้จะซ่อนบล็อกสุดท้ายจนกว่าจะถูกเลือก",
+	"textdomain": "hri-blocks",
+	"attributes": {
+		"fold": { "type": "boolean", "default": true }
+	},
+	"supports": { "html": false, "reusable": false },
+	"editorScript": "hri-blocks-editor",
+	"render": "file:./render.php"
+}

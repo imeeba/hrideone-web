@@ -1,0 +1,90 @@
+/* Shared by ONE7AI and TEN X. Edit sister-sites/shared/base.css, then run sister-sites/scripts/build.sh:
+   it copies this file into both themes. What differs between the sites is a variable set in the site's own sheet:
+   --ground, --raised, --text, --soft, --accent, --accent-ink, --button, --button-ink, --title. */
+
+/* ---- Page ---- */
+html{scroll-behavior:smooth;scroll-padding-top:78px}
+body{margin:0;overflow-x:clip;background:var(--ground);color:var(--text);font:400 17px/1.75 "IBM Plex Sans Thai",sans-serif}
+*,::before,::after{box-sizing:border-box}
+:where(p,h1,h2,h3,h4,ul,ol,figure,fieldset){margin:0}
+:where(h1,h2,h3,h4){font:inherit;letter-spacing:inherit}
+:where(a){color:inherit;text-decoration:none}
+:where(img){height:auto;max-width:100%}
+img{display:block}
+.wp-site-blocks,.dk{--rail:calc(max(0px,(100% - 1240px)/2) + max(24px,3vw))}
+.wp-site-blocks>*,.wp-block-post-content>*{margin-block:0}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+
+/* A section spans the window; its content stays on the 1240px rail. */
+.dk-section{padding:clamp(72px,9vw,130px) var(--rail);scroll-margin-top:78px}
+.dk-raised{background:var(--raised)}
+.dk-h2{font-weight:600;font-size:clamp(28px,3.4vw,46px);line-height:1.35;text-wrap:balance}
+.dk-phrase{display:inline-block}
+.dk-kicker{font:500 var(--kicker,16px)/1.4 var(--title);color:var(--kicker-ink,var(--accent));margin-bottom:10px}
+.dk-title{font:600 var(--title-size)/var(--title-line,1.06) var(--title);letter-spacing:var(--title-track,-.035em);max-width:var(--title-max,11.5em)}
+.dk-title em{display:block;font-style:normal;font-weight:400;padding-bottom:var(--title-foot,.18em);background:var(--title-fill);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dk-sub{font-size:clamp(18px,1.7vw,23px);font-weight:500;line-height:1.6}
+.dk-closing-title{font-weight:600;font-size:clamp(32px,4.4vw,60px);line-height:1.25}
+
+/* Two columns side by side, one under the other below 900px. */
+.wp-block-columns.dk-pair{display:grid!important;grid-template-columns:1fr 1fr;gap:70px;align-items:center!important;margin:0} /* core sets "normal!important" */
+.wp-block-columns.dk-pair.is-top{align-items:start!important}
+.dk-pair>.wp-block-column{min-width:0;width:auto}
+.wp-block-group.dk-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:44px}
+
+/* ---- Buttons ---- */
+.wp-block-buttons.dk-buttons{display:flex;flex-wrap:wrap;gap:14px;align-items:stretch;justify-content:flex-start}
+.wp-block-button .wp-block-button__link{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 30px;border:0;border-radius:999px;font:600 17px/1.2 "IBM Plex Sans Thai",sans-serif;background:var(--button);color:var(--button-ink);cursor:pointer;word-break:normal;transition:transform .2s,background .2s,box-shadow .2s}
+.wp-block-button .wp-block-button__link:hover{transform:translateY(-2px);background:var(--button-hover);color:var(--button-ink);box-shadow:var(--button-glow,none)}
+.wp-block-button.is-style-outline .wp-block-button__link{background:var(--outline-fill,none);color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.wp-block-buttons.dk-float{position:fixed;right:16px;bottom:16px;z-index:55;opacity:0;visibility:hidden;translate:0 20px;transition:.3s}
+.wp-block-buttons.dk-float.is-on{opacity:1;visibility:visible;translate:0}
+
+/* ---- Header and footer ---- */
+header.wp-block-template-part{position:sticky;top:0;z-index:40;background:var(--bar);backdrop-filter:blur(10px)}
+.wp-block-group.dk-bar{display:flex;align-items:center;height:78px;gap:28px;padding-inline:var(--rail)}
+.dk-bar .wp-block-button .wp-block-button__link{min-height:44px;padding:0 22px;font-size:16px}
+.wp-block-navigation.dk-menu .wp-block-navigation__container{gap:28px;align-items:center;font-size:16px;line-height:1.2}
+.wp-block-navigation.dk-menu a.wp-block-navigation-item__content{display:inline-flex;align-items:center;min-height:44px;padding:0}
+.wp-block-navigation.dk-menu a.wp-block-navigation-item__content:hover{text-decoration:underline;text-underline-offset:6px}
+.wp-block-group.dk-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:30px;padding:44px var(--rail) 100px;font-size:16px}
+
+/* ---- Switch: buttons in a pill ---- */
+.dk-switch{display:inline-flex;gap:4px;padding:5px;border-radius:99px;background:#ffffff14}
+.dk-switch :is(button,.dk-switch__label){border:0;background:none;color:inherit;border-radius:99px;min-height:46px;padding:0 24px;font:600 16px "IBM Plex Sans Thai",sans-serif;cursor:pointer}
+.dk-switch [aria-pressed=true]{background:var(--button);color:var(--button-ink)}
+.dk-switch .dk-switch__label{display:flex;align-items:center}
+
+/* ---- Options: rows to choose from ---- */
+.dk-option{cursor:pointer}
+.dk-js .dk-option__more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s}
+.dk-js .dk-option__more>*{overflow:hidden;min-height:0}
+.dk-js .dk-option.is-on .dk-option__more{grid-template-rows:1fr}
+
+/* ---- Form ---- */
+.dk-form{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.dk-form__field{border:0;padding:0;min-width:0}
+.dk-form .is-wide,.dk-form__send,.dk-form__status{grid-column:1/-1}
+.dk-form__field>:is(label,legend,.dk-form__label){display:block;font:400 15px/1.6 "IBM Plex Sans Thai",sans-serif;padding:0 0 4px}
+.dk-form__field>input{display:block;width:100%;height:52px;font:400 16px "IBM Plex Sans Thai",sans-serif;border-radius:10px;border:1px solid currentColor;padding:0 16px;background:none;color:inherit}
+.dk-form__field>input:focus{outline:3px solid currentColor;outline-offset:1px}
+.dk-form__choices{display:flex;flex-wrap:wrap;gap:10px}
+.dk-form__choices span{position:relative}
+.dk-form__choices input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.dk-form__choices label{display:block;cursor:pointer;padding:10px 20px;border-radius:99px;font:400 16px/1.5 "IBM Plex Sans Thai",sans-serif;box-shadow:inset 0 0 0 1.5px currentColor}
+.dk-form__choices input:focus-visible+label{outline:3px solid currentColor;outline-offset:2px}
+.dk-form__trap{position:absolute;left:-9999px}
+.dk-form .wp-block-button__link{width:100%}
+.dk-form__status{font:500 16px/1.6 "IBM Plex Sans Thai",sans-serif}
+.dk-form__status:empty{display:none}
+
+/* ---- Moving drawing ---- */
+.dk-canvas canvas{display:block;width:100%;height:100%}
+
+/* ---- Rise into view (only where scripts run) ---- */
+.dk-js .dk-rise{opacity:0;translate:0 26px;transition:opacity .8s,translate .8s cubic-bezier(.2,.7,.2,1)}
+.dk-js .dk-rise.is-in{opacity:1;translate:0}
+
+@media(max-width:900px){.wp-block-columns.dk-pair{grid-template-columns:1fr;gap:40px}}
+@media(max-width:700px){body{font-size:16px}.wp-block-button .wp-block-button__link{min-height:50px;padding:0 24px}.dk-form{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}

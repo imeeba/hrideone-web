@@ -1,0 +1,13 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "hri/flip",
+	"title": "การ์ดพลิก",
+	"category": "design",
+	"icon": "image-flip-horizontal",
+	"description": "ด้านหน้าเป็นปัญหา ด้านหลังเป็นทางออก ทั้งสองด้านมีไอคอน หัวข้อ และคำอธิบาย",
+	"textdomain": "hri-blocks",
+	"supports": { "html": false, "reusable": false },
+	"editorScript": "hri-blocks-editor",
+	"render": "file:./render.php"
+}

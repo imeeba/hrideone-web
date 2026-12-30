@@ -1,0 +1,17 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "hri/svg",
+	"title": "ภาพ SVG",
+	"category": "media",
+	"icon": "format-image",
+	"description": "ภาพวาดหรือ infographic แบบ SVG วางโค้ดหรืออัปโหลดไฟล์ .svg เพื่อเปลี่ยนทั้งภาพ",
+	"textdomain": "hri-blocks",
+	"attributes": {
+		"code": { "type": "string", "default": "", "role": "content" },
+		"label": { "type": "string", "default": "", "role": "content" }
+	},
+	"supports": { "html": false, "customClassName": true },
+	"editorScript": "hri-blocks-editor",
+	"render": "file:./render.php"
+}

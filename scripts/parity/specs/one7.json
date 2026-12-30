@@ -1,0 +1,35 @@
+{
+ "about": "ONE7AI home (live root #hx, an Elementor page) against the clean-block draft (theme one7ai). live = one7ai.com as of 30 Dec 2026. The moving lines behind the hero are left out of the pictures (same drawing code on both sides).",
+ "wake": 1500,
+ "sides": {
+  "live": {"key": "live", "base": "https://one7ai.com", "path": "/?q=parity", "slow": true},
+  "loc": {"key": "clean", "base": "http://127.0.0.1:8901/wp", "path": "/"}
+ },
+ "hide": ["#wpadminbar", "[class*=cookieadmin]", "#hx .fl", ".dk-float"],
+ "blank": ["#ca", ".o7-hero canvas"],
+ "unstick": ["#hx .top", "header.wp-block-template-part"],
+ "sections": {
+  "header": {"live": "#hx > .top", "clean": "header.wp-block-template-part"},
+  "hero": {"live": "#hx .hero", "clean": ".o7-hero"},
+  "intro": {"live": "#hx .hero + .sec", "clean": ".o7-intro"},
+  "problems": {"live": "#problems", "clean": ".o7-problems"},
+  "solutions": {"live": "#solutions", "clean": ".o7-solutions"},
+  "statement": {"live": "#hx .big", "clean": ".o7-statement"},
+  "contact": {"live": "#contact", "clean": ".o7-contact"},
+  "footer": {"live": "#hx > .ft", "clean": "footer.wp-block-template-part"}
+ },
+ "states": [
+  {"name": "00-rest", "do": [{"op": "away"}], "shoot": ["header", "hero", "intro", "problems", "solutions", "statement", "contact", "footer"]},
+  {"name": "10-menu-hover", "widths": [1440], "do": [{"op": "hover", "live": "#hx .lnk a >> nth=0", "clean": ".dk-menu a >> nth=0"}], "shoot": ["header"], "undo": [{"op": "away"}]},
+  {"name": "11-header-button-hover", "widths": [1440], "do": [{"op": "hover", "live": "#hx .cta1 a", "clean": "header .wp-block-button__link"}], "shoot": ["header"], "undo": [{"op": "away"}]},
+  {"name": "20-hero-button-hover", "widths": [1440], "do": [{"op": "hover", "live": "#hx .hero .rd a", "clean": ".o7-hero .wp-block-button__link >> nth=0"}], "shoot": ["hero"], "undo": [{"op": "away"}]},
+  {"name": "21-hero-outline-hover", "widths": [1440], "do": [{"op": "hover", "live": "#hx .hero .ol a", "clean": ".o7-hero .wp-block-button__link >> nth=1"}], "shoot": ["hero"], "undo": [{"op": "away"}]},
+  {"name": "30-one-card", "do": [{"op": "click", "live": "#hx .cd >> nth=1", "clean": ".dk-flip >> nth=1", "wait": 1200}, {"op": "away"}], "shoot": ["problems"], "undo": [{"op": "click", "live": "#hx .cd >> nth=1", "clean": ".dk-flip >> nth=1", "wait": 1200}, {"op": "away"}]},
+  {"name": "31-answers", "do": [{"op": "click", "live": "#seg button >> nth=1", "clean": ".o7-problems .dk-switch button >> nth=1", "wait": 1800}, {"op": "away"}], "shoot": ["problems"], "undo": [{"op": "click", "live": "#seg button >> nth=0", "clean": ".o7-problems .dk-switch button >> nth=0", "wait": 1800}, {"op": "away"}]},
+  {"name": "40-growth", "do": [{"op": "click", "live": "#hx .tb >> nth=1", "clean": ".dk-option >> nth=1", "wait": 1200}, {"op": "away"}], "shoot": ["solutions"]},
+  {"name": "41-customer", "do": [{"op": "click", "live": "#hx .tb >> nth=2", "clean": ".dk-option >> nth=2", "wait": 1200}, {"op": "away"}], "shoot": ["solutions"], "undo": [{"op": "click", "live": "#hx .tb >> nth=0", "clean": ".dk-option >> nth=0", "wait": 1200}]},
+  {"name": "50-topic-chosen", "do": [{"op": "js", "sel": "document.querySelectorAll('form input[type=checkbox]')[1].click()"}, {"op": "away"}], "shoot": ["contact"], "undo": [{"op": "js", "sel": "document.querySelectorAll('form input[type=checkbox]')[1].click()"}]},
+  {"name": "51-field-focus", "widths": [1440, 390], "do": [{"op": "focus", "live": "#form-field-name", "clean": ".o7-contact input[type=text] >> nth=0"}], "shoot": ["contact"], "undo": [{"op": "js", "sel": "document.activeElement.blur()"}]},
+  {"name": "52-send-hover", "widths": [1440], "do": [{"op": "hover", "live": "#hx form button", "clean": ".o7-contact form button"}], "shoot": ["contact"], "undo": [{"op": "away"}]}
+ ]
+}

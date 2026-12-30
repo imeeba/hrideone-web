@@ -1,0 +1,17 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "hri/switch",
+	"title": "สวิตช์เลือกมุมมอง",
+	"category": "design",
+	"icon": "leftright",
+	"description": "ปุ่มเรียงกันสำหรับสลับมุมมองของส่วนนี้ เช่น ปัญหา กับ ทางออก",
+	"textdomain": "hri-blocks",
+	"attributes": {
+		"labels": { "type": "array", "default": [ "หนึ่ง", "สอง" ], "role": "content" },
+		"kind": { "type": "string", "default": "" }
+	},
+	"supports": { "html": false, "reusable": false },
+	"editorScript": "hri-blocks-editor",
+	"render": "file:./render.php"
+}
