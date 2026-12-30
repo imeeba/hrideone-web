@@ -106,3 +106,7 @@ add_filter( 'run_wptexturize', '__return_false' );
 // The emoji script and its styles are not used.
 remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
 remove_action( 'wp_print_styles', 'print_emoji_styles' );
+
+// WordPress gives its "load this first" mark to the first big picture of the page, which is the logo: the photo of
+// the opening should get it.
+add_filter( 'pre_wp_get_loading_optimization_attributes', static fn( $value, $tag, $attr ) => 'img' === $tag && str_contains( (string) ( $attr['src'] ?? '' ), '-logo' ) ? array( 'decoding' => 'async' ) : $value, 10, 3 );
