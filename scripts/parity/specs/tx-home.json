@@ -1,0 +1,474 @@
+{
+ "about": "TEN X home against the clean-block draft (theme tenx). live = tenx.utcc.ac.th as of 30 Dec 2026. The moving network is left out of the pictures (same drawing code on both sides); so are the video covers (YouTube pictures).",
+ "wake": 2500,
+ "sides": {
+  "live": {
+   "key": "live",
+   "base": "https://tenx.utcc.ac.th",
+   "path": "/?q=parity",
+   "slow": true
+  },
+  "loc": {
+   "key": "clean",
+   "base": "http://127.0.0.1:8902/wp",
+   "path": "/"
+  }
+ },
+ "hide": [
+  "#wpadminbar",
+  "[class*=cookieadmin]",
+  ".elementor-widget.fl",
+  ".dk-float"
+ ],
+ "blank": [
+  "#net",
+  ".vids .elementor-widget-video",
+  ".tx-network canvas",
+  ".dk-video"
+ ],
+ "unstick": [
+  ".elementor-location-header",
+  ".tptop",
+  ".top",
+  "header.wp-block-template-part"
+ ],
+ "sections": {
+  "header": {
+   "live": ".e-con.top",
+   "clean": ".dk-bar"
+  },
+  "footer": {
+   "live": ".e-con.ft",
+   "clean": "footer.wp-block-template-part"
+  },
+  "menu": {
+   "live": ".top .elementor-nav-menu--dropdown",
+   "clean": ".dk-menu"
+  },
+  "hero": {
+   "live": ".hero",
+   "clean": ".tx-hero"
+  },
+  "partners": {
+   "live": ".pt",
+   "clean": ".tx-partners"
+  },
+  "network": {
+   "live": ".pt + .sec",
+   "clean": ".tx-network"
+  },
+  "pillars": {
+   "live": "#pillars",
+   "clean": ".tx-pillars"
+  },
+  "committee": {
+   "live": "#committee",
+   "clean": ".tx-committee"
+  },
+  "visit": {
+   "live": "#visit",
+   "clean": ".tx-visit"
+  },
+  "experience": {
+   "live": "#visit + .sec",
+   "clean": ".tx-experience"
+  },
+  "course": {
+   "live": "#course",
+   "clean": ".tx-course"
+  },
+  "contact": {
+   "live": "#contact",
+   "clean": ".tx-contact"
+  }
+ },
+ "states": [
+  {
+   "name": "00-rest",
+   "do": [
+    {
+     "op": "away"
+    }
+   ],
+   "shoot": [
+    "header",
+    "hero",
+    "partners",
+    "network",
+    "pillars",
+    "committee",
+    "visit",
+    "experience",
+    "course",
+    "contact",
+    "footer"
+   ]
+  },
+  {
+   "name": "05-menu-open",
+   "widths": [
+    768,
+    390
+   ],
+   "do": [
+    {
+     "op": "click",
+     "live": ".elementor-menu-toggle",
+     "clean": ".dk-toggle",
+     "wait": 800
+    },
+    {
+     "op": "away"
+    }
+   ],
+   "shoot": [
+    "header",
+    "menu"
+   ],
+   "undo": [
+    {
+     "op": "click",
+     "live": ".elementor-menu-toggle",
+     "clean": ".dk-toggle",
+     "wait": 800
+    },
+    {
+     "op": "away"
+    }
+   ]
+  },
+  {
+   "name": "06-menu-hover",
+   "widths": [
+    1440
+   ],
+   "do": [
+    {
+     "op": "hover",
+     "live": ".elementor-nav-menu--main a >> nth=0",
+     "clean": ".dk-menu a >> nth=0"
+    }
+   ],
+   "shoot": [
+    "header"
+   ],
+   "undo": [
+    {
+     "op": "away"
+    }
+   ]
+  },
+  {
+   "name": "07-header-button",
+   "widths": [
+    1440
+   ],
+   "do": [
+    {
+     "op": "hover",
+     "live": ".cta1 a",
+     "clean": ".dk-bar .wp-block-button__link"
+    }
+   ],
+   "shoot": [
+    "header"
+   ],
+   "undo": [
+    {
+     "op": "away"
+    }
+   ]
+  },
+  {
+   "name": "08-footer-link",
+   "widths": [
+    1440
+   ],
+   "do": [
+    {
+     "op": "hover",
+     "live": ".ft a >> nth=2",
+     "clean": ".dk-foot a >> nth=2"
+    }
+   ],
+   "shoot": [
+    "footer"
+   ],
+   "undo": [
+    {
+     "op": "away"
+    }
+   ]
+  },
+  {
+   "name": "10-hero-button",
+   "widths": [
+    1440
+   ],
+   "do": [
+    {
+     "op": "hover",
+     "live": ".hero .ye a",
+     "clean": ".tx-hero .wp-block-button__link >> nth=0"
+    }
+   ],
+   "shoot": [
+    "hero"
+   ],
+   "undo": [
+    {
+     "op": "away"
+    }
+   ]
+  },
+  {
+   "name": "11-hero-outline",
+   "widths": [
+    1440
+   ],
+   "do": [
+    {
+     "op": "hover",
+     "live": ".hero .ol a",
+     "clean": ".tx-hero .wp-block-button__link >> nth=1"
+    }
+   ],
+   "shoot": [
+    "hero"
+   ],
+   "undo": [
+    {
+     "op": "away"
+    }
+   ]
+  },
+  {
+   "name": "20-pillar-3",
+   "do": [
+    {
+     "op": "click",
+     "live": ".tb >> nth=2",
+     "clean": ".tx-pillars .dk-option >> nth=2",
+     "wait": 1200
+    },
+    {
+     "op": "away"
+    }
+   ],
+   "shoot": [
+    "pillars"
+   ],
+   "undo": [
+    {
+     "op": "click",
+     "live": ".tb >> nth=0",
+     "clean": ".tx-pillars .dk-option >> nth=0",
+     "wait": 1200
+    }
+   ]
+  },
+  {
+   "name": "30-advisors",
+   "do": [
+    {
+     "op": "click",
+     "live": "#seg button >> nth=1",
+     "clean": ".tx-committee .dk-switch button >> nth=1",
+     "wait": 1200
+    },
+    {
+     "op": "away"
+    }
+   ],
+   "shoot": [
+    "committee"
+   ],
+   "undo": [
+    {
+     "op": "click",
+     "live": "#seg button >> nth=0",
+     "clean": ".tx-committee .dk-switch button >> nth=0",
+     "wait": 1200
+    }
+   ]
+  },
+  {
+   "name": "31-person",
+   "widths": [
+    1440
+   ],
+   "do": [
+    {
+     "op": "hover",
+     "live": ".ppl .pi >> nth=1",
+     "clean": ".tx-committee .wp-block-image img >> nth=1"
+    }
+   ],
+   "shoot": [
+    "committee"
+   ],
+   "undo": [
+    {
+     "op": "away"
+    }
+   ]
+  },
+  {
+   "name": "40-visit-1",
+   "do": [
+    {
+     "op": "click",
+     "live": ".vt >> nth=0",
+     "clean": ".tx-visit .dk-option >> nth=0",
+     "wait": 1200
+    },
+    {
+     "op": "away"
+    }
+   ],
+   "shoot": [
+    "visit"
+   ],
+   "undo": [
+    {
+     "op": "click",
+     "live": ".vt >> nth=3",
+     "clean": ".tx-visit .dk-option >> nth=3",
+     "wait": 1200
+    }
+   ]
+  },
+  {
+   "name": "50-strip-next",
+   "do": [
+    {
+     "op": "click",
+     "live": ".nv button >> nth=1",
+     "clean": ".dk-arrows button >> nth=1",
+     "wait": 1800
+    },
+    {
+     "op": "away"
+    }
+   ],
+   "shoot": [
+    "experience"
+   ],
+   "undo": [
+    {
+     "op": "click",
+     "live": ".nv button >> nth=0",
+     "clean": ".dk-arrows button >> nth=0",
+     "wait": 1800
+    }
+   ]
+  },
+  {
+   "name": "51-arrow",
+   "widths": [
+    1440
+   ],
+   "do": [
+    {
+     "op": "hover",
+     "live": ".nv button >> nth=1",
+     "clean": ".dk-arrows button >> nth=1"
+    }
+   ],
+   "shoot": [
+    "experience"
+   ],
+   "undo": [
+    {
+     "op": "away"
+    }
+   ]
+  },
+  {
+   "name": "60-contact-button",
+   "widths": [
+    1440
+   ],
+   "do": [
+    {
+     "op": "hover",
+     "live": ".end .dk a",
+     "clean": ".tx-contact .wp-block-button__link >> nth=0"
+    }
+   ],
+   "shoot": [
+    "contact"
+   ],
+   "undo": [
+    {
+     "op": "away"
+    }
+   ]
+  },
+  {
+   "name": "61-contact-line",
+   "widths": [
+    1440
+   ],
+   "do": [
+    {
+     "op": "hover",
+     "live": ".end .ol a",
+     "clean": ".tx-contact .wp-block-button__link >> nth=1"
+    }
+   ],
+   "shoot": [
+    "contact"
+   ],
+   "undo": [
+    {
+     "op": "away"
+    }
+   ]
+  },
+  {
+   "name": "62-field-focus",
+   "widths": [
+    1440,
+    390
+   ],
+   "do": [
+    {
+     "op": "focus",
+     "live": "#form-field-name",
+     "clean": ".tx-contact input[type=text] >> nth=0"
+    }
+   ],
+   "shoot": [
+    "contact"
+   ],
+   "undo": [
+    {
+     "op": "js",
+     "sel": "document.activeElement.blur()"
+    }
+   ]
+  },
+  {
+   "name": "63-send",
+   "widths": [
+    1440
+   ],
+   "do": [
+    {
+     "op": "hover",
+     "live": "form button",
+     "clean": ".tx-contact form button"
+    }
+   ],
+   "shoot": [
+    "contact"
+   ],
+   "undo": [
+    {
+     "op": "away"
+    }
+   ]
+  }
+ ]
+}

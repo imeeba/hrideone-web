@@ -65,7 +65,7 @@ function hri_svg_clean( string $svg ): string {
 			'femergenode'    => array( 'in' => true ),
 			'fecolormatrix'  => array( 'type' => true, 'values' => true, 'in' => true ),
 			'fedropshadow'   => array( 'dx' => true, 'dy' => true, 'stddeviation' => true, 'flood-color' => true, 'flood-opacity' => true, 'in' => true, 'result' => true ),
-			'animate'        => array( 'attributename' => true, 'values' => true, 'dur' => true, 'repeatcount' => true, 'begin' => true, 'from' => true, 'to' => true, 'keytimes' => true, 'fill' => true ),
+			'animate'        => array( 'attributename' => true, 'values' => true, 'dur' => true, 'repeatcount' => true, 'begin' => true, 'from' => true, 'to' => true, 'keytimes' => true, 'calcmode' => true, 'keysplines' => true, 'fill' => true ),
 			'animatemotion'  => array( 'path' => true, 'dur' => true, 'repeatcount' => true, 'begin' => true, 'rotate' => true, 'keypoints' => true, 'keytimes' => true, 'calcmode' => true, 'fill' => true ),
 			'animatetransform' => array( 'attributename' => true, 'type' => true, 'values' => true, 'dur' => true, 'repeatcount' => true, 'begin' => true, 'from' => true, 'to' => true, 'additive' => true ),
 		);
@@ -81,7 +81,7 @@ function hri_svg_clean( string $svg ): string {
 	static $names = null;
 	if ( null === $names ) {
 		$names = array();
-		foreach ( explode( ' ', 'viewBox preserveAspectRatio clipPath linearGradient radialGradient gradientUnits gradientTransform patternUnits patternTransform stdDeviation textPath startOffset markerWidth markerHeight markerUnits refX refY textLength lengthAdjust clipPathUnits maskUnits filterUnits feGaussianBlur feOffset feMerge feMergeNode feBlend feColorMatrix feDropShadow pathLength attributeName repeatCount animateTransform keyTimes' ) as $name ) {
+		foreach ( explode( ' ', 'viewBox preserveAspectRatio clipPath linearGradient radialGradient gradientUnits gradientTransform patternUnits patternTransform stdDeviation textPath startOffset markerWidth markerHeight markerUnits refX refY textLength lengthAdjust clipPathUnits maskUnits filterUnits feGaussianBlur feOffset feMerge feMergeNode feBlend feColorMatrix feDropShadow pathLength attributeName repeatCount animateTransform keyTimes calcMode keySplines' ) as $name ) {
 			$names[ strtolower( $name ) ] = $name;
 		}
 	}

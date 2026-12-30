@@ -1,0 +1,4 @@
+/* An activity: one line and its photos */
+.tx-activity{margin-top:40px}
+.tx-activity>p{max-width:46em;font-size:clamp(18px,1.7vw,23px);font-weight:500;line-height:1.6}
+.tx-activity>p+.wp-block-gallery.has-nested-images.tx-photos{margin-top:44px}

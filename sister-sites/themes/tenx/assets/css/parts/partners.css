@@ -1,0 +1,5 @@
+/* The organisers on a white strip */
+.tx-partners{display:flex;align-items:center;justify-content:center;gap:30px;padding-block:22px;background:#fff;color:#333;font-size:16px}
+.tx-partners .wp-block-image{margin:0}
+.tx-partners img{width:auto;height:46px}
+@media(max-width:700px){.tx-partners{flex-direction:column;gap:12px}.tx-partners img{height:auto}}

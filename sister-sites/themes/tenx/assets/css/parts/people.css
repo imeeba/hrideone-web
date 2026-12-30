@@ -1,0 +1,14 @@
+/* People: a gallery whose captions are name (bold), role (yellow) and organisation */
+.wp-block-gallery.has-nested-images.tx-people{display:grid;grid-template-columns:repeat(6,1fr);gap:22px}
+.wp-block-gallery.has-nested-images.tx-people.is-seven{grid-template-columns:repeat(7,1fr);gap:16px}
+.wp-block-gallery.has-nested-images.tx-people img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;transition:transform .5s}
+.wp-block-gallery.has-nested-images.tx-people.is-seven img{aspect-ratio:3/4}
+.wp-block-gallery.has-nested-images.tx-people figure:hover img{transform:translateY(-6px)}
+.wp-block-gallery.has-nested-images.tx-people.dk-pictures figure.wp-block-image figcaption{font-size:15px;line-height:1.55;color:color-mix(in srgb,currentColor 80%,transparent)}
+.tx-people figcaption :is(strong,em){display:block;font-style:normal}
+.tx-people figcaption>br{display:none}
+.tx-people strong{margin-top:14px;font-weight:600;font-size:18px;line-height:1.4;color:var(--text)}
+.tx-people.is-seven strong{font-size:17px}
+.tx-people em{color:var(--accent);line-height:1.7}
+@media(max-width:900px){.wp-block-gallery.has-nested-images.tx-people,.wp-block-gallery.has-nested-images.tx-people.is-seven{grid-template-columns:repeat(3,1fr);gap:26px 16px}}
+@media(max-width:600px){.wp-block-gallery.has-nested-images.tx-people,.wp-block-gallery.has-nested-images.tx-people.is-seven{grid-template-columns:1fr 1fr}}

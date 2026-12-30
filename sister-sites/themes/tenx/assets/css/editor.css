@@ -1,0 +1,8 @@
+/* Only in the editor: everything is open and still, so every word can be edited. */
+.hri-svg-edit svg{max-width:560px}
+.dk-canvas.is-editing{font-size:14px;opacity:.7}
+.dk-float.wp-block-buttons{position:static;opacity:1;visibility:visible;translate:0}
+/* The editor gives blocks a default space above and below and limits their width: the design sets its own. */
+.editor-styles-wrapper{padding:0;font:400 17px/1.75 "IBM Plex Sans Thai",sans-serif}
+.is-root-container :where(p,h1,h2,h3,h4,ul,ol,figure,.wp-block){margin-block:0;max-width:none}
+.dk-js .dk-rise,.dk-rise{opacity:1;translate:0}

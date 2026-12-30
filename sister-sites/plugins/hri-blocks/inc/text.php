@@ -54,3 +54,33 @@ add_filter(
 	10,
 	2
 );
+
+/**
+ * Pictures with names under them: in a gallery with the class "dk-phrases" each word group of a name
+ * (the bold line of a caption) stays on one line.
+ */
+add_filter(
+	'render_block_core/gallery',
+	static function ( string $content, array $block ): string {
+		if ( ! str_contains( (string) ( $block['attrs']['className'] ?? '' ), 'dk-phrases' ) ) {
+			return $content;
+		}
+		return (string) preg_replace_callback(
+			'#<strong>([^<]+)</strong>#',
+			static fn( array $m ): string => '<strong>' . implode( ' ', array_map( static fn( $w ) => '<span class="dk-phrase">' . $w . '</span>', preg_split( '/ +/', trim( $m[1] ) ) ) ) . '</strong>',
+			$content
+		);
+	},
+	10,
+	2
+);
+
+/**
+ * Categories shown as words, not as links to a list that has no page of its own.
+ */
+add_filter(
+	'render_block_core/post-terms',
+	static fn( string $content, array $block ): string => str_contains( (string) ( $block['attrs']['className'] ?? '' ), 'dk-plain' ) ? (string) preg_replace( '#</?a\b[^>]*>#', '', $content ) : $content,
+	10,
+	2
+);

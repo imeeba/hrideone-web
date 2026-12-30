@@ -173,6 +173,33 @@
 		save: () => null,
 	} );
 
+	/* ---------- Blocks set in the side panel: menu button, video, calendar, years, page in a frame ---------- */
+	const simple = ( name, title, labels, view ) =>
+		registerBlockType( name, {
+			edit( { attributes, setAttributes } ) {
+				const text = field( TextControl, attributes, setAttributes );
+				return el(
+					Fragment,
+					null,
+					el( InspectorControls, null, el( PanelBody, { title }, Object.entries( labels ).map( ( [ key, label ] ) => el( Fragment, { key }, text( key, label, 'day' === key ? { type: 'number', min: 0, max: 6, onChange: ( day ) => setAttributes( { day: Number( day ) } ) } : /^(from|to)$/.test( key ) ? { type: 'date' } : {} ) ) ) ) ),
+					view( attributes, useBlockProps )
+				);
+			},
+			save: () => null,
+		} );
+	const note = ( text ) => el( 'span', null, text );
+	// Shown as on the page; presses only select the block.
+	const served = ( name ) => ( attributes, props ) => el( 'div', props(), el( 'div', { style: { pointerEvents: 'none' } }, el( wp.serverSideRender, { block: name, attributes } ) ) );
+
+	simple( 'hri/toggle', __( 'ปุ่มเปิดเมนู', 'hri-blocks' ), { label: __( 'ชื่อปุ่มสำหรับผู้ใช้โปรแกรมอ่านหน้าจอ', 'hri-blocks' ) }, ( attributes, props ) => el( 'button', { ...props( { className: 'dk-toggle' } ), type: 'button', 'aria-label': attributes.label } ) );
+	simple( 'hri/video', __( 'วิดีโอ', 'hri-blocks' ), { url: __( 'ลิงก์ YouTube', 'hri-blocks' ), label: __( 'ชื่อวิดีโอ', 'hri-blocks' ) }, ( { url }, props ) => {
+		const id = ( ( url || '' ).match( /(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/)([\w-]{11})/ ) || [] )[ 1 ];
+		return el( 'div', props( { className: 'dk-video' } ), id ? el( 'span', null, el( 'img', { src: `https://i.ytimg.com/vi/${ id }/hqdefault.jpg`, alt: '' } ) ) : note( __( 'ใส่ลิงก์ YouTube ที่แถบด้านขวา', 'hri-blocks' ) ) );
+	} );
+	simple( 'hri/calendar', __( 'วันเรียน', 'hri-blocks' ), { from: __( 'วันแรก', 'hri-blocks' ), to: __( 'วันสุดท้าย', 'hri-blocks' ), day: __( 'วันในสัปดาห์ (0 อาทิตย์ 1 จันทร์ 2 อังคาร … 6 เสาร์)', 'hri-blocks' ) }, served( 'hri/calendar' ) );
+	simple( 'hri/years', __( 'ปีกิจกรรม', 'hri-blocks' ), { label: __( 'ชื่อกลุ่มปุ่ม', 'hri-blocks' ) }, served( 'hri/years' ) );
+	simple( 'hri/frame', __( 'หน้าเว็บอื่น', 'hri-blocks' ), { url: __( 'ลิงก์ (https://)', 'hri-blocks' ), label: __( 'คำอธิบาย', 'hri-blocks' ) }, ( { url, label }, props ) => el( 'div', props( { className: 'dk-frame is-editing' } ), note( `${ label } ${ url }` ) ) );
+
 	/* ---------- Form ---------- */
 	registerBlockType( 'hri/form', {
 		edit( { attributes, setAttributes } ) {

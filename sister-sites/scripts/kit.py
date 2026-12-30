@@ -94,10 +94,22 @@ def image(img, cls=None, size='full', href=None):
     return ['core/image', attrs, []]
 
 
+def pictures(items, cls, size='full', **attrs):
+    """A gallery: items are (live picture, caption) pairs."""
+    inner = []
+    for img, caption in items:
+        block = image(img, size=size)
+        if caption:
+            block[1]['caption'] = caption
+        block[1].update(attrs)
+        inner.append(block)
+    return ['core/gallery', {'className': cls, 'linkTo': 'none', 'imageCrop': False, 'sizeSlug': size}, inner]
+
+
 def svg(el, cls=None, label=None):
     """The drawing without live's class on the outside; parts inside keep the short names the script uses."""
     code = str(el)
-    for low, right in (('viewbox', 'viewBox'), ('radialgradient', 'radialGradient'), ('lineargradient', 'linearGradient'), ('clippath', 'clipPath')):
+    for low, right in (('viewbox', 'viewBox'), ('radialgradient', 'radialGradient'), ('lineargradient', 'linearGradient'), ('clippath', 'clipPath'), ('attributename', 'attributeName'), ('calcmode', 'calcMode'), ('keysplines', 'keySplines'), ('keytimes', 'keyTimes'), ('repeatcount', 'repeatCount')):
         code = re.sub(r'(?<=[\s<\/])' + low + r'(?=[\s=>])', right, code)
     head, body = re.match(r'(<svg[^>]*>)(.*)', code, re.S).groups()
     head = '<svg xmlns="http://www.w3.org/2000/svg" ' + re.search(r'viewBox="[^"]*"', head).group(0) + '>'
@@ -139,6 +151,7 @@ def write(site, port, pages):
             left = sorted(set(re.findall(r'\b(?:elementor|e-con|eicon)[\w-]*', markup)))
             if left:
                 print('  LIVE CLASSES', left[:8])
+            os.makedirs(os.path.dirname(os.path.join(folder, name)), exist_ok=True)
             with open(os.path.join(folder, name + '.html'), 'w', encoding='utf-8') as out:
                 out.write('<!-- hri-page ' + json.dumps(settings, ensure_ascii=False) + ' -->\n' + markup + '\n')
             blocks = count(tree)

@@ -1,0 +1,33 @@
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+
+<!-- wp:group {"tagName":"main","className":"dk","layout":{"type":"default"}} -->
+<main class="wp-block-group dk"><!-- wp:group {"tagName":"section","className":"dk-section tx-opening is-second","layout":{"type":"default"}} -->
+<section class="wp-block-group dk-section tx-opening is-second"><!-- wp:query-title {"type":"archive","className":"dk-title"} /--></section>
+<!-- /wp:group -->
+
+<!-- wp:group {"tagName":"section","className":"dk-section dk-raised tx-body","layout":{"type":"default"}} -->
+<section class="wp-block-group dk-section dk-raised tx-body"><!-- wp:query {"queryId":1,"query":{"perPage":10,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"","inherit":true},"className":"tx-cards"} -->
+<div class="wp-block-query tx-cards"><!-- wp:post-template -->
+<!-- wp:post-featured-image {"isLink":true,"sizeSlug":"large"} /-->
+
+<!-- wp:post-title {"isLink":true} /-->
+
+<!-- wp:post-date {"format":"j F Y"} /-->
+
+<!-- wp:post-excerpt {"showMoreOnNewLine":false,"excerptLength":100} /-->
+<!-- /wp:post-template -->
+
+<!-- wp:query-pagination {"layout":{"type":"flex","justifyContent":"center"}} -->
+<!-- wp:query-pagination-numbers /-->
+<!-- /wp:query-pagination -->
+
+<!-- wp:query-no-results -->
+<!-- wp:paragraph -->
+<p>ไม่พบสิ่งที่ค้นหา ลองใช้คำอื่น</p>
+<!-- /wp:paragraph -->
+<!-- /wp:query-no-results --></div>
+<!-- /wp:query --></section>
+<!-- /wp:group --></main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->

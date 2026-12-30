@@ -10,3 +10,4 @@ __pycache__/
 /vendor/
 /.lighthouseci/
 composer.lock
+sister-sites/content/tenx/gallery/

@@ -11,7 +11,7 @@ defined( 'ABSPATH' ) || exit;
 add_action(
 	'init',
 	static function () {
-		wp_register_script( 'hri-blocks-editor', HRI_BLOCKS_URL . 'assets/editor.js', array( 'wp-blocks', 'wp-block-editor', 'wp-components', 'wp-element', 'wp-i18n' ), HRI_BLOCKS_VERSION, true );
+		wp_register_script( 'hri-blocks-editor', HRI_BLOCKS_URL . 'assets/editor.js', array( 'wp-blocks', 'wp-block-editor', 'wp-components', 'wp-element', 'wp-i18n', 'wp-server-side-render' ), HRI_BLOCKS_VERSION, true );
 		foreach ( glob( HRI_BLOCKS_DIR . 'blocks/*', GLOB_ONLYDIR ) as $folder ) {
 			// A flip card sorts its own blocks into front and back, an option wraps its text.
 			$own = in_array( basename( $folder ), array( 'flip', 'option' ), true );

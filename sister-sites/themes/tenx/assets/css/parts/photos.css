@@ -1,0 +1,8 @@
+/* Photos in full rows of four: the first two to five are larger, so that no row is left short */
+.wp-block-gallery.has-nested-images.tx-photos{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.wp-block-gallery.has-nested-images.tx-photos figure.wp-block-image{grid-column:auto/span 3;border-radius:12px;overflow:hidden;background:#333}
+.wp-block-gallery.has-nested-images.tx-photos img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.wp-block-gallery.has-nested-images.tx-photos figure:is(:first-child:nth-last-child(4n+2),:first-child:nth-last-child(4n+2)+*,:first-child:nth-last-child(4n+5),:first-child:nth-last-child(4n+5)+*){grid-column:auto/span 6}
+.wp-block-gallery.has-nested-images.tx-photos figure:is(:first-child:nth-last-child(4n+5)+*+*,:first-child:nth-last-child(4n+5)+*+*+*,:first-child:nth-last-child(4n+5)+*+*+*+*,:first-child:nth-last-child(4n+3),:first-child:nth-last-child(4n+3)+*,:first-child:nth-last-child(4n+3)+*+*){grid-column:auto/span 4}
+@media(max-width:900px){.wp-block-gallery.has-nested-images.tx-photos{grid-template-columns:1fr 1fr}.wp-block-gallery.has-nested-images.tx-photos figure.wp-block-image.wp-block-image{grid-column:auto}.wp-block-gallery.has-nested-images.tx-photos figure.wp-block-image.wp-block-image:first-child:nth-last-child(odd){grid-column:1/-1}}
+@media(max-width:600px){.wp-block-gallery.has-nested-images.tx-photos{gap:8px}}

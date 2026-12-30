@@ -1,0 +1,12 @@
+/* Four pillars: the ring and the list light up together */
+.tx-ring{display:block;width:100%;max-width:500px;margin:auto;overflow:visible}
+.tx-ring path{fill:none;stroke:#3B3B40;stroke-width:34;cursor:pointer;transition:stroke .4s,stroke-width .4s}
+.tx-ring path:hover{stroke:#6b5a27}
+.tx-ring path.is-on{stroke:var(--accent);stroke-width:46}
+.tx-ring text{text-anchor:middle;font-family:"IBM Plex Sans Thai",sans-serif;pointer-events:none;fill:#fff}
+.tx-ring .t1{font:500 48px var(--title);fill:var(--accent)}
+.tx-ring .t2{font-size:17px;font-weight:600}
+.tx-pillars .dk-option{border-top:1px solid #fff3;padding:22px 0;color:#A9A9AF}
+.tx-pillars .dk-option h3{font:600 21px/1.3 var(--title)}
+.tx-pillars .dk-option.is-on{color:#fff}
+.tx-pillars .dk-option.is-on h3{color:var(--accent)}

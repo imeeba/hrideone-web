@@ -1,0 +1,385 @@
+{
+ "about": "Every page of TEN X except the home page against the clean-block draft (theme tenx). A page has only some of the sections. The dots of the Alumni opening and the outside survey on TRI are left out of the pictures.",
+ "optional": true,
+ "wake": 2500,
+ "sides": {
+  "live": {
+   "key": "live",
+   "base": "https://tenx.utcc.ac.th",
+   "path": "/{name}/?q=parity",
+   "slow": true
+  },
+  "loc": {
+   "key": "clean",
+   "base": "http://127.0.0.1:8902/wp",
+   "path": "/{name}/"
+  }
+ },
+ "hide": [
+  "#wpadminbar",
+  "[class*=cookieadmin]",
+  ".elementor-widget.fl",
+  ".dk-float"
+ ],
+ "blank": [
+  "#an",
+  ".svy iframe",
+  ".tx-opening canvas",
+  ".tx-survey iframe"
+ ],
+ "unstick": [
+  ".elementor-location-header",
+  ".tptop",
+  ".top",
+  "header.wp-block-template-part"
+ ],
+ "sections": {
+  "header": {
+   "live": ".e-con.top",
+   "clean": ".dk-bar"
+  },
+  "footer": {
+   "live": ".e-con.ft",
+   "clean": "footer.wp-block-template-part"
+  },
+  "menu": {
+   "live": ".top .elementor-nav-menu--dropdown",
+   "clean": ".dk-menu"
+  },
+  "opening": {
+   "live": ".sec.ph",
+   "clean": ".tx-opening"
+  },
+  "body": {
+   "live": ".sec.k2, .sec.mid",
+   "clean": ".tx-body"
+  },
+  "closing": {
+   "live": ".sec.end",
+   "clean": ".tx-closing"
+  },
+  "next": {
+   "live": ".pnv",
+   "clean": ".tx-next"
+  }
+ },
+ "states": [
+  {
+   "name": "00-rest",
+   "do": [
+    {
+     "op": "away"
+    }
+   ],
+   "shoot": [
+    "header",
+    "opening",
+    "body",
+    "closing",
+    "next",
+    "footer"
+   ]
+  },
+  {
+   "name": "05-menu-open",
+   "widths": [
+    768,
+    390
+   ],
+   "do": [
+    {
+     "op": "click",
+     "live": ".elementor-menu-toggle",
+     "clean": ".dk-toggle",
+     "wait": 800
+    },
+    {
+     "op": "away"
+    }
+   ],
+   "shoot": [
+    "header",
+    "menu"
+   ],
+   "undo": [
+    {
+     "op": "click",
+     "live": ".elementor-menu-toggle",
+     "clean": ".dk-toggle",
+     "wait": 800
+    },
+    {
+     "op": "away"
+    }
+   ]
+  },
+  {
+   "name": "10-class-2",
+   "pages": [
+    "alumni"
+   ],
+   "do": [
+    {
+     "op": "click",
+     "live": ".seg button >> nth=2",
+     "clean": ".dk-switch button >> nth=2",
+     "wait": 1200
+    },
+    {
+     "op": "away"
+    }
+   ],
+   "shoot": [
+    "body"
+   ]
+  },
+  {
+   "name": "11-class-2-all",
+   "pages": [
+    "alumni"
+   ],
+   "widths": [
+    390
+   ],
+   "do": [
+    {
+     "op": "click",
+     "live": ".grp:not(.off) .all",
+     "clean": ".tx-class:not(.is-off) .tx-all",
+     "wait": 1200
+    },
+    {
+     "op": "away"
+    }
+   ],
+   "shoot": [
+    "body"
+   ],
+   "undo": [
+    {
+     "op": "click",
+     "live": ".seg button >> nth=0",
+     "clean": ".dk-switch button >> nth=0",
+     "wait": 1200
+    }
+   ]
+  },
+  {
+   "name": "12-search",
+   "pages": [
+    "alumni"
+   ],
+   "do": [
+    {
+     "op": "js",
+     "sel": "(()=>{const i=document.querySelector('.bar input,.tx-find input');i.value='ธนาคาร';i.dispatchEvent(new Event('input',{bubbles:true}))})()"
+    },
+    {
+     "op": "away"
+    }
+   ],
+   "shoot": [
+    "body"
+   ]
+  },
+  {
+   "name": "13-search-none",
+   "pages": [
+    "alumni"
+   ],
+   "do": [
+    {
+     "op": "js",
+     "sel": "(()=>{const i=document.querySelector('.bar input,.tx-find input');i.value='qqqq';i.dispatchEvent(new Event('input',{bubbles:true}))})()"
+    },
+    {
+     "op": "away"
+    }
+   ],
+   "shoot": [
+    "body"
+   ]
+  },
+  {
+   "name": "20-year-2",
+   "pages": [
+    "gallery"
+   ],
+   "do": [
+    {
+     "op": "click",
+     "live": ".yrs button >> nth=1",
+     "clean": ".dk-years button >> nth=1",
+     "wait": 1200
+    },
+    {
+     "op": "away"
+    }
+   ],
+   "shoot": [
+    "opening",
+    "body"
+   ]
+  },
+  {
+   "name": "21-kind-visit",
+   "pages": [
+    "gallery"
+   ],
+   "do": [
+    {
+     "op": "click",
+     "live": ".lg button >> nth=1",
+     "clean": ".tx-kinds button >> nth=1",
+     "wait": 1200
+    },
+    {
+     "op": "away"
+    }
+   ],
+   "shoot": [
+    "opening",
+    "body"
+   ],
+   "undo": [
+    {
+     "op": "click",
+     "live": ".lg button >> nth=0",
+     "clean": ".tx-kinds button >> nth=0",
+     "wait": 1200
+    },
+    {
+     "op": "click",
+     "live": ".yrs button >> nth=0",
+     "clean": ".dk-years button >> nth=0",
+     "wait": 1200
+    }
+   ]
+  },
+  {
+   "name": "22-card",
+   "widths": [
+    1440
+   ],
+   "pages": [
+    "gallery",
+    "news"
+   ],
+   "do": [
+    {
+     "op": "hover",
+     "live": ".gx .elementor-post__thumbnail >> nth=0",
+     "clean": ".tx-cards .wp-block-post-featured-image >> nth=0"
+    }
+   ],
+   "shoot": [
+    "body"
+   ],
+   "undo": [
+    {
+     "op": "away"
+    }
+   ]
+  },
+  {
+   "name": "30-back",
+   "widths": [
+    1440
+   ],
+   "pages": [
+    "interest-survey",
+    "gallery/26-august-2025",
+    "gallery/23-july-2024"
+   ],
+   "do": [
+    {
+     "op": "hover",
+     "live": ".bk a",
+     "clean": ".tx-back a"
+    }
+   ],
+   "shoot": [
+    "opening"
+   ],
+   "undo": [
+    {
+     "op": "away"
+    }
+   ]
+  },
+  {
+   "name": "31-photo",
+   "widths": [
+    1440
+   ],
+   "pages": [
+    "gallery/26-august-2025"
+   ],
+   "do": [
+    {
+     "op": "hover",
+     "live": ".e-gallery-item >> nth=1",
+     "clean": ".wp-block-gallery img >> nth=1"
+    }
+   ],
+   "shoot": [
+    "opening"
+   ],
+   "undo": [
+    {
+     "op": "away"
+    }
+   ]
+  },
+  {
+   "name": "40-button",
+   "widths": [
+    1440
+   ],
+   "pages": [
+    "yearbook",
+    "thankyou-ten-x",
+    "zz-not-found"
+   ],
+   "do": [
+    {
+     "op": "hover",
+     "live": ".sec .cta a >> nth=0",
+     "clean": ".dk-section .wp-block-button__link >> nth=0"
+    }
+   ],
+   "shoot": [
+    "body"
+   ],
+   "undo": [
+    {
+     "op": "away"
+    }
+   ]
+  },
+  {
+   "name": "41-start",
+   "widths": [
+    1440
+   ],
+   "pages": [
+    "tri"
+   ],
+   "do": [
+    {
+     "op": "hover",
+     "live": ".sec .cta a >> nth=0",
+     "clean": ".tx-opening .wp-block-button__link >> nth=0"
+    }
+   ],
+   "shoot": [
+    "opening"
+   ],
+   "undo": [
+    {
+     "op": "away"
+    }
+   ]
+  }
+ ]
+}

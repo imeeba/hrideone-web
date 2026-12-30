@@ -1,0 +1,23 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "hri/years",
+	"title": "ตัวเลือกปีกิจกรรม",
+	"category": "widgets",
+	"icon": "chart-bar",
+	"description": "สรุปกิจกรรมแต่ละปีจากรายการจริงในระบบ จุดหนึ่งจุดคือหนึ่งกิจกรรม กดเลือกปีเพื่อกรอง",
+	"textdomain": "hri-blocks",
+	"attributes": {
+		"label": {
+			"type": "string",
+			"default": "เลือกปี",
+			"role": "content"
+		}
+	},
+	"supports": {
+		"html": false,
+		"reusable": false
+	},
+	"editorScript": "hri-blocks-editor",
+	"render": "file:./render.php"
+}

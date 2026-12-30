@@ -13,6 +13,10 @@ if [ ! -d wp ]; then
 fi
 ln -sfn "$repo/sister-sites/themes/$theme" "wp/wp-content/themes/$theme"
 ln -sfn "$repo/sister-sites/plugins/hri-blocks" wp/wp-content/plugins/hri-blocks
+if [ -f "$repo/sister-sites/scripts/local-$theme.php" ]; then
+	mkdir -p wp/wp-content/mu-plugins
+	ln -sfn "$repo/sister-sites/scripts/local-$theme.php" "wp/wp-content/mu-plugins/local-$theme.php"
+fi
 wp() { php "$from/wp-cli.phar" --allow-root --path="$dir/wp" "$@"; }
 if [ ! -f wp/wp-config.php ]; then
 	wp config create --dbname=wp --dbuser=x --dbpass=x --skip-check --quiet --extra-php <<'PHP'

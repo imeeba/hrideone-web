@@ -1,0 +1,24 @@
+<!-- hri-page {"slug": "news-blocks", "title": "News (บล็อกล้วน)", "template": "page-sections", "for": 685} -->
+<!-- wp:group {"tagName":"section","templateLock":"contentOnly","className":"dk-section tx-opening","layout":{"type":"default"}} -->
+<section class="wp-block-group dk-section tx-opening"><!-- wp:paragraph {"className":"dk-kicker"} -->
+<p class="dk-kicker">News</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":1,"className":"dk-title"} -->
+<h1 class="wp-block-heading dk-title">ข่าวสาร<em>TEN X</em></h1>
+<!-- /wp:heading --></section>
+<!-- /wp:group -->
+
+<!-- wp:group {"tagName":"section","templateLock":"contentOnly","className":"dk-section dk-raised tx-body","layout":{"type":"default"}} -->
+<section class="wp-block-group dk-section dk-raised tx-body"><!-- wp:query {"queryId":1,"query":{"perPage":100,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"","inherit":false},"className":"tx-cards is-two"} -->
+<div class="wp-block-query tx-cards is-two"><!-- wp:post-template -->
+<!-- wp:post-featured-image {"isLink":true,"sizeSlug":"large"} /-->
+
+<!-- wp:post-title {"isLink":true} /-->
+
+<!-- wp:post-date {"format":"j F Y"} /-->
+
+<!-- wp:post-excerpt {"showMoreOnNewLine":false,"excerptLength":100} /-->
+<!-- /wp:post-template --></div>
+<!-- /wp:query --></section>
+<!-- /wp:group -->

@@ -1,6 +1,7 @@
 /* ONE7AI: the site's own values and sections. Shared pieces are in base.css. */
 :root{--ground:#0C0A0A;--raised:#171313;--text:#F1ECEB;--soft:#CFC6C4;--accent:#EE3524;--button:#E02B1B;--button-ink:#fff;--button-hover:#C92212;--bar:#0C0A0AE8;--title:"Space Grotesk","IBM Plex Sans Thai",sans-serif;
---kicker:18px;--kicker-ink:#FF7A6B;--title-size:calc(.9*clamp(40px,6.4vw,96px));--title-line:1.03;--title-track:-.04em;--title-max:10em;--title-foot:.14em;--title-fill:linear-gradient(90deg,#FFB3A8,#EE3524 60%,#FF8A7B)}
+--kicker:18px;--kicker-ink:#FF7A6B;--title-size:calc(.9*clamp(40px,6.4vw,96px));--title-line:1.03;--title-track:-.04em;--title-max:10em;--title-foot:.14em;--title-fill:linear-gradient(90deg,#FFB3A8,#EE3524 60%,#FF8A7B);
+--ck-ground:#1A1513;--ck-text:#EFE9E7;--ck-soft:#CFC6C4;--ck-mark:#FF8A7B;--ck-off:#6d6361}
 
 .dk-wordmark{font:800 28px/1 Poppins,sans-serif;color:var(--accent);letter-spacing:-.02em}
 .dk-bar .dk-wordmark{margin-right:auto}

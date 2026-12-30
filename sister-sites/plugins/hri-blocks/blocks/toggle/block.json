@@ -1,0 +1,23 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "hri/toggle",
+	"title": "ปุ่มเปิดเมนู",
+	"category": "design",
+	"icon": "menu",
+	"description": "ปุ่มเปิดและปิดเมนูบนจอเล็ก ใช้ในหัวเว็บ",
+	"textdomain": "hri-blocks",
+	"attributes": {
+		"label": {
+			"type": "string",
+			"default": "เปิดหรือปิดเมนู",
+			"role": "content"
+		}
+	},
+	"supports": {
+		"html": false,
+		"reusable": false
+	},
+	"editorScript": "hri-blocks-editor",
+	"render": "file:./render.php"
+}

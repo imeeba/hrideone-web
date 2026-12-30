@@ -1,0 +1,33 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "hri/calendar",
+	"title": "ปฏิทินวันเรียน",
+	"category": "widgets",
+	"icon": "calendar-alt",
+	"description": "ปฏิทินทุกเดือนของรุ่น วันเรียนถูกวงให้เองจากวันแรก วันสุดท้าย และวันในสัปดาห์",
+	"textdomain": "hri-blocks",
+	"attributes": {
+		"from": {
+			"type": "string",
+			"default": "",
+			"role": "content"
+		},
+		"to": {
+			"type": "string",
+			"default": "",
+			"role": "content"
+		},
+		"day": {
+			"type": "number",
+			"default": 2,
+			"role": "content"
+		}
+	},
+	"supports": {
+		"html": false,
+		"reusable": false
+	},
+	"editorScript": "hri-blocks-editor",
+	"render": "file:./render.php"
+}

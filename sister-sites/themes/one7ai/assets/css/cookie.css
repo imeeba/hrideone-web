@@ -1,0 +1,21 @@
+/* The CookieAdmin banner in the colours of the site (--ck-*, set in the site"s own sheet). Its own sheet comes later
+   and uses ids, hence !important. Sent only when the plugin is active. */
+:is(.cookieadmin_law_container,.cookieadmin_cookie_modal,.cookieadmin_reconsent_wrap){font-family:"IBM Plex Sans Thai",sans-serif!important;color:var(--ck-text)!important}
+.cookieadmin_consent_inside{background:var(--ck-ground)!important;color:var(--ck-text)!important;border:1px solid #ffffff24!important;border-radius:18px!important;padding:22px!important;box-shadow:0 18px 50px #000a!important}
+.cookieadmin_law_container :is(p,b,strong),.cookieadmin_cookie_modal :is(p,b,strong,span,div,label){color:inherit!important}
+.cookieadmin_law_container p#cookieadmin_notice_title,.cookieadmin_cookie_modal .cookieadmin_preference_title{font-family:var(--title)!important;font-weight:600!important;font-size:19px!important;color:#fff!important}
+.cookieadmin_law_container p#cookieadmin_notice{font-size:15px!important;line-height:1.6!important;color:var(--ck-soft)!important}
+:is(.cookieadmin_law_container,.cookieadmin_cookie_modal) button.cookieadmin_btn{font:600 15px/1.2 "IBM Plex Sans Thai",sans-serif!important;border-radius:99px!important;min-height:44px!important;background:none!important;color:#fff!important;border:1px solid #ffffff73!important;box-shadow:none!important}
+:is(.cookieadmin_law_container,.cookieadmin_cookie_modal) button.cookieadmin_btn:hover{border-color:#fff!important;background:#ffffff14!important}
+:is(.cookieadmin_law_container,.cookieadmin_cookie_modal) button.cookieadmin_accept_btn,:is(.cookieadmin_law_container,.cookieadmin_cookie_modal) button.cookieadmin_accept_btn:hover{background:var(--button)!important;border-color:var(--button)!important;color:var(--button-ink)!important}
+:is(.cookieadmin_law_container,.cookieadmin_cookie_modal) button:focus-visible{outline:3px solid #fff!important;outline-offset:2px!important}
+.cookieadmin_cookie_modal{background:var(--ck-ground)!important;border:1px solid #ffffff24!important;border-radius:20px!important;overflow:hidden}
+.cookieadmin_modal_overlay{background:#000000a6!important}
+.cookieadmin_cookie_modal :is(.cookieadmin_mod_head,.cookieadmin_types,.cookieadmin_modal_footer){border-color:#ffffff24!important}
+.cookieadmin_cookie_modal :is(.cookieadmin_desc,.cookieadmin_preference){color:var(--ck-soft)!important;font-size:15px!important;line-height:1.7!important}
+.cookieadmin_cookie_modal .cookieadmin_show_pref_cookies{color:#fff!important;font-family:inherit!important}
+.cookieadmin_cookie_modal .cookieadmin_mod_head button.cookieadmin_close_pref{color:var(--ck-text)!important}
+.cookieadmin_cookie_modal .cookieadmin_header .cookieadmin_remark{color:var(--ck-mark)!important}
+.cookieadmin_slider{background-color:var(--ck-off)!important}input:checked+.cookieadmin_slider,input:disabled+.cookieadmin_slider{background-color:var(--button)!important}
+.cookieadmin-poweredby{opacity:.75}.cookieadmin-poweredby svg{filter:brightness(0) invert(1)}.cookieadmin-poweredby a,.cookieadmin-poweredby span{color:var(--ck-soft)!important}
+@media(min-width:1000px){.cookieadmin_law_container.cookieadmin_box{width:400px!important}}

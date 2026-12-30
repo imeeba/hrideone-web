@@ -36,7 +36,7 @@ add_action(
 		$ver  = wp_get_theme()->get( 'Version' );
 		foreach ( array( 'dk-base' => 'assets/css/base.css', 'dk-site' => "assets/css/{$name}.css" ) as $handle => $file ) {
 			$file = dk_asset( $file );
-			wp_enqueue_style( $handle, get_theme_file_uri( $file ), array(), $ver );
+			wp_enqueue_style( $handle, get_theme_file_uri( $file ), 'dk-site' === $handle ? array( 'dk-base' ) : array(), $ver );
 			wp_style_add_data( $handle, 'path', get_theme_file_path( $file ) ); // Small enough: WordPress prints it in the page.
 		}
 		wp_enqueue_script( 'dk-shared', get_theme_file_uri( dk_asset( 'assets/js/dark.js' ) ), array(), $ver, array( 'strategy' => 'defer' ) );
@@ -68,6 +68,23 @@ add_filter(
 	},
 	10,
 	2
+);
+/**
+ * The cookie banner (plugin CookieAdmin) in the colours of the site and in Thai.
+ */
+add_action(
+	'wp_enqueue_scripts',
+	static function () {
+		if ( ! wp_script_is( 'cookieadmin_js', 'enqueued' ) ) {
+			return;
+		}
+		$ver = wp_get_theme()->get( 'Version' );
+		$css = dk_asset( 'assets/css/cookie.css' );
+		wp_enqueue_style( 'dk-cookie', get_theme_file_uri( $css ), array( 'dk-site' ), $ver );
+		wp_style_add_data( 'dk-cookie', 'path', get_theme_file_path( $css ) );
+		wp_enqueue_script( 'dk-cookie', get_theme_file_uri( dk_asset( 'assets/js/cookie.js' ) ), array(), $ver, array( 'strategy' => 'defer', 'in_footer' => true ) );
+	},
+	100
 );
 add_filter( 'styles_inline_size_limit', static fn() => 90000 );
 

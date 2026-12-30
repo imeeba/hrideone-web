@@ -1,0 +1,28 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "hri/frame",
+	"title": "หน้าเว็บอื่นในกรอบ",
+	"category": "embed",
+	"icon": "embed-generic",
+	"description": "แสดงแบบประเมินหรือเครื่องมือจากเว็บอื่นในหน้านี้",
+	"textdomain": "hri-blocks",
+	"attributes": {
+		"url": {
+			"type": "string",
+			"default": "",
+			"role": "content"
+		},
+		"label": {
+			"type": "string",
+			"default": "",
+			"role": "content"
+		}
+	},
+	"supports": {
+		"html": false,
+		"reusable": false
+	},
+	"editorScript": "hri-blocks-editor",
+	"render": "file:./render.php"
+}

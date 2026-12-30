@@ -1,0 +1,12 @@
+/* The words and pictures of an article */
+.tx-article{font-size:18px;line-height:1.85;max-width:1100px;margin-inline:auto;padding-block:20px}
+.tx-article p{margin:0 0 1.1em;overflow-wrap:anywhere}
+.tx-article :is(p,li) a{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+.tx-article .wp-block-image{margin:0 0 26px}
+.tx-article .wp-block-image img{border-radius:16px}
+.tx-article .tx-warning em{color:#FFA49B}
+.tx-article>.tx-beside.wp-block-columns{gap:20px;align-items:start!important;flex-wrap:nowrap!important;margin:0 0 20px}
+.tx-article>.tx-beside:last-child.wp-block-columns{margin:0}
+.tx-article>.tx-beside+p{margin-bottom:calc(1.1em + 20px)}
+@media(max-width:767px){.tx-article>.tx-beside.wp-block-columns{display:block}.tx-article>.tx-beside>.wp-block-column+.wp-block-column{margin-top:20px}}
+@media(min-width:768px) and (max-width:1240px){.tx-article{padding-inline:20px}}
