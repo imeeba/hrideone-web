@@ -7,7 +7,7 @@
 .tx-cards .wp-block-post-featured-image img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
 .tx-cards li:hover .wp-block-post-featured-image img{transform:scale(1.04)}
 .tx-cards .wp-block-post-title{font-family:"IBM Plex Sans Thai",sans-serif;margin-bottom:8px;font-weight:600;font-size:20px;line-height:1.5}
-.tx-cards .wp-block-post-title a{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.tx-cards:not(.is-two) .wp-block-post-title a{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 .tx-cards .wp-block-post-title a:hover{color:var(--accent)}
 .tx-cards :is(.wp-block-post-date,.wp-block-post-terms){display:inline;font:500 15px/1.5 var(--title);color:var(--accent)}
 .tx-cards .wp-block-post-terms{color:var(--soft)}
@@ -17,5 +17,5 @@
 .tx-cards .wp-block-query-pagination{gap:0;margin-top:44px;justify-content:center}
 .tx-cards .page-numbers{display:inline-block;padding:10px 14px}
 .tx-cards .page-numbers.current{color:var(--accent)}
-@media(max-width:900px){.tx-cards .wp-block-post-template{grid-template-columns:1fr 1fr}}
-@media(max-width:600px){.tx-cards .wp-block-post-template,.tx-cards.is-two .wp-block-post-template{grid-template-columns:1fr}}
+@media(max-width:900px){.tx-cards .wp-block-post-template{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.tx-cards .wp-block-post-template,.tx-cards.is-two .wp-block-post-template{grid-template-columns:minmax(0,1fr)}}

@@ -15,4 +15,3 @@
 .tx-visit .dk-option.is-on h3{color:var(--accent)}
 .tx-visit .dk-option.is-on h3::before{background:var(--accent)}
 .tx-visit .dk-option p{flex:none;margin-left:auto;font-size:15px;opacity:.75;white-space:nowrap}
-@media(max-width:700px){.tx-visit .dk-option{padding-block:14px}.tx-visit .dk-option h3{font-size:17px}.tx-visit .dk-option h3::before{top:6px}.tx-map{max-height:380px}}

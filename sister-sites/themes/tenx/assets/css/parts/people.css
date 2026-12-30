@@ -6,7 +6,7 @@
 .wp-block-gallery.has-nested-images.tx-people figure:hover img{transform:translateY(-6px)}
 .wp-block-gallery.has-nested-images.tx-people.dk-pictures figure.wp-block-image figcaption{font-size:15px;line-height:1.55;color:color-mix(in srgb,currentColor 80%,transparent)}
 .tx-people figcaption :is(strong,em){display:block;font-style:normal}
-.tx-people figcaption>br{display:none}
+.tx-people figcaption>strong+br{display:none}
 .tx-people strong{margin-top:14px;font-weight:600;font-size:18px;line-height:1.4;color:var(--text)}
 .tx-people.is-seven strong{font-size:17px}
 .tx-people em{color:var(--accent);line-height:1.7}

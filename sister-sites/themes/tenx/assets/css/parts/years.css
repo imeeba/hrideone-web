@@ -9,6 +9,6 @@
 .dk-years{display:grid;align-content:start;min-height:354px}
 .dk-years button{display:grid;grid-template-columns:92px 1fr auto;gap:18px;align-items:center;padding:18px 0;border:0;border-top:1px solid #fff3;background:none;color:inherit;font:400 16px/1.4 "IBM Plex Sans Thai",sans-serif;text-align:left;cursor:pointer}
 .dk-years button:last-of-type{border-bottom:1px solid #fff3}
-.dk-years strong{font:600 28px/1.2 var(--title)}
+.dk-years strong{white-space:nowrap;font:600 28px/1.2 var(--title)}
 .dk-years button:is(:hover,[aria-pressed=true]) strong{color:var(--accent)}
-@media(max-width:600px){.wp-block-hri-switch.tx-kinds{display:grid;grid-template-columns:1fr 1fr}.tx-kinds button{justify-content:center;padding:0 11px;font-size:15px}.tx-kinds button+button::before{width:10px;height:10px;margin-right:4px}.dk-years{grid-template-columns:minmax(0,1fr);min-height:330px}.dk-years button{grid-template-columns:62px minmax(0,1fr) auto;gap:10px}.dk-years strong{font-size:24px}.dk-years__unit{display:none}.dk-years i{width:9px;height:9px;margin-right:3px}}
+@media(max-width:600px){.wp-block-hri-switch.tx-kinds{display:grid;grid-template-columns:1fr 1fr}.wp-block-hri-switch.tx-kinds button{justify-content:center;padding:0 11px;font-size:15px}.tx-kinds button+button::before{width:10px;height:10px;margin-right:4px}.dk-years{grid-template-columns:minmax(0,1fr);min-height:330px}.dk-years button{grid-template-columns:62px minmax(0,1fr) auto;gap:10px}.dk-years strong{white-space:nowrap;font-size:24px}.dk-years__unit{display:none}.dk-years i{width:9px;height:9px;margin-right:3px}}

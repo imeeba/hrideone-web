@@ -5,8 +5,9 @@
 .tx-article .wp-block-image{margin:0 0 26px}
 .tx-article .wp-block-image img{border-radius:16px}
 .tx-article .tx-warning em{color:#FFA49B}
-.tx-article>.tx-beside.wp-block-columns{gap:20px;align-items:start!important;flex-wrap:nowrap!important;margin:0 0 20px}
-.tx-article>.tx-beside:last-child.wp-block-columns{margin:0}
+.tx-article>.tx-beside.wp-block-columns{gap:0;align-items:start!important;flex-wrap:nowrap!important;margin:0 -10px 20px}
+.tx-article>.tx-beside:last-child.wp-block-columns{margin-bottom:0}
+.tx-article>.tx-beside>.wp-block-column{padding-inline:10px}
 .tx-article>.tx-beside+p{margin-bottom:calc(1.1em + 20px)}
-@media(max-width:767px){.tx-article>.tx-beside.wp-block-columns{display:block}.tx-article>.tx-beside>.wp-block-column+.wp-block-column{margin-top:20px}}
+@media(max-width:767px){.tx-article>.tx-beside.wp-block-columns{flex-direction:column;gap:20px;margin-inline:0}.tx-article>.tx-beside>.wp-block-column{flex-basis:auto!important;width:100%;padding:0}}
 @media(min-width:768px) and (max-width:1240px){.tx-article{padding-inline:20px}}

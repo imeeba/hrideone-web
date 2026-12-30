@@ -82,7 +82,7 @@ def person(el):
     lines = ['<strong>' + words(el.select_one('.pn')) + '</strong>']
     if el.select_one('.po'):
         lines.append('<em>' + words(el.select_one('.po')) + '</em>')
-    return el.select_one('img'), '<br>'.join(lines + [words(el.select_one('.pd'))])
+    return el.select_one('img'), '<br>'.join(lines + [text(el.select_one('.pd p')).replace(' <br>', '<br>')])
 
 
 def committee(s):
@@ -150,7 +150,8 @@ def opening(s, more=(), cls=''):
     inner = [kicker(s)] if s.select_one('.kk') else []
     inner.append(h(text(head) if not head.select('span.n') else text(head).replace('</em>', '</em>'), 1, 'dk-title'))
     if s.select_one('.sub p'):
-        inner.append(p(text(s.select_one('.sub p')), 'dk-sub'))
+        sub = s.select_one('.sub p')
+        inner.append(p(phrases(sub) if sub.select('span.n') else text(sub), 'dk-sub'))
     if s.select_one('.cta a'):
         inner.append(row(s))
     return section(('tx-opening ' + cls).strip(), [columns([('', inner), ('', list(more))])] if more else inner)
@@ -176,7 +177,7 @@ def person_long(el):
     name = text(el.select_one('.pn h3, .pn .elementor-heading-title')).replace(' <br>', '<br>').strip()
     img = el.select_one('img')
     img['alt'] = img.get('alt') or words(el.select_one('.pn')) + ' ศิษย์เก่า TEN X'
-    return img, '<strong>' + name + '</strong><br>' + words(el.select_one('.pd'))
+    return img, '<strong>' + name + '</strong><br>' + text(el.select_one('.pd p')).replace(' <br>', '<br>')
 
 
 def cards(kind, cls, excerpt=False, level=2):
@@ -226,7 +227,7 @@ def yearbook():
 
 # ---- Articles and activities: only their own content, the frame is a template of the theme ----
 
-WIDTHS = [('47.635%', '50.502%'), ('47.727%', '50.453%'), ('49.091%', '49.091%')]
+WIDTHS = [('48.57%', '51.387%'), ('48.661%', '51.338%'), ('50%', '50%')]
 
 
 def article(name):

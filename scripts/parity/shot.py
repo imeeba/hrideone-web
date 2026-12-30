@@ -87,6 +87,12 @@ def whole(url, sized=True):
     return name if sized else re.sub(r'-\d+x\d+$', '', name)
 
 
+def folder(url):
+    """The month an upload is stored under (2025/12/)."""
+    found = re.search(r'/uploads/(\d{4}/\d{2}/)', url)
+    return found.group(1) if found else ''
+
+
 def exact(url):
     """Name of an upload with its size kept: only the extension, "-scaled" and a copy number are dropped."""
     name = re.sub(r'\.(webp|jpe?g|png|avif|gif|svg)$', '', url.split('?')[0].rsplit('/', 1)[-1], flags=re.I)
@@ -158,7 +164,7 @@ def main():
             url = conf['base'] + conf['path'].replace('{name}', name)
             for w in widths:
                 # The baseline's own picture files at this width (a narrow screen gets a smaller file from srcset).
-                swap, same, named = {}, {}, {}
+                swap, same, named, full = {}, {}, {}, {}
                 if base_dir:
                     listed = os.path.join(base_dir, name, f'images-{w}.json')
                     if not os.path.exists(listed):
@@ -166,6 +172,8 @@ def main():
                     for u in json.load(open(listed)):
                         # Live can show two sizes of one photo (photo.webp and photo-768x512.webp). A request for
                         # exactly one of them gets that one; any other size of the photo gets the plain file.
+                        # Two folders can hold different photos of the same name: the whole path is tried first.
+                        full[folder(u) + whole(u)] = u
                         same[exact(u)] = u
                         named[whole(u)] = u
                         if stem(u) not in swap or len(u) < len(swap[stem(u)]):
@@ -176,7 +184,7 @@ def main():
                 if swap:
                     def serve(route):
                         asked = route.request.url
-                        u = named.get(whole(asked)) or named.get(whole(asked, False)) or same.get(exact(asked)) or swap.get(stem(asked))
+                        u = full.get(folder(asked) + whole(asked)) or full.get(folder(asked) + whole(asked, False)) or named.get(whole(asked)) or named.get(whole(asked, False)) or same.get(exact(asked)) or swap.get(stem(asked))
                         if u and route.request.resource_type == 'image':
                             try:
                                 return route.fulfill(path=cached(u))
